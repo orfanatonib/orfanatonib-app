@@ -2,6 +2,7 @@ import type { APIRequestContext } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
 import { LIVE_ACCOUNTS } from "../support/credentials";
+import { outboxRows } from "../support/outbox";
 import { closeDb, countRows, queryAll, queryOne } from "../support/db";
 import { Cleaner, tagged } from "../support/factory";
 import { authHeaders, expect, loginAs, test } from "../support/live";
@@ -53,8 +54,8 @@ test.describe.serial("E-mail — fila de saída (email_outbox)", () => {
   };
 
   const outboxOf = (templateKey: string, tag: string) =>
-    queryAll<OutboxRow>(
-      "SELECT recipient, status, subject, attempts, dedupeKey FROM `email_outbox` WHERE `templateKey` = ? AND `html` LIKE ?",
+    outboxRows<OutboxRow>(
+      "recipient, status, subject, attempts, dedupeKey", "`templateKey` = ? AND `html` LIKE ?",
       [templateKey, `%${tag}%`],
     );
 
