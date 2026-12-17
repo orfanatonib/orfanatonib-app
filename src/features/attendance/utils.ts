@@ -1,4 +1,4 @@
-import type { ScheduleDates, TeamScheduleDto, ValidationResult } from './types';
+import type { PendingForMemberDto, ScheduleDates, TeamScheduleDto, ValidationResult } from './types';
 import { formatDayBR } from 'utils/dateUtils';
 
 export const ATTENDANCE_RULES = {
@@ -58,3 +58,7 @@ export const formatScheduleLabel = (schedule: TeamScheduleDto): string => {
  * `src/utils/dates` porque o mesmo dia puro é exibido fora da frequência.
  */
 export const formatDateBR = (iso?: string): string => formatDayBR(iso);
+
+export function occurrenceKey(event: Pick<TeamScheduleDto, 'id' | 'category'> | Pick<PendingForMemberDto, 'scheduleId' | 'category'>): string {
+  return `${'id' in event ? event.id : event.scheduleId}:${event.category}`;
+}

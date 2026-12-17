@@ -91,25 +91,20 @@ const AttendancePendingContent: React.FC<Props> = ({ form, pendings, loading, is
                 >
                   {formatScheduleLabel(pending)}
                 </Typography>
-                <Typography variant="body2" color="text.secondary" noWrap sx={{ mt: 0.5 }}>
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, overflowWrap: 'anywhere' }}>
                   {pending.lessonContent}
                 </Typography>
-                <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1, flexWrap: "wrap" }}>
                   <Chip size="small" label={pending.teamName} sx={{ height: 20, fontSize: '0.7rem' }} />
                   <Chip
                     size="small"
                     label={pending.shelterName}
                     sx={{
-                      height: 20,
+                      height: 'auto',
+                      minHeight: 20,
                       fontSize: '0.7rem',
-                      maxWidth: '100px',
-                      '& .MuiChip-label': {
-                        display: 'block',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        px: 1,
-                      },
+                      maxWidth: '100%',
+                      '& .MuiChip-label': { whiteSpace: 'normal', overflowWrap: 'anywhere', px: 1 },
                     }}
                   />
                 </Stack>

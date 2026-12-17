@@ -23,10 +23,10 @@ import { AttendanceType } from '../types';
 import type {
   RegisterAttendanceDto,
   TeamScheduleDto,
-  AttendanceFormState,
   ValidationResult
 } from '../types';
 import {
+  occurrenceKey,
   validateScheduleDates,
   validateAttendanceComment,
   formatScheduleLabel,
@@ -43,7 +43,7 @@ interface Props {
 }
 
 const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
-  const [scheduleId, setScheduleId] = useState<string>(schedules[0]?.id || '');
+  const [selectedKey, setSelectedKey] = useState<string>(schedules[0] ? occurrenceKey(schedules[0]) : '');
   const [type, setType] = useState<AttendanceType>(AttendanceType.PRESENT);
   const [comment, setComment] = useState('');
 
@@ -61,8 +61,8 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
   );
 
   const selectedSchedule = useMemo(
-    () => schedules.find(s => s.id === scheduleId),
-    [schedules, scheduleId]
+    () => schedules.find(s => occurrenceKey(s) === selectedKey),
+    [schedules, selectedKey]
   );
 
   const scheduleKind = (s: TeamScheduleDto) => {
@@ -84,14 +84,14 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
   }, [scheduleValidation.isValid, commentValidation.isValid, isSubmitting, disabled]);
 
   useEffect(() => {
-    if (schedules.length > 0) setScheduleId(schedules[0].id);
-    else setScheduleId('');
+    if (schedules.length > 0) setSelectedKey(occurrenceKey(schedules[0]));
+    else setSelectedKey('');
   }, [schedules]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!scheduleId) {
+    if (!selectedSchedule) {
       // This would be handled by form validation, but let's be explicit
       return;
     }
@@ -101,7 +101,8 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
     }
 
     const dto: RegisterAttendanceDto = {
-      scheduleId,
+      scheduleId: selectedSchedule.id,
+      category: selectedSchedule.category,
       type,
       comment: comment.trim() || undefined,
     };
@@ -113,7 +114,7 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
         onSuccess();
       }
     }
-  }, [scheduleId, scheduleValidation.isValid, commentValidation.isValid, type, comment, submit, onSuccess]);
+  }, [selectedSchedule, scheduleValidation.isValid, commentValidation.isValid, type, comment, submit, onSuccess]);
 
   return (
     <Card variant="outlined" sx={{ borderRadius: 3 }}>
@@ -142,11 +143,11 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
         <Stack spacing={2}>
           <form onSubmit={handleSubmit}>
             <Stack spacing={2}>
-              <TextField
+              {schedules.length !== 1 && <TextField
                 select
                 label="Evento do time"
-                value={scheduleId}
-                onChange={e => setScheduleId(e.target.value)}
+                value={selectedKey}
+                onChange={e => setSelectedKey(e.target.value)}
                 required
                 size="small"
                 disabled={disabled || schedules.length === 0}
@@ -164,11 +165,11 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
                 }}
               >
                 {schedules.map(s => (
-                  <MenuItem key={s.id} value={s.id}>
+                  <MenuItem key={occurrenceKey(s)} value={occurrenceKey(s)}>
                     {formatScheduleLabel(s)}
                   </MenuItem>
                 ))}
-              </TextField>
+              </TextField>}
 
               {selectedSchedule && (
                 <Box
@@ -184,7 +185,7 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
                     <Chip size="small" label={scheduleKind(selectedSchedule)} />
                     <Chip size="small" label={`#${selectedSchedule.visitNumber}`} />
                     <Typography variant="body2" color="text.secondary">
-                      {formatDateBR(selectedSchedule.visitDate || selectedSchedule.meetingDate)}
+                      {formatDateBR(selectedSchedule.date || selectedSchedule.visitDate || selectedSchedule.meetingDate)}
                     </Typography>
                   </Stack>
 
@@ -259,8 +260,9 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
 
               <Button
                 type="submit"
+                sx={{ minHeight: 44 }}
                 variant="contained"
-                disabled={!isFormValid || !scheduleId || isSubmitting}
+                disabled={!isFormValid || !selectedKey || isSubmitting}
                 startIcon={isSubmitting ? <CircularProgress size={16} color="inherit" /> : null}
                 aria-label={isSubmitting ? 'Enviando registro de presença' : 'Registrar presença no evento selecionado'}
               >

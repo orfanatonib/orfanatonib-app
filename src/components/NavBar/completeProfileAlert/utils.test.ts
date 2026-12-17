@@ -1,5 +1,6 @@
+import { EventCategory } from '@/features/attendance/types';
 import { describe, expect, it, vi } from 'vitest';
-import { isMemberRole, isSamePending, pendingEventsLabel, resolvePendingCounts, totalPendingCount } from './utils';
+import { formatScheduleLabel, isMemberRole, isSamePending, pendingEventsLabel, resolvePendingCounts, totalPendingCount } from './utils';
 import type { AttendancePendingsProps } from './types';
 
 vi.mock('@/store/slices/auth/authSlice', () => ({
@@ -39,4 +40,8 @@ describe('utils do alerta de notificações', () => {
     expect(isSamePending(p, 's1', 'meeting' as never)).toBe(false);
     expect(isSamePending(p, 's2', 'visit' as never)).toBe(false);
   });
+});
+
+it("preserva o dia civil da reunião no fuso de Manaus", () => {
+  expect(formatScheduleLabel({ date: "2026-12-13", category: EventCategory.MEETING, visitNumber: 7 })).toBe("Reunião #7 • 13/12/2026");
 });

@@ -67,12 +67,12 @@ const PendingAttendanceDialog: React.FC<Props> = ({ form, pendings, loading, isM
     >
       <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pb: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
         {ALERT_TEXTS.pendingsTitle}
-        <IconButton onClick={form.close} aria-label="Fechar">
+        <IconButton sx={{ minHeight: 44, minWidth: 44 }} onClick={form.close} aria-label="Fechar">
           <CloseIcon />
         </IconButton>
       </DialogTitle>
       <DialogContent dividers>{content}</DialogContent>
-      <DialogActions sx={{ px: 3, py: 2 }}>
+      <DialogActions sx={{ px: 3, py: 2, "& button": { minHeight: 44 } }}>
         <Button onClick={form.close} color="inherit">
           {ALERT_TEXTS.cancel}
         </Button>

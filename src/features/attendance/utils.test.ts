@@ -1,7 +1,8 @@
+import { EventCategory } from "./types";
 import { describe, expect, it } from "vitest";
 
 import { attendanceErrorMessage } from "./errors";
-import { ATTENDANCE_RULES, formatScheduleLabel, getScheduleType, validateAttendanceComment, validateScheduleDates } from "./utils";
+import { occurrenceKey, ATTENDANCE_RULES, formatScheduleLabel, getScheduleType, validateAttendanceComment, validateScheduleDates } from "./utils";
 
 describe("regras de presença", () => {
   it("o evento precisa de data de visita ou de reunião", () => {
@@ -43,4 +44,10 @@ describe("attendanceErrorMessage", () => {
     expect(attendanceErrorMessage(new Error("x"), "f")).toBe("f");
     expect(attendanceErrorMessage(undefined, "f")).toBe("f");
   });
+});
+
+it("distingue as duas ocorrências da agenda e identifica a mesma pendência", () => {
+  const meeting = occurrenceKey({ id: "agenda", category: EventCategory.MEETING });
+  expect(meeting).toBe(occurrenceKey({ scheduleId: "agenda", category: EventCategory.MEETING }));
+  expect(meeting).not.toBe(occurrenceKey({ id: "agenda", category: EventCategory.VISIT }));
 });

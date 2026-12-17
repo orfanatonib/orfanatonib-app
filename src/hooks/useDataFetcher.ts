@@ -59,7 +59,7 @@ export function useDataFetcher<T>(
   const isStale = lastFetchTime ? Date.now() - lastFetchTime > staleTime : true;
 
   const fetchData = useCallback(async (
-    showLoading = true,
+    _showLoading = true,
     useRetry = retry,
     fetchOptions?: ErrorHandlingOptions
   ): Promise<T | undefined> => {
@@ -101,14 +101,16 @@ export function useDataFetcher<T>(
       }
 
       return result;
-    } catch (error) {
+    } catch {
       return undefined;
     }
   }, [enabled, context, staleTime, cacheTime, isStale, retry, retryCount, executeWithErrorHandling, executeWithRetry, fetchFunction]);
 
   const refetch = useCallback((options?: ErrorHandlingOptions) => {
+    // An explicit refetch after a mutation must not reuse the pre-write snapshot.
+    cacheRef.current.delete(context || 'default');
     return fetchData(true, retry, options);
-  }, [fetchData, retry]);
+  }, [context, fetchData, retry]);
 
   const refresh = useCallback(async (options?: ErrorHandlingOptions) => {
     setIsRefreshing(true);

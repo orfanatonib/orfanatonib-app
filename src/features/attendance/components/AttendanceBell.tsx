@@ -1,3 +1,4 @@
+import { occurrenceKey } from '../utils';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import {
@@ -49,15 +50,15 @@ const AttendanceBell = () => {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [pendings, setPendings] = useState<PendingForMemberDto[]>([]);
-  const [selectedId, setSelectedId] = useState<string>('');
+  const [selectedKey, setSelectedKey] = useState<string>('');
   const [type, setType] = useState<AttendanceType>(AttendanceType.PRESENT);
   const [comment, setComment] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const selectedPending = useMemo(
-    () => pendings.find(p => p.scheduleId === selectedId),
-    [pendings, selectedId]
+    () => pendings.find(p => occurrenceKey(p) === selectedKey),
+    [pendings, selectedKey]
   );
 
   const fetchPendings = useCallback(async () => {
@@ -68,14 +69,9 @@ const AttendanceBell = () => {
       const res = await getAllPendings();
       const memberPendings = res.memberPendings;
       setPendings(memberPendings);
-      // Auto-select the first one if none selected or if previously selected is gone
-      if (memberPendings.length > 0) {
-        if (!selectedId || !memberPendings.find(p => p.scheduleId === selectedId)) {
-          setSelectedId(memberPendings[0].scheduleId);
-        }
-      } else {
-        setSelectedId('');
-      }
+      setSelectedKey(current => memberPendings.some(p => occurrenceKey(p) === current)
+        ? current
+        : memberPendings[0] ? occurrenceKey(memberPendings[0]) : '');
     } catch (err: unknown) {
       const message = attendanceErrorMessage(err, 'Erro ao buscar pendências.');
       setError(message);
@@ -83,7 +79,7 @@ const AttendanceBell = () => {
     } finally {
       setLoading(false);
     }
-  }, [isAuthenticated, selectedId]);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -107,12 +103,12 @@ const AttendanceBell = () => {
   };
 
   const handleSubmit = async () => {
-    if (!selectedId) return;
+    if (!selectedPending) return;
     setSaving(true);
     setFeedback(null);
     setError(null);
     try {
-      const dto: RegisterAttendanceDto = { scheduleId: selectedId, type, comment: comment.trim() || undefined };
+      const dto: RegisterAttendanceDto = { scheduleId: selectedPending.scheduleId, category: selectedPending.category, type, comment: comment.trim() || undefined };
       await registerAttendance(dto);
       setFeedback('Presença registrada!');
       setComment('');
@@ -172,11 +168,11 @@ const AttendanceBell = () => {
           }
         >
           {pendings.map(pending => {
-            const isSelected = pending.scheduleId === selectedId;
+            const isSelected = occurrenceKey(pending) === selectedKey;
             return (
               <Box
-                key={pending.scheduleId}
-                onClick={() => setSelectedId(pending.scheduleId)}
+                key={occurrenceKey(pending)}
+                onClick={() => setSelectedKey(occurrenceKey(pending))}
                 sx={{
                   minWidth: isMobile ? '85%' : 'auto', // Show part of next card on mobile
                   p: 2,
@@ -295,7 +291,7 @@ const AttendanceBell = () => {
               variant="contained"
               fullWidth
               size="large"
-              disabled={!selectedId || saving || loading || pendings.length === 0}
+              disabled={!selectedPending || saving || loading || pendings.length === 0}
               sx={{ mt: 1, py: 1.5, fontSize: '1rem', fontWeight: 'bold' }}
             >
               {saving ? 'Enviando...' : 'Confirmar Presença'}
@@ -320,7 +316,7 @@ const AttendanceBell = () => {
             <Button
               onClick={handleSubmit}
               variant="contained"
-              disabled={!selectedId || saving || loading || pendings.length === 0}
+              disabled={!selectedPending || saving || loading || pendings.length === 0}
             >
               {saving ? 'Enviando...' : 'Registrar Presença'}
             </Button>

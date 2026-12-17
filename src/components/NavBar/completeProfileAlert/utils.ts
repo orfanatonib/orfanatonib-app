@@ -1,11 +1,12 @@
+import { formatDayBR } from 'utils/dateUtils';
 import { EventCategory } from '@/features/attendance/types';
 import type { PendingForLeaderDto, PendingForMemberDto } from '@/features/attendance/types';
 import { UserRole } from '@/store/slices/auth/authSlice';
 import { ALERT_TEXTS } from './constants';
 import type { AttendancePendingsProps, PendingCounts } from './types';
 
-export function formatScheduleLabel(pending: PendingForMemberDto | PendingForLeaderDto): string {
-  const readableDate = pending.date ? new Date(pending.date).toLocaleDateString('pt-BR') : ALERT_TEXTS.noDate;
+export function formatScheduleLabel(pending: Pick<PendingForMemberDto | PendingForLeaderDto, "date" | "category" | "visitNumber">): string {
+  const readableDate = pending.date ? formatDayBR(pending.date) : ALERT_TEXTS.noDate;
   const kind = pending.category === EventCategory.VISIT ? ALERT_TEXTS.visit : ALERT_TEXTS.meeting;
   return `${kind} #${pending.visitNumber} • ${readableDate}`;
 }
