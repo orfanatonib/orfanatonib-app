@@ -46,7 +46,7 @@ function useDebouncedValue<T>(value: T, delay = 250) {
   return debounced;
 }
 
-export function useShelteredBrowser() {
+export function useShelteredBrowser(enabled = true) {
   const [q, setQ] = useState("");
   const [acceptedJesus, setAcceptedJesus] = useState<"all" | "accepted" | "not_accepted">("all");
   const [active, setActive] = useState<"all" | "active" | "inactive">("all");
@@ -98,6 +98,7 @@ export function useShelteredBrowser() {
   }, [limit]);
 
   useEffect(() => {
+    if (!enabled) return;
     const filtersChanged = 
       prevDebouncedQRef.current !== debouncedQ || 
       prevAcceptedJesusRef.current !== acceptedJesus ||
@@ -125,7 +126,7 @@ export function useShelteredBrowser() {
       prevPageRef.current = page;
       search(debouncedQ, page, acceptedJesus, active);
     }
-  }, [debouncedQ, acceptedJesus, active, page, search]);
+  }, [enabled, debouncedQ, acceptedJesus, active, page, search]);
 
   const onChangeQ = (v: string) => {
     setQ(v);

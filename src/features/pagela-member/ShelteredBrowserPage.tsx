@@ -36,7 +36,7 @@ export default function ShelteredBrowserPage() {
   const user = useSelector((state: RootState) => state.auth.user);
   const canAccess = isAdmin || isLeader || isMember;
 
-  const [fullProfile, setFullProfile] = React.useState<any>(null);
+  const [fullProfile, setFullProfile] = React.useState<typeof user>(null);
   const [checkingShelter, setCheckingShelter] = React.useState(false);
   const hasCheckedProfileRef = React.useRef(false);
 
@@ -48,12 +48,12 @@ export default function ShelteredBrowserPage() {
 
     if (user?.memberProfile) {
 
-      if ((user.memberProfile as any)?.team?.shelter?.id) {
-        return (user.memberProfile as any).team.shelter;
+      if (user.memberProfile?.team?.shelter?.id) {
+        return user.memberProfile.team.shelter;
       }
 
-      if ((user.memberProfile as any)?.shelter?.id) {
-        return (user.memberProfile as any).shelter;
+      if (user.memberProfile?.shelter?.id) {
+        return user.memberProfile.shelter;
       }
     }
 
@@ -63,7 +63,7 @@ export default function ShelteredBrowserPage() {
   const leaderShelter = React.useMemo(() => {
 
     if (fullProfile?.leaderProfile?.teams) {
-      const teamWithShelter = fullProfile.leaderProfile.teams.find((t: any) => t?.shelter?.id);
+      const teamWithShelter = fullProfile.leaderProfile.teams.find((t) => t?.shelter?.id);
       if (teamWithShelter?.shelter) {
         return teamWithShelter.shelter;
       }
@@ -74,7 +74,7 @@ export default function ShelteredBrowserPage() {
     }
 
     if (user?.leaderProfile?.teams) {
-      const teamWithShelter = user.leaderProfile.teams.find((t: any) => t?.shelter?.id);
+      const teamWithShelter = user.leaderProfile.teams.find((t) => t?.shelter?.id);
       if (teamWithShelter?.shelter) {
         return teamWithShelter.shelter;
       }
@@ -97,14 +97,14 @@ export default function ShelteredBrowserPage() {
     }
 
     const hasMemberShelter = isMember && (
-      (user?.memberProfile as any)?.team?.shelter?.id ||
-      (user?.memberProfile as any)?.shelter?.id
+      user?.memberProfile?.team?.shelter?.id ||
+      user?.memberProfile?.shelter?.id
     );
 
     const hasLeaderShelter = isLeader && (
       user?.leaderProfile?.team?.shelter?.id ||
       (user?.leaderProfile?.teams && Array.isArray(user.leaderProfile.teams) &&
-        user.leaderProfile.teams.some((t: any) => t?.shelter?.id))
+        user.leaderProfile.teams.some((t) => t?.shelter?.id))
     );
 
     const hasShelterFromRedux = hasMemberShelter || hasLeaderShelter;
@@ -152,7 +152,7 @@ export default function ShelteredBrowserPage() {
         leaderShelter?.id ||
         user?.leaderProfile?.team?.shelter?.id ||
         (user?.leaderProfile?.teams && Array.isArray(user.leaderProfile.teams)
-          ? user.leaderProfile.teams.find((t: any) => t?.shelter?.id)?.shelter?.id
+          ? user.leaderProfile.teams.find((t) => t?.shelter?.id)?.shelter?.id
           : null);
       return !!shelterId;
     }
@@ -168,7 +168,7 @@ export default function ShelteredBrowserPage() {
         leaderShelter?.name ||
         user?.leaderProfile?.team?.shelter?.name ||
         (user?.leaderProfile?.teams && Array.isArray(user.leaderProfile.teams)
-          ? user.leaderProfile.teams.find((t: any) => t?.shelter?.id)?.shelter?.name
+          ? user.leaderProfile.teams.find((t) => t?.shelter?.id)?.shelter?.name
           : null);
       return name || null;
     }
@@ -189,27 +189,7 @@ export default function ShelteredBrowserPage() {
     refetch,
     updateStatus,
     pagination,
-  } = canAccess ? useShelteredBrowser() : {
-    q: "",
-    onChangeQ: () => { },
-    acceptedJesus: "all" as const,
-    onChangeAcceptedJesus: () => { },
-    active: "all" as const,
-    onChangeActive: () => { },
-    items: [],
-    loading: false,
-    error: "",
-    setError: () => { },
-    refetch: () => { },
-    updateStatus: async () => { },
-    pagination: {
-      page: 1,
-      setPage: () => { },
-      limit: 10,
-      totalItems: 0,
-      totalPages: 0,
-    },
-  };
+  } = useShelteredBrowser(canAccess);
 
   const hasFilters = Boolean(q) || acceptedJesus !== "all" || active !== "all";
   const [creating, setCreating] = React.useState<CreateShelteredForm | null>(null);
@@ -620,7 +600,7 @@ export default function ShelteredBrowserPage() {
               }}>
                 <Grid container spacing={{ xs: 1.5, sm: 1.5, md: 2 }}>
                   {items.map((sheltered) => (
-                    <Grid key={sheltered.id} item xs={12} sm={6} md={4} lg={3} xl={2.4 as any}>
+                    <Grid key={sheltered.id} item xs={12} sm={6} md={4} lg={3} xl={2.4}>
                       <ShelteredCard
                         sheltered={sheltered}
                         onClick={(c) => nav(`/area-dos-acolhidos/${c.id}`, { state: { sheltered: c } })}

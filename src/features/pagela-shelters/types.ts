@@ -84,7 +84,7 @@ export interface ShelteredDto {
   guardianName?: string | null;
   gender: string;
   guardianPhone?: string | null;
-  joinedAt: string;
+  joinedAt: string | null;
   shelter: {
     id: string;
     name: string;

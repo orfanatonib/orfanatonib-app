@@ -11,5 +11,7 @@ describe("utils de pagela-shelters", () => {
   it("fmtDate formata ISO e devolve o texto original quando não é data", () => {
     expect(fmtDate("2026-01-05")).toBe("05/01/2026");
     expect(fmtDate("sem data")).toBe("sem data");
+    expect(fmtDate(null)).toBe("—");
+    expect(fmtDate(undefined)).toBe("—");
   });
 });

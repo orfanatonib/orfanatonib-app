@@ -20,7 +20,8 @@ export function useDebounced<T>(value: T, delay = 350) {
 /** `AAAA-MM-DD` é data de calendário: não passa por `Date` (UTC) para não voltar um dia em fusos negativos. */
 const CALENDAR_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-export function fmtDate(isoLike: string) {
+export function fmtDate(isoLike: string | null | undefined) {
+    if (!isoLike) return "—";
     const calendar = CALENDAR_DATE.exec(isoLike);
     if (calendar) return `${calendar[3]}/${calendar[2]}/${calendar[1]}`;
     const d = new Date(isoLike);
