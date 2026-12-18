@@ -1,3 +1,4 @@
+import type { AppEvent } from "../EventosPage";
 import React from 'react';
 import {
     Box,
@@ -24,12 +25,12 @@ import { getEstiloCard, getChipProps } from '../utils/styleUtils';
 const fallbackImageUrl = import.meta.env.VITE_SHELTER_FALLBACK_IMAGE_URL;
 
 interface EventCardProps {
-    event: any;
+    event: AppEvent;
     slotType?: string;
     isAdmin: boolean;
-    onViewDetails: (event: any) => void;
-    onEdit: (event: any) => void;
-    onDelete: (event: any) => void;
+    onViewDetails: (event: AppEvent) => void;
+    onEdit: (event: AppEvent) => void;
+    onDelete: (event: AppEvent) => void;
 }
 
 const EventCard: React.FC<EventCardProps> = ({

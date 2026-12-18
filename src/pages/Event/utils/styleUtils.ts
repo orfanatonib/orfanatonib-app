@@ -1,4 +1,4 @@
-export const getEstiloCard = (status: string, theme: any) => {
+export const getEstiloCard = (status: string, theme: import("@mui/material").Theme) => {
     switch (status) {
         case 'hoje':
             return {

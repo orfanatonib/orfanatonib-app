@@ -77,7 +77,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
       }
       setLocation(initialData.location || '');
       setDescription(initialData.description || '');
-      setAudience((initialData.audience as any) || 'all');
+      setAudience(initialData.audience === "leaders" || initialData.audience === "members" ? initialData.audience : "all");
       setImageFile(null);
       setExistingImageUrl(initialData.media?.url || null);
       setRemoveImage(false);

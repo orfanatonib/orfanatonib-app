@@ -51,7 +51,7 @@ export type AppEvent = {
   location: string;
   date: string;
   description: string;
-  media?: { url: string; originalName?: string; size?: number };
+  media?: { url: string; originalName?: string; size?: number; createdAt?: string };
   createdAt?: string;
   updatedAt?: string;
   audience?: string;
@@ -60,8 +60,8 @@ export type AppEvent = {
 type ViewMode = "cards" | "calendar";
 type AddEditMode = "add" | "edit";
 
-const mapEventsWithFallbackDate = (raw: any[]): AppEvent[] =>
-  (raw || []).map((e: any) => {
+const mapEventsWithFallbackDate = (raw: AppEvent[]): AppEvent[] =>
+  (raw || []).map((e) => {
     const hasDate = e?.date && String(e.date).trim();
     const fallback = e?.media?.createdAt || e?.createdAt || null;
 
@@ -74,7 +74,7 @@ const mapEventsWithFallbackDate = (raw: any[]): AppEvent[] =>
 export default function EventosPage() {
   const dispatch = useDispatch();
 
-  const authState = useSelector((state: RootState) => state.auth) as any;
+  const authState = useSelector((state: RootState) => state.auth);
   const { isAuthenticated, user } = authState;
 
   const isAdmin = Boolean(isAuthenticated && user?.role === UserRole.ADMIN);
@@ -100,7 +100,7 @@ export default function EventosPage() {
     setLoading(true);
     setErrorMessage(null);
     try {
-      const res = await api.get("/events", {
+      const res = await api.get<AppEvent[]>("/events", {
         params: querySearch?.trim() ? { search: querySearch.trim() } : undefined,
       });
       const mapped = mapEventsWithFallbackDate(res.data || []);

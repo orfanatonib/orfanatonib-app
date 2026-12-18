@@ -1,3 +1,4 @@
+import type { AppEvent } from "../EventosPage";
 import dayjs from 'dayjs';
 import 'dayjs/locale/pt-br';
 
@@ -19,7 +20,7 @@ export const getEventStatus = (dateISO: string) => {
     return 'antigo';
 };
 
-export const createEventArrangement = (eventos: any[]) => {
+export const createEventArrangement = (eventos: AppEvent[]) => {
     const hoje = dayjs();
 
     const eventosHoje = eventos.filter(e => dayjs(e.date).isSame(hoje, 'day'));
@@ -50,7 +51,7 @@ export const createEventArrangement = (eventos: any[]) => {
     return arrangement;
 };
 
-export const getLayoutConfig = (arrangement: any) => {
+export const getLayoutConfig = (arrangement: ReturnType<typeof createEventArrangement>) => {
     const { temHoje, temPassado, temFuturo, proximoEvento, segundoFuturo, terceiroFuturo } = arrangement;
 
     if (temHoje) {

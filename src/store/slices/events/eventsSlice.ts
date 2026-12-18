@@ -8,7 +8,7 @@ export interface EventData {
   date: string;
   location: string;
   description: string;
-  media?: any;
+  media?: { url: string; originalName?: string; size?: number; createdAt?: string };
   audience?: string;
 }
 

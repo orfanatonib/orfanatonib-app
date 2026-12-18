@@ -76,7 +76,7 @@ const createEventArrangement = (eventos: AppEvent[]) => {
   };
 };
 
-const getEstiloCard = (status: string, theme: any) => {
+const getEstiloCard = (status: string, theme: import("@mui/material").Theme) => {
   switch (status) {
     case "hoje":
       return {

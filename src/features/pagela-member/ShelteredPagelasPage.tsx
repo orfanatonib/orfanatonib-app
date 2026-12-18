@@ -84,8 +84,8 @@ export default function ShelteredPagelasPage() {
             acceptedChrists: [],
           });
         })
-        .catch((err: any) => {
-          setCErr(err?.response?.data?.message || err.message || "Erro ao carregar acolhido");
+        .catch((err: unknown) => {
+          setCErr(getApiErrorMessage(err, "Erro ao carregar acolhido"));
         })
         .finally(() => {
           setLoadingShelteredren(false);
@@ -93,7 +93,7 @@ export default function ShelteredPagelasPage() {
     }
   }, [shelteredId, loc.state?.sheltered]);
   const colors = React.useMemo(
-    () => genderPastel(sheltered?.name || shelteredId, (sheltered as any)?.gender),
+    () => genderPastel(sheltered?.name || shelteredId, sheltered?.gender),
     [sheltered, shelteredId]
   );
 
@@ -314,7 +314,7 @@ export default function ShelteredPagelasPage() {
                       fontWeight: 700,
                     }}
                   >
-                    Pagela {((sheltered as any)?.gender === "F" ? "da" : "do")}{" "}
+                    Pagela {(sheltered?.gender === "F" ? "da" : "do")}{" "}
                     <Box component="span" sx={{ fontWeight: 900 }} data-testid={`${TID}-name`}>
                       {sheltered?.name || "Acolhido"}
                     </Box>

@@ -1,3 +1,4 @@
+import type { RootState } from "@/store/slices";
 import * as React from "react";
 import {
   Box,
@@ -81,7 +82,7 @@ export default function PagelaQuickCard({
   }, [current]);
 
   const dispatch = useDispatch<AppDispatch>();
-  const user = useSelector((s: any) => s?.auth?.user);
+  const user = useSelector((s: RootState) => s?.auth?.user);
   const userRole = user?.role;
   const isMember = userRole === UserRole.MEMBER;
   const isLeader = userRole === UserRole.LEADER;
@@ -137,7 +138,7 @@ export default function PagelaQuickCard({
 
     const referenceDate = todayISO();
 
-    const payloadCommon: any = {
+    const payloadCommon: Omit<CreatePagelaPayload, "shelteredId"> = {
       referenceDate,
       year,
       visit,
@@ -163,10 +164,10 @@ export default function PagelaQuickCard({
     }
   };
 
-  const ChipYes = (props: any) => (
+  const ChipYes = (props: import("@mui/material").ChipProps) => (
     <Chip size="small" color="success" icon={<CheckCircle sx={{ fontSize: 16 }} />} {...props} />
   );
-  const ChipNo = (props: any) => (
+  const ChipNo = (props: import("@mui/material").ChipProps) => (
     <Chip size="small" variant="outlined" icon={<RadioButtonUnchecked sx={{ fontSize: 16 }} />} {...props} />
   );
 

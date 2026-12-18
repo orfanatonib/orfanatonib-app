@@ -1,3 +1,4 @@
+import type { AppEvent } from "../EventosPage";
 import React, { Dispatch, SetStateAction } from 'react';
 import { Box, Paper, Grid, Typography, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
@@ -8,14 +9,14 @@ import { gradients } from '@/theme';
 import EventCard from './EventCard';
 
 interface EventListProps {
-    arrangement: any;
+    arrangement: ReturnType<typeof import("../utils/eventUtils").createEventArrangement>;
     isAdmin: boolean;
     mostrarAntigos: boolean;
     setMostrarAntigos: Dispatch<SetStateAction<boolean>>;
     eventosAntigosRef: React.RefObject<HTMLDivElement | null>;
-    onViewDetails: (event: any) => void;
-    onEdit: (event: any) => void;
-    onDelete: (event: any) => void;
+    onViewDetails: (event: AppEvent) => void;
+    onEdit: (event: AppEvent) => void;
+    onDelete: (event: AppEvent) => void;
 }
 
 const EventList: React.FC<EventListProps> = ({
@@ -28,7 +29,7 @@ const EventList: React.FC<EventListProps> = ({
     onEdit,
     onDelete
 }) => {
-    const renderEvent = (event: any, slotType?: string) => (
+    const renderEvent = (event: AppEvent, slotType?: string) => (
         <EventCard
             event={event}
             slotType={slotType}
@@ -340,7 +341,7 @@ const EventList: React.FC<EventListProps> = ({
                                 </Grid>
                             )}
 
-                            {arrangement.eventosRestantes.map((evento: any, index: number) => (
+                            {arrangement.eventosRestantes.map((evento: AppEvent, index: number) => (
                                 <Grid item xs={12} sm={6} md={4} key={evento.id}>
                                     <motion.div
                                         initial={{ opacity: 0, y: 20 }}
@@ -415,7 +416,7 @@ const EventList: React.FC<EventListProps> = ({
                     </AccordionSummary>
                     <AccordionDetails sx={{ p: 4 }}>
                         <Grid container spacing={{ xs: 3, md: 4 }}>
-                            {arrangement.eventosAntigosRestantes.map((evento: any, index: number) => (
+                            {arrangement.eventosAntigosRestantes.map((evento: AppEvent, index: number) => (
                                 <Grid item xs={12} sm={6} md={4} key={evento.id}>
                                     <motion.div
                                         initial={{ opacity: 0, y: 20 }}

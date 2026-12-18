@@ -1,37 +1,9 @@
 import { logger } from '@/utils/logger';
 import React, { useMemo, useEffect, useState } from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
-  Box,
-  Typography,
-  Chip,
-  Grid,
-  Stack,
-  Tooltip,
-  IconButton,
-  Divider,
-  Alert,
-  Link,
-  Paper,
-  useMediaQuery,
-  useTheme,
-  Avatar,
-} from "@mui/material";
-import {
-  WhatsApp,
-  PhoneIphone,
-  AlternateEmail,
-  Badge,
-  AccessTime,
-  ContentCopy,
-  Phone as PhoneIcon,
-} from "@mui/icons-material";
+import { Dialog, DialogContent, DialogActions, Button, Box, Typography, Chip, Grid, Stack, Tooltip, IconButton, Alert, Link, Paper, useMediaQuery, useTheme, Avatar } from "@mui/material";
+import { WhatsApp, PhoneIphone, AlternateEmail, Badge, AccessTime } from "@mui/icons-material";
 import { useSelector } from "react-redux";
-import { SENSITIVE_KEYS, UserRow } from "../types";
+import { UserRow } from "../types";
 import { UserRole } from "@/store/slices/auth/authSlice";
 import { buildWhatsappLink } from "@/utils/whatsapp";
 import { formatDate } from "@/utils/dateUtils";

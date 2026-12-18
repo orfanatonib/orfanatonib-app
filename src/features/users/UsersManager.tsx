@@ -74,7 +74,7 @@ export default function UsersManager() {
       }
     }
 
-    const { id, confirmPassword, editPassword, ...rest } = editing;
+    const { id, confirmPassword: _confirm, editPassword: _edit, ...rest } = editing;
 
     // `password` é opcional no envio: só vai quando o admin quis trocá-la.
     const payload: Omit<UpadateUserForm, "password"> & { password?: string } = {

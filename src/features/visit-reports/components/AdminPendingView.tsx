@@ -1,32 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import {
-    Box,
-    Button,
-    Card,
-    CardContent,
-    Chip,
-    Collapse,
-    Grid,
-    IconButton,
-    Paper,
-    Stack,
-    TextField,
-    Typography,
-    InputAdornment,
-    Divider,
-    useTheme,
-    alpha
-} from '@mui/material';
-import {
-    ExpandMore as ExpandMoreIcon,
-    ExpandLess as ExpandLessIcon,
-    Home as HomeIcon,
-    Description as DescriptionIcon,
-    Groups as GroupsIcon,
-    Search as SearchIcon,
-    FilterList as FilterIcon,
-    AssignmentLate as PendingIcon
-} from '@mui/icons-material';
+import { Box, Button, Card, CardContent, Chip, Collapse, Grid, IconButton, Paper, Stack, TextField, Typography, InputAdornment, Divider, useTheme } from '@mui/material';
+import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon, Home as HomeIcon, Description as DescriptionIcon, Groups as GroupsIcon, Search as SearchIcon, AssignmentLate as PendingIcon } from '@mui/icons-material';
 import { TeamVisitReportPendingsDto } from '../../attendance/types';
 import { formatDayBR } from 'utils/dateUtils';
 

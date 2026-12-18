@@ -4,11 +4,7 @@ import {
   apiDeleteUser,
   apiUpdateUser,
 } from "./api";
-import {
-  CreateUserForm,
-  UserRow,
-  UpadateUserForm,
-} from "./types";
+import { CreateUserForm, UpadateUserForm } from "./types";
 import { digitsOnly } from "@/utils/masks";
 import { getApiErrorMessage } from '@/utils/apiErrorMessage';
 
@@ -21,7 +17,7 @@ export function useUserMutations(refreshPage: () => Promise<void> | void) {
     setDialogError("");
 
     try {
-      const { confirmPassword, ...payload } = form;
+      const { confirmPassword: _confirm, ...payload } = form;
       await apiCreateUser({ ...payload, phone: digitsOnly(payload.phone) });
       await refreshPage();
     } catch (err: unknown) {
@@ -40,7 +36,7 @@ export function useUserMutations(refreshPage: () => Promise<void> | void) {
       setDialogError("");
 
       try {
-        const { confirmPassword, ...payload } = form;
+        const { confirmPassword: _confirm, ...payload } = form;
         await apiUpdateUser(id, { ...payload, phone: digitsOnly(payload.phone) });
         await refreshPage();
       } catch (err: unknown) {
