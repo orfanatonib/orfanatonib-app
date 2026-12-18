@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-export async function shelterScreenshot(page: Page, screen: string, state: string, role: string, fullPage = true) {
+export async function shelterScreenshot(page: Page, screen: string, state: string, role: string, fullPage = true, campaign: "abrigos" | "users" = "abrigos") {
   const viewport = page.viewportSize();
   if (!viewport) throw new Error("Viewport obrigatório");
   const { width, height } = viewport;
@@ -13,7 +13,7 @@ export async function shelterScreenshot(page: Page, screen: string, state: strin
     await Promise.allSettled(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished));
   });
   await page.screenshot({
-    path: `../doc/e2e-campaign/abrigos/screenshots/${screen}__${state}__${role}__${mode}-${width}x${height}.png`,
+    path: `../doc/e2e-campaign/${campaign}/screenshots/${screen}__${state}__${role}__${mode}-${width}x${height}.png`,
     fullPage, animations: "disabled", scale: "css",
   });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

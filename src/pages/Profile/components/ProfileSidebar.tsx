@@ -28,11 +28,11 @@ import {
 } from '@mui/icons-material';
 
 const menuItems = [
-  { icon: <PersonIcon />, label: 'Informações da Conta', shortLabel: 'Conta' },
-  { icon: <BadgeIcon />, label: 'Dados Pessoais', shortLabel: 'Pessoais' },
-  { icon: <FavoriteIcon />, label: 'Minhas Preferências', shortLabel: 'Preferências' },
-  { icon: <LockIcon />, label: 'Alterar Senha', shortLabel: 'Senha' },
-  { icon: <PhotoCameraIcon />, label: 'Foto de Perfil', shortLabel: 'Foto' },
+  { id: 'account', icon: <PersonIcon />, label: 'Informações da Conta', shortLabel: 'Conta' },
+  { id: 'personal', icon: <BadgeIcon />, label: 'Dados Pessoais', shortLabel: 'Pessoais' },
+  { id: 'preferences', icon: <FavoriteIcon />, label: 'Minhas Preferências', shortLabel: 'Preferências' },
+  { id: 'password', icon: <LockIcon />, label: 'Alterar Senha', shortLabel: 'Senha' },
+  { id: 'photo', icon: <PhotoCameraIcon />, label: 'Foto de Perfil', shortLabel: 'Foto' },
 ];
 
 interface Profile {
@@ -258,11 +258,13 @@ const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <List sx={{ p: 0.5 }} dense>
           {menuItems.map((item, index) => (
             <ListItemButton
-              key={index}
+              key={item.id}
+              data-testid={`profile-section-${item.id}`}
               selected={selectedMenu === index}
               onClick={() => onMenuClick(index)}
               sx={{
                 borderRadius: 1.5,
+                minHeight: 44,
                 mb: 0.25,
                 py: 0.75,
                 '&.Mui-selected': {

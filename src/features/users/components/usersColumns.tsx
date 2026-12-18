@@ -27,9 +27,9 @@ export function buildUsersColumns({ loggedName, onView, onEdit, onDelete }: User
       header: "Nome",
       sortKey: USERS_SORT_COLUMNS.NAME,
       render: (u) => (
-        <Box sx={{ display: "flex", flexDirection: "column", minWidth: 160 }}>
-          <Typography fontWeight={600} noWrap data-testid={`users-row-name-${u.id}`}>{u.name || "—"}</Typography>
-          <Typography variant="caption" color="text.secondary" noWrap title={u.email} data-testid={`users-row-email-${u.id}`}>
+        <Box sx={{ display: "flex", flexDirection: "column", minWidth: 160, overflowWrap: "anywhere" }}>
+          <Typography fontWeight={600} data-testid={`users-row-name-${u.id}`}>{u.name || "—"}</Typography>
+          <Typography variant="caption" color="text.secondary" title={u.email} data-testid={`users-row-email-${u.id}`}>
             {u.email}
           </Typography>
         </Box>
