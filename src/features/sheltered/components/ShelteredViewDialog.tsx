@@ -179,6 +179,7 @@ export default function ShelteredViewDialog({
                       : SHELTERED_MESSAGES.NO_SHELTER
                   }
                   data-testid="sheltered-view-shelter"
+                  sx={{ height: "auto", minHeight: 24, maxWidth: "100%", "& .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere" } }}
                 />
               </Stack>
             </Box>

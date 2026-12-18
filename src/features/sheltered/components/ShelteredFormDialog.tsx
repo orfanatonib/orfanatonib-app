@@ -362,6 +362,7 @@ export default function ShelteredFormDialog({
             ) : (
               <Box data-testid="sheltered-form-shelter-autocomplete">
                 <ShelterAutocomplete
+                  showSelectedName
                   value={selectedShelterId}
                   onChange={(id) => setField("shelterId", id)}
                   required

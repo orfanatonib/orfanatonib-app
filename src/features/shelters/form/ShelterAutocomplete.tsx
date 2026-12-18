@@ -18,6 +18,7 @@ type Props = {
   label?: string;
   placeholder?: string;
   helperText?: string;
+  showSelectedName?: boolean;
   errorText?: string;
   disabled?: boolean;
   required?: boolean;
@@ -32,6 +33,7 @@ export default function ShelterAutocomplete({
   label = "Abrigo",
   placeholder = "Digite para filtrar…",
   helperText,
+  showSelectedName = false,
   errorText,
   disabled,
   required,
@@ -109,6 +111,9 @@ export default function ShelterAutocomplete({
           />
         )}
       />
+      {showSelectedName && selected && !loadError && (
+        <FormHelperText sx={{ overflowWrap: "anywhere" }}>{selected.name}</FormHelperText>
+      )}
       {(helperText || loadError) && (
         <FormHelperText error={!!loadError}>
           {loadError ? loadError : helperText}
