@@ -312,14 +312,14 @@ test.describe.serial("Frequência — UI ao vivo", () => {
 
     // A data só aparece dois níveis abaixo: abrigo e depois equipe.
     await page.getByTestId(`visit-reports-shelter-${RUN_TAG}`).click();
-    await page.waitForTimeout(500);
     await page.getByTestId(`visit-reports-team-${teamId}`).click();
-    await page.waitForTimeout(500);
 
     // `new Date("2026-09-01")` era lido como UTC e exibido no fuso local,
     // mostrando o dia anterior em toda a tela.
+    const lesson = page.getByText(`Lição ${RUN_TAG}`, { exact: true });
+    await expect(lesson).toBeVisible();
     await expect(
-      page.getByText(VISIT.br, { exact: false }).first(),
+      lesson.locator("..").getByText(VISIT.br, { exact: true }),
     ).toBeVisible({ timeout: 15_000 });
   });
 
