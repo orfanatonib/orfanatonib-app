@@ -10,10 +10,36 @@ import {
   FEED_TEST_IDS,
   FEED_MIN_TOUCH_TARGET_PX,
 } from '../constants';
-import type { AdaptiveMediaCollageProps } from '../componentTypes';
+import type { AdaptiveMediaCollageProps, FeedMediaFrameProps } from '../componentTypes';
 import { CollageLayoutKind } from '../types';
 import { resolveCollageLayout } from '../feedLayout.utils';
 import { FeedMediaFrame } from './FeedMediaFrame';
+
+import { FeedVideoPlayer } from './FeedVideoPlayer';
+
+type CollageFrameProps = Omit<FeedMediaFrameProps, 'src' | 'mediaType'> & {
+  item: AdaptiveMediaCollageProps['mediaItems'][number];
+};
+
+function CollageFrame({ item, ...frame }: CollageFrameProps) {
+  if (item.mediaType !== MediaType.VIDEO) {
+    return <FeedMediaFrame {...frame} src={item.previewUrl} mediaType={item.mediaType} />;
+  }
+
+  return (
+    <Box sx={{ minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <FeedVideoPlayer src={item.originalUrl} title={item.title || frame.ariaLabel} />
+      <Button
+        data-testid={frame.testId}
+        aria-label={frame.ariaLabel}
+        onClick={frame.onClick}
+        sx={{ minHeight: FEED_MIN_TOUCH_TARGET_PX, textTransform: 'none' }}
+      >
+        Ampliar vídeo{frame.moreCountOverlay ? ` (+${frame.moreCountOverlay})` : ''}
+      </Button>
+    </Box>
+  );
+}
 
 export function AdaptiveMediaCollage({
   sectionId,
@@ -40,9 +66,8 @@ export function AdaptiveMediaCollage({
     const first = mediaItems[0];
     return (
       <Box data-testid={rootTestId}>
-        <FeedMediaFrame
-          src={first.previewUrl}
-          mediaType={first.mediaType}
+        <CollageFrame
+          item={first}
           alt={first.title}
           ariaLabel={buildFrameLabel(0)}
           testId={buildFrameTestId(0)}
@@ -64,9 +89,9 @@ export function AdaptiveMediaCollage({
         }}
       >
         {mediaItems.slice(0, 2).map((item, idx) => (
-          <FeedMediaFrame
+          <CollageFrame
             key={item.key}
-            src={item.previewUrl}
+            item={item}
             alt={item.title}
             ariaLabel={buildFrameLabel(idx)}
             testId={buildFrameTestId(idx)}
@@ -97,8 +122,8 @@ export function AdaptiveMediaCollage({
             minHeight: 0,
           }}
         >
-          <FeedMediaFrame
-            src={mediaItems[0].previewUrl}
+          <CollageFrame
+            item={mediaItems[0]}
             alt={mediaItems[0].title}
             ariaLabel={buildFrameLabel(0)}
             testId={buildFrameTestId(0)}
@@ -110,8 +135,8 @@ export function AdaptiveMediaCollage({
           const idx = offset + 1;
           return (
             <Box key={item.key} sx={{ minHeight: 0 }}>
-              <FeedMediaFrame
-                src={item.previewUrl}
+              <CollageFrame
+                item={item}
                 alt={item.title}
                 ariaLabel={buildFrameLabel(idx)}
                 testId={buildFrameTestId(idx)}
@@ -135,9 +160,9 @@ export function AdaptiveMediaCollage({
         }}
       >
         {mediaItems.slice(0, 4).map((item, idx) => (
-          <FeedMediaFrame
+          <CollageFrame
             key={item.key}
-            src={item.previewUrl}
+            item={item}
             alt={item.title}
             ariaLabel={buildFrameLabel(idx)}
             testId={buildFrameTestId(idx)}
@@ -171,8 +196,8 @@ export function AdaptiveMediaCollage({
             minHeight: 0,
           }}
         >
-          <FeedMediaFrame
-            src={mediaItems[0].previewUrl}
+          <CollageFrame
+            item={mediaItems[0]}
             alt={mediaItems[0].title}
             ariaLabel={buildFrameLabel(0)}
             testId={buildFrameTestId(0)}
@@ -188,8 +213,8 @@ export function AdaptiveMediaCollage({
 
           return (
             <Box key={item.key} sx={{ minHeight: 0 }}>
-              <FeedMediaFrame
-                src={item.previewUrl}
+              <CollageFrame
+                item={item}
                 alt={item.title}
                 ariaLabel={
                   overlayCount > 0
@@ -219,9 +244,9 @@ export function AdaptiveMediaCollage({
               {extraItems.map((item, offset) => {
                 const idx = FEED_COLLAGE_PREVIEW_LIMIT + offset;
                 return (
-                  <FeedMediaFrame
+                  <CollageFrame
                     key={item.key}
-                    src={item.previewUrl}
+                    item={item}
                     alt={item.title}
                     ariaLabel={buildFrameLabel(idx)}
                     testId={buildFrameTestId(idx)}

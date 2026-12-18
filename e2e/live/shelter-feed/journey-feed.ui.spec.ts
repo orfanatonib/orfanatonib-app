@@ -9,6 +9,7 @@ import { LIVE_ACCOUNTS } from "../support/credentials";
 import { closeDb, countRows, queryAll, queryOne } from "../support/db";
 import { RUN_TAG } from "../support/factory";
 import { authHeaders, expect, loginAs, seedBrowserSession, test, type LoginResult } from "../support/live";
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import { setFlag } from "./feed-fixtures";
 import { makePng } from "./png";
 import { outboxRows } from "../support/outbox";
@@ -62,7 +63,7 @@ const overflow = (page: Page) => page.evaluate(() => document.documentElement.sc
 
 /** Contexto limpo (visitante) ou com a sessão real do perfil; `mobile` = 375x812 com toque. */
 async function openAs(browser: Browser, tokens?: LoginResult, mobile = false): Promise<{ context: BrowserContext; page: Page }> {
-  const context = await browser.newContext(mobile ? { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true } : {});
+  const context = await browser.newContext(mobile ? { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true } : { viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   if (tokens) await seedBrowserSession(page, tokens);
   return { context, page };
@@ -223,7 +224,7 @@ test.describe.serial("Jornada completa do feed v2 (tela, arquivos reais)", () =>
     }
   });
 
-  test("[3 reenviar e aprovar] o membro reenvia foto + vídeo; o admin aprova; aparece no feed do visitante com o NOME COMPLETO e no do logado", async ({ page, browser }) => {
+  test("[3 reenviar e aprovar] @responsive o membro reenvia foto + vídeo; o admin aprova; aparece no feed do visitante com o NOME COMPLETO e no do logado", async ({ page, browser }) => {
     await seedBrowserSession(page, member);
     await sendFromScreen(page, CAPTION_2, [photo("nova.png", 3)]);
     const rows = await sectionsOf(CAPTION_2);
@@ -231,6 +232,8 @@ test.describe.serial("Jornada completa do feed v2 (tela, arquivos reais)", () =>
     secondId = rows[0].id;
     allSectionIds.push(secondId);
     await expect(myItem(page, secondId).getByTestId("my-image-section-status")).toHaveText("Aguardando aprovação");
+    await myItem(page, secondId).scrollIntoViewIfNeeded();
+    await shelterScreenshot(page, "fotos", "aguardando", "member");
 
     const adminView = await openAs(browser, admin);
     try {
@@ -258,19 +261,37 @@ test.describe.serial("Jornada completa do feed v2 (tela, arquivos reais)", () =>
     authorName = feed.sections.find((s) => s.id === secondId)?.author?.displayName ?? "";
     expect(authorName).toMatch(/^\S+( \S{2,})+$/); // nome completo, não "Fulano S."
 
+    const mobile = page.viewportSize()?.width === 375;
     for (const tokens of [undefined, member]) {
-      const viewer = await openAs(browser, tokens);
+      const viewer = await openAs(browser, tokens, mobile);
       try {
         await openFeed(viewer.page);
         await expect(sectionBox(viewer.page)).toBeVisible({ timeout: 30_000 });
         await expect(sectionBox(viewer.page).getByTestId("shelter-feed-author")).toHaveText(`Por ${authorName}`);
+        const role = tokens ? "member" : "anonimo";
+        // Percorrer a página acionaria a paginação infinita. Solicita os próprios
+        // arquivos das miniaturas já renderizadas, sem substituir URLs ou respostas.
+        await sectionBox(viewer.page).scrollIntoViewIfNeeded();
+        await expect.poll(() => viewer.page.evaluate(() => {
+          for (const image of document.images) {
+            if (image.loading === "lazy" && !image.complete) image.loading = "eager";
+          }
+          return document.querySelectorAll(".MuiSkeleton-root, .MuiCircularProgress-root").length;
+        }), { timeout: 30_000 }).toBe(0);
+        const video = sectionBox(viewer.page).getByTestId("shelter-feed-video-player").locator("video");
+        await expect(video).toBeVisible();
+        await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).videoWidth)).toBeGreaterThan(0);
+        await shelterScreenshot(viewer.page, "feed", "publicado", role);
+        await viewer.page.getByTestId(`shelter-feed-post-photos-${secondId}`).click();
+        await expect(viewer.page.getByTestId("shelter-feed-lightbox-dialog")).toBeVisible();
+        await shelterScreenshot(viewer.page, "feed", "midia", role, false);
       } finally {
         await viewer.context.close();
       }
     }
   });
 
-  test("[4 feed visual] visitante abre a publicação; lightbox na foto e no vídeo (teclado e botões); compartilhar com `midia`; link em contexto novo cai na mídia certa; destaques do mês", async ({ browser }) => {
+  test("[4 feed visual] @responsive visitante abre a publicação; lightbox na foto e no vídeo (teclado e botões); compartilhar com `midia`; link em contexto novo cai na mídia certa; destaques do mês", async ({ browser }) => {
     const { context, page } = await openAs(browser);
     try {
       await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -341,7 +362,7 @@ test.describe.serial("Jornada completa do feed v2 (tela, arquivos reais)", () =>
         await expect(dialog.getByTestId("shelter-feed-lightbox-counter")).toHaveText(`${index + 1} / 2`);
         if (index === videoIndex) {
           await expect(dialog.getByTestId("shelter-feed-video-player")).toBeVisible();
-          await expect(dialog.locator("video")).toHaveAttribute("controls", "");
+          await expect(dialog.getByTestId("shelter-feed-video-player").locator("video")).toHaveAttribute("controls", "");
         } else {
           await expect(dialog.getByTestId("shelter-feed-video-player")).toHaveCount(0);
         }
