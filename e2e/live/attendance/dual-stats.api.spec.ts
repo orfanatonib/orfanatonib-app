@@ -1,6 +1,6 @@
 import { API_URL } from "../../../playwright.live.config";
 import { expect, test, authHeaders } from "../support/live";
-import { queryOne } from "../support/db";
+import { countRows, queryOne } from "../support/db";
 import { RUN_TAG } from "../support/factory";
 import { cleanupData } from "../support/keep-data";
 import { buildFlowCast, createSchedule, dayOffset, disposeFlowCast } from "./flow-support";
@@ -44,6 +44,22 @@ test("estatísticas usam a data de cada ocorrência da mesma agenda", async ({ r
     expect(await stats(`&startDate=${visitDate}&endDate=${visitDate}`)).toMatchObject({ totalEvents: 1, absentCount: 1 });
     const gap = dayOffset(-3).iso;
     expect(await team(`?startDate=${gap}&endDate=${gap}`)).toMatchObject({ totalEvents: 0, totalAttendanceRecords: 0, pendingCount: 0, attendanceRate: 0 });
+    const admin = authHeaders(cast.adminToken);
+    const moved = await request.put(`${API_URL}/member-profiles/${cast.profileIds[cast.memberThree.id]}`, {
+      headers: admin, data: { shelterId: cast.shelterId, numberTeam: 1 },
+    });
+    expect(moved.status(), await moved.text()).toBe(200);
+    expect(await countRows("member_profiles", { team_id: teamId })).toBe(3);
+    expect(await countRows("member_profiles", { team_id: cast.teamIds.two })).toBe(0);
+    expect(await team()).toMatchObject({
+      totalEvents: 2, totalAttendanceRecords: 2, pendingCount: 4, attendanceRate: 33,
+    });
+    const deleted = await request.delete(`${API_URL}/shelter-schedules/${scheduleId}`, { headers: admin });
+    expect(deleted.ok(), await deleted.text()).toBeTruthy();
+    for (const table of ["events", "attendance_records"])
+      expect(await countRows(table, { shelter_schedule_id: scheduleId })).toBe(0);
+    for (const totals of [await team(), await stats()])
+      expect(totals).toMatchObject({ totalEvents: 0, absentCount: 0, presentCount: 0, pendingCount: 0, attendanceRate: 0 });
   } finally {
     await cleanupData(() => disposeFlowCast(request, cast));
   }
