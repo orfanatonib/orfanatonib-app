@@ -1,3 +1,4 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import type { Locator, Page } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
@@ -378,6 +379,18 @@ test.describe.serial("Fotos dos abrigos — telas (front → API → banco)", ()
     created.add(row!.id);
     expect(await sectionRow(row!.id)).toMatchObject({ authorId: member.userId, reviewStatus: "pending", pageId: null });
     expect(await mediaRows(row!.id)).toHaveLength(1);
+  });
+
+  test("@responsive cartão de foto pendente", async ({ page, request }) => {
+    const pending = await seed(request, member, label("foto-pendente"));
+    await openAdmin(page);
+    await searchFor(page, pending.caption);
+    await expect(card(page, pending.caption)).toHaveCount(1);
+    await shelterScreenshot(page, "fotos-abrigos", "pendente", "admin");
+    const selected = card(page, pending.caption);
+    await selected.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(selected).toBeInViewport({ ratio: 0.99 });
+    await shelterScreenshot(page, "fotos-abrigos", "acoes", "admin", false);
   });
 
   test("[ui#mobile-admin] @mobile o painel em 375px: cartão sem rolagem horizontal, ações empilhadas com alvo >= 44px", async ({ page, request }) => {

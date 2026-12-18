@@ -1,3 +1,4 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import { API_URL } from "../../../playwright.live.config";
 import { expectCardActionsAligned } from "../support/card-layout";
 import { closeDb, queryOne } from "../support/db";
@@ -447,6 +448,17 @@ test.describe.serial("Ideias compartilhadas — UI ao vivo", () => {
     const [saved] = await sectionRowsByTitle(title);
     created.push(saved.id);
     expect(saved.user_id).toBe(memberId);
+  });
+
+  test("@responsive fila de ideias em cartões", async ({ page, request }) => {
+    await seedBrowserSession(page, await loginAs(request, "admin"));
+    await page.goto("/adm/ideias-compartilhadas");
+    await expect(page.getByTestId(`ideas-section-edit-${created[0]}`)).toBeVisible({ timeout: 20_000 });
+    await shelterScreenshot(page, "ideias", "fila", "admin");
+    const selected = page.getByTestId(`ideas-section-card-${created[0]}`);
+    await selected.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(selected).toBeInViewport({ ratio: 0.99 });
+    await shelterScreenshot(page, "ideias", "acoes", "admin", false);
   });
 
   test("UI: @mobile admin vê a fila no celular: sem rolagem horizontal e botões de ação com ≥ 44 px", async ({
