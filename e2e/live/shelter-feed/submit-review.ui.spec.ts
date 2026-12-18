@@ -114,9 +114,15 @@ test.describe.serial("Reprovar, ver o motivo, reenviar e aprovar (tela)", () => 
     await expect(item.getByTestId("my-image-section-status")).toHaveText("Reprovada");
     await expect(item.getByTestId("my-image-section-reason")).toContainText(REASON);
     expect((await idsOf(`${tag} primeira`))[0].pageId).toBeNull();
-    const galleries = await queryAll<{ id: string }>("SELECT id FROM image_pages");
+    const galleries = await queryAll<{ id: string; public: number }>("SELECT id, public FROM image_pages");
     for (const gallery of galleries) {
       for (const token of [undefined, member.accessToken, admin.accessToken]) {
+        if (!gallery.public && !token) {
+          const response = await request.get(`${API_URL}/image-pages/${gallery.id}/sections?page=1&limit=100`);
+          expect(response.status()).toBe(404);
+          expect(await response.text()).not.toContain(firstId);
+          continue;
+        }
         expect((await readFeed(request, gallery.id, token, 100)).map((s) => s.id)).not.toContain(firstId);
       }
     }
