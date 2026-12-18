@@ -144,23 +144,26 @@ test.describe.serial("Área dos Acolhidos — cadastro pela tela (UI real)", () 
 
   test("ativar/desativar: pede confirmação, cancelar não muda, confirmar grava e a lista reflete", async ({ page }) => {
     const target = w.made[6];
+    const readActive = async () => (await queryOne<{ active: number }>(
+      "SELECT active FROM sheltered WHERE id = ? AND shelter_id = ?", [target.id, w.shelterA.id],
+    ))?.active;
     await openAs(page, w.leader);
     await searchByName(page, target.name);
     const toggle = page.getByTestId(`${P}-card-status-${target.id}`);
     await toggle.click({ force: true });
     await page.getByTestId(`${P}-card-status-dialog-${target.id}-cancel`).click();
     await expect(page.getByTestId(`${P}-card-status-dialog-${target.id}-confirm`)).toBeHidden();
-    expect((await rowByName(target.name))?.active).toBe(1);
+    expect(await readActive()).toBe(1);
 
     await toggle.click({ force: true });
     await page.getByTestId(`${P}-card-status-dialog-${target.id}-confirm`).click();
-    await expect.poll(async () => (await rowByName(target.name))?.active).toBe(0);
+    await expect.poll(readActive).toBe(0);
     await expect(page.getByTestId(`${P}-card-${target.id}`)).toHaveAttribute("data-active", "false", { timeout: 15_000 });
     await expect(page.getByTestId(`${P}-card-status-dialog-${target.id}-confirm`)).toBeHidden();
 
     await toggle.click({ force: true });
     await page.getByTestId(`${P}-card-status-dialog-${target.id}-confirm`).click();
-    await expect.poll(async () => (await rowByName(target.name))?.active).toBe(1);
+    await expect.poll(readActive).toBe(1);
   });
 
   test("decisão por Cristo: sem o switch não salva; salvar grava ACCEPTED, o coração muda e o filtro encontra; 2ª vez vira RECONCILED", async ({ page }) => {

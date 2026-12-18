@@ -1,9 +1,9 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import type { APIRequestContext, Page } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
 import { closeDb, queryAll, queryOne } from "../support/db";
 import { fillDatePickerGroup } from "../support/date-field";
-import { RUN_TAG } from "../support/factory";
 import { cleanupData, massCount } from "../support/keep-data";
 import { flagEnabled } from "../support/flags";
 import { authHeaders, expect, loginAs, seedBrowserSession, test } from "../support/live";
@@ -32,7 +32,11 @@ import { fillDate } from "../support/date-field";
  * desktop, cartões no mobile. Pilha real (API + MySQL); cada cenário cria os próprios dados pela API e apaga
  * tudo no fim. Todo resultado de filtro/ordenação/página é conferido contra o banco.
  *
- * Massa (14 acolhidos, `RUN_TAG` no nome): par/ímpar = M/F; 0–7 no abrigo A, 8–11 no abrigo B, 12–13 sem abrigo;
+ */
+const SUITE_TAG = label("diretorio");
+const suiteLabel = (suffix: string) => `${SUITE_TAG}-${suffix}`;
+/**
+ * Massa (14 acolhidos, `SUITE_TAG` no nome): par/ímpar = M/F; 0–7 no abrigo A, 8–11 no abrigo B, 12–13 sem abrigo;
  * nascimento 2015-03-(10+i); "no abrigo desde" 2024-06-(10+i); 0–2 moram numa cidade própria.
  */
 const P = "sheltered";
@@ -40,8 +44,8 @@ const COUNT = 14;
 const SHELTERED_FLAGS = ["sheltered_area", "sheltered_management"] as const;
 const DAY = (base: string, i: number): string => `${base}${String(10 + i).padStart(2, "0")}`;
 const PHONE_BASE = String(Date.now()).slice(-7);
-const nameOf = (i: number): string => `${RUN_TAG}-acolhido-${String(i).padStart(2, "0")}`;
-const guardianOf = (i: number): string => `Resp ${RUN_TAG} ${String(i).padStart(2, "0")}`;
+const nameOf = (i: number): string => `${SUITE_TAG}-acolhido-${String(i).padStart(2, "0")}`;
+const guardianOf = (i: number): string => `Resp ${SUITE_TAG} ${String(i).padStart(2, "0")}`;
 const phoneOf = (i: number): string => `92${PHONE_BASE}${String(i).padStart(2, "0")}`;
 
 type Made = { id: string; name: string; i: number };
@@ -54,7 +58,6 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
   const made: Made[] = [];
   const extras: string[] = [];
   const shelters: string[] = [];
-  let leader: Actor | null = null;
   let member: Actor | null = null;
 
   const post = async (request: APIRequestContext, body: Record<string, unknown>): Promise<string> => {
@@ -71,21 +74,12 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
       )
     ).map((row) => row.id);
 
-  const countWhere = async (where: string, params: Array<string | number> = []): Promise<number> =>
-    Number(
-      (
-        await queryOne<{ n: number }>(
-          `SELECT COUNT(*) AS n FROM sheltered s LEFT JOIN addresses a ON a.id = s.address_id LEFT JOIN shelters sh ON sh.id = s.shelter_id WHERE ${where}`,
-          params,
-        )
-      )?.n ?? 0,
-    );
 
   const orderedIds = async (order: string, limit = 12, offset = 0): Promise<string[]> =>
     (
       await queryAll<{ id: string }>(
         `SELECT id FROM sheltered WHERE name LIKE ? ORDER BY ${order}, id LIMIT ${limit} OFFSET ${offset}`,
-        [`%${RUN_TAG}-acolhido-%`],
+        [`%${SUITE_TAG}-acolhido-%`],
       )
     ).map((row) => row.id);
 
@@ -105,9 +99,9 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
   const kindOf = (page: Page): "row" | "card" => (page.viewportSize()!.width < 600 ? "card" : "row");
   const ids = (page: Page): Promise<string[]> => visibleIds(page, kindOf(page), P);
 
-  /** Filtra a lista só pelos acolhidos desta execução (busca pelo `RUN_TAG`) e espera o total. */
+  /** Filtra a lista só pelos acolhidos desta execução (busca pelo `SUITE_TAG`) e espera o total. */
   const scope = async (page: Page): Promise<void> => {
-    await page.getByTestId(`${P}-toolbar-search`).fill(`${RUN_TAG}-acolhido-`);
+    await page.getByTestId(`${P}-toolbar-search`).fill(`${SUITE_TAG}-acolhido-`);
     await expect.poll(() => totalFromSummary(page, P), { timeout: 15_000 }).toBe(COUNT);
   };
 
@@ -131,9 +125,9 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
 
   test.beforeAll(async ({ request }) => {
     admin = (await loginAs(request, "admin")).accessToken;
-    cityName = label("cidade");
-    const unique = Math.random().toString(36).slice(2, 6); // nome único mesmo se outro spec do worker usar o mesmo RUN_TAG
-    for (const [slot, name] of [["A", label(`abrigoA-${unique}`)], ["B", label(`abrigoB-${unique}`)]] as const) {
+    cityName = suiteLabel("cidade");
+    const unique = Math.random().toString(36).slice(2, 6); // nome único mesmo se outro spec do worker usar o mesmo SUITE_TAG
+    for (const [slot, name] of [["A", suiteLabel(`abrigoA-${unique}`)], ["B", suiteLabel(`abrigoB-${unique}`)]] as const) {
       const shelter = await createShelter(request, admin, { name, teamsQuantity: 1 });
       shelters.push(shelter.id);
       if (slot === "A") shelterA = { id: shelter.id, name };
@@ -158,13 +152,13 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
   // Massa acumulada: só apaga com E2E_CLEANUP=1. Fechar a conexão do banco roda sempre.
   test.afterAll(async ({ request }) => {
     await cleanupData(async () => {
-      const left = await queryAll<{ id: string }>("SELECT id FROM sheltered WHERE name LIKE ?", [`%${RUN_TAG}%`]);
+      const left = await queryAll<{ id: string }>("SELECT id FROM sheltered WHERE name LIKE ?", [`%${SUITE_TAG}%`]);
       for (const { id } of left) await request.delete(`${API_URL}/sheltered/${id}`, { headers: authHeaders(admin) });
       for (const id of extras) await request.delete(`${API_URL}/sheltered/${id}`, { headers: authHeaders(admin) });
       for (const id of shelters) await deleteShelterApi(request, admin, id);
-      await removeActors(request, admin, [leader?.id, member?.id].filter((id): id is string => Boolean(id)));
-      expect(await queryOne("SELECT id FROM sheltered WHERE name LIKE ?", [`%${RUN_TAG}%`]), "sobrou acolhido do E2E").toBeNull();
-      expect(await sheltersWithTag(RUN_TAG), "sobrou abrigo do E2E").toBe(0);
+      await removeActors(request, admin, [member?.id].filter((id): id is string => Boolean(id)));
+      expect(await queryOne("SELECT id FROM sheltered WHERE name LIKE ?", [`%${SUITE_TAG}%`]), "sobrou acolhido do E2E").toBeNull();
+      expect(await sheltersWithTag(SUITE_TAG), "sobrou abrigo do E2E").toBe(0);
     });
     await closeDb();
   });
@@ -285,7 +279,7 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await dateField(page, "joinedTo", "2024-06-17");
     const expected = await idsWhere(
       "s.name LIKE ? AND s.gender = 'F' AND sh.name LIKE ? AND s.joinedAt BETWEEN ? AND ?",
-      [`%${RUN_TAG}-acolhido-%`, `%${shelterA.name}%`, "2024-06-11", "2024-06-17"],
+      [`%${SUITE_TAG}-acolhido-%`, `%${shelterA.name}%`, "2024-06-11", "2024-06-17"],
     );
     expect(expected.length).toBeGreaterThan(0);
     await expectIds(page, expected);
@@ -295,7 +289,7 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await pickFilter(page, P, "gender", "M");
     const male = await idsWhere(
       "s.name LIKE ? AND s.gender = 'M' AND sh.name LIKE ? AND s.joinedAt BETWEEN ? AND ?",
-      [`%${RUN_TAG}-acolhido-%`, `%${shelterA.name}%`, "2024-06-11", "2024-06-17"],
+      [`%${SUITE_TAG}-acolhido-%`, `%${shelterA.name}%`, "2024-06-11", "2024-06-17"],
     );
     await expectIds(page, male);
   });
@@ -350,7 +344,7 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
 
   test("desktop: sem resultado por filtro mostra o vazio, e limpar os filtros restaura a lista", async ({ page, request }) => {
     await openReady(page, request);
-    await page.getByTestId(`${P}-toolbar-search`).fill(`${RUN_TAG}-nao-existe`);
+    await page.getByTestId(`${P}-toolbar-search`).fill(`${SUITE_TAG}-nao-existe`);
     await expect(page.getByTestId(`${P}-empty`)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId(`${P}-empty`)).toContainText("limpar os filtros");
     await expect(page.getByTestId("sheltered-table")).toHaveCount(0);
@@ -365,7 +359,7 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await page.getByTestId(`${P}-filter-shelterSearchingString`).fill(shelterB.name);
     await dateField(page, "joinedTo", "2024-06-10");
     await expect(page.getByTestId(`${P}-empty`)).toBeVisible({ timeout: 15_000 });
-    expect(await idsWhere("s.name LIKE ? AND s.gender='F' AND sh.name LIKE ? AND s.joinedAt <= ?", [`%${RUN_TAG}-acolhido-%`, `%${shelterB.name}%`, "2024-06-10"])).toHaveLength(0);
+    expect(await idsWhere("s.name LIKE ? AND s.gender='F' AND sh.name LIKE ? AND s.joinedAt <= ?", [`%${SUITE_TAG}-acolhido-%`, `%${shelterB.name}%`, "2024-06-10"])).toHaveLength(0);
   });
 
   test("desktop: limpar filtros zera busca e campos e volta ao total", async ({ page, request }) => {
@@ -401,7 +395,7 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await expectIds(page, await orderedIds("name ASC", 12, 12), true);
     expectSameShell(await measureShell(page, P), loading, "página 2");
 
-    await page.getByTestId(`${P}-toolbar-search`).fill(`${RUN_TAG}-nao-existe`);
+    await page.getByTestId(`${P}-toolbar-search`).fill(`${SUITE_TAG}-nao-existe`);
     await expect(page.getByTestId(`${P}-empty`)).toBeVisible({ timeout: 15_000 });
     expectSameShell(await measureShell(page, P), loading, "vazio");
     expect(await skeletonCount(page), "trocar filtro/página não volta ao esqueleto").toBe(0);
@@ -472,16 +466,17 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
 
   test("criar: o diálogo valida, cancelar não grava e salvar grava no banco e aparece na lista", async ({ page, request }) => {
     await openReady(page, request);
-    const name = `${RUN_TAG}-ui-criado`;
-    const before = Number((await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM sheltered WHERE name LIKE ?", [`%${RUN_TAG}%`]))?.n);
+    const name = `${SUITE_TAG}-ui-criado`;
+    const before = Number((await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM sheltered WHERE name LIKE ?", [`%${SUITE_TAG}%`]))?.n);
 
     await page.getByTestId("sheltered-create").click();
     await expect(page.getByTestId("sheltered-form-dialog")).toBeVisible();
+    await shelterScreenshot(page, "acolhidos", "novo", "admin", false);
     await page.getByTestId("sheltered-form-submit").click();
     await expect(page.getByTestId("sheltered-form-dialog").getByText("Informe o nome")).toBeVisible();
     await page.getByTestId("sheltered-form-cancel").click();
     await expect(page.getByTestId("sheltered-form-dialog")).toHaveCount(0);
-    expect(Number((await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM sheltered WHERE name LIKE ?", [`%${RUN_TAG}%`]))?.n)).toBe(before);
+    expect(Number((await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM sheltered WHERE name LIKE ?", [`%${SUITE_TAG}%`]))?.n)).toBe(before);
 
     await page.getByTestId("sheltered-create").click();
     await page.getByTestId("sheltered-form-name").locator("input").fill(name);
@@ -506,8 +501,8 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
   });
 
   test("ver, editar (pelo diálogo de detalhes e pela linha) e excluir gravam no banco e atualizam a lista", async ({ page, request }) => {
-    const name = `${RUN_TAG}-ui-acao`;
-    const id = await post(request, { name, gender: "F", birthDate: "2016-05-20", shelterId: shelterA.id, guardianName: "Resp Ação", birthDate: "2016-05-10", guardianPhone: "92988887777", address: { city: "Manaus", state: "AM" } });
+    const name = `${SUITE_TAG}-ui-acao`;
+    const id = await post(request, { name, gender: "F", shelterId: shelterA.id, guardianName: "Resp Ação", birthDate: "2016-05-10", guardianPhone: "92988887777", address: { city: "Manaus", state: "AM" } });
     extras.push(id);
     await openReady(page, request);
     await page.getByTestId(`${P}-toolbar-search`).fill(name);
@@ -516,8 +511,10 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await page.getByTestId(`sheltered-row-view-${id}`).click();
     await expect(page.getByTestId("sheltered-view-dialog")).toBeVisible();
     await expect(page.getByTestId("sheltered-view-name")).toContainText(name);
+    await shelterScreenshot(page, "acolhidos", "detalhes", "admin", false);
     await page.getByTestId("sheltered-view-edit").click();
     await expect(page.getByTestId("sheltered-form-dialog")).toBeVisible();
+    await shelterScreenshot(page, "acolhidos", "editar", "admin", false);
     await page.getByTestId("sheltered-form-guardian-name").locator("input").fill("Resp Editado");
     await page.getByTestId("sheltered-form-submit").click();
     await expect(page.getByTestId("sheltered-form-dialog")).toHaveCount(0, { timeout: 15_000 });
@@ -545,13 +542,13 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     const count = massCount();
     await openReady(page, request);
     const before = Number((await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM sheltered WHERE name LIKE ?", [`${MASS_PREFIX} Acolhido %`]))?.n ?? 0);
-    for (const plan of buildMassPlans(RUN_TAG, count, before)) {
+    for (const plan of buildMassPlans(SUITE_TAG, count, before)) {
       const id = await createMassThroughUi(page, plan);
       await finishMassViaApi(request, admin, id, plan);
     }
     const after = Number((await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM sheltered WHERE name LIKE ?", [`${MASS_PREFIX} Acolhido %`]))?.n ?? 0);
     expect(after - before).toBe(count);
-    await page.getByTestId(`${P}-toolbar-search`).fill(`${MASS_PREFIX} Acolhido ${RUN_TAG}`);
+    await page.getByTestId(`${P}-toolbar-search`).fill(`${MASS_PREFIX} Acolhido ${SUITE_TAG}`);
     await expect.poll(() => totalFromSummary(page, P), { timeout: 15_000 }).toBe(count);
   });
 
@@ -577,7 +574,7 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await openFiltersIfMobile(page, P);
     await pickFilter(page, P, "gender", "F");
     await page.getByTestId(`${P}-filter-shelterSearchingString`).fill(shelterA.name);
-    const expected = await idsWhere("s.name LIKE ? AND s.gender='F' AND sh.name LIKE ?", [`%${RUN_TAG}-acolhido-%`, `%${shelterA.name}%`]);
+    const expected = await idsWhere("s.name LIKE ? AND s.gender='F' AND sh.name LIKE ?", [`%${SUITE_TAG}-acolhido-%`, `%${shelterA.name}%`]);
     await expectIds(page, expected);
     await expect(page.getByTestId(`${P}-toolbar-toggle-filters`)).toContainText("Filtros");
     await expect(page.getByTestId(`${P}-toolbar`).locator(".MuiBadge-badge")).toHaveText("3");
@@ -633,14 +630,14 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await page.getByTestId(`${P}-pagination`).getByRole("button", { name: "Próxima página" }).click();
     await expect(summaryOf(page, P)).toHaveText(`13–14 de ${COUNT}`);
     expectSameShell(await measureShell(page, P), loading, "página 2");
-    await page.getByTestId(`${P}-toolbar-search`).fill(`${RUN_TAG}-nao-existe`);
+    await page.getByTestId(`${P}-toolbar-search`).fill(`${SUITE_TAG}-nao-existe`);
     await expect(page.getByTestId(`${P}-empty`)).toBeVisible({ timeout: 15_000 });
     expectSameShell(await measureShell(page, P), loading, "vazio");
     expect(await skeletonCount(page)).toBe(0);
   });
 
   test("@mobile ver, editar e excluir pelos cartões gravam no banco", async ({ page, request }) => {
-    const name = `${RUN_TAG}-mob-acao`;
+    const name = `${SUITE_TAG}-mob-acao`;
     const id = await post(request, { name, gender: "M", shelterId: shelterB.id, guardianName: "Resp Mobile", birthDate: "2016-05-10", address: { city: "Manaus", state: "AM" } });
     extras.push(id);
     await openReady(page, request);
@@ -650,10 +647,13 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
     await page.getByTestId(`sheltered-card-view-${id}`).click();
     await expect(page.getByTestId("sheltered-view-dialog")).toBeVisible();
     await expect(page.getByTestId("sheltered-view-name")).toContainText(name);
+    await shelterScreenshot(page, "acolhidos", "detalhes", "admin", false);
     await page.getByTestId("sheltered-view-close").click();
     await expect(page.getByTestId("sheltered-view-dialog")).toHaveCount(0);
 
     await page.getByTestId(`sheltered-card-edit-${id}`).click();
+    await expect(page.getByTestId("sheltered-form-dialog")).toBeVisible();
+    await shelterScreenshot(page, "acolhidos", "editar", "admin", false);
     await page.getByTestId("sheltered-form-guardian-name").locator("input").fill("Resp Mobile 2");
     await page.getByTestId("sheltered-form-submit").click();
     await expect(page.getByTestId("sheltered-form-dialog")).toHaveCount(0, { timeout: 15_000 });
@@ -668,9 +668,10 @@ test.describe.serial("Acolhidos — tela /adm/acolhidos (UI real)", () => {
 
   test("@mobile criar pelo botão da toolbar grava no banco", async ({ page, request }) => {
     await openReady(page, request);
-    const name = `${RUN_TAG}-mob-criado`;
+    const name = `${SUITE_TAG}-mob-criado`;
     await page.getByTestId("sheltered-create").click();
     await expect(page.getByTestId("sheltered-form-dialog")).toBeVisible();
+    await shelterScreenshot(page, "acolhidos", "novo", "admin", false);
     await page.getByTestId("sheltered-form-name").locator("input").fill(name);
     await page.getByTestId("sheltered-form-shelter-autocomplete").getByRole("combobox").fill(shelterB.name);
     await page.getByRole("option", { name: shelterB.name }).click();
