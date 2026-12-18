@@ -1,3 +1,4 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import type { APIRequestContext } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
@@ -208,24 +209,26 @@ test.describe.serial("Relatórios de visita: casca única, filtros no servidor e
     for (const action of ["view", "edit", "delete"]) await expect(page.getByTestId(`${p}-card-${action}-${id}`)).toBeVisible();
   });
 
-  test("ação Ver abre os detalhes com estatísticas e fecha", async ({ page, request }) => {
+  test("@responsive ação Ver abre os detalhes com estatísticas e fecha", async ({ page, request }) => {
     await openAs(page, request, SCREEN);
     await searchFor(page, SCREEN, tag);
     await page.getByTestId(`${p}-card-view-${reportIds[4]}`).click();
     await expect(page.getByTestId(`${p}-details-dialog`)).toBeVisible();
     await expect(page.getByTestId(`${p}-details-dialog`)).toContainText("Visita #504");
     await expect(page.getByTestId(`${p}-details-dialog`)).toContainText(label("relatorio-lista-a"));
+    await shelterScreenshot(page, "relatorios", "detalhes", "admin", false);
     await page.getByTestId(`${p}-details-close`).click();
     await expect(page.getByTestId(`${p}-details-dialog`)).toBeHidden();
   });
 
-  test("editar pela UI: o formulário vem preenchido e o novo valor chega ao banco e ao cartão", async ({ page, request }) => {
+  test("@responsive editar pela UI: o formulário vem preenchido e o novo valor chega ao banco e ao cartão", async ({ page, request }) => {
     await openAs(page, request, SCREEN);
     await searchFor(page, SCREEN, tag);
     const id = reportIds[2];
     await page.getByTestId(`${p}-card-edit-${id}`).click();
     await expect(page.getByTestId(`${p}-form-dialog`)).toBeVisible();
     await expect(page.getByTestId(`${p}-form-team-members`)).toHaveValue("5");
+    await shelterScreenshot(page, "relatorios", "editar", "admin", false);
     await page.getByTestId(`${p}-form-team-members`).fill("21");
     await page.getByTestId(`${p}-form-observation`).fill(`editada ${tag}`);
     const reply = await whenListLoaded(page, SCREEN, async () => {
