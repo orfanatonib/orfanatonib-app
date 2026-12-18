@@ -75,6 +75,7 @@ export interface AdminCardAction {
 }
 
 export interface AdminEntityCardProps {
+  wrapSubtitle?: boolean;
   testId: string;
   title: string;
   titleTestId?: string;

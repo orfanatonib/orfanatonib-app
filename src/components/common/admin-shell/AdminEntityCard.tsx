@@ -18,6 +18,7 @@ export default function AdminEntityCard({
   titleTestId,
   subtitle,
   subtitleTestId,
+  wrapSubtitle = false,
   description,
   descriptionTestId,
   cover,
@@ -125,7 +126,7 @@ export default function AdminEntityCard({
           {shownTitle}
         </Typography>
         {subtitle ? (
-          <Typography data-testid={subtitleTestId} variant="body2" color="text.secondary" fontWeight={500} sx={{ ...CLAMP_SX(1), mb: 0.5 }}>
+          <Typography data-testid={subtitleTestId} variant="body2" color="text.secondary" fontWeight={500} sx={{ ...(wrapSubtitle ? { overflowWrap: 'anywhere' } : CLAMP_SX(1)), mb: 0.5 }}>
             {subtitle}
           </Typography>
         ) : null}
@@ -155,7 +156,7 @@ export default function AdminEntityCard({
               variant={action.variant ?? 'contained'}
               startIcon={action.icon}
               onClick={action.onClick}
-              sx={{ flex: '1 1 140px', ml: 0, minWidth: 0 }}
+              sx={{ flex: { xs: '1 1 100%', sm: '1 1 140px' }, ml: 0, minWidth: 0 }}
             >
               {action.label}
             </Button>

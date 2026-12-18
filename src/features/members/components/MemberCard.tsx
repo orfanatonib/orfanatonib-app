@@ -33,6 +33,7 @@ export default function MemberCard({ member, onView, onEdit }: MemberRowActions 
 
   return (
     <AdminEntityCard
+      wrapSubtitle
       testId={`member-card-${member.id}`}
       title={name}
       titleTestId={`member-card-title-${member.id}`}

@@ -1,3 +1,4 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import { queryAll, queryOne } from "../support/db";
 import { cleanupData } from "../support/keep-data";
 import { expectNoBrokenRefs, expectNoOrphans } from "../support/s3";
@@ -344,7 +345,7 @@ test.describe.serial("Antecedentes criminais: casca única, filtros no servidor 
 
   test("excluir o único item da página 2 volta para a página 1", async ({ page, request }) => {
     const extra = `${tag} extra`;
-    const made = [];
+    const made: Array<Awaited<ReturnType<typeof create>>> = [];
     for (let i = 0; i < PAGE_SIZE + 1; i += 1) made.push(await create(request, admin, { name: `${extra} ${String(i).padStart(2, "0")}`, estadual: pdf(`${tag}-e${i}.pdf`) }));
     await openAs(page, request, SCREEN);
     await searchFor(page, SCREEN, extra);
@@ -361,6 +362,13 @@ test.describe.serial("Antecedentes criminais: casca única, filtros no servidor 
     expect(await cardIds(page, p)).toHaveLength(PAGE_SIZE);
     expect(await recordRow(last)).toBeNull();
     await cleanupData(async () => { for (const record of made) await removeApi(request, admin, record.id); });
+  });
+
+  test("@responsive disposição dos cartões de antecedentes", async ({ page, request }) => {
+    await openAs(page, request, SCREEN);
+    await searchFor(page, SCREEN, tag);
+    await expect(page.getByTestId(`${p}-card-view-${ids[3]}`)).toBeVisible();
+    await shelterScreenshot(page, "antecedentes", "lista", "admin");
   });
 
   test("@mobile cartão no celular: ações empilhadas com 44px, botões de PDF com 44px e filtros pelo botão", async ({ page, request }) => {

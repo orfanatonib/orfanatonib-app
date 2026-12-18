@@ -1,3 +1,4 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import type { APIRequestContext, Page } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
@@ -499,10 +500,21 @@ test.describe.serial("Membros — tela /adm/membros (UI real)", () => {
     await expect(summaryOf(page, P)).toHaveText(`13–14 de ${COUNT}`);
   });
 
+  test("@responsive resultado único do membro vinculado", async ({ page, request }) => {
+    await openReady(page, request);
+    const item = made[7];
+    await page.getByTestId(`${P}-toolbar-search`).fill(item.actor.email);
+    await expect.poll(() => totalFromSummary(page, P)).toBe(1);
+    const layout = page.viewportSize()?.width === 375 ? "card" : "row";
+    await expect(page.getByTestId(`member-${layout}-${item.profileId}`)).toBeVisible();
+    await shelterScreenshot(page, "membros", "vinculado", "admin");
+  });
+
   test("@mobile cartão mostra nome, abrigo e equipe, com ações de 44px dentro do cartão e sem sobrepor", async ({ page, request }) => {
     await openReady(page, request);
     const item = made[7];
     await page.getByTestId(`${P}-toolbar-search`).fill(item.actor.email);
+    await expect.poll(() => totalFromSummary(page, P)).toBe(1);
     await expect(page.getByTestId(`member-card-${item.profileId}`)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId(`member-card-title-${item.profileId}`)).toHaveText(`E2E mb07`);
     await expect(page.getByTestId(`member-card-shelter-${item.profileId}`)).toContainText(shelterA.name);
