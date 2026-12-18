@@ -1,3 +1,4 @@
+import { withFlagsOff } from "../support/flags";
 import type { Locator, Page } from "@playwright/test";
 
 import { SHELTER_FEED_PATH } from "../../../src/features/shelter-feed/routes";
@@ -241,14 +242,17 @@ test.describe.serial("Feed visual — tela", () => {
     await expect(page.locator('[data-testid="shelter-feed-section"]')).toHaveCount(7);
   });
 
-  test("[shelter-feed.visual#erro-proxima-pagina] falha ao carregar a 2ª página mostra aviso com tentar de novo", async ({ page }) => {
+  test("[shelter-feed.visual#erro-proxima-pagina] falha ao carregar a 2ª página mostra aviso com tentar de novo", async ({ page, request }) => {
     await openFeed(page);
-    // Injeção de falha (HTTP 400, sem retentativa do cliente) só na 2ª página (não há como provocá-la de verdade na API local).
-    await page.route("**/image-pages/*/sections*page=2*", (route) => route.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ message: "falha injetada" }) }));
-    // A rolagem até o fim dispara o carregamento automático (sentinela); o botão é o plano B manual.
-    await page.getByTestId("shelter-feed-sentinel").scrollIntoViewIfNeeded();
-    await expect(page.getByTestId("shelter-feed-next-page-error")).toBeVisible({ timeout: 60_000 });
-    await page.unroute("**/image-pages/*/sections*page=2*");
+    await withFlagsOff(request, admin, ["shelter_feed"], async () => {
+      const denied = page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return url.pathname.endsWith(`/image-pages/${pageId}/sections`) && url.searchParams.get("page") === "2";
+      });
+      await page.getByTestId("shelter-feed-sentinel").scrollIntoViewIfNeeded();
+      expect((await denied).status()).toBe(403);
+      await expect(page.getByTestId("shelter-feed-next-page-error")).toBeVisible({ timeout: 60_000 });
+    });
     await page.getByTestId("shelter-feed-next-page-retry").click();
     await expect(page.getByTestId("shelter-feed-end")).toBeVisible();
     await expect(page.getByTestId("shelter-feed-next-page-error")).toHaveCount(0);
