@@ -120,7 +120,17 @@ export default function TeamMemberAttendance({
                 setPage(1);
               })
             }
-            sx={{ minWidth: 0 }}
+            sx={{
+              minWidth: 0,
+              "& .MuiSelect-select.MuiInputBase-input": {
+                display: "block",
+                boxSizing: "border-box",
+                paddingRight: "40px",
+                whiteSpace: "normal",
+                overflowWrap: "anywhere",
+                height: "auto",
+              },
+            }}
           >
             {form.filteredSchedules.map((schedule) => (
               <MenuItem
@@ -128,7 +138,9 @@ export default function TeamMemberAttendance({
                 value={schedule.id}
                 sx={{ whiteSpace: "normal" }}
               >
-                {formatScheduleLabel(schedule)}
+                <Box component="span" sx={{ display: "block", whiteSpace: "normal", overflowWrap: "anywhere", minWidth: 0 }}>
+                  {formatScheduleLabel(schedule)}
+                </Box>
               </MenuItem>
             ))}
           </TextField>

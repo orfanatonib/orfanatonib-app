@@ -1,14 +1,5 @@
 import { memo } from 'react';
-import {
-  Badge,
-  Box,
-  Card,
-  CardContent,
-  Divider,
-  Stack,
-  Tab,
-  Tabs,
-} from '@mui/material';
+import { Badge, Card, CardContent, Divider, Stack, Tab, Tabs } from '@mui/material';
 
 interface AttendanceTabsProps {
   tab: number;

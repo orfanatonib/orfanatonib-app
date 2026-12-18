@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { getAllPendings } from '../api';
 import type { AllPendingsResponseDto, PendingForMemberDto, TeamPendingsDto, TeamVisitReportPendingsDto } from '../types';

@@ -1,28 +1,12 @@
 import { memo } from 'react';
-import { useSelector } from 'react-redux';
-import {
-  Badge,
-  Box,
-  Card,
-  CardContent,
-  Chip,
-  CircularProgress,
-  IconButton,
-  Paper,
-  Stack,
-  TextField,
-  Tooltip,
-  Typography,
-} from '@mui/material';
+import { Box, Card, CardContent, Chip, CircularProgress, IconButton, Paper, Stack, TextField, Tooltip, Typography } from '@mui/material';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import ShieldIcon from '@mui/icons-material/Shield';
 import PendingActionsIcon from '@mui/icons-material/PendingActions';
 import Autocomplete from '@mui/material/Autocomplete';
-import MenuItem from '@mui/material/MenuItem';
 
 import type { LeaderTeamDto } from '../types';
-import type { RootState as RootStateType } from '@/store/slices';
 
 interface AttendanceHeaderProps {
   teams: LeaderTeamDto[];

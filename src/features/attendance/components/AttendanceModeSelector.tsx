@@ -1,20 +1,5 @@
 import { memo } from 'react';
-import {
-  Box,
-  Card,
-  CardContent,
-  CardActionArea,
-  Grid,
-  Stack,
-  Typography,
-  useTheme,
-  alpha,
-  Button,
-  useMediaQuery,
-} from '@mui/material';
-import ListIcon from '@mui/icons-material/List';
-import AddTaskIcon from '@mui/icons-material/AddTask';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { Box, Card, CardActionArea, Grid, Stack, Typography, useTheme, alpha, useMediaQuery } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditNoteIcon from '@mui/icons-material/EditNote';

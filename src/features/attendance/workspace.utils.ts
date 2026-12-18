@@ -1,10 +1,5 @@
 import { AttendanceType, EventCategory } from "./types";
-import type {
-  AttendanceResponseDto,
-  TeamMemberDto,
-  TeamScheduleDto,
-  SheltersTeamsMembersResponse,
-} from "./types";
+import type { AttendanceResponseDto, TeamMemberDto, TeamScheduleDto } from "./types";
 import type { AttendanceRow } from "./workspace.types";
 
 export const normalizeAttendanceSearch = (text: string): string =>

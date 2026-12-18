@@ -73,7 +73,7 @@ export interface AttendanceResponseDto {
   updatedAt: string;
 }
 
-export interface AttendanceResponseArray extends Array<AttendanceResponseDto> { }
+export type AttendanceResponseArray = AttendanceResponseDto[];
 
 export interface PendingMemberDto {
   memberId: string;
