@@ -126,9 +126,9 @@ export function FeedLightboxDialog({ activeState, isCopied, onShare, onClose }: 
                   fontSize: { xs: '0.98rem', sm: '1.15rem' },
                   fontWeight: 700,
                   color: '#ffffff',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
+                  overflowWrap: 'anywhere',
+                  maxHeight: '15dvh',
+                  overflowY: 'auto',
                 }}
               >
                 {section.caption}

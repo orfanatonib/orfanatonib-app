@@ -284,6 +284,9 @@ test.describe.serial("Jornada completa do feed v2 (tela, arquivos reais)", () =>
         await shelterScreenshot(viewer.page, "feed", "publicado", role);
         await viewer.page.getByTestId(`shelter-feed-post-photos-${secondId}`).click();
         await expect(viewer.page.getByTestId("shelter-feed-lightbox-dialog")).toBeVisible();
+        const title = viewer.page.locator("#shelter-feed-lightbox-title");
+        await expect(title).toHaveText(CAPTION_2);
+        expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
         await shelterScreenshot(viewer.page, "feed", "midia", role, false);
       } finally {
         await viewer.context.close();
