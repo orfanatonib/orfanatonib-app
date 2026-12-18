@@ -29,7 +29,7 @@ const isPublic = (index: number): boolean => index % 3 !== 0;
 
 test.describe.serial("Informativos: casca única, visibilidade e filtros no servidor (UI real)", () => {
   const tag = `e2e-inf-${Date.now().toString(36)}`;
-  let ids: string[] = [];
+  const ids: string[] = [];
 
   test.beforeAll(async ({ request }) => {
     const token = (await loginAs(request, "admin")).accessToken;

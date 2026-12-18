@@ -6,7 +6,7 @@ import dressCodeImage from '../../../assets/images/dress_code.png';
 
 const DressCodeSection: React.FC = () => {
     const ref = useRef(null);
-    const isInView = useInView(ref, { amount: 0.3, once: false });
+    useInView(ref, { amount: 0.3, once: false });
 
     return (
         <Box ref={ref} sx={{ position: 'relative', my: 2, overflow: 'hidden' }}>

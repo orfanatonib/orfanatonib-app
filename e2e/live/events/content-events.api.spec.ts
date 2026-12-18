@@ -84,13 +84,13 @@ test.describe.serial("Eventos — API ao vivo com massa de dados", () => {
     expect(searchResponse.status()).toBe(200);
     const results = await searchResponse.json();
     expect(Array.isArray(results)).toBe(true);
-    expect(results.some((ev: any) => ev.id === eventId)).toBe(true);
+    expect(results.some((ev: { id: string }) => ev.id === eventId)).toBe(true);
 
     const emptyResponse = await request.get(`${API_URL}/events`, {
       params: { search: `inexistente-${RUN_TAG}` },
     });
     expect(emptyResponse.status()).toBe(200);
     const emptyResults = await emptyResponse.json();
-    expect(emptyResults.some((ev: any) => ev.id === eventId)).toBe(false);
+    expect(emptyResults.some((ev: { id: string }) => ev.id === eventId)).toBe(false);
   });
 });

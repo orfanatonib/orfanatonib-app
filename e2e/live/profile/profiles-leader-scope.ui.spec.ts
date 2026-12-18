@@ -16,7 +16,7 @@ test.describe.serial("Perfis: líder COM equipe abre a tela e vê só as pessoas
   let admin = "";
   let leader: Actor;
   let shelterId = "";
-  let people: SeededProfile[] = [];
+  const people: SeededProfile[] = [];
   let leaderProfileId = "";
 
   test.beforeAll(async ({ request }) => {

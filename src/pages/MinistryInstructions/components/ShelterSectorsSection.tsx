@@ -1,14 +1,6 @@
 import React from 'react';
 import { Paper, Typography, Grid, Box, Divider, List, ListItem } from '@mui/material';
-import {
-    ChildCare as ChildIcon,
-    Groups as GroupIcon,
-    EscalatorWarning as TeenIcon,
-    Person as AdultIcon,
-    Event as EventIcon,
-    People as PeopleIcon,
-    WhatsApp as PhoneIcon
-} from '@mui/icons-material';
+import { ChildCare as ChildIcon, Groups as GroupIcon, EscalatorWarning as TeenIcon, Event as EventIcon, People as PeopleIcon, WhatsApp as PhoneIcon } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 
 const ShelterSectorsSection: React.FC = () => {

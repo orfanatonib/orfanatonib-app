@@ -19,63 +19,6 @@ interface SectionContainerProps {
     zIndex?: number;
 }
 
-const DividerSVG: React.FC<{ type: DividerType; color: string; position: 'top' | 'bottom' }> = ({ type, color, position }) => {
-    if (type === 'none') return null;
-
-    const baseStyle: React.CSSProperties = {
-        position: 'absolute',
-        left: 0,
-        width: '100%',
-        overflow: 'hidden',
-        lineHeight: 0,
-        zIndex: 2,
-        pointerEvents: 'none'
-    };
-
-    if (position === 'top') {
-        baseStyle.top = 0;
-        baseStyle.transform = 'translateY(-99%) rotate(180deg)';
-    } else {
-        baseStyle.bottom = 0;
-        baseStyle.transform = 'translateY(99%)';
-    }
-
-    let height = '80px';
-    let viewBox = '0 0 1200 120';
-
-    // For animated waves, we'll use motion.div with clipPath animation
-    // The SVG path is converted to a clipPath polygon
-
-    return (
-        <motion.div
-            style={{
-                ...baseStyle,
-                height: height,
-                background: color,
-            }}
-            animate={{
-                clipPath: position === 'bottom' ? [
-                    // Bottom wave animations (organic flowing)
-                    'polygon(0 0, 0 40%, 10% 35%, 20% 45%, 30% 38%, 40% 48%, 50% 42%, 60% 52%, 70% 45%, 80% 55%, 90% 48%, 100% 50%, 100% 0)',
-                    'polygon(0 0, 0 45%, 10% 38%, 20% 48%, 30% 42%, 40% 52%, 50% 45%, 60% 55%, 70% 48%, 80% 58%, 90% 52%, 100% 55%, 100% 0)',
-                    'polygon(0 0, 0 38%, 10% 42%, 20% 35%, 30% 45%, 40% 40%, 50% 50%, 60% 43%, 70% 53%, 80% 47%, 90% 57%, 100% 48%, 100% 0)',
-                    'polygon(0 0, 0 40%, 10% 35%, 20% 45%, 30% 38%, 40% 48%, 50% 42%, 60% 52%, 70% 45%, 80% 55%, 90% 48%, 100% 50%, 100% 0)',
-                ] : [
-                    // Top wave animations (same but reversed)
-                    'polygon(0 100%, 0 60%, 10% 65%, 20% 55%, 30% 62%, 40% 52%, 50% 58%, 60% 48%, 70% 55%, 80% 45%, 90% 52%, 100% 50%, 100% 100%)',
-                    'polygon(0 100%, 0 55%, 10% 62%, 20% 52%, 30% 58%, 40% 48%, 50% 55%, 60% 45%, 70% 52%, 80% 42%, 90% 48%, 100% 45%, 100% 100%)',
-                    'polygon(0 100%, 0 62%, 10% 58%, 20% 65%, 30% 55%, 40% 60%, 50% 50%, 60% 57%, 70% 47%, 80% 53%, 90% 43%, 100% 52%, 100% 100%)',
-                    'polygon(0 100%, 0 60%, 10% 65%, 20% 55%, 30% 62%, 40% 52%, 50% 58%, 60% 48%, 70% 55%, 80% 45%, 90% 52%, 100% 50%, 100% 100%)',
-                ],
-            }}
-            transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: 'easeInOut',
-            }}
-        />
-    );
-};
 
 const SectionContainer: React.FC<SectionContainerProps & { zIndex?: number }> = ({
     id,
@@ -83,12 +26,7 @@ const SectionContainer: React.FC<SectionContainerProps & { zIndex?: number }> = 
     subtitle,
     gradient,
     children,
-    fullWidth = true,
-    topDivider = 'none',
     bottomDivider = 'none',
-    dividerColor = '#f8f9fa',
-    topDividerColor,
-    bottomDividerColor,
     zIndex = 1
 }) => {
     const ref = useRef(null);

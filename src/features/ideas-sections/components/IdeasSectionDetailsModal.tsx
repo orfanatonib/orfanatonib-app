@@ -1,12 +1,9 @@
-import {
-  Dialog, DialogTitle, DialogContent, DialogActions, Button, Typography,
-  Stack, Paper, Grid, Box, useMediaQuery, Chip, Divider, IconButton, Tooltip, Avatar
-} from '@mui/material';
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Typography, Stack, Paper, Grid, Box, useMediaQuery, Chip, IconButton, Tooltip, Avatar } from '@mui/material';
 import { useTheme, alpha } from '@mui/material/styles';
-import { Close, Download, PlayArrow, Image as ImageIcon, AudioFile, VideoFile, PictureAsPdf, Person, Email, Phone, ContentCopy, WhatsApp } from '@mui/icons-material';
+import { Close, Download, PlayArrow, Image as ImageIcon, AudioFile, VideoFile, PictureAsPdf, Email, ContentCopy, WhatsApp } from '@mui/icons-material';
 import { IdeasSection, MediaItem } from '../types';
 import { formatDatePtBr, getMediaTypeIcon, getMediaTypeLabel, formatFileSize } from '../utils';
-import { buildIdeasWhatsappLink, phoneDigits } from '@/utils/whatsapp';
+import { buildIdeasWhatsappLink } from '@/utils/whatsapp';
 
 interface Props {
   section: IdeasSection | null;
@@ -243,7 +240,7 @@ export default function IdeasSectionDetailsModal({ section, open, onClose }: Pro
               
               {(section.medias?.length ?? 0) > 0 ? (
                 <Grid container spacing={2}>
-                  {section.medias.map((media, index) => (
+                  {section.medias.map((media) => (
                     <Grid item xs={12} sm={6} md={4} key={media.id}>
                       <Paper 
                         data-testid={`ideas-section-details-media-${media.id}`}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Paper, Typography, Chip } from '@mui/material';
+import { Box, Paper, Typography } from '@mui/material';
 import { FormatQuote as QuoteIcon } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 

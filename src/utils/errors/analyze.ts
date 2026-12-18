@@ -1,24 +1,6 @@
 import axios from 'axios';
-import { logger } from '../logger';
-import type {
-  ErrorCategory,
-  ErrorSeverity,
-  ErrorRecoverability,
-  ApiErrorResponse,
-  AppError,
-  RetryConfig,
-  ErrorHandlingOptions
-} from '@/types/error';
-import {
-  isDev,
-  ERROR_MESSAGES,
-  NETWORK_ERROR_MESSAGE,
-  RETRY_CONFIG,
-  API_ERROR_CATEGORIES,
-  HTTP_ERROR_CATEGORIES,
-  RETRYABLE_STATUSES,
-  NETWORK_ERRORS,
-} from './constants';
+import type { ErrorCategory, ErrorSeverity, ErrorRecoverability, ApiErrorResponse } from '@/types/error';
+import { ERROR_MESSAGES, NETWORK_ERROR_MESSAGE, API_ERROR_CATEGORIES, HTTP_ERROR_CATEGORIES, RETRYABLE_STATUSES, NETWORK_ERRORS } from './constants';
 
 export function analyzeError(error: unknown): {
   category: ErrorCategory;

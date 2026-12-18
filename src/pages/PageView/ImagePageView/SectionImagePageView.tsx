@@ -8,7 +8,7 @@ import SectionThumbnails from './SectionThumbnails';
 import SectionLightbox from './SectionLightbox';
 import { useSectionGallery } from './useSectionGallery';
 
-export interface SectionItemProps extends Omit<SectionData, 'id' | 'public'> {}
+export type SectionItemProps = Omit<SectionData, 'id' | 'public'>;
 
 const SectionImagePageView: React.FC<SectionItemProps> = ({
   caption,

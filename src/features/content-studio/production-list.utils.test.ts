@@ -11,7 +11,6 @@ import {
 } from "./production-list.utils";
 import { ContentAudience, ContentPackageStatus, ContentStageStatus } from "./types";
 
-const counts = { failedStagesCount: 0, generatingStagesCount: 0, stagesWithContentCount: 0 };
 
 describe("estado da URL", () => {
   it("lê valores válidos e ignora os inválidos", () => {

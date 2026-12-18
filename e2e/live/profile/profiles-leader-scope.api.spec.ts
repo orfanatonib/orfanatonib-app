@@ -13,7 +13,7 @@ test.describe.serial("Perfis: líder COM equipe vê só as pessoas das próprias
   let admin = "";
   let leader: Actor;
   let shelterId = "";
-  let people: SeededProfile[] = [];
+  const people: SeededProfile[] = [];
   let leaderProfileId = "";
 
   test.beforeAll(async ({ request }) => {

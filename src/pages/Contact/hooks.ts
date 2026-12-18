@@ -24,7 +24,7 @@ export const useContactForm = () => {
       });
       setSubmitted(true);
       return true;
-    } catch (error) {
+    } catch {
       setGlobalError(CONTACT_ERROR_MESSAGES.SUBMIT_GENERIC);
       return false;
     } finally {

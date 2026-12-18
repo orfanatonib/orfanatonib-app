@@ -2,19 +2,7 @@ import { useState } from "react";
 
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import Inventory2 from "@mui/icons-material/Inventory2";
-import {
-  Alert,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  CircularProgress,
-  Divider,
-  Skeleton,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Divider, Stack, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 
 import {

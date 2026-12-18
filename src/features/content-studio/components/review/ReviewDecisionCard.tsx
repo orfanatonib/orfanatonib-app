@@ -1,21 +1,5 @@
 import { ArrowForward, CheckCircle, DoneAll, RateReview } from "@mui/icons-material";
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Alert,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  List,
-  ListItem,
-  ListItemText,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Card, CardContent, List, ListItem, ListItemText, Stack, TextField, Typography } from "@mui/material";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import type { RefObject } from "react";
 
@@ -23,7 +7,6 @@ import { CONTENT_STUDIO_REVIEW_CHECKLIST } from "../../constants";
 import { REVIEW_BLOCK_REASONS, REVIEW_NOTE_MAX_LENGTH, REVIEW_WORKSPACE_TEXTS } from "../../review-workspace.constants";
 import { ReviewBlockReason } from "../../review-workspace.types";
 import { ContentReviewCommentStatus, ContentStageStatus, type ContentStageResponse } from "../../types";
-import { formatContentStudioDateTime } from "../../utils";
 import { ResolveCommentButton } from "../ResolveCommentButton";
 import { commentsNewestFirst } from "../../review-timeline.utils";
 import { ReviewCommentBody } from "../ReviewCommentBody";

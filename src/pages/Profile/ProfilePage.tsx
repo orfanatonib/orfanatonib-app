@@ -27,7 +27,7 @@ const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const { isAuthenticated, initialized, user, loadingUser } = useSelector((state: RootState) => state.auth);
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const initialTab = React.useMemo(() => {

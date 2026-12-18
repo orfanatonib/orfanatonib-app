@@ -49,11 +49,6 @@ const uploadDocument = (fieldKey: string) => ({
   fieldKey,
 });
 
-const pdf = () => ({
-  name: "material.pdf",
-  mimeType: "application/pdf",
-  buffer: Buffer.from("%PDF-1.4 conteudo de teste"),
-});
 
 // Serial: os cenários compartilham a página criada no primeiro deles.
 test.describe.serial("Materiais de visita — API ao vivo", () => {

@@ -11,7 +11,7 @@ import {
   Paper,
   Box,
 } from '@mui/material';
-import { Dispatch, Fragment, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { MediaItem, MediaPlatform, MediaUploadType } from 'store/slices/types';
 import { VideoFieldErrors } from './types';
 

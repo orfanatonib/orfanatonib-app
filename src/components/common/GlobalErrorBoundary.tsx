@@ -3,7 +3,6 @@ import { Box, Typography, Button, Container, Paper, Accordion, AccordionSummary,
 import { RefreshCcw, AlertTriangle, Bug, Download, Info } from 'lucide-react';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { logger } from '@/utils/logger';
-import { createErrorBoundary } from '@/utils/errorHandler';
 import type { ErrorBoundaryState } from '@/types/error';
 
 interface Props {

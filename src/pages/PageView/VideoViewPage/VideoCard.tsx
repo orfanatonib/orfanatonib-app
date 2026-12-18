@@ -1,16 +1,5 @@
 import { Fragment, useState, useMemo } from "react";
-import { 
-  Card, 
-  Typography, 
-  Box, 
-  Dialog, 
-  IconButton,
-  Paper,
-  useTheme,
-  useMediaQuery,
-  Chip,
-  Zoom,
-} from "@mui/material";
+import { Typography, Box, Dialog, IconButton, Paper, useTheme, useMediaQuery, Chip, Zoom } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import VideoFileIcon from "@mui/icons-material/VideoFile";
@@ -26,7 +15,7 @@ interface Props {
 const VideoCard = ({ video }: Props) => {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  useMediaQuery(theme.breakpoints.down('md'));
   const thumb = useMemo(() => getPreferredThumb(video), [video]);
 
   const fileSize = video.size ? `${(video.size / 1024 / 1024).toFixed(1)} MB` : null;

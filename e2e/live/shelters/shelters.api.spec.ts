@@ -31,11 +31,6 @@ const address = {
   state: "AM",
 };
 
-const png = () => ({
-  name: "foto.png",
-  mimeType: "image/png",
-  buffer: Buffer.from("conteudo de teste"),
-});
 
 const numbers = (teams: Team[]) =>
   teams.map((team) => team.numberTeam).sort((a, b) => a - b);

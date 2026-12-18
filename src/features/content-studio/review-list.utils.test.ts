@@ -8,9 +8,8 @@ import {
   reviewViewStatuses,
   writeReviewListState,
 } from "./review-list.utils";
-import { ContentAudience, ContentPackageStatus, ContentStageStatus, ContentStageType } from "./types";
+import { ContentAudience, ContentPackageStatus } from "./types";
 
-const seg = (status: ContentStageStatus) => ({ audience: ContentAudience.CHILD, stageType: ContentStageType.LESSON, status });
 
 describe("fila de revisão", () => {
   it("recortes têm as situações certas", () => {

@@ -1,4 +1,4 @@
-import { Box, Card, Grid, IconButton, Typography, Paper, Button } from '@mui/material';
+import { Box, Card, Grid, Typography, Paper, Button } from '@mui/material';
 import { Delete, Edit } from '@mui/icons-material';
 import { MediaItem, MediaUploadType } from 'store/slices/types';
 import { motion } from 'framer-motion';

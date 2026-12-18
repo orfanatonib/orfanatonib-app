@@ -29,7 +29,7 @@ const ORDER = "c.createdAt DESC, c.id ASC";
 
 test.describe.serial("Contatos: casca única, filtros no servidor e ações dos cartões (UI real)", () => {
   const tag = `e2e-ct-${Date.now().toString(36)}`;
-  let ids: string[] = [];
+  const ids: string[] = [];
   let admin = "";
   let messageTag = "";
   /** DDD 11 + 7 dígitos do relógio + índice: o telefone é único por execução mesmo com a massa acumulada. */

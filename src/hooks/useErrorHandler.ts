@@ -117,7 +117,7 @@ export function useErrorHandler(context?: string): UseErrorHandlerResult {
     }));
 
     const fullContext = [context, options?.context].filter(Boolean).join(' - ');
-    const { maxRetries, ...errorOptions } = options || {};
+    const { maxRetries } = options || {};
 
     try {
       const result = await retryOperation(

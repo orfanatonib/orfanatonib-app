@@ -25,7 +25,7 @@ const ROLE_LABEL: Record<string, string> = { leader: "Líder", member: "Membro",
 
 test.describe.serial("Perfis (Nossa Família): casca única, filtros no servidor e cartões (UI real)", () => {
   const tag = `e2e-pf-${Date.now().toString(36)}`;
-  let people: SeededProfile[] = [];
+  const people: SeededProfile[] = [];
   let admin = "";
 
   test.beforeAll(async ({ request }) => {

@@ -1,16 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import {
-  showError,
-  showSuccess,
-  showWarning,
-  showInfo,
-  showNetworkError,
-  showServerError,
-  showValidationError,
-  showAuthError,
-} from '@/store/slices/notification/notificationSlice';
-import type { AppError, ErrorCategory, ErrorSeverity } from '@/types/error';
+import { showError, showSuccess, showWarning, showInfo, showServerError, showValidationError } from '@/store/slices/notification/notificationSlice';
+import type { AppError, ErrorCategory } from '@/types/error';
 
 export type ErrorDisplayMode = 'snackbar' | 'inline' | 'fullscreen' | 'modal';
 
@@ -45,7 +36,7 @@ function determineDisplayMode(
   const { category, severity, status } = errorObj;
   const apiCategory = errorObj.metadata?.apiCategory;
 
-  let config: ErrorDisplayConfig = {
+  const config: ErrorDisplayConfig = {
     mode: 'snackbar',
     position: 'bottom-center',
     persistent: false,
@@ -95,7 +86,7 @@ function determineDisplayMode(
   return config;
 }
 
-function getUserFriendlyMessage(error: AppError | string, category?: ErrorCategory): string {
+function getUserFriendlyMessage(error: AppError | string, _category?: ErrorCategory): string {
   if (typeof error === 'string') return error;
 
   const { message, category: errCategory, severity } = error;
@@ -120,20 +111,6 @@ function getUserFriendlyMessage(error: AppError | string, category?: ErrorCatego
   }
 }
 
-function getNotificationFunction(type: 'error' | 'success' | 'warning' | 'info') {
-  switch (type) {
-    case 'error':
-      return showError;
-    case 'success':
-      return showSuccess;
-    case 'warning':
-      return showWarning;
-    case 'info':
-      return showInfo;
-    default:
-      return showInfo;
-  }
-}
 
 export function useElegantErrorDisplay(
   context = 'unknown',

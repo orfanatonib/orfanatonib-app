@@ -1,44 +1,11 @@
 import React from 'react';
-import {
-    Grid,
-    Paper,
-    Typography,
-    Divider,
-    Box,
-    Chip,
-    List,
-    ListItem,
-    Card,
-    CardContent
-} from '@mui/material';
-import {
-    EmojiPeople as PeopleIcon,
-    Favorite as HeartIcon,
-    Campaign as CampaignIcon,
-    Shield as ShieldIcon,
-    Event as EventIcon,
-    Phone as PhoneIcon,
-    Assignment as AssignmentIcon,
-    AttachMoney as MoneyIcon,
-    Group as GroupIcon,
-    WatchLater as TimeIcon,
-    Cake as CakeIcon,
-    DirectionsCar as CarIcon,
-    ChildCare as ChildIcon,
-    EmojiPeople as TeenIcon,
-    Elderly as AdultIcon
-} from '@mui/icons-material';
+import { Grid, Paper, Typography, Divider, Box, Chip } from '@mui/material';
+import { EmojiPeople as PeopleIcon, Favorite as HeartIcon, Campaign as CampaignIcon } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 
 // Component Imports
 import StatisticsCard from './components/StatisticsCard';
-import RulesCard from './components/RulesCard';
-import DressCodeSection from './components/DressCodeSection';
-import PriorityLadder from './components/PriorityLadder';
-import VisitTimeline from './components/VisitTimeline';
-import ChecklistSection from './components/ChecklistSection';
 import QuoteBox from './components/QuoteBox';
-import InfoCard from './components/InfoCard';
 import IconBadge from './components/IconBadge';
 
 // Section Configuration Interface

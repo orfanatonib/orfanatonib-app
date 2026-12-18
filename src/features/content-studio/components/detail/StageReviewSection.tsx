@@ -4,7 +4,6 @@ import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Stack, Typog
 import type { StudioWorkspace } from "../../hooks/useStudioWorkspace";
 import { REVIEW_TIMELINE_TITLE } from "../../review-timeline.constants";
 import { ContentReviewCommentStatus, type ContentReviewCommentResponse, type ContentStageResponse } from "../../types";
-import { formatContentStudioDateTime } from "../../utils";
 import { ResolveCommentButton } from "../ResolveCommentButton";
 import { commentsNewestFirst } from "../../review-timeline.utils";
 import { ReviewCommentBody } from "../ReviewCommentBody";

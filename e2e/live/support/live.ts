@@ -60,7 +60,7 @@ type LiveFixtures = {
 
 export const test = base.extend<LiveFixtures & { outboxWindow: void }>({
   outboxWindow: [
-    async ({}, use, testInfo) => {
+    async ({ baseURL: _baseURL }, use, testInfo) => {
       markOutboxWindow(testInfo.testId);
       await use();
     },

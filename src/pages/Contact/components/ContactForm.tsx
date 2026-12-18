@@ -1,5 +1,4 @@
 import React from 'react';
-import { gradients } from '@/theme';
 import {
   Box,
   TextField,

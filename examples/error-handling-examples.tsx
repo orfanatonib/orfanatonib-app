@@ -23,7 +23,6 @@ function BasicErrorExample() {
   const {
     showError,
     showSuccess,
-    showWarning,
     showInfo,
     clearError,
     currentError,
@@ -121,7 +120,7 @@ function BasicErrorExample() {
 }
 
 function ApiCallExample() {
-  const { execute, isLoading, error } = useApiCall(
+  const { execute, isLoading } = useApiCall(
     async () => {
       await new Promise(resolve => setTimeout(resolve, 1000));
       return { data: 'Success!' };
@@ -174,7 +173,7 @@ function FormSubmitExample() {
     message: '',
   });
 
-  const { submit, isSubmitting, error } = useFormSubmit(
+  const { submit, isSubmitting } = useFormSubmit(
     async (data: typeof formData) => {
       if (!data.name.trim()) {
         throw new Error('Nome é obrigatório');
@@ -246,7 +245,7 @@ function FormSubmitExample() {
 }
 
 function DataFetcherExample() {
-  const { data, isLoading, error, refetch } = useDataFetcher(
+  const { data, isLoading, refetch } = useDataFetcher(
     async () => {
       await new Promise(resolve => setTimeout(resolve, 800));
       return {
@@ -279,7 +278,7 @@ function DataFetcherExample() {
           <Typography>Carregando usuários...</Typography>
         ) : data ? (
           <Stack spacing={1}>
-            {data.users.map((user: any) => (
+            {data.users.map((user) => (
               <Typography key={user.id}>
                 • {user.name}
               </Typography>

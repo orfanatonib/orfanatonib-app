@@ -1,17 +1,6 @@
 import React, { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Box,
-  Typography,
-  Paper,
-  Grid,
-  Button,
-  Container,
-  Alert,
-  IconButton,
-  Tooltip,
-  Divider,
-} from '@mui/material';
+import { Box, Typography, Paper, Grid, Button, Container, Alert, Tooltip, Divider } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 
 import VideoPageCreator from '@/components/Adm/PageCreator/Templates/VideoPageCreator/VideoPageCreator';

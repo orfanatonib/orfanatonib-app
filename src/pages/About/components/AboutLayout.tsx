@@ -7,7 +7,7 @@ interface AboutLayoutProps {
 }
 
 const AboutLayout: React.FC<AboutLayoutProps> = ({ children }) => {
-  const theme = useTheme();
+  useTheme();
 
   return (
     <Box

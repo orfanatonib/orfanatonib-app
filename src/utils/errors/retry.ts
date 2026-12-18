@@ -1,24 +1,5 @@
-import axios from 'axios';
 import { logger } from '../logger';
-import type {
-  ErrorCategory,
-  ErrorSeverity,
-  ErrorRecoverability,
-  ApiErrorResponse,
-  AppError,
-  RetryConfig,
-  ErrorHandlingOptions
-} from '@/types/error';
-import {
-  isDev,
-  ERROR_MESSAGES,
-  NETWORK_ERROR_MESSAGE,
-  RETRY_CONFIG,
-  API_ERROR_CATEGORIES,
-  HTTP_ERROR_CATEGORIES,
-  RETRYABLE_STATUSES,
-  NETWORK_ERRORS,
-} from './constants';
+import { RETRY_CONFIG } from './constants';
 import { analyzeError } from './analyze';
 
 export async function sleep(ms: number): Promise<void> {

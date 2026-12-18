@@ -83,7 +83,7 @@ test.describe.serial("Documentos — API ao vivo com massa de dados", () => {
     expect(searchResponse.status()).toBe(200);
     const results = await searchResponse.json();
     expect(Array.isArray(results)).toBe(true);
-    expect(results.some((doc: any) => doc.id === documentId)).toBe(true);
+    expect(results.some((doc: { id: string }) => doc.id === documentId)).toBe(true);
 
     const emptyResponse = await request.get(`${API_URL}/documents`, {
       headers: authHeaders(adminToken),
@@ -91,6 +91,6 @@ test.describe.serial("Documentos — API ao vivo com massa de dados", () => {
     });
     expect(emptyResponse.status()).toBe(200);
     const emptyResults = await emptyResponse.json();
-    expect(emptyResults.some((doc: any) => doc.id === documentId)).toBe(false);
+    expect(emptyResults.some((doc: { id: string }) => doc.id === documentId)).toBe(false);
   });
 });

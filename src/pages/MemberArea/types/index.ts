@@ -12,8 +12,7 @@ export interface IdeasSharingBannerProps {
   forceColumnLayout?: boolean;
 }
 
-export interface InformativeBannerProps {
-}
+export type InformativeBannerProps = Record<string, never>;
 
 export interface SectionCardProps {
   icon: React.ReactNode;

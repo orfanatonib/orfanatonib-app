@@ -32,7 +32,7 @@ const UPLOAD_EVERY = 4;
 
 test.describe.serial("Documentos: casca única, filtros no servidor e ações dos cartões (UI real)", () => {
   const tag = `e2e-docs-${Date.now().toString(36)}`;
-  let ids: string[] = [];
+  const ids: string[] = [];
   let descriptionTag = "";
 
   test.beforeAll(async ({ request }) => {

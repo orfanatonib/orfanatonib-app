@@ -3,7 +3,7 @@ import { useErrorHandler } from './useErrorHandler';
 import { handleError } from '@/utils/errorHandler';
 import type { AppError, ErrorHandlingOptions } from '@/types/error';
 
-export interface UseFormSubmitResult<T = any> {
+export interface UseFormSubmitResult<T = unknown> {
   submit: (data: T, options?: ErrorHandlingOptions) => Promise<boolean>;
   isSubmitting: boolean;
   isRetrying: boolean;
@@ -14,7 +14,7 @@ export interface UseFormSubmitResult<T = any> {
   submissionCount: number;
 }
 
-export function useFormSubmit<T = any>(
+export function useFormSubmit<T = unknown>(
   submitFunction: (data: T) => Promise<void>,
   context?: string,
   options: {
@@ -37,7 +37,6 @@ export function useFormSubmit<T = any>(
     error,
     isRetrying,
     retryCount,
-    handleError: handleErrorBase,
     clearError,
     executeWithErrorHandling,
   } = useErrorHandler(context);

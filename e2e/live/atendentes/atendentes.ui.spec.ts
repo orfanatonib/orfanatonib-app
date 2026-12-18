@@ -35,7 +35,7 @@ const HAS_FEDERAL = "EXISTS (SELECT 1 FROM media_items m WHERE m.targetId = a.id
 
 test.describe.serial("Antecedentes criminais: casca única, filtros no servidor e ações dos cartões (UI real)", () => {
   const tag = `e2e-ant-${Date.now().toString(36)}`;
-  let ids: string[] = [];
+  const ids: string[] = [];
   let linkedId = "";
   let linkedUserName = "";
   let admin = "";

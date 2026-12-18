@@ -1,37 +1,12 @@
-import React, { useState, useEffect } from "react";
-import {
-  Box,
-  Typography,
-  Button,
-  Paper,
-  Container,
-  Card,
-  CardContent,
-  Chip,
-  Alert,
-  Stack,
-  Collapse,
-  LinearProgress,
-  Grid,
-} from "@mui/material";
-import {
-  WifiOff,
-  RefreshCcw,
-  AlertTriangle,
-  Home,
-  ArrowLeft,
-  Info,
-  ChevronDown,
-  ChevronUp,
-  Bug,
-} from "lucide-react";
+import React, { useState } from "react";
+import { Box, Typography, Button, Paper, Container, Alert, Stack, LinearProgress } from "@mui/material";
+import { RefreshCcw, Info } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import type { AppError } from "@/types/error";
 import ErrorDetailsCard from "./ErrorDetailsCard";
 import { slugify } from "./ErrorScreen.utils";
 import { errorConfigs } from "./ErrorScreen.config";
-import type { ErrorScreenAction, ErrorScreenProps } from "./ErrorScreen.config";
+import type { ErrorScreenProps } from "./ErrorScreen.config";
 
 export type {
   ErrorScreenType,
@@ -58,9 +33,9 @@ export default function ErrorScreen({
   const config = errorConfigs[type];
   const Icon = config.icon;
 
-  const [retryCount, setRetryCount] = useState(0);
-  const [timeUntilRetry, setTimeUntilRetry] = useState(0);
-  const [isRetrying, setIsRetrying] = useState(false);
+  const [retryCount] = useState(0);
+  const [timeUntilRetry] = useState(0);
+  const [isRetrying] = useState(false);
 
   const handleRetry = () => onRetry?.();
   const handleHome = () => onHome?.() || navigate("/");

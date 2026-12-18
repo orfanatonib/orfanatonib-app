@@ -52,7 +52,6 @@ const COMMENTS = [
   "Foi uma tarde abençoada.",
 ];
 
-type Section = { id: string; description?: string };
 
 async function galleryId(): Promise<string> {
   const fromEnv = process.env.E2E_FEED_PAGE_ID;

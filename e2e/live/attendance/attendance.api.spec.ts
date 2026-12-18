@@ -13,7 +13,6 @@ type Pendings = {
   visitReportPendings: Array<{ pendings: Array<{ visitDateFormatted: string }> }>;
 };
 
-type LeaderTeam = { teamId: string; teamNumber: number; shelterName: string };
 
 test.describe.serial("Frequência — API ao vivo", () => {
   let adminToken: string;

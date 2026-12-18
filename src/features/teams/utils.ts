@@ -1,5 +1,5 @@
 import { apiGetTeam, apiUpdateTeam } from "./api";
-import { TeamResponseDto, UpdateTeamDto } from "./types";
+import { TeamResponseDto } from "./types";
 
 export async function addLeaderToTeam(teamId: string, leaderId: string): Promise<TeamResponseDto> {
   const team = await apiGetTeam(teamId);

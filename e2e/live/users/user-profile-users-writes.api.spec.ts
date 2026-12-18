@@ -1,39 +1,9 @@
 import { API_URL } from "../../../playwright.live.config";
 import { countRows } from "../support/db";
 import { RUN_TAG } from "../support/factory";
-import { authHeaders, expect, test } from "../support/live";
-import { listObjects, objectExists } from "../support/s3";
-import {
-  allIds,
-  expectDenied,
-  expectFlagBlocks,
-  expectNotFoundUnchanged,
-  expectFeatureDisabled,
-  expectNoDeliverableEmail,
-  expectUserPhotosConsistent,
-  newBody,
-  newEmail,
-  personalRows,
-  photoRows,
-  preferenceRows,
-  send,
-  sendPhoto,
-  stateOf,
-  userPrefix,
-  userState,
-  usersCount,
-  withBucketUnchanged,
-  createActor,
-  png,
-  FULL_PROFILE,
-  ACTOR_PASSWORD,
-  BAD_ID,
-  setupWorld,
-  teardownWorld,
-  world,
-  type FlagGuard,
-  type Cast,
-} from "./support";
+import { expect, test } from "../support/live";
+import { objectExists } from "../support/s3";
+import { expectDenied, expectFlagBlocks, expectNotFoundUnchanged, expectNoDeliverableEmail, expectUserPhotosConsistent, newBody, newEmail, personalRows, photoRows, preferenceRows, send, sendPhoto, stateOf, userState, usersCount, withBucketUnchanged, createActor, FULL_PROFILE, ACTOR_PASSWORD, BAD_ID, setupWorld, teardownWorld, world, type FlagGuard, type Cast } from "./support";
 
 /**
  * Usuários e perfis — escrita de usuários (/users) — plano 07, matriz `user-profile` (cada título começa com o ID da matriz).

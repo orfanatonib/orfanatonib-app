@@ -1,7 +1,7 @@
 import type { APIRequestContext, APIResponse } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
-import { queryAll, queryOne } from "../support/db";
+import { queryOne } from "../support/db";
 import { tagged } from "../support/factory";
 import { authHeaders, expect } from "../support/live";
 import { PNG_1X1, type TestFile } from "../support/media-scenarios";

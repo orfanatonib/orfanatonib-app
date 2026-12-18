@@ -28,11 +28,6 @@ type SectionDto = {
   user?: { name: string; email: string; phone?: string };
 };
 
-const png = () => ({
-  name: "foto.png",
-  mimeType: "image/png",
-  buffer: Buffer.from("conteudo de teste"),
-});
 
 const payload = (data: Record<string, unknown>) => JSON.stringify(data);
 

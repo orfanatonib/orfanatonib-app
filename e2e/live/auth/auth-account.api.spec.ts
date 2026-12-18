@@ -1,6 +1,6 @@
 import { API_URL } from "../../../playwright.live.config";
 import { closeDb, countRows } from "../support/db";
-import { authHeaders, expect, test } from "../support/live";
+import { expect, test } from "../support/live";
 import {
   ACCOUNT_PASSWORD,
   awaitResetTokens,

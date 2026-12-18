@@ -1,4 +1,4 @@
-import { queryAll, queryOne } from "../support/db";
+import { queryAll } from "../support/db";
 import { cleanupData } from "../support/keep-data";
 import {
   addDays,
@@ -35,7 +35,7 @@ const ORDER = "f.createdAt DESC, f.id ASC";
 
 test.describe.serial("Feedbacks: casca única, filtros no servidor e ações dos cartões (UI real)", () => {
   const tag = `e2e-fb-${Date.now().toString(36)}`;
-  let ids: string[] = [];
+  const ids: string[] = [];
   let admin = "";
   let commentTag = "";
 

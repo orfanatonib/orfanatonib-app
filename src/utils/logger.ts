@@ -22,7 +22,7 @@ export interface LogContext {
   timestamp?: string;
   context?: string;
   correlationId?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 export interface LogEntry {
@@ -70,7 +70,6 @@ class Logger {
   private sendToSentry(entry: LogEntry): void {
     if (!this.isDev && entry.level >= LogLevel.ERROR) {
       const { level, message, context, error } = entry;
-      const errorDetails = this.getErrorDetails(error || message);
 
       Sentry.withScope((scope) => {
         scope.setLevel(level === LogLevel.CRITICAL ? 'fatal' :

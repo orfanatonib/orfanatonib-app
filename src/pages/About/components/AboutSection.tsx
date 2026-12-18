@@ -1,6 +1,6 @@
 import React from 'react';
 import { gradients } from '@/theme';
-import { Typography, useTheme, Fade, Box, Card, CardContent, Icon } from '@mui/material';
+import { Typography, useTheme, Fade, Box, Card, CardContent } from '@mui/material';
 import { AboutSection as AboutSectionType } from '../types';
 
 interface AboutSectionProps {
@@ -9,7 +9,7 @@ interface AboutSectionProps {
 }
 
 const AboutSection: React.FC<AboutSectionProps> = ({ section, index }) => {
-  const theme = useTheme();
+  useTheme();
 
   const getSectionIcon = (sectionId: string) => {
     switch (sectionId) {

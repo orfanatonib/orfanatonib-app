@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 
-import { API_URL } from "../../../playwright.live.config";
 import { LIVE_ACCOUNTS } from "../support/credentials";
 import { RUN_TAG } from "../support/factory";
 import { closeDb, countRows, queryOne } from "../support/db";

@@ -24,14 +24,7 @@ import { landingPathFor } from '@/features/auth/landing';
 import { logger } from '@/utils/logger';
 import { RootState as RootStateType, AppDispatch as AppDispatchType } from '@/store/slices';
 import { LOGIN_ERROR_MESSAGES, LOGIN_SUCCESS_MESSAGES, LOGIN_VALIDATION } from '@/constants/errors';
-import {
-  login,
-  LoginResponse,
-  UserRole,
-  setGoogleUser,
-  fetchCurrentUser,
-  setEmailVerificationAlert,
-} from '@/store/slices/auth/authSlice';
+import { login, setGoogleUser, fetchCurrentUser, setEmailVerificationAlert } from '@/store/slices/auth/authSlice';
 import { isValidEmail } from '@/utils/validators';
 
 const isPasswordValid = (password: string): boolean => {

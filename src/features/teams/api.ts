@@ -1,5 +1,5 @@
 import api from "@/config/axiosConfig";
-import { TeamResponseDto, CreateTeamDto, UpdateTeamDto, TeamSimpleDto } from "./types";
+import { TeamResponseDto, CreateTeamDto, UpdateTeamDto } from "./types";
 
 export async function apiListTeams(shelterId?: string) {
   const params = shelterId ? { shelterId } : {};

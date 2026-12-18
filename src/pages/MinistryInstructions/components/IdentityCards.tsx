@@ -1,5 +1,5 @@
 import React from 'react';
-import { Grid, Paper, Typography, Box, Divider, Chip } from '@mui/material';
+import { Grid, Typography, Box, Divider, Chip } from '@mui/material';
 import {
     EmojiPeople as PeopleIcon,
     Favorite as HeartIcon,

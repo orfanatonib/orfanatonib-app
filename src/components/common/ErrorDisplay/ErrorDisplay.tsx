@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, useMediaQuery, useTheme } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
-import ErrorScreen, { type ErrorScreenProps, type ErrorScreenType } from '../ErrorScreen/ErrorScreen';
+import ErrorScreen, { type ErrorScreenType } from '../ErrorScreen/ErrorScreen';
 import ErrorState, { type ErrorType } from '../ErrorState/ErrorState';
 import { useElegantErrorDisplay } from '@/hooks/useElegantErrorDisplay';
 import type { AppError } from '@/types/error';
@@ -32,7 +32,7 @@ export default function ErrorDisplay({
   const [displayMode, setDisplayMode] = useState<'snackbar' | 'inline' | 'modal' | 'fullscreen'>(mode === 'auto' ? 'snackbar' : mode);
   const [isVisible, setIsVisible] = useState(false);
 
-  const { displayError, clearCurrentError, currentError } = useElegantErrorDisplay(context);
+  const { displayError, clearCurrentError } = useElegantErrorDisplay(context);
 
   // Auto-hide timer
   useEffect(() => {

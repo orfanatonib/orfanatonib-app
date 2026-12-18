@@ -2,7 +2,6 @@ import type { APIRequestContext, APIResponse } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
 import { countRows, closeDb, queryOne } from "../support/db";
-import { RUN_TAG } from "../support/factory";
 import { authHeaders, expect, loginAs, test } from "../support/live";
 import { createShelter, deleteShelterApi, label } from "../shelters/support";
 import { createActor, removeActors, type Actor } from "../users/support";

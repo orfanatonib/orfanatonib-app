@@ -1,13 +1,5 @@
 import React, { ReactElement } from 'react';
-import {
-  Card,
-  CardActionArea,
-  CardContent,
-  Typography,
-  Box,
-  useTheme,
-  Chip,
-} from '@mui/material';
+import { Card, CardActionArea, Typography, Box, useTheme, Chip } from '@mui/material';
 import {
   MenuBook,
   SelfImprovement,

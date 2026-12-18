@@ -9,7 +9,7 @@ import { handleError } from '@/utils/errorHandler';
 // =============================================================================
 
 function ApiErrorHandlingExample() {
-  const { showError, showSuccess } = useElegantErrorManager({
+  const { showError } = useElegantErrorManager({
     context: 'api-integration-example',
     enableSound: true,
   });
@@ -121,12 +121,12 @@ function ApiErrorHandlingExample() {
       };
 
       // Trata o erro usando o sistema completo
-      const appError = handleError(mockError, 'api-simulation');
+      handleError(mockError, 'api-simulation');
 
       // O erro já foi mostrado automaticamente pelo handleError
       // Aqui podemos fazer ações adicionais se necessário
 
-    } catch (error) {
+    } catch {
       // Fallback para erros não previstos
       showError('Erro inesperado na simulação', {
         mode: 'snackbar',

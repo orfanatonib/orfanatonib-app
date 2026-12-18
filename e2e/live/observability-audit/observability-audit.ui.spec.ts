@@ -9,7 +9,6 @@ import { authHeaders, expect, loginAs, seedBrowserSession, test } from "../suppo
  * estado original ao final.
  */
 const FLAG = "observability_audit";
-const ROUTE = "/adm/observabilidade-auditoria";
 
 test.describe.serial("Observabilidade e auditoria — painel", () => {
   let admin: string;

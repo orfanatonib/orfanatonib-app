@@ -1,17 +1,4 @@
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Container,
-  Grid,
-  TextField,
-  FormControlLabel,
-  Switch,
-  Paper,
-  Typography,
-  IconButton,
-} from '@mui/material';
+import { Box, Button, Grid, TextField, FormControlLabel, Switch, Paper, Typography, IconButton } from '@mui/material';
 import { Delete } from '@mui/icons-material';
 import ImageItem from './ImageItem';
 import { MediaItem } from 'store/slices/types';

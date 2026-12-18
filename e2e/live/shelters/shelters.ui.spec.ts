@@ -62,7 +62,6 @@ test.describe.serial("Abrigos — tela /adm/abrigos (UI real)", () => {
 
   const kindOf = (page: Page): "row" | "card" => (page.viewportSize()!.width < 900 ? "card" : "row");
   const ids = (page: Page): Promise<string[]> => visibleIds(page, kindOf(page), P);
-  const tableTid = (page: Page): string => (kindOf(page) === "row" ? `${P}-table` : `${P}-cards`);
 
   const dbIds = async (where: string, params: Array<string | number> = [], order = "s.name ASC, s.id ASC", limit = 12, offset = 0): Promise<string[]> =>
     (

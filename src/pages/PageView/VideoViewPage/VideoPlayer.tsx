@@ -1,17 +1,10 @@
-import { 
-  Typography, 
-  Box, 
-  Alert,
-  Paper,
-  useTheme,
-  useMediaQuery,
-} from "@mui/material";
+import { Box, Alert, Paper, useTheme, useMediaQuery } from "@mui/material";
 import { MediaItem, MediaUploadType, MediaPlatform } from "@/store/slices/types";
 import { getYouTubeId } from "@/utils/video";
 
 const VideoPlayer = ({ video }: { video: MediaItem }) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  useMediaQuery(theme.breakpoints.down('md'));
 
   const renderUploadVideo = () => (
     <Paper

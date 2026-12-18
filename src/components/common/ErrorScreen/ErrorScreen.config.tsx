@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  WifiOff,
-  RefreshCcw,
-  AlertTriangle,
-  Home,
-  ArrowLeft,
-} from "lucide-react";
+import { WifiOff, AlertTriangle } from "lucide-react";
 import type { AppError } from "@/types/error";
 
 export type ErrorScreenType =

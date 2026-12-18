@@ -33,7 +33,6 @@ import {
     VisitMaterialListTab,
 } from '@/features/visit-materials/types';
 import { tabFromTestament, testamentFromTab } from '@/features/visit-materials/utils';
-import { FofinhoButton } from '../Buttons';
 import { MEMBER_CARD_SX } from '../../constants/navigation';
 import { MediaTargetType } from '@/store/slices/types';
 import { buildMemberContentPath } from '../../utils/navigation';

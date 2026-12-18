@@ -1,28 +1,5 @@
 import { expect, test } from "../support/live";
-import {
-  expectDenied,
-  expectFlagBlocks,
-  expectFlagDoesNotBlock,
-  expectNotFoundUnchanged,
-  expectNoDeliverableEmail,
-  expectUserPhotosConsistent,
-  personalRows,
-  photoRows,
-  preferenceRows,
-  send,
-  sendPhoto,
-  stateOf,
-  userState,
-  withBucketUnchanged,
-  createActor,
-  FULL_PROFILE,
-  BAD_ID,
-  setupWorld,
-  teardownWorld,
-  world,
-  type FlagGuard,
-  type Cast,
-} from "./support";
+import { expectDenied, expectFlagBlocks, expectFlagDoesNotBlock, expectNotFoundUnchanged, expectNoDeliverableEmail, expectUserPhotosConsistent, personalRows, preferenceRows, send, stateOf, withBucketUnchanged, createActor, FULL_PROFILE, BAD_ID, setupWorld, teardownWorld, world, type FlagGuard, type Cast } from "./support";
 
 /**
  * Usuários e perfis — escrita de perfil completo (/profiles) — plano 07, matriz `user-profile` (cada título começa com o ID da matriz).

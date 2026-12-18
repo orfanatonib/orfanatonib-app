@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { APIRequestContext } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
-import { closeDb, countRows, queryAll, queryOne } from "../support/db";
+import { closeDb, countRows, queryOne } from "../support/db";
 import { RUN_TAG } from "../support/factory";
 import { LIVE_ACCOUNTS } from "../support/credentials";
 import { authHeaders, expect, loginAs, test, type LoginResult } from "../support/live";

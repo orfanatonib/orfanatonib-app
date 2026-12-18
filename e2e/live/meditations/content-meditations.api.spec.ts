@@ -112,7 +112,7 @@ test.describe.serial("Meditações — API ao vivo com massa de dados", () => {
     expect(Array.isArray(results)).toBe(true);
     expect(
       results.some(
-        (res: any) =>
+        (res: { id?: string; meditation?: { id: string } }) =>
           res.meditation?.id === meditationId || res.id === meditationId,
       ),
     ).toBe(true);
@@ -125,7 +125,7 @@ test.describe.serial("Meditações — API ao vivo com massa de dados", () => {
     const emptyResults = await emptyResponse.json();
     expect(
       emptyResults.some(
-        (res: any) =>
+        (res: { id?: string; meditation?: { id: string } }) =>
           res.meditation?.id === meditationId || res.id === meditationId,
       ),
     ).toBe(false);

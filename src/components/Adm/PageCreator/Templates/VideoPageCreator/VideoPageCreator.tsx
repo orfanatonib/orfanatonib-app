@@ -14,7 +14,7 @@ import { fetchRoutes } from '@/store/slices/route/routeSlice';
 import { apiSaveVideoPage } from '@/features/video-pages/api';
 import { useVideoPageById } from '@/features/video-pages/hooks';
 import { VIDEO_PAGES_LIST_PATH } from '@/features/video-pages/utils';
-import { MediaItem, MediaPlatform, MediaType, MediaUploadType } from 'store/slices/types';
+import { MediaItem, MediaType, MediaUploadType } from 'store/slices/types';
 import VideoForm from './VideoForm';
 import VideoList from './VideoList';
 import {

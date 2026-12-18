@@ -1,8 +1,7 @@
 import React from 'react';
-import { Box, Paper, Typography, Button, Alert, Avatar, Container, Link, Chip } from '@mui/material';
+import { Box, Paper, Typography, Button, Alert, Avatar, Container, Link } from '@mui/material';
 import GroupRemoveIcon from '@mui/icons-material/GroupRemove';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
-import PhoneIcon from '@mui/icons-material/Phone';
 import WhatsApp from '@mui/icons-material/WhatsApp';
 import { motion } from 'framer-motion';
 import { SUPPORT_CONTACTS, buildTeamLinkingWhatsappLink } from '@/utils/whatsapp';

@@ -1,5 +1,4 @@
 import React from 'react';
-import { gradients } from '@/theme';
 import { Box, Typography, Container, Grid, Card, CardContent } from '@mui/material';
 import { motion } from 'framer-motion';
 import { FeaturesSectionProps } from '../types';

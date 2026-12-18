@@ -1,8 +1,7 @@
 import React from 'react';
-import { Box, Typography, Button, Container, IconButton } from '@mui/material';
+import { Box, Typography, Container, IconButton } from '@mui/material';
 import { KeyboardArrowDown as ScrollDownIcon } from '@mui/icons-material';
 import { motion } from 'framer-motion';
-// @ts-ignore
 import heroPuzzleImage from '../../../assets/images/hero_puzzle.png';
 
 const HeroSection: React.FC = () => {

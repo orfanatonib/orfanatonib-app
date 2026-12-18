@@ -1,4 +1,4 @@
-import { Paper, Typography, Grid, Box, List, ListItem } from '@mui/material';
+import { Typography, Grid, Box, List, ListItem } from '@mui/material';
 import { motion } from 'framer-motion';
 
 const WhyEvangelizeData: React.FC = () => {

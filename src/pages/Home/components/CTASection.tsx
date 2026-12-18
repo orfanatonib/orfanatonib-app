@@ -1,5 +1,4 @@
 import React from 'react';
-import { gradients } from '@/theme';
 import { FeatureGate } from "@/components/common/FeatureGate";
 import { FeatureFlagKeys } from "@/features/feature-flags/types";
 import { Box, Typography, Container, Button } from '@mui/material';

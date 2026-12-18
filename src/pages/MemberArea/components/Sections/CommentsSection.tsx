@@ -548,7 +548,7 @@ const CommentsSection: React.FC = () => {
                       },
                     }}
                   >
-                    {comments.map((comment, index) => (
+                    {comments.map((comment) => (
                       <Card
                         data-testid={`member-comments-card-${comment.id}`}
                         key={comment.id}

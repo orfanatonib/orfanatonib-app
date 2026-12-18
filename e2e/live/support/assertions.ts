@@ -1,6 +1,6 @@
 import { type APIRequestContext, type APIResponse, expect } from "@playwright/test";
 
-import { countRows, queryAll, type Where } from "./db";
+import { countRows, type Where } from "./db";
 import { expectBucketUnchanged, snapshotBucket } from "./s3";
 import { outboxRows } from "./outbox";
 

@@ -87,7 +87,7 @@ const ButtonSection: React.FC<ButtonSectionProps> = ({ references }) => {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const isShelterManagementEnabled = useIsFeatureEnabled(FeatureFlagKeys.SHELTERED_MANAGEMENT);
+  useIsFeatureEnabled(FeatureFlagKeys.SHELTERED_MANAGEMENT);
   const isPagelasEnabled = useIsFeatureEnabled(FeatureFlagKeys.SHELTERED_AREA);
 
   const buttonsToRender = references

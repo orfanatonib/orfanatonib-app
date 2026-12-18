@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  Box,
-  TextField,
-  InputAdornment,
-  IconButton,
-  Tooltip,
-  CircularProgress,
-} from '@mui/material';
+import { TextField, InputAdornment, IconButton, Tooltip, CircularProgress } from '@mui/material';
 import { Search, Clear } from '@mui/icons-material';
 
 type Props = {

@@ -3,7 +3,6 @@ import { selectAllFeatureFlags } from '@/store/selectors/featureFlagsSelectors';
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import type { RootState } from '@/store/slices';
 import { useAuthRole } from '@/utils/useAuthRole';
 import { MEMBER_NAV_ITEMS } from '../constants/navigation';
 import type { MemberNavItemDefinition, MemberNavItemId } from '../types/navigation';

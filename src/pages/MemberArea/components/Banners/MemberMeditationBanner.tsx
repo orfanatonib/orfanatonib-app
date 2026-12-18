@@ -1,18 +1,6 @@
 import { useVisibleRoutes } from '@/features/feature-flags';
-import { Fragment, useState } from 'react';
-import {
-  Box,
-  Typography,
-  Button,
-  useMediaQuery,
-  useTheme,
-  CircularProgress,
-  Paper,
-  Collapse,
-  IconButton,
-  Tooltip,
-  Alert,
-} from '@mui/material';
+import { useState } from 'react';
+import { Box, Typography, Button, useMediaQuery, useTheme, CircularProgress, Paper, Alert } from '@mui/material';
 import MediaDocumentPreviewModal from '@/utils/MediaDocumentPreviewModal';
 import { AppDispatch, RootState } from '@/store/slices';
 import { useDispatch, useSelector } from 'react-redux';
@@ -20,14 +8,13 @@ import {
   setMeditationData,
   WeekDayLabel,
 } from '@/store/slices/meditation/meditationSlice';
-import { MediaType, MediaUploadType } from '@/store/slices/types';
 import { getMeditationOfDay } from '@/features/meditations/api';
 import { motion } from 'framer-motion';
 
 export default function MemberMeditationBanner() {
   const dispatch = useDispatch<AppDispatch>();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  useMediaQuery(theme.breakpoints.down('md'));
 
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);

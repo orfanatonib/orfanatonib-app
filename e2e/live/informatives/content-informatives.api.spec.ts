@@ -67,7 +67,7 @@ test.describe.serial("Banners Informativos — API ao vivo com massa de dados", 
     expect(searchResponse.status()).toBe(200);
     const results = await searchResponse.json();
     expect(Array.isArray(results)).toBe(true);
-    expect(results.some((info: any) => info.id === informativeId)).toBe(true);
+    expect(results.some((info: { id: string }) => info.id === informativeId)).toBe(true);
 
     const emptyResponse = await request.get(`${API_URL}/informatives`, {
       headers: authHeaders(adminToken),
@@ -75,6 +75,6 @@ test.describe.serial("Banners Informativos — API ao vivo com massa de dados", 
     });
     expect(emptyResponse.status()).toBe(200);
     const emptyResults = await emptyResponse.json();
-    expect(emptyResults.some((info: any) => info.id === informativeId)).toBe(false);
+    expect(emptyResults.some((info: { id: string }) => info.id === informativeId)).toBe(false);
   });
 });

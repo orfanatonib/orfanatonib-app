@@ -58,7 +58,7 @@ const ResetPassword: React.FC = () => {
                 } else {
                     setValidationError(AUTH_ERROR_MESSAGES.TOKEN_INVALID);
                 }
-            } catch (error) {
+            } catch {
                 setValidationError(AUTH_ERROR_MESSAGES.TOKEN_INVALID);
             } finally {
                 setLoading(false);

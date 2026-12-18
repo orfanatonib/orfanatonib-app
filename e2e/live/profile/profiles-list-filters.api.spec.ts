@@ -32,7 +32,7 @@ test.describe.serial("Perfis — filtros da listagem no servidor", () => {
   let admin: string;
   let member: string;
   let leader: string;
-  let people: SeededProfile[] = [];
+  const people: SeededProfile[] = [];
 
   const list = (request: APIRequestContext, query: string, token: string | null = admin): Promise<APIResponse> =>
     request.get(`${API_URL}/profiles${query}`, { headers: token ? authHeaders(token) : {} });
