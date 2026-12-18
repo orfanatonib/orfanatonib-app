@@ -382,10 +382,17 @@ test.describe.serial("Fotos dos abrigos — telas (front → API → banco)", ()
   });
 
   test("@responsive cartão de foto pendente", async ({ page, request }) => {
-    const pending = await seed(request, member, label("foto-pendente"));
+    const pending = await submit(request, member.accessToken, {
+      caption: label("foto-pendente"),
+      media: [{ file: { name: "capa.png", mimeType: "image/png", buffer: makePng(640, 480, 5) } }],
+    });
+    created.add(pending.id);
     await openAdmin(page);
     await searchFor(page, pending.caption);
     await expect(card(page, pending.caption)).toHaveCount(1);
+    const cover = card(page, pending.caption).getByRole("img", { name: pending.caption });
+    await expect(cover).toBeVisible();
+    await expect.poll(() => cover.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(1);
     await shelterScreenshot(page, "fotos-abrigos", "pendente", "admin");
     const selected = card(page, pending.caption);
     await selected.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
