@@ -1,25 +1,5 @@
 import React from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
-  TextField,
-  Box,
-  Typography,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-  Alert,
-  CircularProgress,
-  Autocomplete,
-  Divider,
-  IconButton,
-  Tooltip,
-  alpha,
-} from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, Typography, FormControl, InputLabel, Select, MenuItem, Alert, CircularProgress, Autocomplete, IconButton, Tooltip, alpha } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
@@ -429,7 +409,6 @@ export default function AtendenteFormDialog({
               const file = scope === "estadual" ? pdfEstadual : pdfFederal;
               const setFile = scope === "estadual" ? setPdfEstadual : setPdfFederal;
               const inputRef = scope === "estadual" ? fileInputEstadualRef : fileInputFederalRef;
-              const removed = scope === "estadual" ? removedEstadual : removedFederal;
               const setRemoved = scope === "estadual" ? setRemovedEstadual : setRemovedFederal;
               const existing = scope === "estadual"
                 ? (removedEstadual ? undefined : editing?.pdfEstadual)

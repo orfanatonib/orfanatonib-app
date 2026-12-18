@@ -1,23 +1,6 @@
 import React from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
-  TextField,
-  Box,
-  Typography,
-  FormControlLabel,
-  Switch,
-  Grid,
-  Alert,
-  CircularProgress,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, Typography, Grid, Alert, CircularProgress, useMediaQuery, useTheme } from "@mui/material";
 import type { IntegrationResponseDto, CreateIntegrationDto, UpdateIntegrationDto } from "../types";
-import { maskPhoneBR } from "@/utils/masks";
 import IntegrationImageUpload from "./IntegrationImageUpload";
 import { logger } from '@/utils/logger';
 
@@ -108,8 +91,9 @@ export default function IntegrationFormDialog({
 
       await onSubmit(submitData, selectedFiles.length > 0 ? selectedFiles : undefined);
       onClose();
-    } catch (error) {
-      // Error handled by parent component
+    } catch {
+      // O componente pai exibe o erro e mantém o formulário aberto.
+      return;
     }
   };
 

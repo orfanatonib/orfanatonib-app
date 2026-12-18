@@ -1,24 +1,9 @@
 import React, { useState, useRef, useMemo } from 'react';
-import {
-  Box,
-  Button,
-  Typography,
-  CircularProgress,
-  Alert,
-  Stack,
-  Paper,
-  Chip,
-  IconButton,
-  useTheme,
-  useMediaQuery,
-} from '@mui/material';
+import { Box, Button, Typography, Stack, Paper, Chip, IconButton, useTheme, useMediaQuery } from '@mui/material';
 import { motion } from 'framer-motion';
-import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import CameraAltIcon from '@mui/icons-material/CameraAlt';
-import CameraswitchIcon from '@mui/icons-material/Cameraswitch';
 import DeleteIcon from '@mui/icons-material/Delete';
-import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import ZoomInIcon from '@mui/icons-material/ZoomIn';
 import ImageCarouselDialog, { CarouselImage } from './ImageCarouselDialog';
 import CameraModal from '../../../components/common/CameraModal';
@@ -120,15 +105,6 @@ const IntegrationImageUpload: React.FC<IntegrationImageUploadProps> = ({
     onImagesSelect([file]);
   };
 
-  const clearSelection = () => {
-    setSelectedFiles([]);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
 
   return (
     <motion.div
@@ -156,7 +132,7 @@ const IntegrationImageUpload: React.FC<IntegrationImageUploadProps> = ({
                     }}
                   >
                     <img
-                      src={image.url}
+                      src={imageErrors.has(image.id || `current-${index}`) ? "/pwa-512.png" : image.url}
                       alt={image.title || `Imagem ${index + 1}`}
                       style={{
                         width: '80px',

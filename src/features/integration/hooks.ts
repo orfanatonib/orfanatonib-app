@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   apiGetIntegration,
   apiListIntegrations,
@@ -17,14 +17,6 @@ import type {
 import type { SortingState } from "@tanstack/react-table";
 import { getApiErrorMessage } from '@/utils/apiErrorMessage';
 
-function mapSortingToServer(sorting: SortingState) {
-  const first = sorting?.[0];
-  const sortId = first?.id === "name" ? "name"
-    : first?.id === "createdAt" ? "createdAt"
-      : "updatedAt";
-  const order: "asc" | "desc" = first?.desc ? "desc" : "asc";
-  return { sort: sortId as ListIntegrationsParams["sort"], order };
-}
 
 function mapFiltersToServer(filters: IntegrationFilters) {
   return {

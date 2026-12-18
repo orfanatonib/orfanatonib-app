@@ -1,17 +1,5 @@
 import React from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
-  Box,
-  Typography,
-  Grid,
-  Paper,
-  Avatar,
-  Chip,
-} from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Box, Typography, Grid, Paper, Avatar } from "@mui/material";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { IntegrationResponseDto } from "../types";

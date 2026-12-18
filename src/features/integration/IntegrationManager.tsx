@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 import { MEMBER_CARD_SX } from "@/pages/MemberArea/constants/navigation";
 import React from "react";
 import {
@@ -44,7 +45,7 @@ export default function IntegrationManager() {
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   const [pageSize, setPageSize] = React.useState<number>(12);
   const [pageIndex, setPageIndex] = React.useState<number>(0);
-  const [sorting, setSorting] = React.useState<SortingState>([
+  const [sorting] = React.useState<SortingState>([
     { id: "updatedAt", desc: true },
   ]);
 
@@ -55,9 +56,6 @@ export default function IntegrationManager() {
   const { rows, total, loading, error, setError, fetchPage, refreshOne } =
     useIntegrations(pageIndex, pageSize, sorting, filters);
 
-  const doRefresh = React.useCallback(() => {
-    fetchPage();
-  }, [fetchPage]);
 
   const [snack, setSnack] = React.useState<{
     open: boolean;
@@ -88,7 +86,6 @@ export default function IntegrationManager() {
   const {
     dialogLoading,
     dialogError,
-    setDialogError,
     handleCreate,
     handleUpdate,
     handleDelete,
@@ -119,7 +116,7 @@ export default function IntegrationManager() {
         setDeleting(null);
       });
     } catch (error) {
-      showSnack("Erro ao deletar integração", "error");
+      showSnack(getApiErrorMessage(error, "Erro ao deletar integração"), "error");
     }
   }, [deleting, handleDelete, showSnack]);
 
@@ -387,7 +384,7 @@ export default function IntegrationManager() {
                             {integration.images && integration.images.length > 0 ? (
                               <>
                                 <img
-                                  src={integration.images[0].url}
+                                  src={imageErrors.has(integration.id) ? "/pwa-512.png" : integration.images[0].url}
                                   alt={`Foto de ${integration.name || "integração"}`}
                                   style={{
                                     width: "100%",
@@ -452,7 +449,7 @@ export default function IntegrationManager() {
                               </>
                             ) : (
                               <img
-                                src={import.meta.env.VITE_SHELTER_FALLBACK_IMAGE_URL || ""}
+                                src={"/pwa-512.png"}
                                 alt={`Foto de ${integration.name || "integração"}`}
                                 style={{
                                   width: "100%",
