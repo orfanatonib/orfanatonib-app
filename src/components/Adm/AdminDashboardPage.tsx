@@ -192,6 +192,7 @@ export default function AdminDashboardPage() {
                     sx={{ mb: 1, borderRadius: 2, overflow: "hidden" }}
                   >
                     <ListItemButton
+                      aria-label={`Acessar ${item.label}`}
                       onClick={() => navigate(item.path)}
                       sx={{ minHeight: 44 }}
                     >

@@ -1,7 +1,8 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import { expect, loginAs, seedBrowserSession, test } from "../support/live";
 
 test.describe("Navegação administrativa — UI ao vivo", () => {
-  test("admin navega pelo menu real até comentários e criação de página", async ({
+  test("@responsive admin navega pelo menu real até comentários e criação de página", async ({
     page,
     request,
   }) => {
@@ -12,6 +13,7 @@ test.describe("Navegação administrativa — UI ao vivo", () => {
       timeout: 20_000,
     });
     await expect(page.getByTestId("admin-dashboard")).toBeVisible();
+    await shelterScreenshot(page, "painel", "visao-geral", "admin");
 
     await page
       .getByTestId("admin-dashboard-card-comments")
@@ -25,7 +27,7 @@ test.describe("Navegação administrativa — UI ao vivo", () => {
     await page.goto("/adm");
     await page
       .getByTestId("admin-dashboard-card-create-page")
-      .getByRole("button", { name: /acessar criar página/i })
+      .getByRole("button", { name: /acessar nova página/i })
       .click();
     await expect(page).toHaveURL(/\/adm\/criar-pagina$/);
     await expect(page.getByTestId("page-creator-select-template-container")).toBeVisible({
