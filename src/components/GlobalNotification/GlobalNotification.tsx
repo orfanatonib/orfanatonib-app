@@ -1,8 +1,9 @@
+import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Snackbar, Alert, Stack, Button, Typography, Box, IconButton } from '@mui/material';
+import { Alert, Stack, Button, Typography, Box, IconButton } from '@mui/material';
 import { Close as CloseIcon, CheckCircle, Error, Warning, Info } from '@mui/icons-material';
 import type { RootState } from '@/store/slices';
-import { hideNotification, NotificationPosition } from '@/store/slices/notification/notificationSlice';
+import { hideNotification, type Notification, type NotificationPosition } from '@/store/slices/notification/notificationSlice';
 
 const getNotificationIcon = (type: string) => {
   switch (type) {
@@ -30,6 +31,16 @@ const getPositionStyles = (position: NotificationPosition) => {
   };
   return positions[position];
 };
+
+function NotificationExpiry({ id, duration, persistent }: Pick<Notification, 'id' | 'duration' | 'persistent'>) {
+  const dispatch = useDispatch();
+  useEffect(() => {
+    if (persistent || !duration || duration <= 0) return;
+    const timer = window.setTimeout(() => dispatch(hideNotification(id)), duration);
+    return () => window.clearTimeout(timer);
+  }, [dispatch, id, duration, persistent]);
+  return null;
+}
 
 export default function GlobalNotification() {
   const dispatch = useDispatch();
@@ -102,7 +113,9 @@ export default function GlobalNotification() {
                 sx={{
                   width: '100%',
                   borderRadius: 2,
-                  bgcolor: 'background.paper',
+                  ...((notification.variant ?? 'filled') === 'filled' && notification.type === 'success'
+                    ? { bgcolor: 'success.dark', color: 'success.contrastText' }
+                    : {}),
                   '& .MuiAlert-message': {
                     width: '100%',
                     fontWeight: 500,
@@ -110,6 +123,7 @@ export default function GlobalNotification() {
                 }}
               >
                 <Box>
+                  <NotificationExpiry id={notification.id} duration={notification.duration} persistent={notification.persistent} />
                   {notification.title && (
                     <Typography data-testid="global-notification-title" variant="subtitle2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
                       {notification.title}

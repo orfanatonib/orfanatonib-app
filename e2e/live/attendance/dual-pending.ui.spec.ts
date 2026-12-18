@@ -48,6 +48,27 @@ for (const surface of ["sino", "pendências"]) {
         );
         expect(rows).toEqual({ meeting: 1, visit: count === 2 ? 0 : 1, total: 3 - count });
         await expect(page.getByTestId(bell ? "attendance-pending-submit" : "attendance-personal-dialog")).toBeHidden();
+        if (!bell && category === "meeting") {
+          const notice = page.getByTestId("global-notification").filter({ hasText: "Presença registrada com sucesso!" });
+          await expect(notice).toBeVisible();
+          await shelterScreenshot(page, "pendencias", "sucesso", "member", false);
+          const contrast = await notice.evaluate(element => {
+            function luminance(color: string) {
+              const [r, g, b] = (color.match(/\d+/g) ?? []).map(channel => {
+                const value = Number(channel) / 255;
+                return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+              });
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+            const message = element.querySelector('[data-testid="global-notification-message"]');
+            if (!message) throw new Error("Mensagem ausente");
+            const fg = luminance(getComputedStyle(message).color);
+            const bg = luminance(getComputedStyle(element).backgroundColor);
+            return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+          });
+          expect(contrast).toBeGreaterThanOrEqual(4.5);
+          await expect(notice).toBeHidden();
+        }
       }
       await page.reload();
       if (surface === "sino") {
