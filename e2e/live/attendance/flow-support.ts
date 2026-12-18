@@ -1,9 +1,10 @@
+import { makePng } from "../shelter-feed/png";
 import type { APIRequestContext } from "@playwright/test";
 import { API_URL } from "../../../playwright.live.config";
 import { authHeaders, expect, loginAs } from "../support/live";
 import { RUN_TAG } from "../support/factory";
 import { queryOne } from "../support/db";
-import { createShelter, deleteShelterApi } from "../shelters/support";
+import { createShelter, deleteShelterApi, png } from "../shelters/support";
 import { createActor, removeActors, type Actor } from "../users/support";
 
 /**
@@ -42,10 +43,10 @@ const profileOf = async (table: "leader_profiles" | "member_profiles", userId: s
   return row!.id;
 };
 
-export async function buildFlowCast(request: APIRequestContext, label: string): Promise<FlowCast> {
+export async function buildFlowCast(request: APIRequestContext, label: string, withPhoto = false, audit?: (action: string, requestId: string) => void): Promise<FlowCast> {
   const adminToken = (await loginAs(request, "admin")).accessToken;
   const shelterName = `${RUN_TAG}-${label}`;
-  const shelter = await createShelter(request, adminToken, { name: shelterName, teamsQuantity: 2 });
+  const shelter = await createShelter(request, adminToken, { name: shelterName, teamsQuantity: 2, ...(withPhoto ? { file: { ...png(`${shelterName}.png`), buffer: makePng(800, 450, 9) } } : {}) }, response => audit?.("shelter", response.headers()["x-request-id"]));
   const teamRows = await Promise.all(
     [1, 2].map((n) => queryOne<{ id: string }>("SELECT id FROM teams WHERE shelter_id = ? AND numberTeam = ?", [shelter.id, n])),
   );
@@ -66,6 +67,7 @@ export async function buildFlowCast(request: APIRequestContext, label: string): 
       data: [{ shelterId: shelter.id, teams: [team] }],
     });
     expect(res.status(), await res.text()).toBe(200);
+    audit?.("assignment", res.headers()["x-request-id"]);
   }
 
   const profileIds: Record<string, string> = {};
@@ -77,6 +79,7 @@ export async function buildFlowCast(request: APIRequestContext, label: string): 
       data: { shelterId: shelter.id, numberTeam: team },
     });
     expect(res.status(), await res.text()).toBe(200);
+    audit?.("assignment", res.headers()["x-request-id"]);
   }
 
   return {
@@ -102,7 +105,7 @@ export interface ScheduleInput {
   lesson: string;
 }
 
-export async function createSchedule(request: APIRequestContext, token: string, input: ScheduleInput): Promise<string> {
+export async function createSchedule(request: APIRequestContext, token: string, input: ScheduleInput, onCreated?: (requestId: string) => void): Promise<string> {
   const res = await request.post(`${API_URL}/shelter-schedules`, {
     headers: authHeaders(token),
     data: {
@@ -114,6 +117,7 @@ export async function createSchedule(request: APIRequestContext, token: string, 
     },
   });
   expect(res.status(), await res.text()).toBe(201);
+  onCreated?.(res.headers()["x-request-id"]);
   return ((await res.json()) as { id: string }).id;
 }
 

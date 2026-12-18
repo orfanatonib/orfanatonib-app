@@ -67,9 +67,11 @@ export async function createShelter(
   request: APIRequestContext,
   token: string,
   input: ShelterInput,
+  onCreated?: (response: APIResponse) => void,
 ): Promise<ShelterBody> {
   const response = await createShelterRaw(request, token, input);
   expect(response.status(), await response.text()).toBe(201);
+  onCreated?.(response);
   return (await response.json()) as ShelterBody;
 }
 
