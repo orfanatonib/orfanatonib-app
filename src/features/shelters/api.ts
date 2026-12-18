@@ -2,11 +2,11 @@ import api from "@/config/axiosConfig";
 import {
   ShelterResponseDto, CreateShelterForm, EditShelterForm,
   LeaderMiniDto, MemberOption, UserPublicDto,
-  LeaderOption, SimpleShelterResponseDto, ShelterListResponseDto, ShelterSimpleResponseDto
+  LeaderOption, SimpleShelterResponseDto, ShelterSimpleResponseDto
 } from "./types";
 import { LeaderProfile } from "../leaders/types";
 import { MemberProfile } from "../members/types";
-import { apiListMembersSimple, apiListMembers } from "../members/api";
+import { apiListMembers } from "../members/api";
 
 export type PaginatedResponse<T> = {
   items: T[];
@@ -99,7 +99,7 @@ export async function apiCreateShelter(payload: CreateShelterForm | FormData) {
     });
     return data;
   } else {
-    const { file, ...rest } = payload;
+    const { file: _file, ...rest } = payload;
     const body: Record<string, unknown> = { ...rest };
 
     if (rest.mediaItem && rest.mediaItem.url) {
@@ -163,7 +163,7 @@ export async function apiUpdateShelter(id: string, payload: Omit<EditShelterForm
     });
     return data;
   } else {
-    const { file, ...rest } = payload;
+    const { file: _file, ...rest } = payload;
     const payloadJson: Record<string, unknown> = {
       name: rest.name,
       description: rest.description,

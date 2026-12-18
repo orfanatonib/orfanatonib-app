@@ -7,7 +7,6 @@ import {
   Typography,
   Divider,
   Chip,
-  CircularProgress,
   Alert,
   Avatar,
   Stack,
@@ -35,10 +34,8 @@ import {
 } from "@mui/icons-material";
 import { motion } from "framer-motion";
 import BackHeader from "@/components/common/header/BackHeader";
-import { ShelterResponseDto } from "./types";
+import { LeaderMiniDto, MemberMiniDto, ShelterResponseDto } from "./types";
 import { apiGetMyShelters } from "@/features/leaders/api";
-import { useSelector } from "react-redux";
-import { RootState } from "@/store/slices";
 import { fmtDate } from "@/utils/dateUtils";
 import ChipsListWithExpand from "./components/ChipsListWithExpand";
 import { SUPPORT_CONTACTS, buildTeamLinkingWhatsappLink } from "@/utils/whatsapp";
@@ -50,7 +47,6 @@ type ShelterOption = {
 };
 
 export default function ShelterDetailsPage() {
-  const user = useSelector((state: RootState) => state.auth.user);
   const [allShelters, setAllShelters] = useState<ShelterResponseDto[]>([]);
   const [shelterOptions, setShelterOptions] = useState<ShelterOption[]>([]);
   const [selectedShelterId, setSelectedShelterId] = useState<string | null>(null);
@@ -79,7 +75,7 @@ export default function ShelterDetailsPage() {
 
         setAllShelters(shelters as ShelterResponseDto[]);
 
-        const options = shelters.map((s: any) => ({
+        const options = shelters.map((s) => ({
           id: s.id,
           name: s.name,
         }));
@@ -104,7 +100,7 @@ export default function ShelterDetailsPage() {
 
   const allLeaders = useMemo(() => {
     if (teams.length === 0) return [];
-    const leadersMap = new Map<string, any>();
+    const leadersMap = new Map<string, LeaderMiniDto>();
     teams.forEach((team) => {
       team.leaders?.forEach((leader) => {
         if (!leadersMap.has(leader.id)) {
@@ -117,7 +113,7 @@ export default function ShelterDetailsPage() {
 
   const allMembers = useMemo(() => {
     if (teams.length === 0) return [];
-    const membersMap = new Map<string, any>();
+    const membersMap = new Map<string, MemberMiniDto>();
     teams.forEach((team) => {
       team.members?.forEach((member) => {
         if (!membersMap.has(member.id)) {

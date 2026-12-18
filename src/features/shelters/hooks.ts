@@ -112,8 +112,8 @@ export function useOptions() {
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
-  const loadRefs = useCallback(async () => {
-    if (loaded) return;
+  const loadRefs = useCallback(async (force = false) => {
+    if (loaded && !force) return;
     
     setLoading(true);
     try {
@@ -137,7 +137,6 @@ export function useOptions() {
       setLeaders(mappedCoords);
       setMembers(mappedMembers);
       setLoaded(true);
-    } catch {
     } finally {
       setLoading(false);
     }
@@ -145,7 +144,7 @@ export function useOptions() {
 
   const reloadOptions = useCallback(async () => {
     setLoaded(false);
-    await loadRefs();
+    await loadRefs(true);
   }, [loadRefs]);
 
   return { leaders, members, loading, reloadOptions, loadRefs };

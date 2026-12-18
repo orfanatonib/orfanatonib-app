@@ -38,8 +38,8 @@ export const useShelterPage = (idToFetch: string) => {
       }
     };
 
-    if (idToFetch) run();
-  }, [idToFetch]);
+    if (idToFetch && initialized && isAuthenticated && !loadingUser) void run();
+  }, [idToFetch, initialized, isAuthenticated, loadingUser]);
 
   const uniqueLeaders = useMemo(() => {
     if (!shelter?.teams?.length) return [];

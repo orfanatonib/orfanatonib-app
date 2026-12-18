@@ -16,7 +16,7 @@ interface ShelterPageViewProps {
 }
 
 const FALLBACK_SHELTER_IMAGE =
-  (import.meta as any).env?.VITE_SHELTER_FALLBACK_IMAGE_URL;
+  import.meta.env?.VITE_SHELTER_FALLBACK_IMAGE_URL;
 export default function ShelterPageView({ idToFetch }: ShelterPageViewProps) {
   const {
     initialized,

@@ -33,7 +33,7 @@ import ChipsListWithExpand from "./ChipsListWithExpand";
 import { apiListLeadersSimple } from "@/features/leaders/api";
 import { apiListMembersSimple } from "@/features/members/api";
 import { apiFetchShelter } from "../api";
-import { ShelterResponseDto } from "../types";
+import { EditableShelterTeam } from "../types";
 import { LeaderSimpleListDto } from "@/features/leaders/types";
 import { MemberSimpleListDto } from "@/features/members/types";
 import { getApiErrorMessage } from '@/utils/apiErrorMessage';
@@ -45,13 +45,12 @@ type Props = {
 };
 
 export type TeamManagementRef = {
-  getCurrentTeams: () => any[];
+  getCurrentTeams: () => EditableShelterTeam[];
 };
 
 const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
   ({ shelterId, teamsQuantity, onTeamsQuantityChange }, ref) => {
-    const [shelter, setShelter] = useState<ShelterResponseDto | null>(null);
-    const [teams, setTeams] = useState<any[]>([]);
+    const [teams, setTeams] = useState<EditableShelterTeam[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [leaderOptions, setLeaderOptions] = useState<LeaderSimpleListDto[]>([]);
@@ -77,7 +76,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
       setLoading(true);
       try {
         const data = await apiFetchShelter(shelterId);
-        setShelter(data);
+
         
         const existingTeams = data.teams || [];
         const teamsMap = new Map(existingTeams.map(t => [t.numberTeam, t]));
@@ -97,7 +96,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
         
         setTeams(allTeams);
       } catch (err: unknown) {
-        setError(getApiErrorMessage(err, "Error loading shelter"));
+        setError(getApiErrorMessage(err, "Erro ao carregar abrigo"));
       } finally {
         setLoading(false);
       }
@@ -111,7 +110,8 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
         ]);
         setLeaderOptions(leaders || []);
         setMemberOptions(members || []);
-      } catch {
+      } catch (err: unknown) {
+        setError(getApiErrorMessage(err, "Não foi possível carregar líderes e membros."));
       }
     }, []);
 
@@ -134,15 +134,9 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
 
     useEffect(() => {
       if (!shelterId) {
-        const allTeams = [];
-        for (let i = 1; i <= teamsQuantity; i++) {
-          allTeams.push({
-            numberTeam: i,
-            leaders: [],
-            members: [],
-          });
-        }
-        setTeams(allTeams);
+        setTeams(previous => Array.from({ length: teamsQuantity }, (_, index) =>
+          previous[index] ?? { numberTeam: index + 1, leaders: [], members: [] }
+        ));
         return;
       }
 
@@ -193,7 +187,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
       setTeams(prevTeams => {
         return prevTeams.map(team => {
           if (team.numberTeam === selectedTeamNumber) {
-            const existingLeaderIds = (team.leaders || []).map((l: any) => l.id);
+            const existingLeaderIds = (team.leaders || []).map((l) => l.id);
             const newLeaders = selectedLeaders
               .filter(leader => !existingLeaderIds.includes(leader.leaderProfileId))
               .map(leader => ({
@@ -229,7 +223,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
       setTeams(prevTeams => 
         prevTeams.map(team => 
           team.numberTeam === teamNumber
-            ? { ...team, leaders: (team.leaders || []).filter((l: any) => l.id !== leaderId) }
+            ? { ...team, leaders: (team.leaders || []).filter((l) => l.id !== leaderId) }
             : team
         )
       );
@@ -256,14 +250,14 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
       setTeams(prevTeams => {
         const teamsWithoutSelectedMembers = prevTeams.map(team => ({
           ...team,
-          members: (team.members || []).filter((t: any) => 
+          members: (team.members || []).filter((t) =>
             !selectedMemberIds.includes(t.id)
           ),
         }));
 
         return teamsWithoutSelectedMembers.map(team => {
           if (team.numberTeam === selectedTeamNumber) {
-            const existingMemberIds = (team.members || []).map((t: any) => t.id);
+            const existingMemberIds = (team.members || []).map((t) => t.id);
             const newMembers = selectedMembers
               .filter(member => !existingMemberIds.includes(member.memberProfileId))
               .map(member => ({
@@ -299,7 +293,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
       setTeams(prevTeams => 
         prevTeams.map(team => 
           team.numberTeam === teamNumber
-            ? { ...team, members: (team.members || []).filter((t: any) => t.id !== memberId) }
+            ? { ...team, members: (team.members || []).filter((t) => t.id !== memberId) }
             : team
         )
       );
@@ -345,18 +339,14 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
       setTeamToDelete(null);
     };
 
-    const getAvailableLeaders = useCallback((teamNumber: number) => {
-      return leaderOptions;
-    }, [leaderOptions]);
-
     const getAvailableMembers = useCallback((teamNumber: number) => {
-      const team = teams.find((t: any) => t.numberTeam === teamNumber);
-      const teamMemberIds = team?.members?.map((t: any) => t.id) || [];
+      const team = teams.find((t) => t.numberTeam === teamNumber);
+      const teamMemberIds = team?.members?.map((t) => t.id) || [];
       const membersInOtherTeams = new Set<string>();
       
-      teams.forEach((t: any) => {
+      teams.forEach((t) => {
         if (t.numberTeam !== teamNumber && t.members) {
-          t.members.forEach((member: any) => {
+          t.members.forEach((member) => {
             membersInOtherTeams.add(member.id);
           });
         }
@@ -397,7 +387,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
             const teamMembers = team?.members || [];
 
             return (
-              <Grid item xs={12} sm={6} md={6} lg={4} key={teamNumber}>
+              <Grid item xs={12} key={teamNumber}>
                 <Paper
                   elevation={2}
                   sx={{
@@ -545,7 +535,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
                       </Tooltip>
                     </Box>
                     <ChipsListWithExpand
-                      items={teamLeaders.map((leader: any) => ({
+                      items={teamLeaders.map((leader) => ({
                         id: leader.id,
                         label: leader.user?.name || leader.user?.email || "Sem nome",
                         color: "primary" as const,
@@ -610,7 +600,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
                       </Tooltip>
                     </Box>
                     <ChipsListWithExpand
-                      items={teamMembers.map((member: any) => ({
+                      items={teamMembers.map((member) => ({
                         id: member.id,
                         label: member.user?.name || member.user?.email || "Sem nome",
                         color: "secondary" as const,
@@ -669,7 +659,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
             </Box>
             <Box sx={{ maxHeight: 400, overflowY: "auto" }}>
               <List dense>
-                {selectedTeamNumber && getAvailableLeaders(selectedTeamNumber)
+                {selectedTeamNumber && leaderOptions
                   .filter((leader) =>
                     leader.user.name.toLowerCase().includes(leaderSearchTerm.toLowerCase())
                   )
@@ -698,7 +688,7 @@ const TeamManagementSection = forwardRef<TeamManagementRef, Props>(
                       </ListItem>
                     );
                   })}
-                {selectedTeamNumber && getAvailableLeaders(selectedTeamNumber).filter((leader) =>
+                {selectedTeamNumber && leaderOptions.filter((leader) =>
                   leader.user.name.toLowerCase().includes(leaderSearchTerm.toLowerCase())
                 ).length === 0 && (
                   <ListItem>

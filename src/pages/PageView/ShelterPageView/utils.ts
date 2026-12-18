@@ -16,7 +16,7 @@ export const makeImgErrorHandler = () => (e: React.SyntheticEvent<HTMLImageEleme
   
   try {
     e.currentTarget.removeAttribute('src');
-  } catch (err) {
+  } catch {
     
     // eslint-disable-next-line no-param-reassign
     e.currentTarget.src = '';

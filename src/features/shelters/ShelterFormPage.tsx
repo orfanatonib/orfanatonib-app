@@ -4,7 +4,7 @@ import { Alert, Button, CircularProgress, Container, Snackbar, Typography } from
 import { motion } from "framer-motion";
 
 import BackHeader from "@/components/common/header/BackHeader";
-import { CreateShelterForm, EditShelterForm, TeamInputDto } from "./types";
+import { CreateShelterForm, EditShelterForm, EditableShelterTeam, TeamInputDto } from "./types";
 import { useShelterMutations } from "./hooks";
 import { apiFetchShelter } from "./api";
 
@@ -106,8 +106,7 @@ export default function ShelterFormPage() {
         if (!isMounted) return;
         setError(getApiErrorMessage(err, "Erro ao carregar abrigo"));
       } finally {
-        if (!isMounted) return;
-        setInitialLoading(false);
+        if (isMounted) setInitialLoading(false);
       }
     };
 
@@ -118,9 +117,9 @@ export default function ShelterFormPage() {
     };
   }, [id, isEdit]);
 
-  const name = useMemo(() => (formData as any)?.name ?? "", [formData]);
-  const description = useMemo(() => (formData as any)?.description ?? "", [formData]);
-  const teamsQuantity = useMemo(() => (formData as any)?.teamsQuantity ?? 1, [formData]);
+  const name = useMemo(() => (formData)?.name ?? "", [formData]);
+  const description = useMemo(() => (formData)?.description ?? "", [formData]);
+  const teamsQuantity = useMemo(() => (formData)?.teamsQuantity ?? 1, [formData]);
 
   const existingImageUrl = useMemo(() => formData?.mediaItem?.url, [formData]);
 
@@ -143,7 +142,7 @@ export default function ShelterFormPage() {
         ? { title: "Foto do Abrigo", description: "Imagem do abrigo", uploadType: "upload", url: "" }
         : formData.mediaItem,
       file: newFile || undefined,
-    } as any);
+    });
   };
 
   const handleRemoveExistingImage = () => {
@@ -156,15 +155,15 @@ export default function ShelterFormPage() {
       ...formData,
       mediaItem: undefined,
       file: undefined,
-    } as any);
+    });
   };
 
-  const convertTeamsToInputDto = (teams: any[]): TeamInputDto[] => {
+  const convertTeamsToInputDto = (teams: EditableShelterTeam[]): TeamInputDto[] => {
     return teams.map((team) => ({
       numberTeam: team.numberTeam,
       description: team.description || undefined,
-      leaderProfileIds: (team.leaders || []).map((l: any) => l.id).filter((x: string) => !!x),
-      memberProfileIds: (team.members || []).map((t: any) => t.id).filter((x: string) => !!x),
+      leaderProfileIds: (team.leaders || []).map((l) => l.id).filter((x: string) => !!x),
+      memberProfileIds: (team.members || []).map((t) => t.id).filter((x: string) => !!x),
     }));
   };
 
@@ -191,13 +190,13 @@ export default function ShelterFormPage() {
     if (!validate()) return;
 
     try {
-      const { file: _ignoredFile, ...rest } = formData as any;
+      const rest = formData;
 
       const teamsData = teamManagementRef.current?.getCurrentTeams() || [];
       const teamsInput = convertTeamsToInputDto(teamsData);
 
       if (isEdit && id) {
-        const payload: any = {
+        const payload: Omit<EditShelterForm, "id"> = {
           name: rest.name,
           description: rest.description,
           teamsQuantity: rest.teamsQuantity,
@@ -226,7 +225,8 @@ export default function ShelterFormPage() {
           await updateShelter(id, payload);
         }
       } else {
-        const payload: any = {
+        if (!rest.address || !rest.name || !rest.teamsQuantity) throw new Error("Preencha os dados do abrigo.");
+        const payload: CreateShelterForm = {
           name: rest.name,
           description: rest.description,
           teamsQuantity: rest.teamsQuantity,
@@ -297,15 +297,15 @@ export default function ShelterFormPage() {
               isEdit={isEdit}
               name={name}
               description={description}
-              address={(formData as any).address ?? {}}
+              address={(formData).address ?? {}}
               existingImageUrl={existingImageUrl}
               file={file}
               dialogLoading={dialogLoading}
               error={error || dialogError}
               onCloseError={clearErrors}
-              onChangeName={(v) => setFormData({ ...formData, name: v } as any)}
-              onChangeDescription={(v) => setFormData({ ...formData, description: v } as any)}
-              onChangeAddress={(addr) => setFormData({ ...formData, address: addr } as any)}
+              onChangeName={(v) => setFormData({ ...formData, name: v })}
+              onChangeDescription={(v) => setFormData({ ...formData, description: v })}
+              onChangeAddress={(addr) => setFormData({ ...formData, address: { street: "", district: "", city: "", state: "", postalCode: "", ...formData.address, ...addr } })}
               onChangeFile={handleFileChange}
               onRemoveExistingImage={handleRemoveExistingImage}
               onCancel={handleCancel}
@@ -316,7 +316,7 @@ export default function ShelterFormPage() {
             <ShelterFormRightPanel
               savedShelterId={savedShelterId}
               teamsQuantity={teamsQuantity}
-              onChangeTeamsQuantity={(q) => setFormData({ ...formData, teamsQuantity: q } as any)}
+              onChangeTeamsQuantity={(q) => setFormData({ ...formData, teamsQuantity: q })}
               teamManagementRef={teamManagementRef}
             />
           </div>

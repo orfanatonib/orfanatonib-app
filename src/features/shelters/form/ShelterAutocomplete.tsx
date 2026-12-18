@@ -4,7 +4,6 @@ import TextField from "@mui/material/TextField";
 import CircularProgress from "@mui/material/CircularProgress";
 import FormHelperText from "@mui/material/FormHelperText";
 import { apiFetchSheltersList } from "@/features/shelters/api";
-import { ShelterResponseDto } from "@/features/shelters/types";
 import { getApiErrorMessage } from '@/utils/apiErrorMessage';
 
 export type SimpleShelterResponseDto = {

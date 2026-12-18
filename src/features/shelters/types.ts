@@ -167,3 +167,15 @@ export type ShelterTeamsQuantityResponseDto = {
 export type Weekday = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
 
 export const WEEKDAYS: Weekday[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+type TeamAssignment = {
+  id: string;
+  user: Pick<UserPublicDto, 'name' | 'email'>;
+};
+
+export type EditableShelterTeam = {
+  numberTeam: number;
+  description?: string | null;
+  leaders: TeamAssignment[];
+  members: TeamAssignment[];
+};

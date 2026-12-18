@@ -1,15 +1,5 @@
 import api from "@/config/axiosConfig";
-import type {
-  LeaderProfile,
-  ShelterSimple,
-  PageDto,
-  LeaderSimpleListDto,
-  LeaderAssociationUpdateDto,
-  MySheltersResponse,
-  ShelterSimpleResponse,
-  TeamsCompleteResponse,
-  TeamSimple
-} from "./types";
+import type { LeaderProfile, PageDto, LeaderSimpleListDto, LeaderAssociationUpdateDto, MySheltersResponse, ShelterSimpleResponse, TeamsCompleteResponse, TeamSimple } from "./types";
 
 export type ListLeadersParams = {
   page?: number;

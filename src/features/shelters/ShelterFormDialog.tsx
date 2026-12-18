@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog, DialogTitle, DialogContent, DialogActions, Button, Grid, Divider,
-  Typography, Alert, TextField, FormControl, InputLabel, Select, MenuItem,
-  useTheme, useMediaQuery, Box
+  Typography, Alert, TextField,
+  useTheme, useMediaQuery
 } from "@mui/material";
 import CircularProgress from "@mui/material/CircularProgress";
 import AddressFields from "./form/AddressFields";
@@ -10,8 +10,6 @@ import ShelterMediaForm from "./form/ShelterMediaForm";
 import {
   LeaderOption, CreateShelterForm, EditShelterForm, MemberOption
 } from "./types";
-import { useSelector } from "react-redux";
-import { selectIsAdmin } from "@/store/selectors/routeSelectors";
 
 type Props = {
   mode: "create" | "edit";
@@ -28,28 +26,17 @@ type Props = {
 
 export default function ShelterFormDialog({
   mode, open, value, onChange, onCancel, onSubmit,
-  error, loading, leaderOptions, memberOptions,
+  error, loading,
 }: Props) {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
-  const membersKey = React.useMemo(
-    () => (memberOptions ?? [])
-      .map(t => `${t.memberProfileId}:${t.vinculado ? 1 : 0}`)
-      .join("|"),
-    [memberOptions]
-  );
-  const isAdmin = useSelector(selectIsAdmin);
   const isCreate = mode === "create";
 
   const [uploadType] = useState<"upload">("upload"); 
   const [file, setFile] = useState<File | null>(null);
 
   useEffect(() => {
-    if (value?.mediaItem) {
-      
-    } else {
-      setFile(null);
-    }
+    if (!value?.mediaItem) setFile(null);
   }, [value?.mediaItem]);
 
   const updateMediaItem = (newFile?: File | null) => {
@@ -66,23 +53,24 @@ export default function ShelterFormDialog({
       ...value,
       mediaItem,
       file: newFile !== undefined ? (newFile || undefined) : (file || undefined),
-    } as any);
+    });
   };
 
   const handleRemoveExistingImage = () => {
+    if (!value) return;
     setFile(null);
     onChange({
       ...value,
       mediaItem: undefined,
       file: undefined,
-    } as any);
+    });
   };
 
   if (!value) return null;
 
-  const name = (value as any).name ?? "";
-  const description = (value as any).description ?? "";
-  const teamsQuantity = (value as any).teamsQuantity ?? 1;
+  const name = (value).name ?? "";
+  const description = (value).description ?? "";
+  const teamsQuantity = (value).teamsQuantity ?? 1;
 
   return (
     <Dialog
@@ -110,7 +98,7 @@ export default function ShelterFormDialog({
               type="text"
               fullWidth
               value={name}
-              onChange={(e) => onChange({ ...value, name: e.target.value } as any)}
+              onChange={(e) => onChange({ ...value, name: e.target.value })}
               placeholder="Ex: Abrigo Central 1"
               required
             />
@@ -124,7 +112,7 @@ export default function ShelterFormDialog({
               multiline
               rows={3}
               value={description}
-              onChange={(e) => onChange({ ...value, description: e.target.value } as any)}
+              onChange={(e) => onChange({ ...value, description: e.target.value })}
               placeholder="Descrição do abrigo, missão, objetivos..."
             />
           </Grid>
@@ -137,7 +125,7 @@ export default function ShelterFormDialog({
               value={teamsQuantity}
               onChange={(e) => {
                 const val = parseInt(e.target.value) || 1;
-                onChange({ ...value, teamsQuantity: val } as any);
+                onChange({ ...value, teamsQuantity: val });
               }}
               inputProps={{ min: 1, step: 1 }}
               required
@@ -150,8 +138,8 @@ export default function ShelterFormDialog({
             <Typography variant="subtitle1" fontWeight={700}>Endereço</Typography>
           </Grid>
           <AddressFields
-            value={(value as any).address ?? {}}
-            onChange={(addr) => onChange({ ...value, address: addr } as any)}
+            value={(value).address ?? {}}
+            onChange={(addr) => onChange({ ...value, address: { street: "", district: "", city: "", state: "", postalCode: "", ...value.address, ...addr } })}
           />
 
           <Grid item xs={12}><Divider /></Grid>

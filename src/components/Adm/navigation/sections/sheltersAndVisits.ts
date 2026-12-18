@@ -11,7 +11,7 @@ import {
   AdminNavigationSectionId,
   type AdminNavigationSection,
 } from "../types";
-import { ADMIN_AND_LEADER_ROLES, ADMIN_ONLY_ROLES } from "../roles";
+import { ADMIN_AND_LEADER_ROLES } from "../roles";
 
 export const ADMIN_SHELTERS_AND_VISITS_SECTION: AdminNavigationSection = {
   id: AdminNavigationSectionId.SHELTERS_AND_VISITS,

@@ -1,3 +1,4 @@
+import type { SelectChangeEvent } from "@mui/material/Select";
 import React, { useMemo, useState, useCallback } from "react";
 import {
   FormControl,
@@ -57,7 +58,7 @@ export default function LeaderSelect({
   }, [options, query]);
 
   const handleChange = useCallback(
-    (e: any) => {
+    (e: SelectChangeEvent<string | string[]>) => {
       const v = e.target.value;
       if (multiple) {
         onChange(Array.isArray(v) ? v : []);
@@ -69,7 +70,7 @@ export default function LeaderSelect({
   );
 
   const clearSelection = () => onChange(multiple ? [] : null);
-  const stop = (e: any) => e.stopPropagation();
+  const stop = (e: React.SyntheticEvent) => e.stopPropagation();
 
   const actionStackProps = isXs
     ? { direction: "column" as const, sx: { width: "100%" } }

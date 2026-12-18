@@ -1,3 +1,4 @@
+import { showShelterImageFallback, LOCAL_SHELTER_IMAGE } from "@/features/shelters/imageFallback";
 import { useVisibleRoutes } from '@/features/feature-flags';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Box, Container, IconButton, Typography } from '@mui/material';
@@ -149,7 +150,7 @@ const SheltersSection: React.FC = () => {
                 }}
               >
                 <div className="sheltersSection__media">
-                  <img className="sheltersSection__img" src={imageSrc} alt={currentCard.title || 'Imagem do abrigo'} />
+                  <img className="sheltersSection__img" src={imageSrc || LOCAL_SHELTER_IMAGE} onError={showShelterImageFallback} alt={currentCard.title || 'Imagem do abrigo'} />
                   <div className="sheltersSection__mediaOverlay" />
                 </div>
 
@@ -188,11 +189,11 @@ const SheltersSection: React.FC = () => {
 
           {shelterCards.length > 1 ? (
             <>
-              <IconButton className="sheltersSection__nav sheltersSection__nav--left" onClick={(e) => { e.stopPropagation(); goToPrevious(); }}>
+              <IconButton aria-label="Abrigo anterior" className="sheltersSection__nav sheltersSection__nav--left" onClick={(e) => { e.stopPropagation(); goToPrevious(); }}>
                 <ChevronLeftIcon className="sheltersSection__navIcon" />
               </IconButton>
 
-              <IconButton className="sheltersSection__nav sheltersSection__nav--right" onClick={(e) => { e.stopPropagation(); goToNext(); }}>
+              <IconButton aria-label="Próximo abrigo" className="sheltersSection__nav sheltersSection__nav--right" onClick={(e) => { e.stopPropagation(); goToNext(); }}>
                 <ChevronRightIcon className="sheltersSection__navIcon" />
               </IconButton>
 

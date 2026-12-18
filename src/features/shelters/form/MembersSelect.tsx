@@ -1,3 +1,4 @@
+import type { SelectChangeEvent } from "@mui/material/Select";
 import React, { useMemo, useState, useCallback } from "react";
 import {
   FormControl,
@@ -91,8 +92,8 @@ export default function MembersSelect({
     !!opt.vinculado && !selectedSet.has(opt.memberProfileId);
 
   const handleChange = useCallback(
-    (e: any) => {
-      const raw = (e.target.value ?? []) as Array<string | null | undefined>;
+    (e: SelectChangeEvent<string[]>) => {
+      const raw = typeof e.target.value === "string" ? e.target.value.split(",") : e.target.value;
       const cleaned = Array.from(
         new Set(
           raw.filter(
@@ -188,8 +189,8 @@ export default function MembersSelect({
             borderColor: "divider",
             py: 1,
           }}
-          onKeyDown={stopPropagation as any}
-          onClick={stopPropagation as any}
+          onKeyDown={stopPropagation}
+          onClick={stopPropagation}
         >
           <Box sx={{ px: 2, pb: 1 }}>
             <TextField

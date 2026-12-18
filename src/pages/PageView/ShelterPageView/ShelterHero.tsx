@@ -1,3 +1,4 @@
+import { showShelterImageFallback, LOCAL_SHELTER_IMAGE } from "@/features/shelters/imageFallback";
 import React from 'react';
 import { Box, Container, IconButton, Typography } from '@mui/material';
 import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
@@ -13,7 +14,7 @@ type Props = {
 export default function ShelterHero({ name, description, heroImageSrc, onBack }: Props) {
   return (
     <Box className="shelterPage__hero">
-      <img className="shelterPage__heroImg" src={heroImageSrc} alt={name} />
+      <img className="shelterPage__heroImg" src={heroImageSrc || LOCAL_SHELTER_IMAGE} onError={showShelterImageFallback} alt={name} />
       <div className="shelterPage__heroOverlay" />
 
       <Container maxWidth="lg" className="shelterPage__heroTop">

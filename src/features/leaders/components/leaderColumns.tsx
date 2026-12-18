@@ -25,9 +25,9 @@ export function buildLeaderColumns({ loggedName, onView, onEdit }: LeaderColumnH
       header: "Líder",
       sortKey: LEADERS_SORT_COLUMNS.NAME,
       render: (leader) => (
-        <Box sx={{ display: "flex", flexDirection: "column", minWidth: 170 }}>
-          <Typography fontWeight={600} noWrap data-testid={`${ROW}-name-${leader.id}`}>{leader.user?.name || "—"}</Typography>
-          <Typography variant="caption" color="text.secondary" noWrap title={leader.user?.email}>{leader.user?.email}</Typography>
+        <Box sx={{ display: "flex", flexDirection: "column", minWidth: 150, maxWidth: 220, overflowWrap: "anywhere" }}>
+          <Typography fontWeight={600} data-testid={`${ROW}-name-${leader.id}`}>{leader.user?.name || "—"}</Typography>
+          <Typography variant="caption" color="text.secondary" title={leader.user?.email}>{leader.user?.email}</Typography>
         </Box>
       ),
     },
@@ -43,7 +43,7 @@ export function buildLeaderColumns({ loggedName, onView, onEdit }: LeaderColumnH
             ) : (
               <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5, alignItems: "flex-start" }}>
                 {shelters.slice(0, LEADERS_INLINE_LIMIT).map((shelter) => (
-                  <Chip key={shelter.id} size="small" label={shelter.name} />
+                  <Chip key={shelter.id} size="small" sx={{ maxWidth: 170, height: "auto", minHeight: 24, "& .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere" } }} label={shelter.name} />
                 ))}
                 {shelters.length > LEADERS_INLINE_LIMIT ? (
                   <Typography variant="caption" color="text.secondary">+{shelters.length - LEADERS_INLINE_LIMIT} outros</Typography>

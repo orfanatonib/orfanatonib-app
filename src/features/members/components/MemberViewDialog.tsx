@@ -9,8 +9,6 @@ import {
   Divider,
   Typography,
   Stack,
-  useTheme,
-  useMediaQuery,
   Avatar,
   Box,
   Paper,
@@ -33,8 +31,6 @@ type Props = {
 };
 
 export default function MemberViewDialog({ open, member, onClose }: Props) {
-  const theme = useTheme();
-  const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
   const { user } = useSelector((state: RootState) => state.auth);
   const navigate = useNavigate();
   const shelterManagementEnabled = useIsFeatureEnabled(FeatureFlagKeys.SHELTER_MANAGEMENT);

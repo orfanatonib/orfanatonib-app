@@ -113,6 +113,8 @@ export default function ObservabilityAuditPage() {
     <Box
       data-testid={OBSERVABILITY_AUDIT_TEST_IDS.page}
       sx={{
+        width: "100%",
+        contain: "inline-size",
         minWidth: 0,
         maxWidth: "100%",
         overflowX: "hidden",
