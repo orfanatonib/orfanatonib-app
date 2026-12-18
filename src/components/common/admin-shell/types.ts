@@ -53,6 +53,7 @@ export interface AdminSearchBarProps {
 }
 
 export interface AdminCardGridProps {
+  minCardWidth?: number;
   testId: string;
   children: ReactNode;
 }

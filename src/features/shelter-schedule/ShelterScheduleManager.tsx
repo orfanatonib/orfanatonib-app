@@ -255,7 +255,7 @@ export default function ShelterScheduleManager() {
         </>
       }
     >
-      <AdminCardGrid testId={`${p}-cards`}>
+      <AdminCardGrid minCardWidth={252} testId={`${p}-cards`}>
         {list.items.map((schedule) => (
           <VisitCard
             key={schedule.id}

@@ -1,3 +1,4 @@
+import { shelterScreenshot } from "../support/shelter-screenshot";
 import type { Page } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
@@ -314,7 +315,7 @@ test.describe.serial("Agendamentos: casca única, filtros no servidor e ações 
     expect((await cardIds(page, p)).length).toBeGreaterThan(0);
   });
 
-  test("cartão: mostra abrigo, equipe, lição e datas do banco; detalhes abre e fecha", async ({ page, request }) => {
+  test("@responsive cartão: mostra abrigo, equipe, lição e datas do banco; detalhes abre e fecha", async ({ page, request }) => {
     await openAs(page, request, SCREEN);
     await searchFor(page, SCREEN, world.special.lesson);
     const id = world.special.id;
@@ -327,6 +328,7 @@ test.describe.serial("Agendamentos: casca única, filtros no servidor e ações 
     const dialog = page.getByTestId("schedule-details-dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(world.special.lesson);
+    await shelterScreenshot(page, "agendamentos", "detalhes", "admin", false);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });
@@ -352,13 +354,14 @@ test.describe.serial("Agendamentos: casca única, filtros no servidor e ações 
     await expect(page.getByTestId(`${p}-pagination-summary`)).toHaveText("1–4 de 4");
   });
 
-  test("editar: o formulário traz os dados, grava no banco e o cartão reflete a edição", async ({ page, request }) => {
+  test("@responsive editar: o formulário traz os dados, grava no banco e o cartão reflete a edição", async ({ page, request }) => {
     await openAs(page, request, SCREEN);
     await searchFor(page, SCREEN, world.special.lesson);
     const id = world.special.id;
     await page.getByTestId(`schedule-edit-${id}`).click();
     await expect(page.getByTestId("schedule-form-dialog")).toBeVisible();
     await expect(page.getByTestId("schedule-form-lesson")).toHaveValue(world.special.lesson);
+    await shelterScreenshot(page, "agendamentos", "editar", "admin", false);
     const edited = `${world.special.lesson} editada`;
     await page.getByTestId("schedule-form-lesson").fill(edited);
     await page.getByTestId("schedule-form-room").fill("Sala nova");
@@ -435,6 +438,7 @@ test.describe.serial("Agendamentos: casca única, filtros no servidor e ações 
     expect(ratio).toBeGreaterThan(0.945);
     expect(ratio).toBeLessThan(0.955);
     expect(overflow).toBe(false);
+    await shelterScreenshot(page, "agendamentos", "grade", "admin");
     await expect(page.getByTestId(`${p}-table`)).toHaveCount(0);
     await expect(page.getByTestId(`${p}-toolbar-toggle-filters`)).toHaveCount(0);
     await expect(page.getByTestId(`${p}-filter-kind`)).toBeVisible();
@@ -449,6 +453,7 @@ test.describe.serial("Agendamentos: casca única, filtros no servidor e ações 
     expect(ratio).toBeGreaterThan(0.975);
     expect(ratio).toBeLessThan(0.985);
     expect(overflow).toBe(false);
+    await shelterScreenshot(page, "agendamentos", "grade", "admin");
 
     const toggle = page.getByTestId(`${p}-toolbar-toggle-filters`);
     await expect(toggle).toBeVisible();
