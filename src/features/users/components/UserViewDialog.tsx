@@ -1,5 +1,4 @@
-import { logger } from '@/utils/logger';
-import React, { useMemo, useEffect, useState } from "react";
+import React, { useMemo } from "react";
 import { Dialog, DialogContent, DialogActions, Button, Box, Typography, Chip, Grid, Stack, Tooltip, IconButton, Alert, Link, Paper, useMediaQuery, useTheme, Avatar } from "@mui/material";
 import { WhatsApp, PhoneIphone, AlternateEmail, Badge, AccessTime } from "@mui/icons-material";
 import { useSelector } from "react-redux";
@@ -11,7 +10,7 @@ import { roleChipColor, anchorProps, isCoreOrSensitive } from "@/utils/textUtils
 import { CopyButton } from "@/components/common/CopyButton";
 import { initials } from "@/utils/textUtils";
 import { RootState } from "@/store/slices";
-import { apiGetUserProfile } from "../api";
+import { useMemberTeamLabel } from "../hooks";
 
 type Props = { open: boolean; user: UserRow | null; onClose: () => void };
 
@@ -53,38 +52,7 @@ const { user: loggedUser } = useSelector((state: RootState) => state.auth);
 const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.name, user.phone) ?? undefined : undefined), [user, loggedUser?.name]);
   const telLink = user?.phone ? `tel:${user.phone}` : undefined;
 
-  const [teamLabel, setTeamLabel] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadProfile = async () => {
-      if (!open || !user || user.role !== UserRole.MEMBER) {
-        if (!cancelled) setTeamLabel(null);
-        return;
-      }
-      try {
-        const profile = await apiGetUserProfile(user.id);
-        const team = profile.memberProfile?.team;
-        if (cancelled) return;
-        if (team) {
-          const label = `Equipe ${team.numberTeam} - ${team.shelter?.name ?? "—"}`;
-          setTeamLabel(label);
-        } else {
-          setTeamLabel(null);
-        }
-      } catch (error: unknown) {
-        logger.debug('Equipe do usuário indisponível', { feature: 'users' }, error);
-        if (!cancelled) setTeamLabel(null);
-      }
-    };
-
-    loadProfile();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [open, user?.id, user?.role]);
+  const teamLabel = useMemberTeamLabel(open && user?.role === UserRole.MEMBER ? user.id : undefined);
 
   return (
     <Dialog
@@ -224,8 +192,8 @@ const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.na
 
             {user.role === UserRole.MEMBER && (
               <LineCard icon={<Badge fontSize="small" />} title="Equipe informada">
-                <Typography variant="body2">
-                  {teamLabel || "Nenhuma (ainda não vinculado a uma equipe)."}
+                <Typography data-testid="user-view-team" variant="body2">
+                  {teamLabel}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
                   Esta é a equipe que o membro informou no cadastro ou que foi atribuída pela coordenação.

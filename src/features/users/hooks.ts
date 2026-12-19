@@ -1,5 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
+import { memberTeamLabel } from "./member-team.utils";
 import { useCallback, useState } from "react";
 import {
+  apiGetUserProfile,
   apiCreateUser,
   apiDeleteUser,
   apiUpdateUser,
@@ -76,4 +79,21 @@ export function useUserMutations(refreshPage: () => Promise<void> | void) {
     updateUser,
     deleteUser,
   };
+}
+
+export function useMemberTeamLabel(userId?: string) {
+  const query = useQuery({
+    queryKey: ["users", "member-team", userId],
+    enabled: Boolean(userId),
+    gcTime: 0,
+    retry: false,
+    refetchOnMount: "always",
+    queryFn: async () => {
+      if (!userId) throw new Error("Usuário não selecionado");
+      const profile = await apiGetUserProfile(userId);
+      return profile.memberProfile?.team ?? null;
+    },
+  });
+  if (!userId) return "";
+  return memberTeamLabel(query.isFetching ? undefined : query.data, query.isError);
 }

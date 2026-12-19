@@ -13,9 +13,8 @@ import UserCreateDialog from "./components/UserCreateDialog";
 import UserEditDialog from "./components/UserEditDialog";
 
 import { CreateUserForm, UserRow, UpadateUserForm } from "./types";
-import { useUserMutations } from "./hooks";
+import { useMemberTeamLabel, useUserMutations } from "./hooks";
 import { UserRole } from "@/store/slices/auth/authSlice";
-import { apiGetUserProfile } from "./api";
 import { normalizeName } from "@/utils/textUtils";
 import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
 import {
@@ -109,32 +108,9 @@ export default function UsersManager() {
         editPassword: false,
       });
 
-      if (user.role === UserRole.MEMBER) {
-        (async () => {
-          try {
-            const profile = await apiGetUserProfile(user.id);
-            const team = profile.memberProfile?.team;
-            const label = team
-              ? `Equipe ${team.numberTeam} - ${team.shelter?.name ?? "—"}`
-              : null;
-
-            setEditing((prev) =>
-              prev && prev.id === user.id
-                ? {
-                  ...prev,
-                  memberTeamId: team?.id ?? null,
-                  initialMemberTeamId: team?.id ?? null,
-                  memberTeamLabel: label,
-                }
-                : prev
-            );
-          } catch {
-            // falha em carregar equipe não deve impedir edição do usuário
-          }
-        })();
-      }
   };
 
+  const teamLabel = useMemberTeamLabel(editing?.role === UserRole.MEMBER ? editing.id : undefined);
   const columns = React.useMemo(
     () => buildUsersColumns({ loggedName, onView: setViewing, onEdit: openEdit, onDelete: setConfirmDelete }),
     // openEdit só usa setters estáveis
@@ -195,6 +171,7 @@ export default function UsersManager() {
           <UserEditDialog
             open={!!editing}
             value={editing}
+            teamLabel={teamLabel}
             onChange={(v) => setEditing((prev) => (prev ? { ...prev, ...v } : null))}
             loading={dialogLoading}
             error={dialogError}

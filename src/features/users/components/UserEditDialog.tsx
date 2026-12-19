@@ -15,6 +15,7 @@ type Props = {
   value: (UpadateUserForm & { confirmPassword?: string; editPassword?: boolean }) | null;
   onChange: (v: UpadateUserForm & { confirmPassword?: string; editPassword?: boolean }) => void;
   loading: boolean;
+  teamLabel: string;
   error: string;
   onCancel: () => void;
   onConfirm: () => void;
@@ -27,7 +28,7 @@ const roleLabels: Record<UserRole, string> = {
 };
 
 export default function UserEditDialog({
-  open, value, onChange, loading, error, onCancel, onConfirm,
+  open, value, teamLabel, onChange, loading, error, onCancel, onConfirm,
 }: Props) {
   if (!value) return null;
 
@@ -150,9 +151,8 @@ export default function UserEditDialog({
                 <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
                   Equipe do membro
                 </Typography>
-                <Typography variant="body2" sx={{ mb: 0.5 }}>
-                  {value.memberTeamLabel ||
-                    "Nenhuma (ainda não vinculado a uma equipe)."}
+                <Typography data-testid="user-edit-team" variant="body2" sx={{ mb: 0.5 }}>
+                  {teamLabel}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
                   Equipe que o usuário informou no cadastro ou que foi atribuída pela coordenação (apenas visualização).
