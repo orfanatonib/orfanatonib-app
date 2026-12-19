@@ -179,7 +179,21 @@ test("@responsive jornada contínua de abrigo, pagelas, frequência e relatório
     );
     await expect(view).toBeVisible();
     await shelterScreenshot(admin, "abrigos", "busca", "admin");
-    await view.click();
+    await view.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    await expect(view).toBeInViewport({ ratio: 1 });
+    const [detail] = await Promise.all([
+      admin.waitForResponse(
+        (response) =>
+          response.url() === `${API_URL}/shelters/${cast.shelterId}` &&
+          response.request().method() === "GET",
+      ),
+      view.click(),
+    ]);
+    expect(detail.status()).toBe(200);
+    const selected = (await detail.json()) as { id: string };
+    expect(selected.id).toBe(cast.shelterId);
     await expect(admin.getByTestId("shelter-view-dialog")).toContainText(
       cast.shelterName,
     );
