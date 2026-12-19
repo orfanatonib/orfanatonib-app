@@ -150,7 +150,17 @@ test.describe.serial("Relatórios de visita: casca única, filtros no servidor e
     await expectCards(page, p, [reportIds[3]]);
 
     const byNumber = await searchFor(page, SCREEN, "507");
-    const dbNumber = await queryAll<{ id: string }>("SELECT r.id AS id FROM visit_reports r JOIN shelter_schedules s ON s.id = r.schedule_id WHERE CAST(s.visitNumber AS CHAR) LIKE '%507%'");
+    // Mesmo uma busca numérica inclui texto de registros acumulados em outras rodadas.
+    const dbNumber = await queryAll<{ id: string; visitNumber: number }>(
+      `SELECT r.id, s.visitNumber FROM visit_reports r
+       JOIN shelter_schedules s ON s.id = r.schedule_id
+       JOIN teams t ON t.id = s.team_id
+       JOIN shelters sh ON sh.id = t.shelter_id
+       WHERE sh.name LIKE '%507%' OR CONCAT('Equipe ', t.numberTeam) LIKE '%507%'
+          OR r.observation LIKE '%507%' OR s.lessonContent LIKE '%507%'
+          OR CAST(s.visitNumber AS CHAR) LIKE '%507%'`,
+    );
+    expect(dbNumber.find((row) => row.id === reportIds[7])?.visitNumber).toBe(507);
     expect(byNumber.body.meta?.totalItems).toBe(dbNumber.length);
     expect(dbNumber.map((r) => r.id)).toContain(reportIds[7]);
 

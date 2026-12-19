@@ -2,6 +2,7 @@ import type { APIRequestContext } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
 import { countRows, closeDb, queryOne } from "../support/db";
+import { markOutboxWindow } from "../support/outbox";
 import { RUN_TAG } from "../support/factory";
 import { expectFeatureDisabled, withFlagsOff } from "../support/flags";
 import { authHeaders, expect, loginAs, test } from "../support/live";
@@ -56,6 +57,11 @@ test.describe.serial("Relatórios de visita — cenários por handler", () => {
   const schedulesWithTag = async (tag: string): Promise<number> =>
     Number((await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM shelter_schedules WHERE lessonContent LIKE ?", [`%${tag}%`]))?.n ?? 0);
 
+  test.beforeEach(() => {
+    // Mesmo início para os dois SELECTs. Os relatórios são criados dentro de cada caso.
+    markOutboxWindow(test.info().testId, 1000);
+  });
+
   test.beforeAll(async ({ request }) => {
     admin = (await loginAs(request, "admin")).accessToken;
     leader = (await loginAs(request, "leader")).accessToken;
@@ -78,9 +84,24 @@ test.describe.serial("Relatórios de visita — cenários por handler", () => {
     expect(lead.status(), await lead.text()).toBe(200);
   });
 
+  // Cada caso é dono de seus relatórios e agendas. Só os abrigos e o vínculo são compartilhados.
+  test.afterEach(async ({ request }) => {
+    for (const id of reports) {
+      const response = await deleteRaw(request, admin, id);
+      expect(response.status(), "limpeza do relatório " + id).toBe(204);
+    }
+    reports.length = 0;
+    for (const id of schedules) {
+      const response = await request.delete(`${API_URL}/shelter-schedules/${id}`, {
+        headers: authHeaders(admin),
+      });
+      expect(response.status(), "limpeza da agenda " + id).toBe(204);
+      expect(await countRows("shelter_schedules", { id })).toBe(0);
+    }
+    schedules.length = 0;
+  });
+
   test.afterAll(async ({ request }) => {
-    for (const id of reports) await deleteRaw(request, admin, id);
-    for (const id of schedules) await request.delete(`${API_URL}/shelter-schedules/${id}`, { headers: authHeaders(admin) });
     await request.put(`${API_URL}/leader-profiles/${leaderProfileId}`, { headers: authHeaders(admin), data: [] });
     for (const id of shelters) await deleteShelterApi(request, admin, id);
     if (CLEANUP_ENABLED) expect(await schedulesWithTag(RUN_TAG), "a limpeza deixou agendas do E2E").toBe(0);
