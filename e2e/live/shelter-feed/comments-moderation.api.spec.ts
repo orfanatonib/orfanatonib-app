@@ -16,7 +16,7 @@ import {
   postComment,
   rejectComment,
 } from "./comments-moderation-helpers";
-import { outboxCountFor } from "../support/outbox";
+import { outboxCountFor, outboxRows } from "../support/outbox";
 
 /** Marca só desta spec: o RUN_TAG é do processo e outras specs do feed também o usam. */
 const TAG = `${RUN_TAG}-moderacao`;
@@ -246,13 +246,13 @@ test.describe.serial("Comentários do feed — moderação", () => {
     const id = await postComment(request, member, sectionId, `${TAG} para o aviso`);
     await expect.poll(() => outboxCount(PENDING_TEMPLATE)).toBeGreaterThan(before);
     // O aviso ao admin não carrega o texto do comentário.
-    const leaked = await queryOne<{ total: number }>("SELECT COUNT(*) AS total FROM email_outbox WHERE templateKey = ? AND (html LIKE ? OR text LIKE ?)", [
-      PENDING_TEMPLATE,
-      `%${TAG} para o aviso%`,
-      `%${TAG} para o aviso%`,
-    ]);
-    expect(Number(leaked?.total ?? 0)).toBe(0);
-    await request.delete(commentItemUrl(id), { headers: authHeaders(admin) });
+    const [leaked] = await outboxRows<{ total: number }>(
+      "COUNT(*) AS total",
+      "templateKey = ? AND (html LIKE ? OR text LIKE ?)",
+      [PENDING_TEMPLATE, `%${TAG} para o aviso%`, `%${TAG} para o aviso%`],
+    );
+    expect(Number(leaked.total)).toBe(0);
+    expect((await request.delete(commentItemUrl(id), { headers: authHeaders(admin) })).status()).toBe(204);
   });
 
   test("[comments-moderation#excluir] autor remove o seu (pendente ou reprovado); admin remove qualquer um; outro usuário: 403", async ({ request }) => {
