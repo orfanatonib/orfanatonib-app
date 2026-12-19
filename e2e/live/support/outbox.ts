@@ -18,8 +18,8 @@ export const BROADCAST_TEMPLATE = "event-notice";
 
 const anchors = new Map<string, Date>();
 
-export function markOutboxWindow(testId: string): Date {
-  const start = new Date(Date.now() - WINDOW_SLACK_MS);
+export function markOutboxWindow(testId: string, slackMs = WINDOW_SLACK_MS): Date {
+  const start = new Date(Date.now() - slackMs);
   anchors.set(testId, start);
   return start;
 }

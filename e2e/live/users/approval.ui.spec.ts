@@ -4,8 +4,7 @@ import { asUser } from "../support/as-user";
 import { LIVE_ACCOUNTS } from "../support/credentials";
 import { RUN_TAG } from "../support/factory";
 import { flagEnabled } from "../support/flags";
-import { countRows, queryOne } from "../support/db";
-import { outboxRows } from "../support/outbox";
+import { countRows, queryAll, queryOne } from "../support/db";
 import { auditEventId, userUpdateOccurrences } from "../support/shelter-audit";
 import { shelterScreenshot as capture } from "../support/shelter-screenshot";
 import { ACTOR_PASSWORD, removeActors, send } from "./support";
@@ -15,12 +14,19 @@ test.describe.serial("@responsive aprovação e auditoria", () => {
   let initialDelivery: boolean;
   let adminToken: string;
   let requestId: string;
+  const updates: [Date, Date][] = [];
+  // O PUT aguarda o registro do envio. scheduledFor tem precisão de segundos.
+  const trackUpdate = (start: number) => {
+    updates.push([new Date(start - 1000), new Date(Date.now() + 1000)]);
+  };
   const email = RUN_TAG + "-approval@orfanatonib.test";
   const account = () =>
-    queryOne<{ id: string; active: number; commonUser: number; role: string }>(
-      "SELECT id, active, commonUser, role FROM users WHERE email=?",
-      [email],
-    );
+    queryOne<{
+      id: string;
+      active: number;
+      commonUser: number;
+      role: string;
+    }>("SELECT id, active, commonUser, role FROM users WHERE email=?", [email]);
   const flag = async (
     request: APIRequestContext,
     key: string,
@@ -37,10 +43,12 @@ test.describe.serial("@responsive aprovação e auditoria", () => {
   };
   const outbox = async () =>
     (
-      await outboxRows<{ status: string }>(
-        "status",
-        "templateKey=? AND recipient=?",
-        ["account-approved", email],
+      await queryAll<{ status: string }>(
+        `SELECT status FROM email_outbox
+         WHERE status IN ('pending','sent','failed','skipped')
+           AND (${updates.map(() => "scheduledFor BETWEEN ? AND ?").join(" OR ")})
+           AND templateKey=? AND recipient=?`,
+        [...updates.flat(), "account-approved", email],
       )
     ).map((r) => r.status);
   const approvalFlag = "email_account_approved";
@@ -102,8 +110,10 @@ test.describe.serial("@responsive aprovação e auditoria", () => {
             r.url().endsWith("/users/" + user.id) &&
             r.request().method() === "PUT",
         );
+        const start = Date.now();
         await id("user-edit-submit").click();
         const response = await update;
+        trackUpdate(start);
         expect(response.status()).toBe(200);
         await expect(id("user-edit-dialog")).toBeHidden();
         expect((await account())?.active).toBe(1);
@@ -122,21 +132,32 @@ test.describe.serial("@responsive aprovação e auditoria", () => {
   }) => {
     const user = await account();
     if (!user) throw new Error("Conta aprovada ausente");
-    const states = await outbox();
-    if (states.length === 1 && states[0] === "pending") {
+    // O índice (status, scheduledFor) permite observar a entrega sem percorrer
+    // os avisos coletivos skipped a cada consulta. A conferência final inclui todos os estados.
+    const sent = () =>
+      queryAll<{ status: string }>(
+        `SELECT status FROM email_outbox WHERE status='sent'
+       AND scheduledFor BETWEEN ? AND ? AND templateKey=? AND recipient=?`,
+        [...updates[0], "account-approved", email],
+      );
+    const states = await sent();
+    if (states.length === 0) {
       // O worker drena na virada do minuto e revalida a flag.
       const nextTick = 60_000 - (Date.now() % 60_000);
       await new Promise((resolve) => setTimeout(resolve, nextTick));
     }
-    await expect.poll(outbox).toEqual(["sent"]);
+    await expect.poll(sent).toEqual([{ status: "sent" }]);
+    expect(await outbox()).toEqual(["sent"]);
     await flag(request, approvalFlag, false);
     const ids = [requestId];
     await auditEventId(requestId);
     for (const active of [false, true]) {
+      const start = Date.now();
       const res = await send(request, "PUT", "/users/" + user.id, adminToken, {
         active,
       });
       expect(res.status()).toBe(200);
+      trackUpdate(start);
       ids.push(res.headers()["x-request-id"]);
       expect(new Set(ids).size).toBe(ids.length);
       await expect.poll(() => userUpdateOccurrences(ids)).toBe(ids.length);

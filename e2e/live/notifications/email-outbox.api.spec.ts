@@ -2,7 +2,7 @@ import type { APIRequestContext } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
 import { LIVE_ACCOUNTS } from "../support/credentials";
-import { outboxRows } from "../support/outbox";
+import { markOutboxWindow, outboxRows } from "../support/outbox";
 import { closeDb, countRows, queryAll, queryOne } from "../support/db";
 import { Cleaner, tagged } from "../support/factory";
 import { authHeaders, expect, loginAs, test } from "../support/live";
@@ -80,7 +80,9 @@ test.describe.serial("E-mail — fila de saída (email_outbox)", () => {
     return outboxOf(templateKey, tag);
   };
 
-  test.beforeEach(({ request }) => {
+  test.beforeEach(({ request }, info) => {
+    // Os contatos e feedbacks são criados neste caso. scheduledFor tem precisão de segundos.
+    markOutboxWindow(info.testId, 1000);
     api = request;
   });
 
