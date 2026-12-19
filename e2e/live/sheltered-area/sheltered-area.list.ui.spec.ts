@@ -20,9 +20,10 @@ import {
 /** Lista de /area-dos-acolhidos: carga, busca, filtros, paginação, ordem, vazio, erro real, escopo e layout. */
 test.describe.serial("Área dos Acolhidos — lista (UI real)", () => {
   let w: AreaWorld;
+  const listTag = `${RUN_TAG}-lista`;
 
   test.beforeAll(async ({ request }) => {
-    w = await buildAreaWorld(request);
+    w = await buildAreaWorld(request, listTag);
   });
   test.afterAll(async ({ request }) => {
     await disposeAreaWorld(request, w);
@@ -182,9 +183,13 @@ test.describe.serial("Área dos Acolhidos — lista (UI real)", () => {
     await seedBrowserSession(page, await loginAs(request, "admin"));
     await page.goto("/area-dos-acolhidos");
     await expect(page.getByTestId(`${P}-search`)).toBeVisible({ timeout: 20_000 });
-    await page.getByTestId(`${P}-search`).fill(RUN_TAG);
+    await page.getByTestId(`${P}-search`).fill(listTag);
     await expect(page.getByTestId(`${P}-pagination-summary`)).toContainText(`de ${COUNT_A + w.foreign.length} acolhido(s)`);
-    const first = (await cardIds(page))[0];
+    const visible = await cardIds(page);
+    const expected = new Set([...w.made, ...w.foreign].map(({ id }) => id));
+    expect(visible).toHaveLength(PAGE_SIZE);
+    for (const id of visible) expect(expected.has(id)).toBe(true);
+    const first = visible[0];
     for (const part of ["decision", "edit", "status"]) {
       await expect(page.getByTestId(`${P}-card-${part}-${first}`)).toBeVisible();
     }

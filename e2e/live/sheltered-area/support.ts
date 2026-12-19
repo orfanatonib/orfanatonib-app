@@ -21,7 +21,7 @@ export const DECISION = "sheltered-decision";
 export const AREA_FLAGS = ["sheltered_area", "pagelas_management", "accepted_christs"] as const;
 export const PAGE_SIZE = 10;
 
-export const nameOf = (i: number): string => `${RUN_TAG}-acolhido-${String(i).padStart(2, "0")}`;
+export const nameOf = (i: number, prefix = RUN_TAG): string => `${prefix}-acolhido-${String(i).padStart(2, "0")}`;
 export const guardianOf = (i: number): string => `Resp ${RUN_TAG} ${String(i).padStart(2, "0")}`;
 const PHONE_BASE = String(Date.now()).slice(-7);
 export const phoneOf = (i: number): string => `92${PHONE_BASE}${String(i).padStart(2, "0")}`;
@@ -102,7 +102,7 @@ export async function registerDecision(request: APIRequestContext, token: string
   expect(res.status(), await res.text()).toBe(201);
 }
 
-export async function buildAreaWorld(request: APIRequestContext): Promise<AreaWorld> {
+export async function buildAreaWorld(request: APIRequestContext, prefix = RUN_TAG): Promise<AreaWorld> {
   const admin = (await loginAs(request, "admin")).accessToken;
   const world = { admin, actors: [], shelters: [], made: [], foreign: [], extraSheltered: [] } as unknown as AreaWorld;
 
@@ -134,7 +134,7 @@ export async function buildAreaWorld(request: APIRequestContext): Promise<AreaWo
   const day = (i: number): string => `2015-03-${String(10 + i).padStart(2, "0")}`;
   const build = async (list: MadeSheltered[], shelterId: string, count: number, tag: string): Promise<void> => {
     for (let i = 0; i < count; i += 1) {
-      const name = tag === "A" ? nameOf(i) : `${RUN_TAG}-alheio-${i}`;
+      const name = tag === "A" ? nameOf(i, prefix) : `${prefix}-alheio-${i}`;
       const active = !(tag === "A" && i >= 11);
       const accepted = tag === "A" && i < 3;
       const gender = i % 2 === 0 ? "M" : "F";

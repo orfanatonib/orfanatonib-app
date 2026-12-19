@@ -366,14 +366,20 @@ test.describe.serial("Antecedentes criminais: casca única, filtros no servidor 
 
   test("@responsive disposição dos cartões de antecedentes", async ({ page, request }) => {
     await openAs(page, request, SCREEN);
-    await searchFor(page, SCREEN, tag);
+    const result = await searchFor(page, SCREEN, `${tag} D`);
+    expect(result.status).toBe(200);
+    expect(result.body.meta?.totalItems).toBe(1);
+    expect(result.body.data).toEqual([expect.objectContaining({ id: ids[3] })]);
     await expect(page.getByTestId(`${p}-card-view-${ids[3]}`)).toBeVisible();
     await shelterScreenshot(page, "antecedentes", "lista", "admin");
   });
 
   test("@mobile cartão no celular: ações empilhadas com 44px, botões de PDF com 44px e filtros pelo botão", async ({ page, request }) => {
     await openAs(page, request, SCREEN);
-    await searchFor(page, SCREEN, tag);
+    const result = await searchFor(page, SCREEN, `${tag} D`);
+    expect(result.status).toBe(200);
+    expect(result.body.meta?.totalItems).toBe(1);
+    expect(result.body.data).toEqual([expect.objectContaining({ id: ids[3] })]);
     const id = ids[3];
     const view = await page.getByTestId(`${p}-card-view-${id}`).boundingBox();
     const edit = await page.getByTestId(`${p}-card-edit-${id}`).boundingBox();
