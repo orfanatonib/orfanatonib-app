@@ -238,6 +238,7 @@ export default function RecordsToolbar({
                   onClick={() => setExpanded((value) => !value)}
                   aria-expanded={expanded}
                   aria-controls={`${idPrefix}-advanced`}
+                  data-testid={`${idPrefix}-advanced-toggle`}
                   fullWidth
                   sx={{
                     minHeight: 44,
@@ -366,6 +367,7 @@ export default function RecordsToolbar({
                 slotProps={{
                   htmlInput: {
                     "aria-label": "ID da requisição",
+                    "data-testid": `${idPrefix}-request-id`,
                     spellCheck: false,
                   },
                 }}

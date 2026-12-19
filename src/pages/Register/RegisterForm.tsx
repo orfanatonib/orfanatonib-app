@@ -127,6 +127,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           select
           label="Você é"
           inputProps={{ 'data-testid': 'register-role' }}
+          SelectProps={{ SelectDisplayProps: { "data-testid": "register-role-select" } as React.HTMLAttributes<HTMLDivElement> }}
           fullWidth
           margin="normal"
           error={!!errors.role}
