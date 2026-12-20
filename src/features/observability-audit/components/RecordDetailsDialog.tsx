@@ -126,7 +126,7 @@ export default function RecordDetailsDialog({
         },
       }}
     >
-      <DialogTitle id={TITLE_ID} sx={{ pr: 7, pb: 1.5, px: { xs: 2, sm: 3 } }}>
+      <DialogTitle id={TITLE_ID} sx={{ pr: 7, pb: 1.5, pl: { xs: 2, sm: 3 } }}>
         <Stack
           direction="row"
           spacing={1}
