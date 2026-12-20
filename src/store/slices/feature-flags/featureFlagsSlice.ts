@@ -35,9 +35,11 @@ export const fetchFeatureFlags = createAsyncThunk<
   FeatureFlagsMap,
   FetchFeatureFlagsArg | void,
   { rejectValue: string }
->('featureFlags/fetchFeatureFlags', async (_, { rejectWithValue }) => {
+>('featureFlags/fetchFeatureFlags', async (arg, { rejectWithValue }) => {
   try {
-    const response = await apiAxios.get<FeatureFlagsMap>('/feature-flags/map');
+    const response = await apiAxios.get<FeatureFlagsMap>('/feature-flags/map', {
+      skipGlobalError: arg?.silent,
+    });
     return { ...DEFAULT_FEATURE_FLAGS_MAP, ...response.data };
   } catch (error: unknown) {
     return rejectWithValue(
@@ -74,7 +76,14 @@ const featureFlagsSlice = createSlice({
           // perfil) não pode sobrescrever a nova.
           if (action.meta.requestId !== state.activeRequestId) return;
           state.loading = false;
-          state.flags = action.payload;
+          const next = action.payload;
+          const keys = Object.keys(next);
+          if (
+            keys.length !== Object.keys(state.flags).length ||
+            keys.some((key) => state.flags[key] !== next[key])
+          ) {
+            state.flags = next;
+          }
           state.error = null;
           state.lastFetched = Date.now();
           state.loadedFromServer = true;

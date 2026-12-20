@@ -59,7 +59,7 @@ export function FeatureFlagCard({
             {featureFlagInitials(flag.key)}
           </Avatar>
           <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Typography variant="h6" component="h3" noWrap title={flag.name}>
+            <Typography variant="h6" component="h3" sx={{ overflowWrap: 'anywhere' }} title={flag.name}>
               {flag.name}
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ wordBreak: 'break-all' }}>

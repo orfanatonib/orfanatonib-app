@@ -242,7 +242,7 @@ export function FeatureFlagFormDialog({
                   disabled={saving}
                   onClick={() => setValue('audience', option.value)}
                   data-testid={`feature-flags-form-audience-${option.value.toLowerCase()}`}
-                  sx={{ height: { xs: 44, sm: 36 } }}
+                  sx={{ height: 44 }}
                 />
               );
             })}

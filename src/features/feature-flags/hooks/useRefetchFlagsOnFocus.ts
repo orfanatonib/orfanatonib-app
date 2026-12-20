@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { selectFeatureFlagsLastFetched } from '@/store/selectors/featureFlagsSelectors';
@@ -9,17 +9,17 @@ import { FEATURE_FLAGS_FOCUS_REFETCH_MIN_MS } from '../constants';
 import { shouldRefetchFlags } from '../utils/refetchPolicy';
 
 /**
- * Relê o mapa de flags quando a pessoa volta para a aba. Sem isso, quem deixa a
- * aba aberta por horas só vê uma flag desligada depois de recarregar a página.
- * A releitura é silenciosa (não vira spinner) e respeita um intervalo mínimo.
+ * Atualiza também abas continuamente visíveis quando outra sessão altera o público.
  */
 export function useRefetchFlagsOnFocus(): void {
   const dispatch = useDispatch<AppDispatch>();
   const lastFetched = useSelector(selectFeatureFlagsLastFetched);
+  const pending = useRef(false);
 
   useEffect(() => {
     const refetch = () => {
       if (
+        !pending.current &&
         shouldRefetchFlags({
           visible: document.visibilityState === 'visible',
           lastFetched,
@@ -27,12 +27,17 @@ export function useRefetchFlagsOnFocus(): void {
           minIntervalMs: FEATURE_FLAGS_FOCUS_REFETCH_MIN_MS,
         })
       ) {
-        void dispatch(fetchFeatureFlags({ silent: true }));
+        pending.current = true;
+        void dispatch(fetchFeatureFlags({ silent: true })).finally(() => {
+          pending.current = false;
+        });
       }
     };
+    const timer = window.setInterval(refetch, FEATURE_FLAGS_FOCUS_REFETCH_MIN_MS);
     document.addEventListener('visibilitychange', refetch);
     window.addEventListener('focus', refetch);
     return () => {
+      window.clearInterval(timer);
       document.removeEventListener('visibilitychange', refetch);
       window.removeEventListener('focus', refetch);
     };

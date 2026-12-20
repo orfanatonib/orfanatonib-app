@@ -7,7 +7,7 @@ export interface RefetchPolicyInput {
   minIntervalMs: number;
 }
 
-/** Só relê quando a aba voltou, o boot já leu o mapa e a leitura ficou velha. */
+/** Só relê quando a aba está visível, o boot já leu o mapa e a leitura ficou velha. */
 export function shouldRefetchFlags({
   visible,
   lastFetched,

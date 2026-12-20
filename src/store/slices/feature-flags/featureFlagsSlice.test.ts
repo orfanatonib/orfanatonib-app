@@ -90,3 +90,15 @@ describe('featureFlagsSlice', () => {
     expect(state.lastFetched).toBeNull();
   });
 });
+
+it('preserva a referência do mapa quando a leitura periódica não traz mudanças', () => {
+  const before = ok(start(initial(), 'a'), 'a', DEFAULT_FEATURE_FLAGS_MAP);
+  const same = ok(start(before, 'b'), 'b', { ...before.flags });
+  expect(same.flags).toBe(before.flags);
+  const changed = ok(start(same, 'c'), 'c', {
+    ...same.flags,
+    events_section: !same.flags.events_section,
+  });
+  expect(changed.flags).not.toBe(before.flags);
+  expect(changed.flags.events_section).toBe(!before.flags.events_section);
+});
