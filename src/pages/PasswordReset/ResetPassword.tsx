@@ -124,6 +124,7 @@ const ResetPassword: React.FC = () => {
                         </Typography>
                         <Button
                             data-testid="reset-password-request-new"
+                                sx={{ minHeight: 44 }}
                             variant="contained"
                             color="primary"
                             size="large"
@@ -177,7 +178,7 @@ const ResetPassword: React.FC = () => {
                                 InputProps={{
                                     endAdornment: (
                                         <InputAdornment position="end">
-                                            <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                                            <IconButton data-testid="reset-password-toggle" aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'} sx={{ minWidth: 44, minHeight: 44 }} onClick={() => setShowPassword(!showPassword)} edge="end">
                                                 {showPassword ? <VisibilityOff /> : <Visibility />}
                                             </IconButton>
                                         </InputAdornment>
@@ -203,6 +204,7 @@ const ResetPassword: React.FC = () => {
 
                             <Button
                                 data-testid="reset-password-submit"
+                                sx={{ minHeight: 44 }}
                                 type="submit"
                                 variant="contained"
                                 fullWidth

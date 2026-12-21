@@ -14,13 +14,17 @@ const Register: React.FC<RegisterProps> = ({ commonUser }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const form = useRegisterForm(commonUser);
+  const pageRef = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    if (form.success) pageRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [form.success]);
 
   const goToLogin = (): void => {
     void navigate('/login');
   };
 
   return (
-    <Box data-testid="register-page" sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <Box ref={pageRef} data-testid="register-page" sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Box component="main" sx={{ flex: '1 0 auto' }}>
         <Container maxWidth="sm" sx={{ pt: { xs: 15, md: 15 }, pb: { xs: 5, md: 0 } }}>
           <Paper elevation={3} sx={{ p: { xs: 2.25, md: 4 }, borderRadius: 2, backgroundColor: '#fff' }}>

@@ -98,6 +98,7 @@ const ForgotPassword: React.FC = () => {
                         />
                         <Button
                             data-testid="forgot-password-submit"
+                            sx={{ minHeight: 44 }}
                             type="submit"
                             variant="contained"
                             fullWidth
@@ -114,6 +115,7 @@ const ForgotPassword: React.FC = () => {
                         </Button>
                         <Button
                             data-testid="forgot-password-back"
+                            sx={{ minHeight: 44 }}
                             variant="text"
                             onClick={() => navigate('/login')}
                             fullWidth

@@ -86,7 +86,7 @@ const ConfirmEmail: React.FC = () => {
                 {message} A coordenação ainda precisa aprovar sua conta; você recebe um
                 aviso por e-mail quando o acesso for liberado.
               </Alert>
-              <Button data-testid="confirm-email-login" variant="contained" onClick={() => navigate('/login')}>
+              <Button sx={{ minHeight: 44 }} data-testid="confirm-email-login" variant="contained" onClick={() => navigate('/login')}>
                 Ir para o login
               </Button>
             </>
@@ -101,7 +101,7 @@ const ConfirmEmail: React.FC = () => {
               <Alert severity="error" sx={{ mb: 3, textAlign: 'left' }}>
                 {message}
               </Alert>
-              <Button data-testid="confirm-email-resend" variant="contained" onClick={() => navigate('/verificar-email')}>
+              <Button sx={{ minHeight: 44 }} data-testid="confirm-email-resend" variant="contained" onClick={() => navigate('/verificar-email')}>
                 Reenviar o link
               </Button>
             </>

@@ -89,7 +89,7 @@ const EmailVerificationInstructions: React.FC = () => {
             Não recebeu? Reenviar o link:
           </Typography>
 
-          <Box component="form" data-testid="verify-email-form" onSubmit={handleResend} sx={{ display: 'flex', gap: 1, mb: 2 }}>
+          <Box component="form" data-testid="verify-email-form" onSubmit={handleResend} sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 1, mb: 2 }}>
             <TextField
               inputProps={{ 'data-testid': 'verify-email-email' }}
               fullWidth
@@ -101,7 +101,7 @@ const EmailVerificationInstructions: React.FC = () => {
               required
               disabled={sending}
             />
-            <Button data-testid="verify-email-submit" type="submit" variant="contained" disabled={sending || !email.trim()}>
+            <Button sx={{ minHeight: 44 }} data-testid="verify-email-submit" type="submit" variant="contained" disabled={sending || !email.trim()}>
               {sending ? <CircularProgress size={22} /> : 'Reenviar'}
             </Button>
           </Box>
@@ -117,7 +117,7 @@ const EmailVerificationInstructions: React.FC = () => {
             </Alert>
           )}
 
-          <Button data-testid="verify-email-login" fullWidth variant="text" onClick={() => navigate('/login')}>
+          <Button sx={{ minHeight: 44 }} data-testid="verify-email-login" fullWidth variant="text" onClick={() => navigate('/login')}>
             Voltar para o login
           </Button>
         </Paper>

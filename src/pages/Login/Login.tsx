@@ -282,7 +282,7 @@ const Login: React.FC = () => {
                     variant="text"
                     size="small"
                     onClick={() => navigate('/esqueci-minha-senha')}
-                    sx={{ textTransform: 'none', minWidth: 'auto', p: 0 }}
+                    sx={{ textTransform: 'none', minWidth: 'auto', minHeight: 44, p: 0 }}
                   >
                     Esqueci minha senha
                   </Button>
@@ -296,7 +296,7 @@ const Login: React.FC = () => {
                 fullWidth
                 size={isMobile ? 'medium' : 'large'}
                 disabled={loading || !isFormValid()}
-                sx={{ mt: 1 }}
+                sx={{ mt: 1, minHeight: 44 }}
               >
                 {loading ? <CircularProgress size={24} color="inherit" /> : 'Entrar'}
               </Button>
@@ -314,7 +314,7 @@ const Login: React.FC = () => {
                 variant="outlined"
                 fullWidth
                 onClick={handleNavigateToRegister}
-                sx={{ mt: 3, fontWeight: 'bold' }}
+                sx={{ mt: 3, minHeight: 44, fontWeight: 'bold' }}
               >
                 Cadastre-se
               </Button>

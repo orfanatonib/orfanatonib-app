@@ -74,7 +74,7 @@ export async function apiValidateResetToken(
 ): Promise<ValidateTokenResponse> {
   const { data } = await api.get<ValidateTokenResponse>(
     "/auth/reset-password/validate",
-    { params: { token } },
+    { params: { token }, skipGlobalError: true },
   );
   return data;
 }
@@ -95,7 +95,7 @@ export async function apiVerifyEmail(
 ): Promise<VerifyEmailResponse> {
   const { data } = await api.post<VerifyEmailResponse>("/auth/verify-email", {
     token,
-  });
+  }, { skipGlobalError: true });
   return data;
 }
 
