@@ -1,52 +1,9 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { dynamo, queryRequest } from "../support/local-dynamo";
 import { randomUUID } from "node:crypto";
 import { API_URL } from "../../../playwright.live.config";
 import { authHeaders, loginAs, test, expect } from "../support/live";
 import { closeDb, queryOne } from "../support/db";
 import { RUN_TAG } from "../support/factory";
-const table = "orfanatonib-log-records-local";
-async function dynamo(command: string, ...args: string[]) {
-  const { stdout } = await promisify(execFile)(
-    "aws",
-    [
-      "--endpoint-url",
-      "http://localhost:4566",
-      "--region",
-      "us-east-1",
-      "dynamodb",
-      command,
-      "--table-name",
-      table,
-      ...args,
-      "--output",
-      "json",
-    ],
-    {
-      env: {
-        PATH: process.env.PATH,
-        AWS_ACCESS_KEY_ID: "test",
-        AWS_SECRET_ACCESS_KEY: "test",
-        AWS_EC2_METADATA_DISABLED: "true",
-        NO_PROXY: "localhost",
-      },
-    },
-  );
-  return stdout;
-}
-async function queryRequest(requestId: string) {
-  const stdout = await dynamo(
-    "query",
-    "--index-name",
-    "gsi1-request",
-    "--key-condition-expression",
-    "gsi1pk = :key",
-    "--expression-attribute-values",
-    JSON.stringify({ ":key": { S: "REQUEST#" + requestId } }),
-  );
-  return (JSON.parse(stdout) as { Items: Record<string, { S?: string }>[] })
-    .Items;
-}
 test.afterAll(async () => {
   await closeDb();
 });
