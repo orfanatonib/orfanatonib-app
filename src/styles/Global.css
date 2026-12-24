@@ -53,7 +53,7 @@ a {
   color: inherit;
 }
 
-button {
+button:not([class*="Mui"]) {
   background-color: var(--cor-primaria);
   color: var(--cor-secundaria);
   border: none;
@@ -64,7 +64,7 @@ button {
   transition: 0.3s;
 }
 
-button:hover {
+button:not([class*="Mui"]):hover {
   background-color: var(--cor-complementar);
   color: var(--cor-branca);
 }
