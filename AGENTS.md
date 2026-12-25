@@ -47,22 +47,34 @@ The frontend best-practices document is the canonical detailed guide. This file 
 3. Search for reusable components, hooks, types, and utilities.
 4. Implement the smallest cohesive change with loading, empty, success, error, and permission states.
 5. Add or update Playwright tests (`e2e/`) and documentation.
-6. Run checks proportional to the change and inspect the final diff.
+6. Run the mandatory local checks in [Verification](#verification--mandatory-local-checks-before-pushing) (unit tests, TypeCheck, lint, and Prettier) and inspect the final diff. Never push relying on CI to discover a failure you could have caught locally.
 7. E-mail notifications and E2E: **every E2E run starts with ALL e-mail dispatch flags turned off** (`email_*` and legacy `email-*`, none left out, even the ones already off) — this is done once by the Playwright `setup` project (`e2e/live/support/email-flags.setup.ts`), which `live-api`, `live-ui`, and `live-ui-mobile` depend on; never remove it or add a project that skips it. A test that proves an e-mail turns on ONLY that case's flag in its own `beforeAll` and restores it in `afterAll`. When a frontend feature triggers an e-mail (new notification type), the flag must already exist in the API (one flag per notification type, created with the notification) and be listed in the admin feature-flag screen; do not hardcode e-mail behavior in the UI.
 
 8. E2E data ("massa"): every scenario does the full CRUD of its feature and proves there is **no orphan media in S3** (no object without a row, no row without an object); and **every run leaves 5 to 10 new records per feature** (`massCount()` in `e2e/live/support/keep-data.ts`, created through the UI when the screen exists), which accumulate run after run. Scenario data is not cleaned up by default (`E2E_CLEANUP=1` enables cleanup); never assume an empty database or fixed global totals. All E2E hit the real API; only LLM-based ones are mocked. See `e2e/live/README.md` ("Regra de massa do E2E").
 
 When existing code conflicts with the canonical guide, do not spread the inconsistency and do not perform an unrelated mass refactor. Apply the standard within scope and report remaining debt.
 
-## Verification
+## Verification — mandatory local checks before pushing
+
+**Rule (Rodolfo, 2026-12-25): after every change, before committing/pushing or updating a PR, run all four checks locally** — unit tests, TypeCheck, lint, and Prettier. These are the same checks CI runs as separate workflows (`.github/workflows/unit-tests.yml`, `typecheck.yml`, `lint.yml`, `prettier.yml`); running them locally first is what keeps the workflows from going red because of your change. Do not skip one because the change "looks small", and do not push relying on CI to find out.
 
 ```bash
-NODE_OPTIONS='--max-old-space-size=2048' npm run type-check
-NODE_OPTIONS='--max-old-space-size=2048' npm run lint
-NODE_OPTIONS='--max-old-space-size=2048' npm run check:test-ids
-NODE_OPTIONS='--max-old-space-size=2048' npm run test:unit
-npm run test:e2e   # Playwright real-browser flows (needs app & API running locally)
-NODE_OPTIONS='--max-old-space-size=2048' npm run build
+NODE_OPTIONS='--max-old-space-size=2048' npm run test:unit    # vitest run --maxWorkers=2
+NODE_OPTIONS='--max-old-space-size=2048' npm run type-check   # tsc --noEmit
+NODE_OPTIONS='--max-old-space-size=2048' npm run lint         # eslint . --ext .js,.jsx,.ts,.tsx
+npm run format:check                                          # prettier --check "src/**/*.{js,jsx,ts,tsx,css,json}"
 ```
 
-A change is incomplete if its relevant tests, type-check, lint, or build fail.
+- If `format:check` fails on files you touched, fix only those files (`npx prettier --write <changed-files>`) and re-run the check. Never run `npm run format` over the whole `src/` as part of an unrelated change — mass formatting is a separate, explicitly requested PR.
+- Additional checks proportional to the change still apply when relevant: `npm run check:test-ids`, `npm run build` (its `prebuild` re-runs the type-check), and `npm run test:e2e` (Playwright real-browser flows; needs app & API running locally).
+
+### Pre-existing reds — do not introduce new failures
+
+Two checks are already red for reasons that predate your change, so "all green" is not always attainable; the rule is **introduce no new failure and do not make the existing ones worse**:
+
+- **Scenario matrix** (`npm run check:scenarios:studio`, separate job in the Unit Tests workflow): red since 2026-12-05 (media-upload 30/77, ideas-section 64/65, 87 test IDs outside any matrix).
+- **Prettier** (`npm run format:check`): fails on ~1,224 pre-existing files under `src/` that were never formatted (no Prettier config existed before). Your touched files must be formatted; the pre-existing count must not grow.
+
+When a check is already red, verify your change added no new error (same failures/counts as before your change) and say so explicitly in the PR description/comment — never report a pre-existing red as green, and never hide a new failure behind the pre-existing ones.
+
+A change is incomplete if it introduces a new failure in unit tests, type-check, lint, Prettier (on touched files), or build.
