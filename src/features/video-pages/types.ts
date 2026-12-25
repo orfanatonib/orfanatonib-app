@@ -1,5 +1,10 @@
-import type { RouteData } from '@/store/slices/route/routeSlice';
-import type { MediaItem, MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
+import type { RouteData } from "@/store/slices/route/routeSlice";
+import type {
+  MediaItem,
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "@/store/slices/types";
 
 export interface VideoPageData {
   id?: string;
@@ -29,7 +34,7 @@ export interface VideoMediaResponse {
 }
 
 /** Página de vídeos como a API devolve (`VideosPageResponseDto`). */
-export interface VideoPageResponse extends Omit<VideoPageData, 'videos'> {
+export interface VideoPageResponse extends Omit<VideoPageData, "videos"> {
   videos: VideoMediaResponse[];
 }
 

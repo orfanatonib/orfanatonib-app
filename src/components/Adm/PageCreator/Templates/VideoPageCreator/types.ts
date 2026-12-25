@@ -15,6 +15,6 @@ export interface VideoPageDraft {
 }
 
 export enum SnackbarKind {
-  SUCCESS = 'success',
-  ERROR = 'error',
+  SUCCESS = "success",
+  ERROR = "error",
 }

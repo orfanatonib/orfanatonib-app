@@ -1,6 +1,9 @@
 import api from "@/config/axiosConfig";
 import { fetchAdminPage } from "@/components/common/admin-shell/listQuery";
-import type { AdminListPage, AdminListParams } from "@/components/common/admin-shell/types";
+import type {
+  AdminListPage,
+  AdminListParams,
+} from "@/components/common/admin-shell/types";
 import {
   ShelterScheduleResponseDto,
   CreateShelterScheduleDto,
@@ -8,24 +11,35 @@ import {
   MyTeamResponseDto,
 } from "./types";
 
-export async function apiListShelterSchedules(teamId?: string): Promise<ShelterScheduleResponseDto[]> {
+export async function apiListShelterSchedules(
+  teamId?: string,
+): Promise<ShelterScheduleResponseDto[]> {
   const params = teamId ? { teamId } : {};
-  const { data } = await api.get<ShelterScheduleResponseDto[]>("/shelter-schedules", { params });
+  const { data } = await api.get<ShelterScheduleResponseDto[]>(
+    "/shelter-schedules",
+    { params },
+  );
   return data;
 }
 
 export async function apiCreateShelterSchedule(
-  payload: CreateShelterScheduleDto
+  payload: CreateShelterScheduleDto,
 ): Promise<ShelterScheduleResponseDto> {
-  const { data } = await api.post<ShelterScheduleResponseDto>("/shelter-schedules", payload);
+  const { data } = await api.post<ShelterScheduleResponseDto>(
+    "/shelter-schedules",
+    payload,
+  );
   return data;
 }
 
 export async function apiUpdateShelterSchedule(
   id: string,
-  payload: UpdateShelterScheduleDto
+  payload: UpdateShelterScheduleDto,
 ): Promise<ShelterScheduleResponseDto> {
-  const { data } = await api.put<ShelterScheduleResponseDto>(`/shelter-schedules/${id}`, payload);
+  const { data } = await api.put<ShelterScheduleResponseDto>(
+    `/shelter-schedules/${id}`,
+    payload,
+  );
   return data;
 }
 
@@ -43,5 +57,9 @@ export function apiListShelterSchedulesPage(
   params: AdminListParams,
   signal: AbortSignal,
 ): Promise<AdminListPage<ShelterScheduleResponseDto>> {
-  return fetchAdminPage<ShelterScheduleResponseDto>("/shelter-schedules", params, signal);
+  return fetchAdminPage<ShelterScheduleResponseDto>(
+    "/shelter-schedules",
+    params,
+    signal,
+  );
 }

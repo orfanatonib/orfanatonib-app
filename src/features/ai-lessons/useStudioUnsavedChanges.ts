@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useUnsavedChangesGuard } from "@/hooks/useUnsavedChangesGuard";
 
 /**
  * Leave guard for Studio screens. BrowserRouter has no blocker, so a rejected history pop is
@@ -24,7 +24,7 @@ export function useStudioUnsavedChanges(dirty: boolean) {
         return;
       }
       const nextIndex: unknown = event.state?.idx;
-      if (typeof index !== 'number' || typeof nextIndex !== 'number') return;
+      if (typeof index !== "number" || typeof nextIndex !== "number") return;
       event.stopImmediatePropagation();
       restoring = true;
       const delta = nextIndex - index;
@@ -35,8 +35,8 @@ export function useStudioUnsavedChanges(dirty: boolean) {
       };
       setOpen(true);
     };
-    window.addEventListener('popstate', onPopState, true);
-    return () => window.removeEventListener('popstate', onPopState, true);
+    window.addEventListener("popstate", onPopState, true);
+    return () => window.removeEventListener("popstate", onPopState, true);
   }, [dirty]);
   const requestLeave = useCallback((leave: () => void) => {
     if (!dirtyRef.current) {

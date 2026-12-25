@@ -1,12 +1,40 @@
-import { ArrowForward, CheckCircle, DoneAll, RateReview } from "@mui/icons-material";
-import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Card, CardContent, List, ListItem, ListItemText, Stack, TextField, Typography } from "@mui/material";
+import {
+  ArrowForward,
+  CheckCircle,
+  DoneAll,
+  RateReview,
+} from "@mui/icons-material";
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  List,
+  ListItem,
+  ListItemText,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import type { RefObject } from "react";
 
 import { CONTENT_STUDIO_REVIEW_CHECKLIST } from "../../constants";
-import { REVIEW_BLOCK_REASONS, REVIEW_NOTE_MAX_LENGTH, REVIEW_WORKSPACE_TEXTS } from "../../review-workspace.constants";
+import {
+  REVIEW_BLOCK_REASONS,
+  REVIEW_NOTE_MAX_LENGTH,
+  REVIEW_WORKSPACE_TEXTS,
+} from "../../review-workspace.constants";
 import { ReviewBlockReason } from "../../review-workspace.types";
-import { ContentReviewCommentStatus, ContentStageStatus, type ContentStageResponse } from "../../types";
+import {
+  ContentReviewCommentStatus,
+  ContentStageStatus,
+  type ContentStageResponse,
+} from "../../types";
 import { ResolveCommentButton } from "../ResolveCommentButton";
 import { commentsNewestFirst } from "../../review-timeline.utils";
 import { ReviewCommentBody } from "../ReviewCommentBody";
@@ -72,8 +100,15 @@ export function ReviewDecisionCard({
       sx={{ borderRadius: 4, border: "1px solid", borderColor: "divider" }}
     >
       <CardContent sx={{ p: 2.5 }}>
-        <Typography variant="subtitle1" component="h2" fontWeight={800} gutterBottom>
-          {open ? REVIEW_WORKSPACE_TEXTS.decisionTitle : REVIEW_WORKSPACE_TEXTS.noDecisionTitle}
+        <Typography
+          variant="subtitle1"
+          component="h2"
+          fontWeight={800}
+          gutterBottom
+        >
+          {open
+            ? REVIEW_WORKSPACE_TEXTS.decisionTitle
+            : REVIEW_WORKSPACE_TEXTS.noDecisionTitle}
         </Typography>
 
         {open ? (
@@ -93,7 +128,10 @@ export function ReviewDecisionCard({
               inputRef={noteInputRef}
               slotProps={{
                 inputLabel: { shrink: true },
-                htmlInput: { maxLength: REVIEW_NOTE_MAX_LENGTH, "data-testid": "content-studio-review-feedback-input" },
+                htmlInput: {
+                  maxLength: REVIEW_NOTE_MAX_LENGTH,
+                  "data-testid": "content-studio-review-feedback-input",
+                },
               }}
               helperText={`${note.length}/${REVIEW_NOTE_MAX_LENGTH} · só é enviado ao devolver a etapa`}
               sx={{ mb: 2 }}
@@ -108,7 +146,12 @@ export function ReviewDecisionCard({
                 data-testid="content-studio-review-approve"
                 disabled={!canDecide}
                 onClick={onApprove}
-                sx={{ borderRadius: 2.5, fontWeight: 800, minHeight: 48, textTransform: "none" }}
+                sx={{
+                  borderRadius: 2.5,
+                  fontWeight: 800,
+                  minHeight: 48,
+                  textTransform: "none",
+                }}
               >
                 {busy ? "Aprovando…" : REVIEW_WORKSPACE_TEXTS.approve}
               </Button>
@@ -120,24 +163,42 @@ export function ReviewDecisionCard({
                 data-testid="content-studio-review-request-changes"
                 disabled={!canDecide || !note.trim()}
                 onClick={onRequestChanges}
-                sx={{ borderRadius: 2.5, fontWeight: 700, minHeight: 44, textTransform: "none" }}
+                sx={{
+                  borderRadius: 2.5,
+                  fontWeight: 700,
+                  minHeight: 44,
+                  textTransform: "none",
+                }}
               >
                 {REVIEW_WORKSPACE_TEXTS.requestChanges}
               </Button>
               {block === null && !note.trim() && (
-                <Typography data-testid="content-studio-review-feedback-needed" variant="caption" color="text.secondary">
+                <Typography
+                  data-testid="content-studio-review-feedback-needed"
+                  variant="caption"
+                  color="text.secondary"
+                >
                   {REVIEW_WORKSPACE_TEXTS.feedbackNeeded}
                 </Typography>
               )}
               {block === ReviewBlockReason.VERSION_CHANGED && (
-                <Typography data-testid="content-studio-review-block-reason" variant="caption" color="text.secondary">
+                <Typography
+                  data-testid="content-studio-review-block-reason"
+                  variant="caption"
+                  color="text.secondary"
+                >
                   {BLOCK_TEXT[block]}
                 </Typography>
               )}
             </Stack>
           </>
         ) : (
-          <Typography data-testid="content-studio-review-block-reason" variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+          <Typography
+            data-testid="content-studio-review-block-reason"
+            variant="body2"
+            color="text.secondary"
+            sx={{ mb: 1.5 }}
+          >
             {block ? BLOCK_TEXT[block] : ""}
           </Typography>
         )}
@@ -148,7 +209,12 @@ export function ReviewDecisionCard({
             data-testid="content-studio-review-next-pending"
             endIcon={<ArrowForward />}
             onClick={onNext}
-            sx={{ mt: 1, minHeight: 44, fontWeight: 700, textTransform: "none" }}
+            sx={{
+              mt: 1,
+              minHeight: 44,
+              fontWeight: 700,
+              textTransform: "none",
+            }}
           >
             {REVIEW_WORKSPACE_TEXTS.nextPending} ({pendingCount})
           </Button>
@@ -163,14 +229,24 @@ export function ReviewDecisionCard({
             data-testid="content-studio-review-approve-category"
             disabled={busy || categoryBlocked}
             onClick={onApproveCategory}
-            sx={{ mt: 1.25, borderRadius: 2.5, fontWeight: 700, minHeight: 44, textTransform: "none" }}
+            sx={{
+              mt: 1.25,
+              borderRadius: 2.5,
+              fontWeight: 700,
+              minHeight: 44,
+              textTransform: "none",
+            }}
           >
             {REVIEW_WORKSPACE_TEXTS.approveCategory} ({categoryPendingCount})
           </Button>
         )}
 
         <Box sx={{ mt: 2 }}>
-          <ReviewHistory stage={stage} busy={busy} onResolveComment={onResolveComment} />
+          <ReviewHistory
+            stage={stage}
+            busy={busy}
+            onResolveComment={onResolveComment}
+          />
         </Box>
 
         {/* Sem moldura própria: já está dentro do cartão de decisão (uma camada a menos). */}
@@ -179,7 +255,13 @@ export function ReviewDecisionCard({
           disableGutters
           square
           data-testid="content-studio-review-checklist"
-          sx={{ mt: 1.5, bgcolor: "transparent", borderTop: "1px solid", borderColor: "divider", "&:before": { display: "none" } }}
+          sx={{
+            mt: 1.5,
+            bgcolor: "transparent",
+            borderTop: "1px solid",
+            borderColor: "divider",
+            "&:before": { display: "none" },
+          }}
         >
           <AccordionSummary expandIcon={<ExpandMore />}>
             <Typography fontWeight={700} variant="body2">
@@ -190,7 +272,10 @@ export function ReviewDecisionCard({
             <List dense disablePadding>
               {CONTENT_STUDIO_REVIEW_CHECKLIST.map((item) => (
                 <ListItem key={item} disableGutters>
-                  <ListItemText primary={item} slotProps={{ primary: { variant: "body2" } }} />
+                  <ListItemText
+                    primary={item}
+                    slotProps={{ primary: { variant: "body2" } }}
+                  />
                 </ListItem>
               ))}
             </List>
@@ -209,9 +294,14 @@ interface ReviewHistoryProps {
 
 /** Observações abertas (com "resolver") à vista; as resolvidas e o histórico de decisões ficam recolhidos. */
 function ReviewHistory({ stage, busy, onResolveComment }: ReviewHistoryProps) {
-  if (stage.reviewComments.length === 0 && stage.reviewDecisions.length === 0) return null;
-  const open = commentsNewestFirst(stage.reviewComments).filter((comment) => comment.status === ContentReviewCommentStatus.OPEN);
-  const resolved = commentsNewestFirst(stage.reviewComments).filter((comment) => comment.status !== ContentReviewCommentStatus.OPEN);
+  if (stage.reviewComments.length === 0 && stage.reviewDecisions.length === 0)
+    return null;
+  const open = commentsNewestFirst(stage.reviewComments).filter(
+    (comment) => comment.status === ContentReviewCommentStatus.OPEN,
+  );
+  const resolved = commentsNewestFirst(stage.reviewComments).filter(
+    (comment) => comment.status !== ContentReviewCommentStatus.OPEN,
+  );
   const events = reviewTimelineCount(stage.reviewDecisions);
   return (
     <Stack spacing={1} data-testid="content-studio-review-history">
@@ -219,9 +309,17 @@ function ReviewHistory({ stage, busy, onResolveComment }: ReviewHistoryProps) {
         {REVIEW_WORKSPACE_TEXTS.historyTitle}
       </Typography>
       {open.map((comment) => (
-        <Alert key={comment.id} severity="warning" icon={false} data-testid={`content-studio-review-comment-${comment.id}`}>
+        <Alert
+          key={comment.id}
+          severity="warning"
+          icon={false}
+          data-testid={`content-studio-review-comment-${comment.id}`}
+        >
           <Stack spacing={1} alignItems="flex-start">
-            <ReviewCommentBody comment={comment} replyLabel="Resposta da produção" />
+            <ReviewCommentBody
+              comment={comment}
+              replyLabel="Resposta da produção"
+            />
             <ResolveCommentButton
               commentId={comment.id}
               disabled={busy}
@@ -232,17 +330,30 @@ function ReviewHistory({ stage, busy, onResolveComment }: ReviewHistoryProps) {
         </Alert>
       ))}
       {resolved.length > 0 && (
-        <Accordion disableGutters variant="outlined" data-testid="content-studio-review-resolved">
+        <Accordion
+          disableGutters
+          variant="outlined"
+          data-testid="content-studio-review-resolved"
+        >
           <AccordionSummary expandIcon={<ExpandMore />}>
             <Typography variant="subtitle2" fontWeight={800}>
               Observações resolvidas ({resolved.length})
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <Stack spacing={1.5} divider={<Box sx={{ borderTop: 1, borderColor: "divider" }} />}>
+            <Stack
+              spacing={1.5}
+              divider={<Box sx={{ borderTop: 1, borderColor: "divider" }} />}
+            >
               {resolved.map((comment) => (
-                <Box key={comment.id} data-testid={`content-studio-review-comment-${comment.id}`}>
-                  <ReviewCommentBody comment={comment} replyLabel="Resposta da produção" />
+                <Box
+                  key={comment.id}
+                  data-testid={`content-studio-review-comment-${comment.id}`}
+                >
+                  <ReviewCommentBody
+                    comment={comment}
+                    replyLabel="Resposta da produção"
+                  />
                 </Box>
               ))}
             </Stack>
@@ -257,7 +368,11 @@ function ReviewHistory({ stage, busy, onResolveComment }: ReviewHistoryProps) {
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <ReviewTimeline hideTitle decisions={stage.reviewDecisions} testId="content-studio-review-timeline" />
+            <ReviewTimeline
+              hideTitle
+              decisions={stage.reviewDecisions}
+              testId="content-studio-review-timeline"
+            />
           </AccordionDetails>
         </Accordion>
       )}

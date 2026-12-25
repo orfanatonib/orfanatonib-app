@@ -1,6 +1,8 @@
 import React from "react";
 import { Box, Divider, Paper, TextField } from "@mui/material";
-import TeamManagementSection, { TeamManagementRef } from "./components/TeamManagementSection";
+import TeamManagementSection, {
+  TeamManagementRef,
+} from "./components/TeamManagementSection";
 
 type Props = {
   savedShelterId: string | null;
@@ -40,7 +42,9 @@ export default function ShelterFormRightPanel({
         ref={teamManagementRef}
         shelterId={savedShelterId}
         teamsQuantity={teamsQuantity}
-        onTeamsQuantityChange={(newQuantity) => onChangeTeamsQuantity(newQuantity)}
+        onTeamsQuantityChange={(newQuantity) =>
+          onChangeTeamsQuantity(newQuantity)
+        }
       />
     </Paper>
   );

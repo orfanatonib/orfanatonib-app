@@ -15,7 +15,7 @@ import PhoneIcon from "@mui/icons-material/Phone";
 
 export type SupportContact = {
   personName: string;
-  phoneE164: string; 
+  phoneE164: string;
   note?: string;
   whatsapp?: boolean;
 };
@@ -25,8 +25,10 @@ export const SUPPORT_CONTACTS: SupportContact[] = [
   { personName: "João Souza", phoneE164: "+5592999999998", whatsapp: true },
 ];
 
-const waLink = (phoneE164: string) => `https://wa.me/${phoneE164.replace(/[^\d]/g, "")}`;
-const telLink = (phoneE164: string) => `tel:${phoneE164.replace(/[^\d+]/g, "")}`;
+const waLink = (phoneE164: string) =>
+  `https://wa.me/${phoneE164.replace(/[^\d]/g, "")}`;
+const telLink = (phoneE164: string) =>
+  `tel:${phoneE164.replace(/[^\d+]/g, "")}`;
 
 export default function NoShelterLinkedPage({
   contacts = SUPPORT_CONTACTS,
@@ -34,7 +36,15 @@ export default function NoShelterLinkedPage({
   contacts?: SupportContact[];
 }) {
   return (
-    <Box data-testid="sheltered-area-no-shelter" sx={{ minHeight: "70vh", display: "flex", alignItems: "center", py: { xs: 2, sm: 3 } }}>
+    <Box
+      data-testid="sheltered-area-no-shelter"
+      sx={{
+        minHeight: "70vh",
+        display: "flex",
+        alignItems: "center",
+        py: { xs: 2, sm: 3 },
+      }}
+    >
       <Container maxWidth="md">
         <Paper
           elevation={2}
@@ -45,7 +55,11 @@ export default function NoShelterLinkedPage({
             borderColor: "divider",
           }}
         >
-          <Stack spacing={{ xs: 1.5, sm: 2 }} alignItems="center" textAlign="center">
+          <Stack
+            spacing={{ xs: 1.5, sm: 2 }}
+            alignItems="center"
+            textAlign="center"
+          >
             <Box
               sx={{
                 width: { xs: 56, sm: 72 },
@@ -57,7 +71,9 @@ export default function NoShelterLinkedPage({
                 justifyContent: "center",
               }}
             >
-              <LinkOffIcon sx={{ fontSize: { xs: 28, sm: 36 }, color: "text.secondary" }} />
+              <LinkOffIcon
+                sx={{ fontSize: { xs: 28, sm: 36 }, color: "text.secondary" }}
+              />
             </Box>
 
             <Box>
@@ -69,8 +85,13 @@ export default function NoShelterLinkedPage({
               >
                 Seu perfil ainda não está vinculado a um abrigo
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ fontSize: { xs: "0.85rem", sm: "0.95rem" } }}>
-                Para acessar a Área dos Acolhidos, peça para a coordenação vincular seu perfil a uma equipe/abrigo.
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ fontSize: { xs: "0.85rem", sm: "0.95rem" } }}
+              >
+                Para acessar a Área dos Acolhidos, peça para a coordenação
+                vincular seu perfil a uma equipe/abrigo.
               </Typography>
             </Box>
 
@@ -82,7 +103,12 @@ export default function NoShelterLinkedPage({
 
             <Grid container spacing={{ xs: 1, sm: 1.5 }} sx={{ width: "100%" }}>
               {contacts.map((c) => (
-                <Grid key={`${c.personName}-${c.phoneE164}`} item xs={12} sm={6}>
+                <Grid
+                  key={`${c.personName}-${c.phoneE164}`}
+                  item
+                  xs={12}
+                  sm={6}
+                >
                   <Paper
                     variant="outlined"
                     sx={{
@@ -100,7 +126,11 @@ export default function NoShelterLinkedPage({
                       </Typography>
                     </Box>
 
-                    <Typography variant="body2" color="text.secondary" sx={{ wordBreak: "break-word", textAlign: "left" }}>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ wordBreak: "break-word", textAlign: "left" }}
+                    >
                       {c.phoneE164}
                       {c.note ? ` • ${c.note}` : ""}
                     </Typography>

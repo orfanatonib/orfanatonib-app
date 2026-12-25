@@ -1,7 +1,14 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Alert, Button, CircularProgress, Paper, Stack, Typography } from '@mui/material';
-import { CheckCircleOutline, SendOutlined } from '@mui/icons-material';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { CheckCircleOutline, SendOutlined } from "@mui/icons-material";
 
 import {
   SHELTER_FEED_ROUTE,
@@ -14,13 +21,18 @@ import {
   submitImageSection,
   useMyImageSections,
   validateShelterDraft,
-} from '@/features/image-sections';
-import type { SectionData } from '@/store/slices/image-section/imageSectionSlice';
-import { extractErrorMessage } from '@/utils/apiError';
+} from "@/features/image-sections";
+import type { SectionData } from "@/store/slices/image-section/imageSectionSlice";
+import { extractErrorMessage } from "@/utils/apiError";
 
-import { MEMBER_AREA_HOME_PATH, MEMBER_CARD_SX } from '../constants/navigation';
+import { MEMBER_AREA_HOME_PATH, MEMBER_CARD_SX } from "../constants/navigation";
 
-const EMPTY_DRAFT: SectionData = { caption: '', description: '', public: false, mediaItems: [] };
+const EMPTY_DRAFT: SectionData = {
+  caption: "",
+  description: "",
+  public: false,
+  mediaItems: [],
+};
 
 /**
  * Envio de fotos e/ou vídeo de um abrigo. O post entra na fila de revisão
@@ -30,7 +42,7 @@ export default function ImageSectionPage() {
   const navigate = useNavigate();
   const [draft, setDraft] = useState<SectionData>(EMPTY_DRAFT);
   const [isSaving, setIsSaving] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const mine = useMyImageSections();
 
@@ -42,7 +54,7 @@ export default function ImageSectionPage() {
       return;
     }
     setIsSaving(true);
-    setError('');
+    setError("");
     try {
       const { payload, uploads } = buildSectionUpload({
         caption: draft.caption.trim(),
@@ -54,7 +66,9 @@ export default function ImageSectionPage() {
       setDraft(EMPTY_DRAFT);
       void mine.reload();
     } catch (failure: unknown) {
-      setError(extractErrorMessage(failure, SHELTER_UPLOAD_MESSAGES.SEND_FAILED));
+      setError(
+        extractErrorMessage(failure, SHELTER_UPLOAD_MESSAGES.SEND_FAILED),
+      );
     } finally {
       setIsSaving(false);
     }
@@ -66,17 +80,22 @@ export default function ImageSectionPage() {
         <Paper
           data-testid="shelter-upload-success"
           variant="outlined"
-          sx={{ p: { xs: 3, md: 6 }, textAlign: 'center', borderRadius: 3 }}
+          sx={{ p: { xs: 3, md: 6 }, textAlign: "center", borderRadius: 3 }}
         >
           <CheckCircleOutline color="success" sx={{ fontSize: 56 }} />
           <Typography component="h2" variant="h5" mt={2} fontWeight={700}>
             Seu momento foi enviado!
           </Typography>
           <Typography color="text.secondary" mt={1}>
-            A equipe vai revisar sua publicação. Após a aprovação, ela aparecerá no feed dos abrigos
-            com seu nome.
+            A equipe vai revisar sua publicação. Após a aprovação, ela aparecerá
+            no feed dos abrigos com seu nome.
           </Typography>
-          <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="center" gap={2} mt={3}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="center"
+            gap={2}
+            mt={3}
+          >
             <Button
               data-testid="shelter-upload-go-feed"
               type="button"
@@ -97,7 +116,11 @@ export default function ImageSectionPage() {
             </Button>
           </Stack>
         </Paper>
-        <MyImageSectionsList items={mine.items} loading={mine.loading} failed={mine.failed} />
+        <MyImageSectionsList
+          items={mine.items}
+          loading={mine.loading}
+          failed={mine.failed}
+        />
       </Stack>
     );
   }
@@ -111,7 +134,7 @@ export default function ImageSectionPage() {
         disabled={isSaving}
         onChange={(changes) => {
           setDraft((current) => ({ ...current, ...changes }));
-          setError('');
+          setError("");
         }}
       />
       {error && (
@@ -124,26 +147,35 @@ export default function ImageSectionPage() {
         elevation={0}
         sx={{
           ...MEMBER_CARD_SX,
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          justifyContent: 'space-between',
-          alignItems: { xs: 'stretch', sm: 'center' },
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          justifyContent: "space-between",
+          alignItems: { xs: "stretch", sm: "center" },
           gap: 1.5,
         }}
       >
-        <Typography variant="body2" color="text.secondary" role="status" data-testid="shelter-upload-status">
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          role="status"
+          data-testid="shelter-upload-status"
+        >
           {isSaving
-            ? 'Enviando arquivos. Aguarde até a confirmação.'
-            : 'Tudo pronto? Envie seu registro para a equipe.'}
+            ? "Enviando arquivos. Aguarde até a confirmação."
+            : "Tudo pronto? Envie seu registro para a equipe."}
         </Typography>
-        <Stack direction={{ xs: 'column-reverse', sm: 'row' }} gap={1.5}>
+        <Stack direction={{ xs: "column-reverse", sm: "row" }} gap={1.5}>
           <Button
             data-testid="member-photos-cancel"
             variant="outlined"
             color="inherit"
             onClick={() => navigate(MEMBER_AREA_HOME_PATH)}
             disabled={isSaving}
-            sx={{ minHeight: TOUCH_TARGET_PX, textTransform: 'none', fontWeight: 600 }}
+            sx={{
+              minHeight: TOUCH_TARGET_PX,
+              textTransform: "none",
+              fontWeight: 600,
+            }}
           >
             Cancelar
           </Button>
@@ -152,14 +184,29 @@ export default function ImageSectionPage() {
             variant="contained"
             disabled={isSaving}
             onClick={() => void handleSave()}
-            startIcon={isSaving ? <CircularProgress size={18} color="inherit" /> : <SendOutlined />}
-            sx={{ minHeight: 48, px: 3, textTransform: 'none', fontWeight: 700 }}
+            startIcon={
+              isSaving ? (
+                <CircularProgress size={18} color="inherit" />
+              ) : (
+                <SendOutlined />
+              )
+            }
+            sx={{
+              minHeight: 48,
+              px: 3,
+              textTransform: "none",
+              fontWeight: 700,
+            }}
           >
-            {isSaving ? 'Enviando…' : 'Enviar para revisão'}
+            {isSaving ? "Enviando…" : "Enviar para revisão"}
           </Button>
         </Stack>
       </Paper>
-      <MyImageSectionsList items={mine.items} loading={mine.loading} failed={mine.failed} />
+      <MyImageSectionsList
+        items={mine.items}
+        loading={mine.loading}
+        failed={mine.failed}
+      />
     </Stack>
   );
 }

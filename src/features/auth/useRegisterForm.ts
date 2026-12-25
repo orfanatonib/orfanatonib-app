@@ -14,7 +14,11 @@ import { REGISTER_ERROR_MESSAGES } from "@/constants/errors";
 import type { RootState } from "@/store/slices";
 
 import { apiCompleteRegister, apiRegister } from "./api";
-import { cacheGoogleUser, clearGoogleUserCache, getGoogleUserCache } from "./googleUserCache";
+import {
+  cacheGoogleUser,
+  clearGoogleUserCache,
+  getGoogleUserCache,
+} from "./googleUserCache";
 import { REGISTER_DEFAULT_VALUES } from "./register.constants";
 import type { RegisterFormData } from "./register.types";
 import { getRegisterSchema } from "./registerSchema";
@@ -59,7 +63,9 @@ export function useRegisterForm(commonUser: boolean): UseRegisterForm {
     watch,
     formState: { errors, isValid },
   } = useForm<RegisterFormData>({
-    resolver: yupResolver(getRegisterSchema(commonUser)) as unknown as Resolver<RegisterFormData>,
+    resolver: yupResolver(
+      getRegisterSchema(commonUser),
+    ) as unknown as Resolver<RegisterFormData>,
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: REGISTER_DEFAULT_VALUES,
@@ -108,9 +114,13 @@ export function useRegisterForm(commonUser: boolean): UseRegisterForm {
           setGlobalError(REGISTER_ERROR_MESSAGES.GOOGLE_SESSION_EXPIRED);
           return;
         }
-        response = await apiCompleteRegister(toCompleteRegisterRequest(request, completionToken));
+        response = await apiCompleteRegister(
+          toCompleteRegisterRequest(request, completionToken),
+        );
       }
-      setEmailVerificationSent(Boolean(response.emailVerification?.verificationEmailSent));
+      setEmailVerificationSent(
+        Boolean(response.emailVerification?.verificationEmailSent),
+      );
       setSuccess(true);
     } catch (error: unknown) {
       setGlobalError(mapRegisterApiError(error));

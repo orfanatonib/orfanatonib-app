@@ -1,10 +1,27 @@
 import { useState } from "react";
-import { Box, Button, Chip, IconButton, Paper, Stack, Tooltip, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Chip,
+  IconButton,
+  Paper,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import { ChevronLeft, ChevronRight } from "@mui/icons-material";
-import { CONTENT_STAGE_STATUS_LABELS, CONTENT_STAGE_TYPE_LABELS } from "../constants";
+import {
+  CONTENT_STAGE_STATUS_LABELS,
+  CONTENT_STAGE_TYPE_LABELS,
+} from "../constants";
 import type { StageNavigationProps } from "../workspace.types";
 
-export function ContentStageNavigation({ track, selectedId, dirtyIds, onSelect }: StageNavigationProps) {
+export function ContentStageNavigation({
+  track,
+  selectedId,
+  dirtyIds,
+  onSelect,
+}: StageNavigationProps) {
   const [collapsed, setCollapsed] = useState(false);
   return (
     <Paper
@@ -21,7 +38,12 @@ export function ContentStageNavigation({ track, selectedId, dirtyIds, onSelect }
         top: 88,
       }}
     >
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="center"
+        sx={{ mb: 2 }}
+      >
         {!collapsed && (
           <Typography component="h2" fontWeight={800}>
             Etapas do material
@@ -45,7 +67,10 @@ export function ContentStageNavigation({ track, selectedId, dirtyIds, onSelect }
       </Stack>
       <Stack spacing={1} direction="column" sx={{ pb: 1 }}>
         {track.stages.map((stage) => (
-          <Tooltip key={stage.id} title={collapsed ? CONTENT_STAGE_TYPE_LABELS[stage.stageType] : ""}>
+          <Tooltip
+            key={stage.id}
+            title={collapsed ? CONTENT_STAGE_TYPE_LABELS[stage.stageType] : ""}
+          >
             <Button
               data-testid={`content-studio-stage-tab-${stage.stageType}`}
               aria-current={selectedId === stage.id ? "step" : undefined}
@@ -75,12 +100,17 @@ export function ContentStageNavigation({ track, selectedId, dirtyIds, onSelect }
               >
                 <Typography component="span" fontWeight={700}>
                   {stage.position}
-                  {!collapsed && `. ${CONTENT_STAGE_TYPE_LABELS[stage.stageType]}`}
+                  {!collapsed &&
+                    `. ${CONTENT_STAGE_TYPE_LABELS[stage.stageType]}`}
                 </Typography>
                 {!collapsed && (
                   <Chip
                     size="small"
-                    label={dirtyIds.includes(stage.id) ? "Não salvo" : CONTENT_STAGE_STATUS_LABELS[stage.status]}
+                    label={
+                      dirtyIds.includes(stage.id)
+                        ? "Não salvo"
+                        : CONTENT_STAGE_STATUS_LABELS[stage.status]
+                    }
                     sx={{
                       display: "flex",
                       mt: { xs: 0, lg: 0.5 },

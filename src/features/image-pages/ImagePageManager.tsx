@@ -1,26 +1,30 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Alert, Snackbar } from '@mui/material';
-import { PhotoLibrary } from '@mui/icons-material';
-import type { ImagePageData, ImagePageEditState } from './types';
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Alert, Snackbar } from "@mui/material";
+import { PhotoLibrary } from "@mui/icons-material";
+import type { ImagePageData, ImagePageEditState } from "./types";
 
-import { useImagePagesList } from './hooks';
+import { useImagePagesList } from "./hooks";
 import {
   IMAGE_PAGES_FILTER_FIELDS,
   IMAGE_PAGES_MESSAGES,
   IMAGE_PAGES_TEST_ID_PREFIX,
-} from './constants';
-import ImagePageCard from './components/ImagePageCard';
-import ImagePageDetailsModal from './components/ImagePageDetailsModal';
-import AdminListScreen from '@/components/common/admin-shell/AdminListScreen';
-import AdminCardGrid from '@/components/common/admin-shell/AdminCardGrid';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
+} from "./constants";
+import ImagePageCard from "./components/ImagePageCard";
+import ImagePageDetailsModal from "./components/ImagePageDetailsModal";
+import AdminListScreen from "@/components/common/admin-shell/AdminListScreen";
+import AdminCardGrid from "@/components/common/admin-shell/AdminCardGrid";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
 
 export default function ImagePageManager() {
   const { list, removePage } = useImagePagesList();
 
-  const [pageToDelete, setPageToDelete] = React.useState<ImagePageData | null>(null);
-  const [selectedPage, setSelectedPage] = React.useState<ImagePageData | null>(null);
+  const [pageToDelete, setPageToDelete] = React.useState<ImagePageData | null>(
+    null,
+  );
+  const [selectedPage, setSelectedPage] = React.useState<ImagePageData | null>(
+    null,
+  );
   const [deleteError, setDeleteError] = React.useState<string | null>(null);
 
   const navigate = useNavigate();
@@ -28,9 +32,9 @@ export default function ImagePageManager() {
   const handleEdit = React.useCallback(
     (page: ImagePageData) => {
       const state: ImagePageEditState = { imagePage: page };
-      navigate('/adm/editar-pagina-imagens', { state });
+      navigate("/adm/editar-pagina-imagens", { state });
     },
-    [navigate]
+    [navigate],
   );
 
   const handleConfirmDelete = React.useCallback(async () => {
@@ -39,7 +43,7 @@ export default function ImagePageManager() {
     setPageToDelete(null);
     setDeleteError(null);
     try {
-      await removePage(id || '');
+      await removePage(id || "");
     } catch {
       setDeleteError(IMAGE_PAGES_MESSAGES.DELETE_ERROR);
     }
@@ -54,13 +58,15 @@ export default function ImagePageManager() {
       fields={IMAGE_PAGES_FILTER_FIELDS}
       list={list}
       emptyMessage={IMAGE_PAGES_MESSAGES.EMPTY}
-      emptyIcon={<PhotoLibrary sx={{ fontSize: 64, color: 'text.secondary', mb: 2 }} />}
+      emptyIcon={
+        <PhotoLibrary sx={{ fontSize: 64, color: "text.secondary", mb: 2 }} />
+      }
       overlays={
         <>
           <DeleteConfirmDialog
             testId="image-page-delete-dialog"
             open={!!pageToDelete}
-            title={pageToDelete?.title || 'Página de imagens'}
+            title={pageToDelete?.title || "Página de imagens"}
             onClose={() => setPageToDelete(null)}
             onConfirm={handleConfirmDelete}
           />
@@ -75,7 +81,7 @@ export default function ImagePageManager() {
             open={Boolean(deleteError)}
             autoHideDuration={6000}
             onClose={() => setDeleteError(null)}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
           >
             <Alert
               data-testid="image-pages-delete-error"

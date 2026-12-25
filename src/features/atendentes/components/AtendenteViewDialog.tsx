@@ -87,7 +87,13 @@ export default function AtendenteViewDialog({
         : null;
 
   return (
-    <Dialog data-testid={`${P}-view-dialog`} open={open} onClose={onClose} maxWidth="sm" fullWidth>
+    <Dialog
+      data-testid={`${P}-view-dialog`}
+      open={open}
+      onClose={onClose}
+      maxWidth="sm"
+      fullWidth
+    >
       <DialogTitle>
         <Typography fontWeight="bold">Antecedente Criminal</Typography>
       </DialogTitle>
@@ -97,7 +103,9 @@ export default function AtendenteViewDialog({
             <Typography variant="subtitle2" color="text.secondary">
               Nome
             </Typography>
-            <Typography data-testid={`${P}-view-name`}>{atendente.name}</Typography>
+            <Typography data-testid={`${P}-view-name`}>
+              {atendente.name}
+            </Typography>
           </Box>
         )}
         {linkLabel && (
@@ -106,7 +114,8 @@ export default function AtendenteViewDialog({
               Vínculo
             </Typography>
             <Typography data-testid={`${P}-view-link`}>
-              {linkLabel}: {atendente.attendableDisplayName ?? atendente.attendableId}
+              {linkLabel}:{" "}
+              {atendente.attendableDisplayName ?? atendente.attendableId}
             </Typography>
           </Box>
         )}
@@ -137,7 +146,13 @@ export default function AtendenteViewDialog({
         </Box>
       </DialogContent>
       <DialogActions>
-        <Button data-testid={`${P}-view-close`} onClick={onClose} sx={{ minHeight: 44 }}>Fechar</Button>
+        <Button
+          data-testid={`${P}-view-close`}
+          onClick={onClose}
+          sx={{ minHeight: 44 }}
+        >
+          Fechar
+        </Button>
       </DialogActions>
     </Dialog>
   );

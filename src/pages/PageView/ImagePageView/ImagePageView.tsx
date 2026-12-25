@@ -1,12 +1,12 @@
-import { useNavigate } from 'react-router-dom';
-import { Box, CircularProgress, Container, useTheme } from '@mui/material';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useSelector } from 'react-redux';
-import type { RootState } from '@/store/slices';
-import { useShelterFeedSections } from '@/features/shelter-feed/useShelterFeedSections';
-import { useFeedSentinel } from '@/features/shelter-feed/useFeedSentinel';
-import SectionImagePageView from './SectionImagePageView';
-import PhotoLibraryIcon from '@mui/icons-material/PhotoLibrary';
+import { useNavigate } from "react-router-dom";
+import { Box, CircularProgress, Container, useTheme } from "@mui/material";
+import { motion, AnimatePresence } from "framer-motion";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store/slices";
+import { useShelterFeedSections } from "@/features/shelter-feed/useShelterFeedSections";
+import { useFeedSentinel } from "@/features/shelter-feed/useFeedSentinel";
+import SectionImagePageView from "./SectionImagePageView";
+import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
 import {
   PageViewEmpty,
   PageViewError,
@@ -14,9 +14,9 @@ import {
   PageViewLoading,
   PageViewType,
   formatCountLabel,
-} from '@/components/common/page-view';
-import { IMAGE_PAGE_VIEW_COPY, IMAGE_PAGE_VIEW_TEST_IDS } from './constants';
-import { FofinhoButton } from './../../MemberArea/components';
+} from "@/components/common/page-view";
+import { IMAGE_PAGE_VIEW_COPY, IMAGE_PAGE_VIEW_TEST_IDS } from "./constants";
+import { FofinhoButton } from "./../../MemberArea/components";
 
 interface PageSectionProps {
   idToFetch?: string;
@@ -45,9 +45,18 @@ export default function PageSectionView({ idToFetch, feed }: PageSectionProps) {
   });
 
   if (loading) {
-    return <PageViewLoading type={PageViewType.GALLERY} testId={IMAGE_PAGE_VIEW_TEST_IDS.LOADING} cardCount={2} />;
+    return (
+      <PageViewLoading
+        type={PageViewType.GALLERY}
+        testId={IMAGE_PAGE_VIEW_TEST_IDS.LOADING}
+        cardCount={2}
+      />
+    );
   }
-  if (error) return <PageViewError testId={IMAGE_PAGE_VIEW_TEST_IDS.ERROR} message={error} />;
+  if (error)
+    return (
+      <PageViewError testId={IMAGE_PAGE_VIEW_TEST_IDS.ERROR} message={error} />
+    );
   if (!section) {
     return (
       <Container maxWidth="xl" sx={{ py: { xs: 2, md: 4 } }}>
@@ -75,8 +84,12 @@ export default function PageSectionView({ idToFetch, feed }: PageSectionProps) {
           description={section.description}
           chips={[
             {
-              key: 'sections',
-              label: formatCountLabel(sectionsList.length, IMAGE_PAGE_VIEW_COPY.SECTION, IMAGE_PAGE_VIEW_COPY.SECTIONS),
+              key: "sections",
+              label: formatCountLabel(
+                sectionsList.length,
+                IMAGE_PAGE_VIEW_COPY.SECTION,
+                IMAGE_PAGE_VIEW_COPY.SECTIONS,
+              ),
             },
           ]}
           onBack={() => navigate(-1)}
@@ -139,7 +152,7 @@ export default function PageSectionView({ idToFetch, feed }: PageSectionProps) {
 
             {feed && isAuthenticated && (
               <Box mt={4}>
-                <FofinhoButton references={['photos']} />
+                <FofinhoButton references={["photos"]} />
               </Box>
             )}
           </motion.div>

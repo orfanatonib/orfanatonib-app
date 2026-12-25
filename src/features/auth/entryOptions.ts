@@ -12,8 +12,10 @@ import type { RootState } from "@/store/slices";
  * está ligada. Antes de as flags chegarem não dá para saber: mostrar evita sumir com
  * uma opção válida por causa de uma requisição ainda em voo (a rota continua guardada pela flag).
  */
-export const isEntryOptionVisible = (flagEnabled: boolean, flagsFetched: boolean): boolean =>
-  !flagsFetched || flagEnabled;
+export const isEntryOptionVisible = (
+  flagEnabled: boolean,
+  flagsFetched: boolean,
+): boolean => !flagsFetched || flagEnabled;
 
 export interface AuthEntryOptions {
   canRegister: boolean;
@@ -22,10 +24,18 @@ export interface AuthEntryOptions {
 }
 
 export function useAuthEntryOptions(): AuthEntryOptions {
-  const fetched = useSelector((state: RootState) => selectFeatureFlagsLastFetched(state) !== null);
-  const registration = useSelector(selectIsFeatureEnabled(FeatureFlagKeys.PUBLIC_REGISTRATION));
-  const recovery = useSelector(selectIsFeatureEnabled(FeatureFlagKeys.PASSWORD_RECOVERY));
-  const google = useSelector(selectIsFeatureEnabled(FeatureFlagKeys.GOOGLE_LOGIN));
+  const fetched = useSelector(
+    (state: RootState) => selectFeatureFlagsLastFetched(state) !== null,
+  );
+  const registration = useSelector(
+    selectIsFeatureEnabled(FeatureFlagKeys.PUBLIC_REGISTRATION),
+  );
+  const recovery = useSelector(
+    selectIsFeatureEnabled(FeatureFlagKeys.PASSWORD_RECOVERY),
+  );
+  const google = useSelector(
+    selectIsFeatureEnabled(FeatureFlagKeys.GOOGLE_LOGIN),
+  );
 
   return {
     canRegister: isEntryOptionVisible(registration, fetched),

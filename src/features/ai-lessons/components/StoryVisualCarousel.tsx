@@ -1,33 +1,49 @@
-import { useEffect, useState } from 'react';
-import { ArrowBackIosNew, ArrowForwardIos } from '@mui/icons-material';
-import { Alert, Box, Card, CardContent, Chip, IconButton, Stack, Typography } from '@mui/material';
+import { useEffect, useState } from "react";
+import { ArrowBackIosNew, ArrowForwardIos } from "@mui/icons-material";
+import {
+  Alert,
+  Box,
+  Card,
+  CardContent,
+  Chip,
+  IconButton,
+  Stack,
+  Typography,
+} from "@mui/material";
 
-import { CUTOUT_CATEGORY_LABELS } from '../constants';
-import { LessonVisualOrientation, VisualCarouselProps } from '../types';
+import { CUTOUT_CATEGORY_LABELS } from "../constants";
+import { LessonVisualOrientation, VisualCarouselProps } from "../types";
 
 export const StoryVisualCarousel = ({
   assets,
   orientation,
-  title = 'Cenas visuais da história',
-  ariaLabel = 'Visuais da história',
-  testIdPrefix = 'ai-story-visual',
+  title = "Cenas visuais da história",
+  ariaLabel = "Visuais da história",
+  testIdPrefix = "ai-story-visual",
 }: VisualCarouselProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    setActiveIndex((current) => Math.min(current, Math.max(assets.length - 1, 0)));
+    setActiveIndex((current) =>
+      Math.min(current, Math.max(assets.length - 1, 0)),
+    );
   }, [assets.length]);
 
   if (!assets.length) return null;
 
   const asset = assets[activeIndex];
-  const activeUrl = asset?.url?.trim() ?? '';
+  const activeUrl = asset?.url?.trim() ?? "";
   // Failures are keyed by URL: a new image gets a fresh attempt, a re-render does not.
   const hasValidImage = Boolean(activeUrl) && !failedUrls[activeUrl];
   const previous = () =>
-    setActiveIndex((current) => (current === 0 ? assets.length - 1 : current - 1));
-  const next = () => setActiveIndex((current) => (current === assets.length - 1 ? 0 : current + 1));
+    setActiveIndex((current) =>
+      current === 0 ? assets.length - 1 : current - 1,
+    );
+  const next = () =>
+    setActiveIndex((current) =>
+      current === assets.length - 1 ? 0 : current + 1,
+    );
 
   return (
     <Box
@@ -37,11 +53,21 @@ export const StoryVisualCarousel = ({
       aria-label={ariaLabel}
       sx={{ mt: 4 }}
     >
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        sx={{ mb: 1.5 }}
+      >
         <Typography variant="h6" fontWeight={800}>
           {title}
         </Typography>
-        <Typography aria-live="polite" variant="body2" color="text.secondary" fontWeight={700}>
+        <Typography
+          aria-live="polite"
+          variant="body2"
+          color="text.secondary"
+          fontWeight={700}
+        >
           {activeIndex + 1} de {assets.length}
         </Typography>
       </Stack>
@@ -58,29 +84,36 @@ export const StoryVisualCarousel = ({
         </IconButton>
 
         <Card
-          data-testid={`${testIdPrefix}-slide-${asset.id ?? 'current'}`}
+          data-testid={`${testIdPrefix}-slide-${asset.id ?? "current"}`}
           elevation={0}
           sx={{
             flex: 1,
             minWidth: 0,
             borderRadius: 3,
-            border: '1px solid',
-            borderColor: 'divider',
+            border: "1px solid",
+            borderColor: "divider",
           }}
         >
           {hasValidImage ? (
             <Box
               component="img"
               src={asset.url}
-              alt={asset.altText ?? asset.purpose ?? `Visual ${activeIndex + 1}`}
-              onError={() => setFailedUrls((prev) => ({ ...prev, [activeUrl]: true }))}
+              alt={
+                asset.altText ?? asset.purpose ?? `Visual ${activeIndex + 1}`
+              }
+              onError={() =>
+                setFailedUrls((prev) => ({ ...prev, [activeUrl]: true }))
+              }
               sx={{
-                display: 'block',
-                width: '100%',
+                display: "block",
+                width: "100%",
                 maxHeight: { xs: 420, md: 680 },
-                aspectRatio: orientation === LessonVisualOrientation.PORTRAIT ? '3 / 4' : '4 / 3',
-                objectFit: 'contain',
-                bgcolor: 'grey.50',
+                aspectRatio:
+                  orientation === LessonVisualOrientation.PORTRAIT
+                    ? "3 / 4"
+                    : "4 / 3",
+                objectFit: "contain",
+                bgcolor: "grey.50",
               }}
             />
           ) : (
@@ -89,19 +122,31 @@ export const StoryVisualCarousel = ({
               severity="warning"
               sx={{ m: 2, borderRadius: 2 }}
             >
-              Imagem indisponível ou ausente para este passo visual. Gere novamente esta etapa antes
-              de aprovar.
+              Imagem indisponível ou ausente para este passo visual. Gere
+              novamente esta etapa antes de aprovar.
             </Alert>
           )}
           <CardContent>
-            <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap>
-              <Typography variant="overline" color="primary.main" fontWeight={800}>
-                {asset.items?.length ? 'Prancha' : 'Visual'} {activeIndex + 1}
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1}
+              flexWrap="wrap"
+              useFlexGap
+            >
+              <Typography
+                variant="overline"
+                color="primary.main"
+                fontWeight={800}
+              >
+                {asset.items?.length ? "Prancha" : "Visual"} {activeIndex + 1}
               </Typography>
               {asset.category && (
                 <Chip
                   size="small"
-                  label={CUTOUT_CATEGORY_LABELS[asset.category] ?? asset.category}
+                  label={
+                    CUTOUT_CATEGORY_LABELS[asset.category] ?? asset.category
+                  }
                 />
               )}
               {asset.identityReference && (
@@ -113,8 +158,12 @@ export const StoryVisualCarousel = ({
                 />
               )}
             </Stack>
-            {asset.title && <Typography fontWeight={700}>{asset.title}</Typography>}
-            {asset.purpose && <Typography fontWeight={700}>{asset.purpose}</Typography>}
+            {asset.title && (
+              <Typography fontWeight={700}>{asset.title}</Typography>
+            )}
+            {asset.purpose && (
+              <Typography fontWeight={700}>{asset.purpose}</Typography>
+            )}
             {!!asset.items?.length && (
               <Box
                 data-testid={`${testIdPrefix}-items-${asset.id ?? activeIndex}`}
@@ -122,10 +171,14 @@ export const StoryVisualCarousel = ({
                 sx={{ mt: 1, mb: 0, pl: 3 }}
               >
                 {asset.items.map((item, index) => (
-                  <Typography component="li" variant="body2" key={`${item.label}-${index}`}>
+                  <Typography
+                    component="li"
+                    variant="body2"
+                    key={`${item.label}-${index}`}
+                  >
                     <strong>{item.label}</strong>
-                    {item.description ? ` — ${item.description}` : ''}
-                    {item.variantOf ? ` (variante de ${item.variantOf})` : ''}
+                    {item.description ? ` — ${item.description}` : ""}
+                    {item.variantOf ? ` (variante de ${item.variantOf})` : ""}
                   </Typography>
                 ))}
               </Box>
@@ -133,7 +186,7 @@ export const StoryVisualCarousel = ({
             {asset.instruction && (
               <Typography
                 data-testid={`${testIdPrefix}-instruction-${asset.stepNumber ?? activeIndex + 1}`}
-                sx={{ mt: 1, p: 1.5, borderRadius: 2, bgcolor: 'primary.50' }}
+                sx={{ mt: 1, p: 1.5, borderRadius: 2, bgcolor: "primary.50" }}
               >
                 <strong>Como fazer:</strong> {asset.instruction}
               </Typography>
@@ -141,13 +194,17 @@ export const StoryVisualCarousel = ({
             {asset.sourceExcerpt && (
               <Typography
                 variant="body2"
-                sx={{ mt: 1, p: 1.5, borderRadius: 2, bgcolor: 'action.hover' }}
+                sx={{ mt: 1, p: 1.5, borderRadius: 2, bgcolor: "action.hover" }}
               >
                 <strong>Trecho da lição:</strong> {asset.sourceExcerpt}
               </Typography>
             )}
             {asset.altText && (
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mt: 0.5 }}
+              >
                 {asset.altText}
               </Typography>
             )}
@@ -166,13 +223,20 @@ export const StoryVisualCarousel = ({
       </Stack>
 
       {assets.length > 1 && (
-        <Stack direction="row" justifyContent="center" spacing={0.5} sx={{ mt: 1.5 }}>
+        <Stack
+          direction="row"
+          justifyContent="center"
+          spacing={0.5}
+          sx={{ mt: 1.5 }}
+        >
           {assets.map((item, index) => (
             <IconButton
               key={item.id ?? index}
-              data-testid={item.id ? `${testIdPrefix}-carousel-dot-${item.id}` : undefined}
+              data-testid={
+                item.id ? `${testIdPrefix}-carousel-dot-${item.id}` : undefined
+              }
               aria-label={`Mostrar visual ${index + 1}`}
-              aria-current={index === activeIndex ? 'true' : undefined}
+              aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => setActiveIndex(index)}
               sx={{ minWidth: 44, minHeight: 44, p: 1.75 }}
             >
@@ -180,8 +244,9 @@ export const StoryVisualCarousel = ({
                 sx={{
                   width: 10,
                   height: 10,
-                  borderRadius: '50%',
-                  bgcolor: index === activeIndex ? 'primary.main' : 'action.disabled',
+                  borderRadius: "50%",
+                  bgcolor:
+                    index === activeIndex ? "primary.main" : "action.disabled",
                 }}
               />
             </IconButton>

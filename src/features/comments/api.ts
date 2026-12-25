@@ -5,8 +5,10 @@ import { CommentData } from "store/slices/comment/commentsSlice";
 import { COMMENTS_ENDPOINT } from "./constants";
 
 /** Fila de moderação (admin) filtrada, ordenada e paginada no servidor. */
-export const fetchCommentsPage: AdminListFetcher<CommentData> = (params, signal) =>
-  fetchAdminPage<CommentData>(COMMENTS_ENDPOINT, params, signal);
+export const fetchCommentsPage: AdminListFetcher<CommentData> = (
+  params,
+  signal,
+) => fetchAdminPage<CommentData>(COMMENTS_ENDPOINT, params, signal);
 
 /** Depoimentos já publicados (rota pública, sem perfil). */
 export async function apiGetPublishedComments() {
@@ -38,13 +40,16 @@ export async function apiPublishComment(c: CommentData) {
   });
 }
 
-export async function apiUpdateComment(c: CommentData, payload: {
-  name: string;
-  comment: string;
-  shelter: string;
-  neighborhood: string;
-  published?: boolean; 
-}) {
+export async function apiUpdateComment(
+  c: CommentData,
+  payload: {
+    name: string;
+    comment: string;
+    shelter: string;
+    neighborhood: string;
+    published?: boolean;
+  },
+) {
   await api.put(`/comments/${c.id}`, {
     name: payload.name,
     comment: payload.comment,

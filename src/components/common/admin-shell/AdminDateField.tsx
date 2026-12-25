@@ -1,15 +1,19 @@
-import { useEffect, useState } from 'react';
-import { Box } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { ptBR } from '@mui/x-date-pickers/locales';
-import dayjs, { type Dayjs } from 'dayjs';
-import 'dayjs/locale/pt-br';
-import { ADMIN_DATE_DISPLAY_FORMAT, ADMIN_DATE_VALUE_FORMAT } from './constants';
-import type { AdminDateFieldProps } from './types';
+import { useEffect, useState } from "react";
+import { Box } from "@mui/material";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { ptBR } from "@mui/x-date-pickers/locales";
+import dayjs, { type Dayjs } from "dayjs";
+import "dayjs/locale/pt-br";
+import {
+  ADMIN_DATE_DISPLAY_FORMAT,
+  ADMIN_DATE_VALUE_FORMAT,
+} from "./constants";
+import type { AdminDateFieldProps } from "./types";
 
-const LOCALE_TEXT = ptBR.components.MuiLocalizationProvider.defaultProps.localeText;
+const LOCALE_TEXT =
+  ptBR.components.MuiLocalizationProvider.defaultProps.localeText;
 
 const parse = (value: string | undefined): Dayjs | null => {
   if (!value) return null;
@@ -37,15 +41,21 @@ export default function AdminDateField({
   // Valor trocado por fora (limpar filtros) substitui o rascunho.
   useEffect(() => {
     setDraft((current) => {
-      const currentValue = current?.isValid() ? current.format(ADMIN_DATE_VALUE_FORMAT) : '';
+      const currentValue = current?.isValid()
+        ? current.format(ADMIN_DATE_VALUE_FORMAT)
+        : "";
       return currentValue === value ? current : parse(value);
     });
   }, [value]);
 
   return (
     // `display: contents`: o invólucro não cria caixa nem muda o layout da toolbar.
-    <Box data-testid={`${testId}-field`} sx={{ display: 'contents' }}>
-      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br" localeText={LOCALE_TEXT}>
+    <Box data-testid={`${testId}-field`} sx={{ display: "contents" }}>
+      <LocalizationProvider
+        dateAdapter={AdapterDayjs}
+        adapterLocale="pt-br"
+        localeText={LOCALE_TEXT}
+      >
         <DatePicker
           label={label}
           value={draft}
@@ -55,17 +65,19 @@ export default function AdminDateField({
           enableAccessibleFieldDOMStructure={false}
           onChange={(next: Dayjs | null) => {
             setDraft(next);
-            onChange(next?.isValid() ? next.format(ADMIN_DATE_VALUE_FORMAT) : '');
+            onChange(
+              next?.isValid() ? next.format(ADMIN_DATE_VALUE_FORMAT) : "",
+            );
           }}
           slotProps={{
             textField: {
               fullWidth: true,
-              size: 'small',
-              inputProps: { 'data-testid': testId, 'aria-label': label },
-              sx: { '& .MuiOutlinedInput-root': { borderRadius: 2 } },
+              size: "small",
+              inputProps: { "data-testid": testId, "aria-label": label },
+              sx: { "& .MuiOutlinedInput-root": { borderRadius: 2 } },
             },
             field: { clearable: true },
-            actionBar: { actions: ['clear', 'today', 'accept'] },
+            actionBar: { actions: ["clear", "today", "accept"] },
           }}
         />
       </LocalizationProvider>

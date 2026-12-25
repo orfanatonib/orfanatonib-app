@@ -1,25 +1,30 @@
-import { Box, Button, Stack } from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
-import { STUDIO_ROUTES } from '../../presentation.constants';
-import type { LessonReviewWorkspaceProps } from '../../review.types';
-import { LessonStageStatus, LessonStatus, StudioScreenKind } from '../../types';
-import { useReviewWorkflow } from '../../useReviewWorkflow';
-import { LessonConnectionAlert } from '../LessonConnectionAlert';
-import { LessonPdfPreviewDialog } from '../LessonPdfPreviewDialog';
-import { LessonPublishConfirmDialog } from '../LessonPublishConfirmDialog';
-import { LessonPublishedPanel } from '../LessonPublishedPanel';
-import { ReviewConfirmDialogs } from './ReviewConfirmDialogs';
-import { ReviewDecisionCard } from './ReviewDecisionCard';
-import { ReviewHeader } from './ReviewHeader';
-import { ReviewMobileBar } from './ReviewMobileBar';
-import { ReviewNotices } from './ReviewNotices';
-import { ReviewReadyNotice } from './ReviewReadyNotice';
-import { ReviewStagePanel } from './ReviewStagePanel';
-import { ReviewStageTabs } from './ReviewStageTabs';
+import { Box, Button, Stack } from "@mui/material";
+import { ArrowBack } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
+import { STUDIO_ROUTES } from "../../presentation.constants";
+import type { LessonReviewWorkspaceProps } from "../../review.types";
+import { LessonStageStatus, LessonStatus, StudioScreenKind } from "../../types";
+import { useReviewWorkflow } from "../../useReviewWorkflow";
+import { LessonConnectionAlert } from "../LessonConnectionAlert";
+import { LessonPdfPreviewDialog } from "../LessonPdfPreviewDialog";
+import { LessonPublishConfirmDialog } from "../LessonPublishConfirmDialog";
+import { LessonPublishedPanel } from "../LessonPublishedPanel";
+import { ReviewConfirmDialogs } from "./ReviewConfirmDialogs";
+import { ReviewDecisionCard } from "./ReviewDecisionCard";
+import { ReviewHeader } from "./ReviewHeader";
+import { ReviewMobileBar } from "./ReviewMobileBar";
+import { ReviewNotices } from "./ReviewNotices";
+import { ReviewReadyNotice } from "./ReviewReadyNotice";
+import { ReviewStagePanel } from "./ReviewStagePanel";
+import { ReviewStageTabs } from "./ReviewStageTabs";
 
 /** Review screen of one loaded lesson: layout only; decisions live in `useReviewWorkflow`. */
-export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: LessonReviewWorkspaceProps) {
+export function LessonReviewWorkspace({
+  lesson,
+  refetch,
+  notes,
+  onBack,
+}: LessonReviewWorkspaceProps) {
   const navigate = useNavigate();
   const review = useReviewWorkflow({ lesson, refetch, notes });
   const { mutations, dialogs, actions, preview, stage, publication } = review;
@@ -29,8 +34,8 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
     <Box
       data-testid="ai-lesson-review-detail"
       sx={{
-        width: { xs: '98%', md: '95%' },
-        mx: 'auto',
+        width: { xs: "98%", md: "95%" },
+        mx: "auto",
         py: { xs: 2, md: 3 },
         // Folga para a barra fixa de decisão não cobrir o fim do conteúdo.
         pb: { xs: 12, lg: 3 },
@@ -40,7 +45,13 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
         data-testid="ai-lesson-review-back"
         startIcon={<ArrowBack />}
         onClick={onBack}
-        sx={{ mb: 2, minHeight: 44, fontWeight: 700, textTransform: 'none', borderRadius: 2 }}
+        sx={{
+          mb: 2,
+          minHeight: 44,
+          fontWeight: 700,
+          textTransform: "none",
+          borderRadius: 2,
+        }}
       >
         Voltar para a lista de Revisão
       </Button>
@@ -119,10 +130,10 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
 
       <Box
         sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 360px' },
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1fr) 360px" },
           gap: { xs: 2, md: 3 },
-          alignItems: 'start',
+          alignItems: "start",
         }}
       >
         <ReviewStagePanel
@@ -136,7 +147,9 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
           previewLoading={preview.loading}
           onOpenPreview={openPreview}
           versionChanged={review.versionChanged}
-          onAcknowledgeVersion={() => stage && review.acknowledged.acknowledge(stage)}
+          onAcknowledgeVersion={() =>
+            stage && review.acknowledged.acknowledge(stage)
+          }
           newerUpstream={review.newerUpstream}
         />
 
@@ -145,7 +158,7 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
           sx={{
             minWidth: 0,
             // A decisão acompanha a leitura: o revisor não precisa voltar ao topo.
-            position: { lg: 'sticky' },
+            position: { lg: "sticky" },
             top: { lg: 88 },
           }}
         >
@@ -166,13 +179,17 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
             canRequestChanges={review.canRequestChanges}
             requestingChanges={mutations.changes.isPending}
             requestChangesDisabled={
-              review.actionsPending || !review.currentFeedback.trim() || !review.canRequestChanges
+              review.actionsPending ||
+              !review.currentFeedback.trim() ||
+              !review.canRequestChanges
             }
             onRequestChanges={actions.requestChanges}
             showReopen={review.showReopen}
             reopening={mutations.reopen.isPending}
             reopenDisabled={
-              review.actionsPending || !review.currentFeedback.trim() || !review.reopenAllowed
+              review.actionsPending ||
+              !review.currentFeedback.trim() ||
+              !review.reopenAllowed
             }
             onReopen={actions.reopenStage}
             nextPending={review.nextPending}
@@ -192,20 +209,23 @@ export function LessonReviewWorkspace({ lesson, refetch, notes, onBack }: Lesson
         </Stack>
       </Box>
 
-      {review.decisionOpen && (review.canApprove || review.canRequestChanges) && (
-        <ReviewMobileBar
-          approving={mutations.approve.isPending}
-          approveDisabled={review.actionsPending || !review.canApprove}
-          requestChangesDisabled={review.actionsPending || !review.canRequestChanges}
-          onApprove={actions.approveStage}
-          onFocusFeedback={actions.focusFeedback}
-        />
-      )}
+      {review.decisionOpen &&
+        (review.canApprove || review.canRequestChanges) && (
+          <ReviewMobileBar
+            approving={mutations.approve.isPending}
+            approveDisabled={review.actionsPending || !review.canApprove}
+            requestChangesDisabled={
+              review.actionsPending || !review.canRequestChanges
+            }
+            onApprove={actions.approveStage}
+            onFocusFeedback={actions.focusFeedback}
+          />
+        )}
 
       <LessonPdfPreviewDialog
         data-testid="ai-lesson-pdf-preview-dialog"
-        title={stage ? review.stageLabel : 'Item'}
-        fileName={`preview-${stage?.type.toLowerCase() ?? 'item'}.pdf`}
+        title={stage ? review.stageLabel : "Item"}
+        fileName={`preview-${stage?.type.toLowerCase() ?? "item"}.pdf`}
         url={preview.url}
         error={preview.error}
         loading={preview.loading}

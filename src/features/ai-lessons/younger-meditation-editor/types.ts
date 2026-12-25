@@ -1,12 +1,12 @@
-import type { TiptapDocument } from '@/services/aiLessonsService';
+import type { TiptapDocument } from "@/services/aiLessonsService";
 
 export enum YoungerMeditationField {
-  TITLE = 'title',
-  VERSE_TEXT = 'verseText',
-  VERSE_REFERENCE = 'verseReference',
-  FIRST_ACTIVITY = 'firstActivity',
-  SECOND_ACTIVITY = 'secondActivity',
-  PRAYER = 'prayer',
+  TITLE = "title",
+  VERSE_TEXT = "verseText",
+  VERSE_REFERENCE = "verseReference",
+  FIRST_ACTIVITY = "firstActivity",
+  SECOND_ACTIVITY = "secondActivity",
+  PRAYER = "prayer",
 }
 
 export interface YoungerMeditationContent {

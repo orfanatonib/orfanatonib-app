@@ -1,13 +1,16 @@
-import { PromptReference } from '@/features/ai-lessons/components/prompts/PromptReference';
-import { PromptResetDialog } from '@/features/ai-lessons/components/prompts/PromptResetDialog';
-import { PromptStageTabs } from '@/features/ai-lessons/components/prompts/PromptStageTabs';
-import { lessonStageDescription, lessonStageLabel } from '@/features/ai-lessons/presentation.utils';
+import { PromptReference } from "@/features/ai-lessons/components/prompts/PromptReference";
+import { PromptResetDialog } from "@/features/ai-lessons/components/prompts/PromptResetDialog";
+import { PromptStageTabs } from "@/features/ai-lessons/components/prompts/PromptStageTabs";
+import {
+  lessonStageDescription,
+  lessonStageLabel,
+} from "@/features/ai-lessons/presentation.utils";
 import {
   PROMPT_PRESETS,
   PROMPT_STAGE_EXAMPLES,
   PROMPT_TEXTS,
   STAGE_CONFIG,
-} from '@/features/ai-lessons/promptConstants';
+} from "@/features/ai-lessons/promptConstants";
 import {
   firstName,
   isClearingSavedPrompt,
@@ -15,9 +18,12 @@ import {
   promptSavedLabel,
   promptSummaryLabel,
   promptValidationMessage,
-} from '@/features/ai-lessons/prompt.utils';
-import { PROMPT_MAX_LENGTH, PROMPT_STALE_TIME_MS } from '@/features/ai-lessons/constants';
-import { aiLessonsKeys } from '@/features/ai-lessons/queryKeys';
+} from "@/features/ai-lessons/prompt.utils";
+import {
+  PROMPT_MAX_LENGTH,
+  PROMPT_STALE_TIME_MS,
+} from "@/features/ai-lessons/constants";
+import { aiLessonsKeys } from "@/features/ai-lessons/queryKeys";
 import {
   acknowledgePromptDraft,
   resolveEffectivePromptPreview,
@@ -31,21 +37,21 @@ import {
   restorePromptDrafts,
   stripDuplicatedBasePrompt,
   toPersistedPromptDrafts,
-} from '@/features/ai-lessons/drafts';
+} from "@/features/ai-lessons/drafts";
 import {
   readStudioSnapshot,
   resolveStudioStorage,
   studioSnapshotKey,
-} from '@/features/ai-lessons/draftStorage';
+} from "@/features/ai-lessons/draftStorage";
 import {
   LESSON_CATEGORY_LABELS,
   STUDIO_ROUTES,
-} from '@/features/ai-lessons/presentation.constants';
+} from "@/features/ai-lessons/presentation.constants";
 import {
   usePersistedStudioState,
   useStudioUserId,
-} from '@/features/ai-lessons/usePersistedStudioState';
-import UnsavedChangesDialog from '@/components/common/modal/UnsavedChangesDialog';
+} from "@/features/ai-lessons/usePersistedStudioState";
+import UnsavedChangesDialog from "@/components/common/modal/UnsavedChangesDialog";
 import {
   LessonCategory,
   StudioFeedbackSeverity,
@@ -55,13 +61,13 @@ import {
   type PromptLocalDrafts,
   type SavePromptVariables,
   type StudioFeedback,
-} from '@/features/ai-lessons/types';
-import { useStudioUnsavedChanges } from '@/features/ai-lessons/useStudioUnsavedChanges';
-import { getHttpStatus } from '@/utils/apiError';
-import type { RootState } from '@/store/slices';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+} from "@/features/ai-lessons/types";
+import { useStudioUnsavedChanges } from "@/features/ai-lessons/useStudioUnsavedChanges";
+import { getHttpStatus } from "@/utils/apiError";
+import type { RootState } from "@/store/slices";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useSelector } from "react-redux";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Alert,
   AlertTitle,
@@ -75,7 +81,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Typography,
-} from '@mui/material';
+} from "@mui/material";
 import {
   Add as AddIcon,
   ArrowBack,
@@ -84,13 +90,13 @@ import {
   RestartAlt,
   Save,
   Tune,
-} from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
+} from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 import {
   AdminPromptPreference,
   aiLessonsService,
   LessonStageType,
-} from '@/services/aiLessonsService';
+} from "@/services/aiLessonsService";
 
 /**
  * Orientações de criação (`/adm/estudio/orientacoes`).
@@ -103,25 +109,40 @@ import {
 export const AdminPromptSettingsPage: React.FC = () => {
   const navigate = useNavigate();
   const client = useQueryClient();
-  const sessionUserId = useSelector((state: RootState) => state.auth.user?.id ?? null);
+  const sessionUserId = useSelector(
+    (state: RootState) => state.auth.user?.id ?? null,
+  );
   // Sticky: an expired session must not look like "another user" and wipe the drafts.
   const userId = useStudioUserId() || sessionUserId;
   const [category, setCategory] = useState(LessonCategory.REGULAR);
   const preferencesKey = aiLessonsKeys.preferencesByUser(userId, category);
 
   const [stage, setStage] = useState<LessonStageType>(LessonStageType.LESSON);
-  const [categoryDrafts, setCategoryDrafts] = useState<PromptCategoryDrafts>({});
+  const [categoryDrafts, setCategoryDrafts] = useState<PromptCategoryDrafts>(
+    {},
+  );
   const drafts = categoryDrafts[category] ?? {};
-  const setDrafts = (update: (current: PromptLocalDrafts) => PromptLocalDrafts) => {
-    setCategoryDrafts((all) => ({ ...all, [category]: update(all[category] ?? {}) }));
+  const setDrafts = (
+    update: (current: PromptLocalDrafts) => PromptLocalDrafts,
+  ) => {
+    setCategoryDrafts((all) => ({
+      ...all,
+      [category]: update(all[category] ?? {}),
+    }));
   };
   const [resetOpen, setResetOpen] = useState(false);
   const [feedback, setFeedback] = useState<StudioFeedback | null>(null);
 
-  const storageKey = userId ? studioSnapshotKey(StudioSnapshotScope.PROMPT_DRAFTS, userId) : '';
-  const [persisted, setPersisted] = useState<PersistedPromptDrafts | null>(null);
-  const [restoredCategories, setRestoredCategories] = useState<LessonCategory[]>([]);
-  const [loadedKey, setLoadedKey] = useState('');
+  const storageKey = userId
+    ? studioSnapshotKey(StudioSnapshotScope.PROMPT_DRAFTS, userId)
+    : "";
+  const [persisted, setPersisted] = useState<PersistedPromptDrafts | null>(
+    null,
+  );
+  const [restoredCategories, setRestoredCategories] = useState<
+    LessonCategory[]
+  >([]);
+  const [loadedKey, setLoadedKey] = useState("");
   const [recovered, setRecovered] = useState(false);
 
   useEffect(() => {
@@ -131,52 +152,81 @@ export const AdminPromptSettingsPage: React.FC = () => {
     setRecovered(false);
     setPersisted(
       storageKey
-        ? readStudioSnapshot(resolveStudioStorage(), storageKey, isPersistedPromptDrafts)
-        : null
+        ? readStudioSnapshot(
+            resolveStudioStorage(),
+            storageKey,
+            isPersistedPromptDrafts,
+          )
+        : null,
     );
     setLoadedKey(storageKey);
   }, [storageKey]);
 
   const query = useQuery({
     queryKey: preferencesKey,
-    queryFn: ({ signal }) => aiLessonsService.getPromptPreferences(signal, category),
+    queryFn: ({ signal }) =>
+      aiLessonsService.getPromptPreferences(signal, category),
     staleTime: PROMPT_STALE_TIME_MS,
   });
 
   // Stored drafts only carry the typed text; they are rebuilt once their preferences load.
   useEffect(() => {
-    if (!query.data || loadedKey !== storageKey || restoredCategories.includes(category)) return;
+    if (
+      !query.data ||
+      loadedKey !== storageKey ||
+      restoredCategories.includes(category)
+    )
+      return;
     const restored = restorePromptDrafts(persisted?.[category], query.data);
     if (Object.keys(restored).length) {
-      setCategoryDrafts((all) => ({ ...all, [category]: { ...restored, ...all[category] } }));
+      setCategoryDrafts((all) => ({
+        ...all,
+        [category]: { ...restored, ...all[category] },
+      }));
       setRecovered(true);
     }
     setRestoredCategories((current) => [...current, category]);
-  }, [category, loadedKey, persisted, query.data, restoredCategories, storageKey]);
+  }, [
+    category,
+    loadedKey,
+    persisted,
+    query.data,
+    restoredCategories,
+    storageKey,
+  ]);
   const persistedDrafts = useMemo(() => {
     const live = toPersistedPromptDrafts(categoryDrafts);
     const result: PersistedPromptDrafts = {};
     for (const item of Object.values(LessonCategory)) {
       // A category already rebuilt on screen is owned by the live drafts, not by the snapshot.
-      const source = restoredCategories.includes(item) ? live[item] : persisted?.[item];
+      const source = restoredCategories.includes(item)
+        ? live[item]
+        : persisted?.[item];
       if (source && Object.keys(source).length) result[item] = source;
     }
     return result;
   }, [categoryDrafts, persisted, restoredCategories]);
   usePersistedStudioState(
-    loadedKey === storageKey && restoredCategories.includes(category) ? storageKey : '',
-    persistedDrafts
+    loadedKey === storageKey && restoredCategories.includes(category)
+      ? storageKey
+      : "",
+    persistedDrafts,
   );
 
   const preference = query.data?.find((item) => item.stage === stage);
   const value = resolvePromptDraftValue(drafts[stage], preference);
-  const effectivePreview = preference ? resolveEffectivePromptPreview(preference, value) : '';
+  const effectivePreview = preference
+    ? resolveEffectivePromptPreview(preference, value)
+    : "";
   const hasBaseDuplication = preference
     ? hasDuplicatedBasePrompt(value, preference.basePrompt)
     : false;
   const isPromptValid = isValidComplementaryPrompt(value);
   const dirty = Boolean(drafts[stage]);
-  const dirtyCount = Object.values(categoryDrafts).reduce((total, items) => total + Object.keys(items).length, 0);
+  const dirtyCount = Object.values(categoryDrafts).reduce(
+    (total, items) => total + Object.keys(items).length,
+    0,
+  );
   const leaveGuard = useStudioUnsavedChanges(dirtyCount > 0);
   const draftOutdated = isPromptDraftOutdated(drafts[stage], preference);
   const discardCurrentDraft = () => {
@@ -192,7 +242,9 @@ export const AdminPromptSettingsPage: React.FC = () => {
     if (!preference) return;
     setDrafts((current) => {
       const existing = current[stage];
-      return existing ? { ...current, [stage]: rebasePromptDraft(existing, preference) } : current;
+      return existing
+        ? { ...current, [stage]: rebasePromptDraft(existing, preference) }
+        : current;
     });
     setFeedback(null);
     save.reset();
@@ -207,12 +259,21 @@ export const AdminPromptSettingsPage: React.FC = () => {
   };
   const save = useMutation({
     mutationFn: ({ item, draft }: SavePromptVariables) =>
-      aiLessonsService.savePromptPreference(item.stage, draft.value.trim(), draft.base.lockVersion, category),
+      aiLessonsService.savePromptPreference(
+        item.stage,
+        draft.value.trim(),
+        draft.base.lockVersion,
+        category,
+      ),
     onSuccess: (saved, sent) => {
-      client.setQueryData<AdminPromptPreference[]>(preferencesKey, (items = []) =>
-        items.map((item) => (item.stage === saved.stage ? saved : item))
+      client.setQueryData<AdminPromptPreference[]>(
+        preferencesKey,
+        (items = []) =>
+          items.map((item) => (item.stage === saved.stage ? saved : item)),
       );
-      setDrafts((current) => acknowledgePromptDraft(current, sent.draft, saved));
+      setDrafts((current) =>
+        acknowledgePromptDraft(current, sent.draft, saved),
+      );
       setFeedback({
         severity: StudioFeedbackSeverity.SUCCESS,
         text: PROMPT_TEXTS.saved,
@@ -226,18 +287,24 @@ export const AdminPromptSettingsPage: React.FC = () => {
         severity: StudioFeedbackSeverity.ERROR,
         text:
           getHttpStatus(error) === 409
-            ? 'Você alterou esta orientação em outra aba ou aparelho. O texto daqui foi preservado; escolha abaixo entre aplicá-lo sobre a versão atual ou descartá-lo.'
-            : 'Não foi possível salvar. O texto que você digitou foi preservado.',
+            ? "Você alterou esta orientação em outra aba ou aparelho. O texto daqui foi preservado; escolha abaixo entre aplicá-lo sobre a versão atual ou descartá-lo."
+            : "Não foi possível salvar. O texto que você digitou foi preservado.",
       });
     },
   });
 
   const reset = useMutation({
     mutationFn: ({ item, draft }: SavePromptVariables) =>
-      aiLessonsService.resetPromptPreference(item.stage, draft.base.lockVersion, category),
+      aiLessonsService.resetPromptPreference(
+        item.stage,
+        draft.base.lockVersion,
+        category,
+      ),
     onSuccess: (saved, sent) => {
-      client.setQueryData<AdminPromptPreference[]>(preferencesKey, (items = []) =>
-        items.map((item) => (item.stage === saved.stage ? saved : item))
+      client.setQueryData<AdminPromptPreference[]>(
+        preferencesKey,
+        (items = []) =>
+          items.map((item) => (item.stage === saved.stage ? saved : item)),
       );
       // Restoring the official prompt also drops any text typed and not saved for this stage.
       setDrafts((current) => {
@@ -260,16 +327,20 @@ export const AdminPromptSettingsPage: React.FC = () => {
         severity: StudioFeedbackSeverity.ERROR,
         text:
           getHttpStatus(error) === 409
-            ? 'Você alterou esta orientação em outra aba ou aparelho antes de voltar ao padrão. O texto daqui foi preservado.'
-            : 'Não foi possível voltar ao padrão oficial.',
+            ? "Você alterou esta orientação em outra aba ou aparelho antes de voltar ao padrão. O texto daqui foi preservado."
+            : "Não foi possível voltar ao padrão oficial.",
       });
     },
   });
 
-  const leave = () => leaveGuard.requestLeave(() => navigate(STUDIO_ROUTES.hub));
+  const leave = () =>
+    leaveGuard.requestLeave(() => navigate(STUDIO_ROUTES.hub));
 
   const handleInsertPreset = (presetText: string) => {
-    const separator = value && !value.endsWith('\n') && !presetText.startsWith('\n') ? '\n' : '';
+    const separator =
+      value && !value.endsWith("\n") && !presetText.startsWith("\n")
+        ? "\n"
+        : "";
     changePrompt(`${value}${separator}${presetText}`);
   };
   const saveCurrentPrompt = () => {
@@ -278,16 +349,24 @@ export const AdminPromptSettingsPage: React.FC = () => {
       save.mutate({ item: preference, draft });
     }
   };
-  const userName = useSelector((state: RootState) => state.auth.user?.name ?? '');
+  const userName = useSelector(
+    (state: RootState) => state.auth.user?.name ?? "",
+  );
   const otherCategory =
-    category === LessonCategory.REGULAR ? LessonCategory.SPECIAL : LessonCategory.REGULAR;
+    category === LessonCategory.REGULAR
+      ? LessonCategory.SPECIAL
+      : LessonCategory.REGULAR;
   // Só para o resumo no seletor: quantas etapas do outro material estão personalizadas.
   const otherQuery = useQuery({
     queryKey: aiLessonsKeys.preferencesByUser(userId, otherCategory),
-    queryFn: ({ signal }) => aiLessonsService.getPromptPreferences(signal, otherCategory),
+    queryFn: ({ signal }) =>
+      aiLessonsService.getPromptPreferences(signal, otherCategory),
     staleTime: PROMPT_STALE_TIME_MS,
   });
-  const summaries: Record<LessonCategory, { customised: number; total: number }> = {
+  const summaries: Record<
+    LessonCategory,
+    { customised: number; total: number }
+  > = {
     [category]: promptCustomisationSummary(query.data),
     [otherCategory]: promptCustomisationSummary(otherQuery.data),
   } as Record<LessonCategory, { customised: number; total: number }>;
@@ -297,7 +376,9 @@ export const AdminPromptSettingsPage: React.FC = () => {
   const canSave = dirty && isPromptValid && !draftOutdated && !busy;
   const stageIcon = STAGE_CONFIG[stage].icon;
   const stageLabel = lessonStageLabel(stage, category);
-  const savedLabel = preference?.customPrompt ? promptSavedLabel(preference.updatedAt) : '';
+  const savedLabel = preference?.customPrompt
+    ? promptSavedLabel(preference.updatedAt)
+    : "";
 
   // Ctrl+S (ou ⌘S) salva a etapa aberta, como em qualquer editor.
   const saveShortcut = useRef(() => {});
@@ -306,13 +387,13 @@ export const AdminPromptSettingsPage: React.FC = () => {
   };
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
         saveShortcut.current();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const selectCategory = (next: LessonCategory) => {
@@ -326,8 +407,8 @@ export const AdminPromptSettingsPage: React.FC = () => {
     <Box
       data-testid="admin-prompt-settings-page"
       sx={{
-        width: { xs: '98%', md: '95%' },
-        mx: 'auto',
+        width: { xs: "98%", md: "95%" },
+        mx: "auto",
         py: { xs: 1.5, sm: 2.5 },
         pb: { xs: 12, sm: 4 },
       }}
@@ -335,7 +416,13 @@ export const AdminPromptSettingsPage: React.FC = () => {
       <Button
         startIcon={<ArrowBack />}
         onClick={leave}
-        sx={{ mb: 1.5, fontWeight: 700, borderRadius: 2, textTransform: 'none', minHeight: 44 }}
+        sx={{
+          mb: 1.5,
+          fontWeight: 700,
+          borderRadius: 2,
+          textTransform: "none",
+          minHeight: 44,
+        }}
       >
         Voltar para o Estúdio Orfanato
       </Button>
@@ -343,33 +430,46 @@ export const AdminPromptSettingsPage: React.FC = () => {
       <Paper
         component="header"
         elevation={0}
-        sx={{ p: { xs: 2, sm: 2.5 }, mb: 2, borderRadius: 4, border: '1px solid', borderColor: 'divider' }}
+        sx={{
+          p: { xs: 2, sm: 2.5 },
+          mb: 2,
+          borderRadius: 4,
+          border: "1px solid",
+          borderColor: "divider",
+        }}
       >
         <Stack
-          direction={{ xs: 'column', sm: 'row' }}
+          direction={{ xs: "column", sm: "row" }}
           justifyContent="space-between"
-          alignItems={{ xs: 'flex-start', sm: 'center' }}
+          alignItems={{ xs: "flex-start", sm: "center" }}
           gap={1.5}
         >
           <Box sx={{ minWidth: 0 }}>
-            <Stack direction="row" spacing={1.25} alignItems="center" sx={{ mb: 0.5 }}>
+            <Stack
+              direction="row"
+              spacing={1.25}
+              alignItems="center"
+              sx={{ mb: 0.5 }}
+            >
               <Tune color="primary" />
               <Typography
                 component="h1"
                 fontWeight={800}
                 color="text.primary"
-                sx={{ fontSize: { xs: '1.35rem', sm: '1.6rem' } }}
+                sx={{ fontSize: { xs: "1.35rem", sm: "1.6rem" } }}
               >
                 {PROMPT_TEXTS.title}
               </Typography>
             </Stack>
-            <Typography color="text.secondary">{PROMPT_TEXTS.subtitle}</Typography>
+            <Typography color="text.secondary">
+              {PROMPT_TEXTS.subtitle}
+            </Typography>
           </Box>
           {dirtyCount > 0 && (
             <Chip
               data-testid="admin-prompts-pending-count"
               color="warning"
-              label={`${dirtyCount} ${dirtyCount === 1 ? 'etapa com texto não salvo' : 'etapas com texto não salvo'}`}
+              label={`${dirtyCount} ${dirtyCount === 1 ? "etapa com texto não salvo" : "etapas com texto não salvo"}`}
               sx={{ fontWeight: 800, borderRadius: 2, flexShrink: 0 }}
             />
           )}
@@ -384,7 +484,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
         >
           <AlertTitle sx={{ fontWeight: 800 }}>
             {PROMPT_TEXTS.personalTitle}
-            {firstName(userName) ? `, ${firstName(userName)}` : ''}
+            {firstName(userName) ? `, ${firstName(userName)}` : ""}
           </AlertTitle>
           {PROMPT_TEXTS.personalBody}
         </Alert>
@@ -399,14 +499,19 @@ export const AdminPromptSettingsPage: React.FC = () => {
         onChange={(_, next: LessonCategory | null) => {
           if (next) selectCategory(next);
         }}
-        sx={{ mb: 2, flexWrap: 'wrap' }}
+        sx={{ mb: 2, flexWrap: "wrap" }}
       >
         {Object.values(LessonCategory).map((item) => (
           <ToggleButton
             key={item}
             value={item}
             data-testid={`admin-prompts-category-${item.toLowerCase()}`}
-            sx={{ minHeight: 44, textTransform: 'none', fontWeight: 700, gap: 1 }}
+            sx={{
+              minHeight: 44,
+              textTransform: "none",
+              fontWeight: 700,
+              gap: 1,
+            }}
           >
             {LESSON_CATEGORY_LABELS[item]}
             {summaries[item]?.customised > 0 && (
@@ -423,8 +528,16 @@ export const AdminPromptSettingsPage: React.FC = () => {
       </ToggleButtonGroup>
 
       {query.isLoading ? (
-        <Box data-testid="admin-prompts-loading" aria-busy="true" aria-label="Carregando orientações">
-          <Skeleton variant="rounded" height={48} sx={{ borderRadius: 3, mb: 2 }} />
+        <Box
+          data-testid="admin-prompts-loading"
+          aria-busy="true"
+          aria-label="Carregando orientações"
+        >
+          <Skeleton
+            variant="rounded"
+            height={48}
+            sx={{ borderRadius: 3, mb: 2 }}
+          />
           <Skeleton variant="rounded" height={420} sx={{ borderRadius: 4 }} />
         </Box>
       ) : query.isError ? (
@@ -433,7 +546,11 @@ export const AdminPromptSettingsPage: React.FC = () => {
           severity="error"
           sx={{ borderRadius: 3 }}
           action={
-            <Button color="inherit" size="small" onClick={() => void query.refetch()}>
+            <Button
+              color="inherit"
+              size="small"
+              onClick={() => void query.refetch()}
+            >
               Tentar novamente
             </Button>
           }
@@ -457,7 +574,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
               data-testid="admin-prompts-summary"
               variant="caption"
               color="text.secondary"
-              sx={{ display: 'block', mt: 0.75, px: 0.5 }}
+              sx={{ display: "block", mt: 0.75, px: 0.5 }}
             >
               {promptSummaryLabel(summaries[category])}
             </Typography>
@@ -468,12 +585,17 @@ export const AdminPromptSettingsPage: React.FC = () => {
               component="section"
               elevation={0}
               aria-labelledby="admin-prompts-stage-title"
-              sx={{ p: { xs: 2, sm: 3 }, borderRadius: 4, border: '1px solid', borderColor: 'divider' }}
+              sx={{
+                p: { xs: 2, sm: 3 },
+                borderRadius: 4,
+                border: "1px solid",
+                borderColor: "divider",
+              }}
             >
               <Stack
-                direction={{ xs: 'column', sm: 'row' }}
+                direction={{ xs: "column", sm: "row" }}
                 justifyContent="space-between"
-                alignItems={{ xs: 'flex-start', sm: 'center' }}
+                alignItems={{ xs: "flex-start", sm: "center" }}
                 gap={1}
                 sx={{ mb: 2 }}
               >
@@ -483,7 +605,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     component="h2"
                     fontWeight={800}
                     color="text.primary"
-                    sx={{ fontSize: { xs: '1.15rem', sm: '1.35rem' } }}
+                    sx={{ fontSize: { xs: "1.15rem", sm: "1.35rem" } }}
                   >
                     <span aria-hidden>{stageIcon} </span>
                     {stageLabel}
@@ -492,19 +614,36 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     {lessonStageDescription(stage, category)}
                   </Typography>
                 </Box>
-                <Stack direction="row" flexWrap="wrap" alignItems="center" gap={0.75}>
+                <Stack
+                  direction="row"
+                  flexWrap="wrap"
+                  alignItems="center"
+                  gap={0.75}
+                >
                   <Chip
                     data-testid="admin-prompts-stage-status"
-                    color={preference.customPrompt ? 'primary' : 'default'}
-                    variant={preference.customPrompt ? 'filled' : 'outlined'}
-                    label={preference.customPrompt ? PROMPT_TEXTS.custom : PROMPT_TEXTS.official}
+                    color={preference.customPrompt ? "primary" : "default"}
+                    variant={preference.customPrompt ? "filled" : "outlined"}
+                    label={
+                      preference.customPrompt
+                        ? PROMPT_TEXTS.custom
+                        : PROMPT_TEXTS.official
+                    }
                     sx={{ fontWeight: 800, borderRadius: 1.5 }}
                   />
                   {dirty && (
-                    <Chip color="warning" label={PROMPT_TEXTS.pending} sx={{ fontWeight: 700, borderRadius: 1.5 }} />
+                    <Chip
+                      color="warning"
+                      label={PROMPT_TEXTS.pending}
+                      sx={{ fontWeight: 700, borderRadius: 1.5 }}
+                    />
                   )}
                   {savedLabel && (
-                    <Typography data-testid="admin-prompts-saved-at" variant="caption" color="text.secondary">
+                    <Typography
+                      data-testid="admin-prompts-saved-at"
+                      variant="caption"
+                      color="text.secondary"
+                    >
                       {savedLabel}
                     </Typography>
                   )}
@@ -526,20 +665,35 @@ export const AdminPromptSettingsPage: React.FC = () => {
                 helperText={
                   validationMessage ??
                   (clearing
-                    ? 'Campo vazio: ao confirmar, esta etapa volta ao padrão oficial.'
+                    ? "Campo vazio: ao confirmar, esta etapa volta ao padrão oficial."
                     : `${value.length}/${PROMPT_MAX_LENGTH} caracteres · ${PROMPT_TEXTS.saveShortcut}`)
                 }
                 slotProps={{
                   htmlInput: { maxLength: PROMPT_MAX_LENGTH },
                   inputLabel: { shrink: true },
-                  input: { sx: { fontSize: '0.95rem', borderRadius: 3, lineHeight: 1.55 } },
+                  input: {
+                    sx: {
+                      fontSize: "0.95rem",
+                      borderRadius: 3,
+                      lineHeight: 1.55,
+                    },
+                  },
                 }}
               />
 
               <Box sx={{ mt: 1.5 }}>
-                <Stack direction="row" spacing={0.75} alignItems="center" sx={{ mb: 0.75 }}>
+                <Stack
+                  direction="row"
+                  spacing={0.75}
+                  alignItems="center"
+                  sx={{ mb: 0.75 }}
+                >
                   <LightbulbOutlined fontSize="small" color="primary" />
-                  <Typography variant="caption" fontWeight={700} color="text.secondary">
+                  <Typography
+                    variant="caption"
+                    fontWeight={700}
+                    color="text.secondary"
+                  >
                     {PROMPT_TEXTS.presetsLabel}
                   </Typography>
                 </Stack>
@@ -569,15 +723,23 @@ export const AdminPromptSettingsPage: React.FC = () => {
                         data-testid="admin-prompts-strip-duplicated-base"
                         color="inherit"
                         size="small"
-                        onClick={() => changePrompt(stripDuplicatedBasePrompt(value, preference.basePrompt))}
+                        onClick={() =>
+                          changePrompt(
+                            stripDuplicatedBasePrompt(
+                              value,
+                              preference.basePrompt,
+                            ),
+                          )
+                        }
                         sx={{ fontWeight: 700, minHeight: 44 }}
                       >
                         Remover o trecho repetido
                       </Button>
                     }
                   >
-                    Há trechos das regras oficiais dentro da sua orientação. Elas já são enviadas à IA:
-                    deixe aqui só o que é seu, para não repetir nem estourar o limite.
+                    Há trechos das regras oficiais dentro da sua orientação.
+                    Elas já são enviadas à IA: deixe aqui só o que é seu, para
+                    não repetir nem estourar o limite.
                   </Alert>
                 )}
                 {recovered && (
@@ -587,27 +749,31 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     onClose={() => setRecovered(false)}
                     sx={{ borderRadius: 2.5 }}
                   >
-                    Rascunho recuperado: o texto que você digitou e não salvou foi restaurado neste
-                    navegador.
+                    Rascunho recuperado: o texto que você digitou e não salvou
+                    foi restaurado neste navegador.
                   </Alert>
                 )}
                 {draftOutdated && (
                   <Alert
                     data-testid="admin-prompts-draft-outdated"
                     severity="warning"
-                    sx={{ borderRadius: 2.5, '& .MuiAlert-message': { width: '100%' } }}
+                    sx={{
+                      borderRadius: 2.5,
+                      "& .MuiAlert-message": { width: "100%" },
+                    }}
                   >
                     <Typography variant="body2" sx={{ mb: 1 }}>
-                      Você alterou esta orientação em outra aba ou aparelho. O texto daqui foi
-                      preservado, mas precisa de uma decisão para poder ser salvo.
+                      Você alterou esta orientação em outra aba ou aparelho. O
+                      texto daqui foi preservado, mas precisa de uma decisão
+                      para poder ser salvo.
                     </Typography>
-                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
+                    <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
                       <Button
                         data-testid="admin-prompts-draft-rebase"
                         color="inherit"
                         variant="outlined"
                         onClick={rebaseCurrentDraft}
-                        sx={{ minHeight: 44, textTransform: 'none' }}
+                        sx={{ minHeight: 44, textTransform: "none" }}
                       >
                         Aplicar meu texto sobre a versão atual
                       </Button>
@@ -615,7 +781,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
                         data-testid="admin-prompts-draft-discard-outdated"
                         color="inherit"
                         onClick={discardCurrentDraft}
-                        sx={{ minHeight: 44, textTransform: 'none' }}
+                        sx={{ minHeight: 44, textTransform: "none" }}
                       >
                         Descartar meu texto e ver a versão atual
                       </Button>
@@ -623,14 +789,18 @@ export const AdminPromptSettingsPage: React.FC = () => {
                   </Alert>
                 )}
                 {feedback && (
-                  <Alert data-testid="admin-prompts-feedback" severity={feedback.severity} sx={{ borderRadius: 2.5 }}>
+                  <Alert
+                    data-testid="admin-prompts-feedback"
+                    severity={feedback.severity}
+                    sx={{ borderRadius: 2.5 }}
+                  >
                     {feedback.text}
                   </Alert>
                 )}
               </Stack>
 
               <Stack
-                direction={{ xs: 'column-reverse', sm: 'row' }}
+                direction={{ xs: "column-reverse", sm: "row" }}
                 justifyContent="flex-end"
                 gap={1.25}
                 sx={{ mt: 2.5, mb: 3 }}
@@ -640,7 +810,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     data-testid="admin-prompts-discard-draft"
                     disabled={busy}
                     onClick={discardCurrentDraft}
-                    sx={{ borderRadius: 2.5, minHeight: 44, fontWeight: 600, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      fontWeight: 600,
+                      textTransform: "none",
+                    }}
                   >
                     {PROMPT_TEXTS.discard}
                   </Button>
@@ -653,7 +828,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     startIcon={<RestartAlt />}
                     disabled={!preference.customPrompt || busy}
                     onClick={() => setResetOpen(true)}
-                    sx={{ borderRadius: 2.5, minHeight: 44, fontWeight: 600, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      fontWeight: 600,
+                      textTransform: "none",
+                    }}
                   >
                     {PROMPT_TEXTS.restore}
                   </Button>
@@ -666,7 +846,13 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     startIcon={<RestartAlt />}
                     disabled={busy}
                     onClick={() => setResetOpen(true)}
-                    sx={{ borderRadius: 2.5, minHeight: 44, px: 3, fontWeight: 700, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      px: 3,
+                      fontWeight: 700,
+                      textTransform: "none",
+                    }}
                   >
                     {PROMPT_TEXTS.remove}
                   </Button>
@@ -677,7 +863,13 @@ export const AdminPromptSettingsPage: React.FC = () => {
                     startIcon={<Save />}
                     disabled={!canSave}
                     onClick={saveCurrentPrompt}
-                    sx={{ borderRadius: 2.5, minHeight: 44, px: 3, fontWeight: 700, textTransform: 'none' }}
+                    sx={{
+                      borderRadius: 2.5,
+                      minHeight: 44,
+                      px: 3,
+                      fontWeight: 700,
+                      textTransform: "none",
+                    }}
                   >
                     {save.isPending ? PROMPT_TEXTS.saving : PROMPT_TEXTS.save}
                   </Button>
@@ -688,7 +880,7 @@ export const AdminPromptSettingsPage: React.FC = () => {
                 data-testid="admin-prompts-protected-note"
                 variant="caption"
                 color="text.secondary"
-                sx={{ display: 'block', mb: 1 }}
+                sx={{ display: "block", mb: 1 }}
               >
                 {PROMPT_TEXTS.protectedNote}
               </Typography>
@@ -707,22 +899,27 @@ export const AdminPromptSettingsPage: React.FC = () => {
         <Paper
           elevation={4}
           sx={{
-            display: { xs: 'flex', sm: 'none' },
-            position: 'fixed',
+            display: { xs: "flex", sm: "none" },
+            position: "fixed",
             bottom: 0,
             left: 0,
             right: 0,
             p: 1.5,
             px: 2,
-            paddingBottom: 'max(12px, env(safe-area-inset-bottom))',
-            borderTop: '1px solid',
-            borderColor: 'divider',
+            paddingBottom: "max(12px, env(safe-area-inset-bottom))",
+            borderTop: "1px solid",
+            borderColor: "divider",
             zIndex: 1100,
-            flexDirection: 'column',
+            flexDirection: "column",
             gap: 0.75,
           }}
         >
-          <Typography variant="caption" fontWeight={700} color="warning.main" textAlign="center">
+          <Typography
+            variant="caption"
+            fontWeight={700}
+            color="warning.main"
+            textAlign="center"
+          >
             {validationMessage ?? PROMPT_TEXTS.pending}
           </Typography>
           <Button
@@ -732,7 +929,12 @@ export const AdminPromptSettingsPage: React.FC = () => {
             disabled={!canSave}
             onClick={saveCurrentPrompt}
             fullWidth
-            sx={{ borderRadius: 2, fontWeight: 700, textTransform: 'none', minHeight: 44 }}
+            sx={{
+              borderRadius: 2,
+              fontWeight: 700,
+              textTransform: "none",
+              minHeight: 44,
+            }}
           >
             {save.isPending ? PROMPT_TEXTS.saving : PROMPT_TEXTS.save}
           </Button>
@@ -747,7 +949,10 @@ export const AdminPromptSettingsPage: React.FC = () => {
         onCancel={() => setResetOpen(false)}
         onConfirm={() => {
           if (preference) {
-            reset.mutate({ item: preference, draft: drafts[stage] ?? { base: preference, value } });
+            reset.mutate({
+              item: preference,
+              draft: drafts[stage] ?? { base: preference, value },
+            });
           }
         }}
       />

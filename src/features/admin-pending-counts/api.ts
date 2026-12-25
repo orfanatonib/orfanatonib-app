@@ -1,7 +1,7 @@
-import api from '@/config/axiosConfig';
+import api from "@/config/axiosConfig";
 
-import { PENDING_COUNT_ENDPOINTS } from './constants';
-import type { PendingCount, PendingCountKind } from './types';
+import { PENDING_COUNT_ENDPOINTS } from "./constants";
+import type { PendingCount, PendingCountKind } from "./types";
 
 /** Quantos itens da fila aguardam o admin (alimenta o selo do menu e do painel). */
 export async function getPendingCount(

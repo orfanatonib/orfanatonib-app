@@ -16,14 +16,23 @@ export interface PromptLocalDraft {
   value: string;
   base: PromptPreference;
 }
-export type PromptLocalDrafts = Partial<Record<ContentStageType, PromptLocalDraft>>;
-export type PromptAudienceDrafts = Partial<Record<ContentAudience, PromptLocalDrafts>>;
+export type PromptLocalDrafts = Partial<
+  Record<ContentStageType, PromptLocalDraft>
+>;
+export type PromptAudienceDrafts = Partial<
+  Record<ContentAudience, PromptLocalDrafts>
+>;
 
 export interface PersistedPromptDraft {
   value: string;
   lockVersion: number | null;
 }
-export type PersistedPromptDrafts = Partial<Record<ContentAudience, Partial<Record<ContentStageType, PersistedPromptDraft>>>>;
+export type PersistedPromptDrafts = Partial<
+  Record<
+    ContentAudience,
+    Partial<Record<ContentStageType, PersistedPromptDraft>>
+  >
+>;
 
 export interface SavePromptVariables {
   item: PromptPreference;

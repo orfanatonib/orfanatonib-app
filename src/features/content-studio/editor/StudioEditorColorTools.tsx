@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Box,
   Button,
@@ -9,11 +9,14 @@ import {
   Tooltip,
   Typography,
   type PopoverPosition,
-} from '@mui/material';
-import { FormatColorFill, FormatColorText } from '@mui/icons-material';
-import { StudioEditorColorMode, type StudioEditorColorToolsProps } from './editor.types';
-import { STUDIO_EDITOR_COLORS } from './editor.constants';
-import { normalizeEditorColor } from './editor.utils';
+} from "@mui/material";
+import { FormatColorFill, FormatColorText } from "@mui/icons-material";
+import {
+  StudioEditorColorMode,
+  type StudioEditorColorToolsProps,
+} from "./editor.types";
+import { STUDIO_EDITOR_COLORS } from "./editor.constants";
+import { normalizeEditorColor } from "./editor.utils";
 
 export function StudioEditorColorTools({
   editor,
@@ -21,7 +24,7 @@ export function StudioEditorColorTools({
   mode = StudioEditorColorMode.TEXT,
 }: StudioEditorColorToolsProps) {
   const highlight = mode === StudioEditorColorMode.HIGHLIGHT;
-  const title = highlight ? 'Destaque / marcador de texto' : 'Cor da fonte';
+  const title = highlight ? "Destaque / marcador de texto" : "Cor da fonte";
   const [anchor, setAnchor] = useState<PopoverPosition | null>(null);
   const [customColor, setCustomColor] = useState(STUDIO_EDITOR_COLORS[0]);
   const [error, setError] = useState(false);
@@ -36,7 +39,10 @@ export function StudioEditorColorTools({
     setAnchor(null);
   };
   return (
-    <Box data-testid={`content-studio-doc-editor-${mode}-tools`} sx={{ display: 'contents' }}>
+    <Box
+      data-testid={`content-studio-doc-editor-${mode}-tools`}
+      sx={{ display: "contents" }}
+    >
       <Tooltip title={title}>
         <IconButton
           data-testid={`content-studio-doc-editor-${mode}`}
@@ -45,12 +51,12 @@ export function StudioEditorColorTools({
             const bounds = event.currentTarget.getBoundingClientRect();
             onOpenTool?.();
             const current: unknown = editor.getAttributes(
-              highlight ? 'highlight' : 'textStyle'
+              highlight ? "highlight" : "textStyle",
             ).color;
             setCustomColor(
-              typeof current === 'string'
+              typeof current === "string"
                 ? (normalizeEditorColor(current) ?? STUDIO_EDITOR_COLORS[0])
-                : STUDIO_EDITOR_COLORS[0]
+                : STUDIO_EDITOR_COLORS[0],
             );
             setError(false);
             setAnchor({ top: bounds.bottom, left: bounds.left });
@@ -65,17 +71,26 @@ export function StudioEditorColorTools({
         anchorReference="anchorPosition"
         anchorPosition={anchor ?? undefined}
         onClose={() => setAnchor(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
       >
         <Stack
           role="dialog"
           aria-label={title}
           spacing={1.5}
-          sx={{ p: 1.5, width: 264, maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box' }}
+          sx={{
+            p: 1.5,
+            width: 264,
+            maxWidth: "calc(100vw - 32px)",
+            boxSizing: "border-box",
+          }}
         >
           <Typography fontWeight={700}>{title}</Typography>
           <Box
-            sx={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(44px, 1fr))', gap: 0.5 }}
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(5, minmax(44px, 1fr))",
+              gap: 0.5,
+            }}
           >
             {STUDIO_EDITOR_COLORS.map((color) => (
               <Tooltip key={color} title={color}>
@@ -91,8 +106,8 @@ export function StudioEditorColorTools({
                       width: 24,
                       height: 24,
                       bgcolor: color,
-                      border: '1px solid',
-                      borderColor: 'grey.400',
+                      border: "1px solid",
+                      borderColor: "grey.400",
                       borderRadius: 0.5,
                     }}
                   />
@@ -120,7 +135,7 @@ export function StudioEditorColorTools({
               setError(false);
             }}
             error={error}
-            helperText={error ? 'Use uma cor como #7C3AED.' : undefined}
+            helperText={error ? "Use uma cor como #7C3AED." : undefined}
             fullWidth
           />
           <Button
@@ -139,7 +154,7 @@ export function StudioEditorColorTools({
               setAnchor(null);
             }}
           >
-            {highlight ? 'Remover destaque' : 'Cor padrão'}
+            {highlight ? "Remover destaque" : "Cor padrão"}
           </Button>
         </Stack>
       </Popover>

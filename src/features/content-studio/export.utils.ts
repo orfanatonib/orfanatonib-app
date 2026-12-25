@@ -1,7 +1,10 @@
 import type { ExportFormat } from "./types";
 
 /** Nome de arquivo seguro para o download (sem acento, espaço nem símbolo). */
-export function exportFileName(parts: readonly string[], format: ExportFormat): string {
+export function exportFileName(
+  parts: readonly string[],
+  format: ExportFormat,
+): string {
   const slug = parts
     .join("-")
     .normalize("NFD")
@@ -18,6 +21,9 @@ export function exportFileName(parts: readonly string[], format: ExportFormat): 
  * no celular (Android e iOS) o iframe de PDF fica em branco ou mostra só a primeira página, então a tela
  * oferece "Abrir PDF" no visualizador do aparelho.
  */
-export function canEmbedPdf(pdfViewerEnabled: boolean | undefined, compactScreen: boolean): boolean {
+export function canEmbedPdf(
+  pdfViewerEnabled: boolean | undefined,
+  compactScreen: boolean,
+): boolean {
   return pdfViewerEnabled !== false && !compactScreen;
 }

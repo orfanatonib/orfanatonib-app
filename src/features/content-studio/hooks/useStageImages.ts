@@ -9,7 +9,12 @@ const POLL_MS = 4_000;
  * Imagens da versão atual da etapa. Recarrega quando a versão muda e, enquanto o job de imagens está ativo, a cada
  * poucos segundos (a URL assinada de cada imagem pronta aparece assim que ela é salva).
  */
-export function useStageImages(packageId: string, stageId: string, versionKey: string | null, active: boolean) {
+export function useStageImages(
+  packageId: string,
+  stageId: string,
+  versionKey: string | null,
+  active: boolean,
+) {
   const [data, setData] = useState<StageImagesResponse | null>(null);
   const [error, setError] = useState(false);
   const controller = useRef<AbortController | null>(null);

@@ -1,4 +1,8 @@
-import { AxiosError, type AxiosAdapter, type InternalAxiosRequestConfig } from "axios";
+import {
+  AxiosError,
+  type AxiosAdapter,
+  type InternalAxiosRequestConfig,
+} from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { circuitBreakerManager } from "@/utils/CircuitBreakerManager";
@@ -13,29 +17,45 @@ const SAFE_ATTEMPTS = 3;
 let sent: string[] = [];
 const originalAdapter = api.defaults.adapter;
 
-const failure = (config: InternalAxiosRequestConfig, status?: number): AxiosError => {
-  if (status === undefined) return new AxiosError("Network Error", "ERR_NETWORK", config);
-  return new AxiosError("Request failed", "ERR_BAD_RESPONSE", config, undefined, {
-    status,
-    statusText: "erro",
-    data: { message: "erro" },
-    headers: {},
+const failure = (
+  config: InternalAxiosRequestConfig,
+  status?: number,
+): AxiosError => {
+  if (status === undefined)
+    return new AxiosError("Network Error", "ERR_NETWORK", config);
+  return new AxiosError(
+    "Request failed",
+    "ERR_BAD_RESPONSE",
     config,
-  });
+    undefined,
+    {
+      status,
+      statusText: "erro",
+      data: { message: "erro" },
+      headers: {},
+      config,
+    },
+  );
 };
 
 /** Rede simulada: falha `failures` vezes com o status pedido e depois responde 200. */
-function network(status: number | undefined, failures = Number.POSITIVE_INFINITY): void {
+function network(
+  status: number | undefined,
+  failures = Number.POSITIVE_INFINITY,
+): void {
   const adapter: AxiosAdapter = async (config) => {
     sent.push(`${config.method?.toUpperCase()} ${config.url}`);
-    if (sent.length > RUNAWAY_LIMIT) throw new AxiosError("runaway", "ERR_CANCELED", config);
+    if (sent.length > RUNAWAY_LIMIT)
+      throw new AxiosError("runaway", "ERR_CANCELED", config);
     if (sent.length <= failures) throw failure(config, status);
     return { data: "ok", status: 200, statusText: "OK", headers: {}, config };
   };
   api.defaults.adapter = adapter;
 }
 
-async function settle<T>(promise: Promise<T>): Promise<{ value?: T; error?: unknown }> {
+async function settle<T>(
+  promise: Promise<T>,
+): Promise<{ value?: T; error?: unknown }> {
   const outcome = promise.then(
     (value) => ({ value }),
     (error: unknown) => ({ error }),
@@ -58,7 +78,12 @@ describe("axiosConfig: repetição automática", () => {
 
   it("deixa o retry da caixa de entrada a cargo do TanStack Query", async () => {
     network(500);
-    const { error } = await settle(api.get("/notifications/me", { skipAutoRetry: true, skipGlobalError: true }));
+    const { error } = await settle(
+      api.get("/notifications/me", {
+        skipAutoRetry: true,
+        skipGlobalError: true,
+      }),
+    );
     expect(error).toBeDefined();
     expect(sent).toHaveLength(1);
   });

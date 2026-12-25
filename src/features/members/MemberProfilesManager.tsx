@@ -54,12 +54,20 @@ const ADMIN_FIELDS: AdminFilterField[] = [
       { value: "false", label: "Sem abrigo" },
     ],
   },
-  { kind: "text", key: "shelterSearchString", label: "Abrigo", placeholder: "Todos os campos do abrigo" },
+  {
+    kind: "text",
+    key: "shelterSearchString",
+    label: "Abrigo",
+    placeholder: "Todos os campos do abrigo",
+  },
 ];
 const LEADER_FIELDS: AdminFilterField[] = [SORT_FIELD];
 
 /** Traduz o estado da lista (página 1-indexada, busca e filtros) para `GET /member-profiles`. */
-const fetchMembers: AdminListFetcher<MemberProfile> = async (params, signal) => {
+const fetchMembers: AdminListFetcher<MemberProfile> = async (
+  params,
+  signal,
+) => {
   const { filters } = params;
   const { sortBy, order } = splitSort(filters.sort);
   const query: MemberQuery = {
@@ -72,7 +80,11 @@ const fetchMembers: AdminListFetcher<MemberProfile> = async (params, signal) => 
     order: order === "ASC" ? "asc" : "desc",
   };
   const data = await apiListMembers(query, signal);
-  return { items: data.items ?? [], total: data.total ?? 0, totalPages: Math.max(1, Math.ceil((data.total ?? 0) / params.limit)) };
+  return {
+    items: data.items ?? [],
+    total: data.total ?? 0,
+    totalPages: Math.max(1, Math.ceil((data.total ?? 0) / params.limit)),
+  };
 };
 
 export default function MemberProfilesManager() {
@@ -87,10 +99,15 @@ export default function MemberProfilesManager() {
   });
 
   const [viewing, setViewing] = React.useState<MemberProfile | null>(null);
-  const [editingTeam, setEditingTeam] = React.useState<MemberProfile | null>(null);
+  const [editingTeam, setEditingTeam] = React.useState<MemberProfile | null>(
+    null,
+  );
 
   // Líder sem equipe vinculada não tem o que listar.
-  if (isLeader && (!user?.leaderProfile?.teams || user.leaderProfile.teams.length === 0)) {
+  if (
+    isLeader &&
+    (!user?.leaderProfile?.teams || user.leaderProfile.teams.length === 0)
+  ) {
     return <NoTeamLinked showBackButton={false} />;
   }
 
@@ -105,14 +122,20 @@ export default function MemberProfilesManager() {
       fields={isLeader ? LEADER_FIELDS : ADMIN_FIELDS}
       list={list}
       emptyMessage="Nenhum membro encontrado."
-      emptyIcon={<Groups aria-hidden sx={{ fontSize: 56, color: "text.secondary" }} />}
+      emptyIcon={
+        <Groups aria-hidden sx={{ fontSize: 56, color: "text.secondary" }} />
+      }
       columns={buildMemberColumns(rowActions, user?.name)}
       rowKey={(member) => member.id}
       renderCard={(member) => <MemberCard member={member} {...rowActions} />}
       cardsBelow="sm"
       overlays={
         <>
-          <MemberViewDialog open={!!viewing} member={viewing} onClose={() => setViewing(null)} />
+          <MemberViewDialog
+            open={!!viewing}
+            member={viewing}
+            onClose={() => setViewing(null)}
+          />
           <MemberEditDialog
             open={!!editingTeam}
             member={editingTeam}

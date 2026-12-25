@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   apiCheckProviderHealth,
   apiGetAiProviderSettings,
@@ -6,20 +6,20 @@ import {
   apiGetGeminiModels,
   apiGetOpenAiModels,
   apiSaveAiProviderSettings,
-} from './api';
+} from "./api";
 import {
   AI_PROVIDER_MODELS_STALE_TIME_MS,
   AI_PROVIDER_SETTINGS_STALE_TIME_MS,
   AI_USAGE_STALE_TIME_MS,
-} from './constants';
-import type { LlmProviderType, SaveAiProviderSettingsRequest } from './types';
+} from "./constants";
+import type { LlmProviderType, SaveAiProviderSettingsRequest } from "./types";
 
 export const useAiProvidersKeys = {
-  all: ['ai-providers'] as const,
-  settings: () => ['ai-providers', 'settings'] as const,
-  openaiModels: () => ['ai-providers', 'openai-models'] as const,
-  geminiModels: () => ['ai-providers', 'gemini-models'] as const,
-  usage: (days: number) => ['ai-providers', 'usage', days] as const,
+  all: ["ai-providers"] as const,
+  settings: () => ["ai-providers", "settings"] as const,
+  openaiModels: () => ["ai-providers", "openai-models"] as const,
+  geminiModels: () => ["ai-providers", "gemini-models"] as const,
+  usage: (days: number) => ["ai-providers", "usage", days] as const,
 };
 
 export function useAiProviderSettings() {
@@ -34,7 +34,8 @@ export function useSaveAiProviderSettings() {
   const queryClient = useQueryClient();
   return useMutation({
     gcTime: 0,
-    mutationFn: (settings: SaveAiProviderSettingsRequest) => apiSaveAiProviderSettings(settings),
+    mutationFn: (settings: SaveAiProviderSettingsRequest) =>
+      apiSaveAiProviderSettings(settings),
     onSuccess: (data) => {
       queryClient.setQueryData(useAiProvidersKeys.settings(), data);
       queryClient.invalidateQueries({ queryKey: useAiProvidersKeys.all });

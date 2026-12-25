@@ -1,5 +1,5 @@
-import { useAttendancePendings } from '@/features/attendance/hooks';
-import { useProfileAlerts } from '@/features/profile/hooks/useProfileAlerts';
+import { useAttendancePendings } from "@/features/attendance/hooks";
+import { useProfileAlerts } from "@/features/profile/hooks/useProfileAlerts";
 export function useActivePendings() {
   const pending = useAttendancePendings();
   const alerts = useProfileAlerts();
@@ -7,6 +7,9 @@ export function useActivePendings() {
     pending,
     alerts,
     count:
-      pending.memberPendingsCount + pending.leaderPendingsCount + pending.visitReportPendingsCount + alerts.length,
+      pending.memberPendingsCount +
+      pending.leaderPendingsCount +
+      pending.visitReportPendingsCount +
+      alerts.length,
   };
 }

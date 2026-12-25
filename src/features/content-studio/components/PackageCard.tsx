@@ -3,16 +3,35 @@ import AutoAwesome from "@mui/icons-material/AutoAwesome";
 import DeleteOutline from "@mui/icons-material/DeleteOutline";
 import Groups from "@mui/icons-material/Groups";
 import PictureAsPdfOutlined from "@mui/icons-material/PictureAsPdfOutlined";
-import { Box, Button, CircularProgress, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 
 import ListingCard from "@/components/common/listing/ListingCard";
 import type { ListingBadge } from "@/components/common/listing";
 
-import { productionCardAction, productionListStatusView } from "../package-list-status.utils";
+import {
+  productionCardAction,
+  productionListStatusView,
+} from "../package-list-status.utils";
 import { PRODUCTION_LIST_TEXTS } from "../production-list.constants";
-import { canArchivePackage, canExportPackage, relativeTimeLabel } from "../production-list.utils";
+import {
+  canArchivePackage,
+  canExportPackage,
+  relativeTimeLabel,
+} from "../production-list.utils";
 import { audienceNames, pluralize, stageProgress } from "../production.utils";
-import { ContentPackageStatus, type ContentAudienceDefinitionResponse, type ContentPackageListItemResponse } from "../types";
+import {
+  ContentPackageStatus,
+  type ContentAudienceDefinitionResponse,
+  type ContentPackageListItemResponse,
+} from "../types";
 import { PackageStageSegments } from "./PackageStageSegments";
 
 interface PackageCardProps {
@@ -26,7 +45,14 @@ interface PackageCardProps {
 }
 
 /** Um material para visita na listagem: onde ele está, o que fazer agora e as ações que valem. */
-export function PackageCard({ item, audiences, downloadingId, onOpen, onDownload, onArchive }: PackageCardProps) {
+export function PackageCard({
+  item,
+  audiences,
+  downloadingId,
+  onOpen,
+  onDownload,
+  onArchive,
+}: PackageCardProps) {
   const progress = stageProgress(item);
   // Status do ponto de vista da PRODUÇÃO (derivado das categorias, não do pacote inteiro): nunca fala em "revisar".
   const view = productionListStatusView(item);
@@ -37,8 +63,13 @@ export function PackageCard({ item, audiences, downloadingId, onOpen, onDownload
   const names = audienceNames(item.audiences ?? [], audiences);
 
   const badges: ListingBadge[] = [{ label: view.label, color: statusColor }];
-  if (failed) badges.push({ label: PRODUCTION_LIST_TEXTS.failedBadge, color: "error" });
-  if (generating) badges.push({ label: PRODUCTION_LIST_TEXTS.generatingBadge, color: "info" });
+  if (failed)
+    badges.push({ label: PRODUCTION_LIST_TEXTS.failedBadge, color: "error" });
+  if (generating)
+    badges.push({
+      label: PRODUCTION_LIST_TEXTS.generatingBadge,
+      color: "info",
+    });
 
   return (
     <ListingCard
@@ -51,15 +82,26 @@ export function PackageCard({ item, audiences, downloadingId, onOpen, onDownload
       meta={[
         {
           icon: <Groups sx={{ fontSize: 16 }} />,
-          label: names.length > 0 ? names.join(", ") : `${item.tracksCount} ${pluralize(item.tracksCount, "faixa", "faixas")}`,
+          label:
+            names.length > 0
+              ? names.join(", ")
+              : `${item.tracksCount} ${pluralize(item.tracksCount, "faixa", "faixas")}`,
         },
       ]}
       onClick={() => onOpen(item.id)}
       stackedFooter
       footer={
         <Box sx={{ flex: 1, minWidth: 0, width: "100%" }}>
-          <PackageStageSegments segments={item.stageSegments ?? []} audiences={audiences} />
-          <Stack direction="row" justifyContent="space-between" gap={1} sx={{ mt: 0.5 }}>
+          <PackageStageSegments
+            segments={item.stageSegments ?? []}
+            audiences={audiences}
+          />
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            gap={1}
+            sx={{ mt: 0.5 }}
+          >
             <Typography variant="caption" color="text.secondary" noWrap>
               Mexido {relativeTimeLabel(item.updatedAt)}
             </Typography>
@@ -76,7 +118,12 @@ export function PackageCard({ item, audiences, downloadingId, onOpen, onDownload
         </Box>
       }
       actions={
-        <Stack direction="row" alignItems="center" gap={0.5} sx={{ flex: 1, width: "100%", minWidth: 0 }}>
+        <Stack
+          direction="row"
+          alignItems="center"
+          gap={0.5}
+          sx={{ flex: 1, width: "100%", minWidth: 0 }}
+        >
           <Button
             variant="contained"
             color={step.color}
@@ -98,7 +145,14 @@ export function PackageCard({ item, audiences, downloadingId, onOpen, onDownload
               "& .MuiButton-endIcon": { flexShrink: 0 },
             }}
           >
-            <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <Box
+              component="span"
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
               {step.label}
             </Box>
           </Button>
@@ -117,14 +171,24 @@ export function PackageCard({ item, audiences, downloadingId, onOpen, onDownload
                     onDownload(item);
                   }}
                 >
-                  {downloadingId === item.id ? <CircularProgress size={20} aria-label="Baixando PDF" /> : <PictureAsPdfOutlined fontSize="small" />}
+                  {downloadingId === item.id ? (
+                    <CircularProgress size={20} aria-label="Baixando PDF" />
+                  ) : (
+                    <PictureAsPdfOutlined fontSize="small" />
+                  )}
                 </IconButton>
               </span>
             </Tooltip>
           )}
 
           {item.status !== ContentPackageStatus.ARCHIVED && (
-            <Tooltip title={canArchivePackage(item) ? PRODUCTION_LIST_TEXTS.archiveTooltip : PRODUCTION_LIST_TEXTS.archiveBlockedTooltip}>
+            <Tooltip
+              title={
+                canArchivePackage(item)
+                  ? PRODUCTION_LIST_TEXTS.archiveTooltip
+                  : PRODUCTION_LIST_TEXTS.archiveBlockedTooltip
+              }
+            >
               <span>
                 <IconButton
                   color="error"

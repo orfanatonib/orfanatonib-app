@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Box,
   TextField,
@@ -10,15 +10,15 @@ import {
   InputLabel,
   Select,
   MenuItem,
-} from '@mui/material';
-import dayjs, { Dayjs } from 'dayjs';
-import { motion } from 'framer-motion';
-import SaveIcon from '@mui/icons-material/Save';
-import BRDatePicker from '@/components/common/BRDatePicker';
-import { PersonalData, UpdatePersonalDataDto } from '../types';
-import { apiUpdateCompleteProfile } from '../api';
-import { maskPhoneBR, digitsOnly } from '@/utils/masks';
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+} from "@mui/material";
+import dayjs, { Dayjs } from "dayjs";
+import { motion } from "framer-motion";
+import SaveIcon from "@mui/icons-material/Save";
+import BRDatePicker from "@/components/common/BRDatePicker";
+import { PersonalData, UpdatePersonalDataDto } from "../types";
+import { apiUpdateCompleteProfile } from "../api";
+import { maskPhoneBR, digitsOnly } from "@/utils/masks";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 interface PersonalDataFormProps {
   personalData: PersonalData | undefined;
@@ -32,22 +32,28 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
   onError,
 }) => {
   const [birthDate, setBirthDate] = useState<Dayjs | null>(null);
-  const [formData, setFormData] = useState<Omit<UpdatePersonalDataDto, 'birthDate'>>({
-    gender: '',
-    gaLeaderName: '',
-    gaLeaderContact: '',
+  const [formData, setFormData] = useState<
+    Omit<UpdatePersonalDataDto, "birthDate">
+  >({
+    gender: "",
+    gaLeaderName: "",
+    gaLeaderContact: "",
   });
-  const [errors, setErrors] = useState<Partial<Record<keyof UpdatePersonalDataDto, string>>>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof UpdatePersonalDataDto, string>>
+  >({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
     if (personalData) {
-      setBirthDate(personalData.birthDate ? dayjs(personalData.birthDate) : null);
+      setBirthDate(
+        personalData.birthDate ? dayjs(personalData.birthDate) : null,
+      );
       setFormData({
-        gender: personalData.gender || '',
-        gaLeaderName: personalData.gaLeaderName || '',
-        gaLeaderContact: maskPhoneBR(personalData.gaLeaderContact || ''),
+        gender: personalData.gender || "",
+        gaLeaderName: personalData.gaLeaderName || "",
+        gaLeaderContact: maskPhoneBR(personalData.gaLeaderContact || ""),
       });
     }
   }, [personalData]);
@@ -56,13 +62,13 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
     const newErrors: Partial<Record<keyof UpdatePersonalDataDto, string>> = {};
 
     if (birthDate && !birthDate.isValid()) {
-      newErrors.birthDate = 'Data inválida';
+      newErrors.birthDate = "Data inválida";
     }
 
     if (formData.gaLeaderContact) {
       const phoneDigits = digitsOnly(formData.gaLeaderContact);
       if (phoneDigits.length > 0 && phoneDigits.length < 8) {
-        newErrors.gaLeaderContact = 'Contato inválido';
+        newErrors.gaLeaderContact = "Contato inválido";
       }
     }
 
@@ -73,7 +79,7 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSuccess(false);
-    onError('');
+    onError("");
 
     if (!validate()) {
       return;
@@ -83,16 +89,18 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
     try {
       const payload: UpdatePersonalDataDto = {};
 
-      const newBirthDate = birthDate ? birthDate.format('YYYY-MM-DD') : '';
-      const currentBirthDate = personalData?.birthDate || '';
+      const newBirthDate = birthDate ? birthDate.format("YYYY-MM-DD") : "";
+      const currentBirthDate = personalData?.birthDate || "";
       if (newBirthDate !== currentBirthDate) {
         payload.birthDate = newBirthDate || undefined;
       }
 
-      if (formData.gender !== (personalData?.gender || '')) {
+      if (formData.gender !== (personalData?.gender || "")) {
         payload.gender = formData.gender || undefined;
       }
-      if (formData.gaLeaderName?.trim() !== (personalData?.gaLeaderName || '')) {
+      if (
+        formData.gaLeaderName?.trim() !== (personalData?.gaLeaderName || "")
+      ) {
         payload.gaLeaderName = formData.gaLeaderName?.trim() || undefined;
       }
 
@@ -103,7 +111,7 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
       }
 
       if (Object.keys(payload).length === 0) {
-        onError('Nenhuma alteração foi feita');
+        onError("Nenhuma alteração foi feita");
         setIsSubmitting(false);
         return;
       }
@@ -113,7 +121,10 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
       onUpdate();
       setTimeout(() => setSuccess(false), 3000);
     } catch (err: unknown) {
-      const errorMessage = getApiErrorMessage(err, 'Erro ao atualizar dados pessoais');
+      const errorMessage = getApiErrorMessage(
+        err,
+        "Erro ao atualizar dados pessoais",
+      );
       onError(errorMessage);
     } finally {
       setIsSubmitting(false);
@@ -126,7 +137,7 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <Box data-testid="personal-data-form" sx={{ width: '100%' }}>
+      <Box data-testid="personal-data-form" sx={{ width: "100%" }}>
         <form onSubmit={handleSubmit}>
           <Grid container spacing={2}>
             <Grid item xs={12} md={6}>
@@ -146,7 +157,9 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
                 <Select
                   value={formData.gender}
                   label="Gênero"
-                  onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, gender: e.target.value })
+                  }
                 >
                   <MenuItem value="">
                     <em>Não informado</em>
@@ -162,9 +175,11 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
                 fullWidth
                 label="Nome do Líder de GA"
                 value={formData.gaLeaderName}
-                onChange={(e) => setFormData({ ...formData, gaLeaderName: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, gaLeaderName: e.target.value })
+                }
                 error={!!errors.gaLeaderName}
-                helperText={errors.gaLeaderName || 'Ex: Israel e Paulina'}
+                helperText={errors.gaLeaderName || "Ex: Israel e Paulina"}
                 placeholder="Nome do seu líder de GA"
                 size="medium"
               />
@@ -175,9 +190,14 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
                 fullWidth
                 label="Contato do Líder de GA"
                 value={formData.gaLeaderContact}
-                onChange={(e) => setFormData({ ...formData, gaLeaderContact: maskPhoneBR(e.target.value) })}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    gaLeaderContact: maskPhoneBR(e.target.value),
+                  })
+                }
                 error={!!errors.gaLeaderContact}
-                helperText={errors.gaLeaderContact || 'Telefone do líder'}
+                helperText={errors.gaLeaderContact || "Telefone do líder"}
                 placeholder="(00) 00000-0000"
                 size="medium"
               />
@@ -192,22 +212,29 @@ const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
             )}
 
             <Grid item xs={12}>
-              <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
                 <Button
                   type="submit"
                   variant="contained"
                   disabled={isSubmitting}
                   size="small"
-                  startIcon={isSubmitting ? <CircularProgress size={16} /> : <SaveIcon fontSize="small" />}
+                  startIcon={
+                    isSubmitting ? (
+                      <CircularProgress size={16} />
+                    ) : (
+                      <SaveIcon fontSize="small" />
+                    )
+                  }
                   sx={{
                     px: 3,
                     py: 1,
-                    background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
+                    background:
+                      "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
                     fontWeight: 600,
                     borderRadius: 1.5,
                   }}
                 >
-                  {isSubmitting ? 'Salvando...' : 'Salvar'}
+                  {isSubmitting ? "Salvando..." : "Salvar"}
                 </Button>
               </Box>
             </Grid>

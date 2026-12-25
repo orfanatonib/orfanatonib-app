@@ -1,5 +1,5 @@
-import api from '@/config/axiosConfig';
-import { logger } from '@/utils/logger';
+import api from "@/config/axiosConfig";
+import { logger } from "@/utils/logger";
 
 /**
  * Avisa a API do logout. Falha de rede não impede o logout local (a sessão
@@ -8,8 +8,12 @@ import { logger } from '@/utils/logger';
  */
 export async function requestServerLogout(): Promise<void> {
   try {
-    await api.post('/auth/logout');
+    await api.post("/auth/logout");
   } catch (error: unknown) {
-    logger.warn('Logout no servidor falhou; encerrando só a sessão local', { feature: 'auth', action: 'logout' }, error);
+    logger.warn(
+      "Logout no servidor falhou; encerrando só a sessão local",
+      { feature: "auth", action: "logout" },
+      error,
+    );
   }
 }

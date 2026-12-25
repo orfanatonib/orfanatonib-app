@@ -1,4 +1,8 @@
-import { PublicationPhase, PublicationTestament, type PublicationState } from "./types";
+import {
+  PublicationPhase,
+  PublicationTestament,
+  type PublicationState,
+} from "./types";
 
 /** A publicação gera DOCX e PDF (LibreOffice) e envia arquivos: pode passar do tempo padrão do cliente. */
 export const PUBLISH_REQUEST_TIMEOUT_MS = 180_000;
@@ -9,7 +13,10 @@ export const INITIAL_PUBLICATION_STATE: PublicationState = {
   message: null,
 };
 
-export const PUBLICATION_TESTAMENT_OPTIONS: ReadonlyArray<{ value: PublicationTestament; label: string }> = [
+export const PUBLICATION_TESTAMENT_OPTIONS: ReadonlyArray<{
+  value: PublicationTestament;
+  label: string;
+}> = [
   { value: PublicationTestament.OLD_TESTAMENT, label: "Antigo Testamento" },
   { value: PublicationTestament.NEW_TESTAMENT, label: "Novo Testamento" },
 ];
@@ -29,8 +36,10 @@ export const PUBLICATION_TEXTS = {
   SUCCESS: "Material publicado no site.",
   OPEN_PAGE: "Ver página publicada",
   PUBLISHED_NOTICE: "Este material está publicado no site.",
-  FAILED_FALLBACK: "Não foi possível publicar o material. Nada foi publicado; tente novamente.",
+  FAILED_FALLBACK:
+    "Não foi possível publicar o material. Nada foi publicado; tente novamente.",
   UNCERTAIN:
     "A publicação terminou de forma incerta. Clique em publicar de novo para conferir: se a página já existir, ela será reaproveitada.",
-  REQUEST_FAILED: "Não foi possível publicar o material agora. Tente novamente.",
+  REQUEST_FAILED:
+    "Não foi possível publicar o material agora. Tente novamente.",
 } as const;

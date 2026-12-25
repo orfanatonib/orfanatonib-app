@@ -1,8 +1,8 @@
-import { Box, Button, CircularProgress } from '@mui/material';
-import { Save } from '@mui/icons-material';
-import { CANCEL_LABEL, PAGE_FORM_TEST_IDS } from './constants';
-import { PAGE_ACTION_BUTTON_SX } from './styles';
-import type { PageFormActionsProps } from './types';
+import { Box, Button, CircularProgress } from "@mui/material";
+import { Save } from "@mui/icons-material";
+import { CANCEL_LABEL, PAGE_FORM_TEST_IDS } from "./constants";
+import { PAGE_ACTION_BUTTON_SX } from "./styles";
+import type { PageFormActionsProps } from "./types";
 
 /** Barra de ações: cancelar, ações extras e salvar com estado de envio. */
 export default function PageFormActions({
@@ -12,30 +12,31 @@ export default function PageFormActions({
   savingLabel,
   isSaving,
   saveDisabled = false,
-  saveColor = 'success',
+  saveColor = "success",
   showSaveIcon = true,
   savingSpinner = false,
   onCancel,
   onSave,
   children,
 }: PageFormActionsProps) {
-  const startIcon = savingSpinner && isSaving
-    ? <CircularProgress size={20} color="inherit" />
-    : showSaveIcon
-      ? <Save />
-      : undefined;
+  const startIcon =
+    savingSpinner && isSaving ? (
+      <CircularProgress size={20} color="inherit" />
+    ) : showSaveIcon ? (
+      <Save />
+    ) : undefined;
 
   return (
     <Box
       data-testid={`${testId}-${PAGE_FORM_TEST_IDS.ACTIONS}`}
       sx={{
-        display: 'flex',
-        flexDirection: { xs: 'column-reverse', sm: 'row' },
-        alignItems: 'stretch',
-        justifyContent: 'center',
+        display: "flex",
+        flexDirection: { xs: "column-reverse", sm: "row" },
+        alignItems: "stretch",
+        justifyContent: "center",
         gap: 2,
         mb: { xs: 2, md: 4 },
-        '& > .MuiButton-root': { width: { xs: '100%', sm: 'auto' } },
+        "& > .MuiButton-root": { width: { xs: "100%", sm: "auto" } },
       }}
     >
       <Button
@@ -46,11 +47,11 @@ export default function PageFormActions({
         sx={{
           ...PAGE_ACTION_BUTTON_SX,
           borderWidth: 2,
-          '&:hover': {
+          "&:hover": {
             borderWidth: 2,
-            transform: 'translateY(-2px)',
+            transform: "translateY(-2px)",
             boxShadow: 2,
-            bgcolor: 'action.hover',
+            bgcolor: "action.hover",
           },
         }}
       >
@@ -67,8 +68,11 @@ export default function PageFormActions({
         disabled={isSaving || saveDisabled}
         sx={{
           ...PAGE_ACTION_BUTTON_SX,
-          '&:hover:not(:disabled)': { transform: 'translateY(-2px)', boxShadow: 4 },
-          '&:disabled': { opacity: 0.6 },
+          "&:hover:not(:disabled)": {
+            transform: "translateY(-2px)",
+            boxShadow: 4,
+          },
+          "&:disabled": { opacity: 0.6 },
         }}
       >
         {isSaving ? savingLabel : saveLabel}

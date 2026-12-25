@@ -1,9 +1,14 @@
-import { useMemo, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import type { AppDispatch } from '@/store/slices';
-import { fetchRoutes } from '@/store/slices/route/routeSlice';
-import { getErrorMessage, getHttpStatus } from '@/utils/apiError';
-import { EMPTY_STRUCTURED_DATA, EMPTY_TIPTAP_DOCUMENT, HTTP_STATUS_CONFLICT, getStudioStageOrder } from './constants';
+import { useMemo, useRef, useState } from "react";
+import { useDispatch } from "react-redux";
+import type { AppDispatch } from "@/store/slices";
+import { fetchRoutes } from "@/store/slices/route/routeSlice";
+import { getErrorMessage, getHttpStatus } from "@/utils/apiError";
+import {
+  EMPTY_STRUCTURED_DATA,
+  EMPTY_TIPTAP_DOCUMENT,
+  HTTP_STATUS_CONFLICT,
+  getStudioStageOrder,
+} from "./constants";
 import {
   useLessonArchive,
   useLessonDraftEvents,
@@ -12,8 +17,11 @@ import {
   useSetLessonMaterialCurrentWeek,
   useStageAction,
   useSubmitLessonPackage,
-} from './hooks';
-import { lessonStageLabel, localizeLegacyDocumentLabels } from './presentation.utils';
+} from "./hooks";
+import {
+  lessonStageLabel,
+  localizeLegacyDocumentLabels,
+} from "./presentation.utils";
 import {
   canDownloadLessonPackage,
   canPublishOrRepublishLesson,
@@ -24,16 +32,16 @@ import {
   lessonPackageFileName,
   publicationFailureNotice,
   publicationKindLabel,
-} from './publication';
-import { lessonReviewActions } from './review-actions';
-import type { UseReviewWorkflowInput } from './review.types';
+} from "./publication";
+import { lessonReviewActions } from "./review-actions";
+import type { UseReviewWorkflowInput } from "./review.types";
 import {
   isReviewDecisionOpen,
   pendingReviewStages,
   reviewHeaderStatus,
   reviewLessonSummary,
   reviewPublishButtonLabel,
-} from './review.utils';
+} from "./review.utils";
 import {
   LessonArchiveAction,
   LessonCategory,
@@ -44,28 +52,32 @@ import {
   StageAssetIssue,
   StudioFeedbackSeverity,
   type StudioFeedback,
-} from './types';
-import { useAcknowledgedVersions } from './useAcknowledgedVersions';
-import { useLessonPackageDownload } from './useLessonPackageDownload';
-import { useLessonPdfPreview } from './useLessonPdfPreview';
-import { useStageAssetIssue } from './useStageAssetIssue';
-import { useStageParam } from './useStageParam';
+} from "./types";
+import { useAcknowledgedVersions } from "./useAcknowledgedVersions";
+import { useLessonPackageDownload } from "./useLessonPackageDownload";
+import { useLessonPdfPreview } from "./useLessonPdfPreview";
+import { useStageAssetIssue } from "./useStageAssetIssue";
+import { useStageParam } from "./useStageParam";
 import {
   canPublishLesson,
   canReopenStage,
   nextPendingReviewStage,
   reviewBlockReason,
   staleOriginStage,
-} from './workflow';
+} from "./workflow";
 
 const CONFLICT_ACTION_MESSAGE =
-  'Este item foi alterado em outra sessão enquanto estava aberto. O conteúdo atualizado foi recarregado e suas observações locais foram preservadas; revise a nova versão antes de decidir.';
+  "Este item foi alterado em outra sessão enquanto estava aberto. O conteúdo atualizado foi recarregado e suas observações locais foram preservadas; revise a nova versão antes de decidir.";
 
 /**
  * State, derived permissions and actions of the review screen for one loaded lesson.
  * The screen only lays out what this hook decides.
  */
-export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowInput) {
+export function useReviewWorkflow({
+  lesson,
+  refetch,
+  notes,
+}: UseReviewWorkflowInput) {
   const id = lesson.id;
   const isSpecial = lesson.category === LessonCategory.SPECIAL;
   const dispatch = useDispatch<AppDispatch>();
@@ -90,27 +102,43 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
   const publication = useLessonPublicationPreview(
     id,
     lesson.status,
-    publishConfirmOpen || lesson.status === LessonStatus.PUBLISHED
+    publishConfirmOpen || lesson.status === LessonStatus.PUBLISHED,
   );
-  const setCurrentWeek = useSetLessonMaterialCurrentWeek(id, () => dispatch(fetchRoutes()));
-  const packageDownload = useLessonPackageDownload(id, lessonPackageFileName(lesson));
+  const setCurrentWeek = useSetLessonMaterialCurrentWeek(id, () =>
+    dispatch(fetchRoutes()),
+  );
+  const packageDownload = useLessonPackageDownload(
+    id,
+    lessonPackageFileName(lesson),
+  );
   // `isPending` only changes on the next render; this closes the same-frame double click.
   const submitting = useRef(false);
 
   const stage = useMemo(
     () => lesson.stages.find((s) => s.type === selectedType),
-    [lesson, selectedType]
+    [lesson, selectedType],
   );
   const currentVersion =
-    stage?.versions.find((version) => version.id === stage.currentVersionId) ?? null;
-  const preview = useLessonPdfPreview(id, selectedType, stage?.lockVersion, stage?.currentVersionId);
+    stage?.versions.find((version) => version.id === stage.currentVersionId) ??
+    null;
+  const preview = useLessonPdfPreview(
+    id,
+    selectedType,
+    stage?.lockVersion,
+    stage?.currentVersionId,
+  );
   const document = useMemo(
-    () => localizeLegacyDocumentLabels(currentVersion?.tiptapAstJson ?? EMPTY_TIPTAP_DOCUMENT),
-    [currentVersion?.tiptapAstJson]
+    () =>
+      localizeLegacyDocumentLabels(
+        currentVersion?.tiptapAstJson ?? EMPTY_TIPTAP_DOCUMENT,
+      ),
+    [currentVersion?.tiptapAstJson],
   );
   // The same value feeds the viewer notice and the approval gate.
-  const structuredData = currentVersion?.structuredDataJson ?? EMPTY_STRUCTURED_DATA;
-  const assetIssue = useStageAssetIssue(stage?.type, structuredData) ?? StageAssetIssue.NONE;
+  const structuredData =
+    currentVersion?.structuredDataJson ?? EMPTY_STRUCTURED_DATA;
+  const assetIssue =
+    useStageAssetIssue(stage?.type, structuredData) ?? StageAssetIssue.NONE;
 
   const stageOrder = getStudioStageOrder(lesson.category);
   const summary = reviewLessonSummary(lesson);
@@ -119,22 +147,32 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
   // Só há formulário de decisão enquanto o pacote está no ciclo de revisão.
   const decisionOpen = isReviewDecisionOpen(lesson.status);
   const pendingStages = pendingReviewStages(lesson);
-  const nextPending = pendingStages.find((type) => type !== selectedType) ?? null;
+  const nextPending =
+    pendingStages.find((type) => type !== selectedType) ?? null;
   const lessonGone = connection.state === LessonConnectionState.NOT_FOUND;
-  const generating = lesson.stages.some((item) => item.status === LessonStageStatus.GENERATING);
-  const remoteBusy = lessonGone || lesson.status === LessonStatus.PUBLISHING || generating;
+  const generating = lesson.stages.some(
+    (item) => item.status === LessonStageStatus.GENERATING,
+  );
+  const remoteBusy =
+    lessonGone || lesson.status === LessonStatus.PUBLISHING || generating;
   const versionChanged = acknowledged.hasChanged(stage);
   const hasVersion = Boolean(stage?.currentVersionId);
 
-  const reviewActions = lessonReviewActions(lesson.status, stage?.status, hasVersion, {
-    busy: remoteBusy,
-    assetsComplete: assetIssue === StageAssetIssue.NONE,
-  });
+  const reviewActions = lessonReviewActions(
+    lesson.status,
+    stage?.status,
+    hasVersion,
+    {
+      busy: remoteBusy,
+      assetsComplete: assetIssue === StageAssetIssue.NONE,
+    },
+  );
   const canApprove = reviewActions.canReviewItem && !versionChanged;
   // Missing or broken art is exactly what the reviewer must be able to send back.
   const canRequestChanges =
-    lessonReviewActions(lesson.status, stage?.status, hasVersion, { busy: remoteBusy })
-      .canReviewItem && !versionChanged;
+    lessonReviewActions(lesson.status, stage?.status, hasVersion, {
+      busy: remoteBusy,
+    }).canReviewItem && !versionChanged;
   const blockReason = reviewBlockReason({
     lessonStatus: lesson.status,
     stageStatus: stage?.status,
@@ -156,12 +194,16 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
   const published = lesson.status === LessonStatus.PUBLISHED;
   const showReopen = canReopenStage(lesson.status, stage, remoteBusy);
   const reopenAllowed = showReopen && !versionChanged;
-  const currentFeedback = notes.feedback[selectedType] ?? '';
+  const currentFeedback = notes.feedback[selectedType] ?? "";
   const stageComments =
-    lesson.comments?.filter((comment) => comment.sectionKey === selectedType) ?? [];
+    lesson.comments?.filter((comment) => comment.sectionKey === selectedType) ??
+    [];
   const stageLabel = lessonStageLabel(selectedType, lesson.category);
   const publicationPreview = publication.data;
-  const materialMissing = isPublishedMaterialMissing(lesson, publicationPreview);
+  const materialMissing = isPublishedMaterialMissing(
+    lesson,
+    publicationPreview,
+  );
   const republish = canRepublishLesson(lesson, publicationPreview);
   const canPublishNow = canPublishOrRepublishLesson(lesson, publicationPreview);
   const publishFailed =
@@ -169,9 +211,12 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
     (lesson.status === LessonStatus.READY_FOR_PUBLICATION || materialMissing);
   const kindLabel = publicationKindLabel(isSpecial);
   const approvePdfFailed =
-    approve.isError && approve.variables?.stage === selectedType && isStagePdfFailure(approve.error);
+    approve.isError &&
+    approve.variables?.stage === selectedType &&
+    isStagePdfFailure(approve.error);
   // Informative only: approved items are no longer invalidated by an earlier correction.
-  const newerUpstream = stage && !published && !archived ? staleOriginStage(lesson, stage) : null;
+  const newerUpstream =
+    stage && !published && !archived ? staleOriginStage(lesson, stage) : null;
   // Publicada com o material no ar: as ações do material ficam no painel verde.
   const showPublish = !archived && !(published && !materialMissing);
 
@@ -203,7 +248,7 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
               return;
             }
             const everyApproved = updated.stages.every(
-              (item) => item.status === LessonStageStatus.APPROVED
+              (item) => item.status === LessonStageStatus.APPROVED,
             );
             setNotice({
               severity: StudioFeedbackSeverity.SUCCESS,
@@ -213,14 +258,16 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
             });
             if (everyApproved)
               window.requestAnimationFrame(() => {
-                publishCallToAction.current?.scrollIntoView({ block: 'center' });
+                publishCallToAction.current?.scrollIntoView({
+                  block: "center",
+                });
                 publishCallToAction.current?.focus();
               });
           },
           onError: onConflict,
           onSettled: release,
-        }
-      )
+        },
+      ),
     );
   };
 
@@ -229,14 +276,19 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
     if (!currentFeedback.trim()) {
       setNotice({
         severity: StudioFeedbackSeverity.ERROR,
-        text: 'Descreva os ajustes necessários antes de devolver o item.',
+        text: "Descreva os ajustes necessários antes de devolver o item.",
       });
       return;
     }
     const submittedText = currentFeedback;
     guarded((release) =>
       changes.mutate(
-        { id, stage: stage.type, lockVersion: stage.lockVersion, note: submittedText.trim() },
+        {
+          id,
+          stage: stage.type,
+          lockVersion: stage.lockVersion,
+          note: submittedText.trim(),
+        },
         {
           onSuccess: () => {
             setNotice({
@@ -247,17 +299,23 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
           },
           onError: onConflict,
           onSettled: release,
-        }
-      )
+        },
+      ),
     );
   };
 
   const reopenStage = () => {
-    if (!stage || !reopenAllowed || actionsPending || !currentFeedback.trim()) return;
+    if (!stage || !reopenAllowed || actionsPending || !currentFeedback.trim())
+      return;
     const submittedText = currentFeedback;
     guarded((release) =>
       reopen.mutate(
-        { id, stage: stage.type, lockVersion: stage.lockVersion, note: submittedText.trim() },
+        {
+          id,
+          stage: stage.type,
+          lockVersion: stage.lockVersion,
+          note: submittedText.trim(),
+        },
         {
           onSuccess: () => {
             setNotice({
@@ -268,15 +326,17 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
           },
           onError: onConflict,
           onSettled: release,
-        }
-      )
+        },
+      ),
     );
   };
 
   const toggleArchive = () => {
     setArchiveConfirmOpen(false);
     if (actionsPending) return;
-    guarded((release) => (archived ? unarchive : archive).mutate(id, { onSettled: release }));
+    guarded((release) =>
+      (archived ? unarchive : archive).mutate(id, { onSettled: release }),
+    );
   };
 
   const publish = () => {
@@ -288,22 +348,24 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
         // A timeout does not mean failure: the real outcome comes from the lesson status.
         onError: () => void refetch(),
         onSettled: release,
-      })
+      }),
     );
   };
 
   const confirmCurrentWeek = () => {
     setCurrentWeekConfirmOpen(false);
     const material = publicationPreview?.weekMaterial;
-    if (!material || !canSetMaterialAsCurrentWeek(lesson, publicationPreview)) return;
+    if (!material || !canSetMaterialAsCurrentWeek(lesson, publicationPreview))
+      return;
     if (actionsPending || setCurrentWeek.isPending) return;
     setCurrentWeek.mutate(material.id);
   };
 
-  const startReview = () => guarded((release) => submitReview.mutate(id, { onSettled: release }));
+  const startReview = () =>
+    guarded((release) => submitReview.mutate(id, { onSettled: release }));
 
   const focusFeedback = () => {
-    feedbackInput.current?.scrollIntoView({ block: 'center' });
+    feedbackInput.current?.scrollIntoView({ block: "center" });
     feedbackInput.current?.focus();
   };
 
@@ -317,7 +379,10 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
   const actionErrorMessage = actionError
     ? getHttpStatus(actionError) === HTTP_STATUS_CONFLICT
       ? CONFLICT_ACTION_MESSAGE
-      : getErrorMessage(actionError, 'Não foi possível concluir a ação de revisão.')
+      : getErrorMessage(
+          actionError,
+          "Não foi possível concluir a ação de revisão.",
+        )
     : null;
 
   return {
@@ -358,7 +423,8 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
     showPublish,
     showPublishHint: showPublish && !canPublishNow && !allApproved,
     publishLabel: reviewPublishButtonLabel({
-      publishing: publishMutation.isPending || lesson.status === LessonStatus.PUBLISHING,
+      publishing:
+        publishMutation.isPending || lesson.status === LessonStatus.PUBLISHING,
       republish,
       isSpecial,
     }),
@@ -369,7 +435,7 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
     publishErrorMessage: publishFailed
       ? getErrorMessage(
           publishMutation.error,
-          `Não foi possível publicar o ${kindLabel}. Os itens aprovados foram preservados; tente novamente.`
+          `Não foi possível publicar o ${kindLabel}. Os itens aprovados foram preservados; tente novamente.`,
         )
       : null,
     publicationFailureMessage:
@@ -377,12 +443,15 @@ export function useReviewWorkflow({ lesson, refetch, notes }: UseReviewWorkflowI
         ? publicationFailureNotice(lesson.publicationFailureMessage)
         : null,
     currentWeekErrorMessage: setCurrentWeek.isError
-      ? getErrorMessage(setCurrentWeek.error, 'Não foi possível definir este material como semana atual.')
+      ? getErrorMessage(
+          setCurrentWeek.error,
+          "Não foi possível definir este material como semana atual.",
+        )
       : null,
     approvePdfErrorMessage: approvePdfFailed
       ? getErrorMessage(
           approve.error,
-          'Não foi possível gerar o PDF deste item, então ele não foi aprovado. Tente novamente.'
+          "Não foi possível gerar o PDF deste item, então ele não foi aprovado. Tente novamente.",
         )
       : null,
     actionErrorMessage,

@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 import {
   Box,
   Paper,
@@ -14,11 +14,11 @@ import {
   Dialog,
   DialogTitle,
   DialogActions,
-} from '@mui/material';
-import type { RootState } from '@/store/slices';
-import { getHttpStatus } from '@/utils/apiError';
-import { fetchInboxNotifications } from '../api';
-import { notificationKeys } from '../queryKeys';
+} from "@mui/material";
+import type { RootState } from "@/store/slices";
+import { getHttpStatus } from "@/utils/apiError";
+import { fetchInboxNotifications } from "../api";
+import { notificationKeys } from "../queryKeys";
 import {
   useInboxAccess,
   useInboxSummary,
@@ -28,15 +28,15 @@ import {
   notificationsRetryDelay,
   shouldRetryNotifications,
   type CenterActions,
-} from '..';
-import { useActivePendings } from '../hooks/useActivePendings';
-import { ActivePendingsBanner } from '../components/ActivePendingsBanner';
-import { NotificationSources } from '../components/NotificationSources';
-import { NotificationsHeader } from '../components/NotificationsHeader';
-import { NotificationsFilterBar } from '../components/NotificationsFilterBar';
-import { NotificationsBulkBar } from '../components/NotificationsBulkBar';
-import { NotificationCenterItem } from '../components/NotificationCenterItem';
-import { NotificationsEmptyState } from '../components/NotificationsEmptyState';
+} from "..";
+import { useActivePendings } from "../hooks/useActivePendings";
+import { ActivePendingsBanner } from "../components/ActivePendingsBanner";
+import { NotificationSources } from "../components/NotificationSources";
+import { NotificationsHeader } from "../components/NotificationsHeader";
+import { NotificationsFilterBar } from "../components/NotificationsFilterBar";
+import { NotificationsBulkBar } from "../components/NotificationsBulkBar";
+import { NotificationCenterItem } from "../components/NotificationCenterItem";
+import { NotificationsEmptyState } from "../components/NotificationsEmptyState";
 export function NotificationsCenterPage() {
   const { userId, enabled } = useInboxAccess();
   const role = useSelector((s: RootState) => s.auth.user?.role);
@@ -47,10 +47,15 @@ export function NotificationsCenterPage() {
   const summary = useInboxSummary(userId, enabled);
   const pending = useActivePendings();
   const list = useQuery({
-    queryKey: [...notificationKeys.lists(userId ?? ''), query, summary.data?.revision],
+    queryKey: [
+      ...notificationKeys.lists(userId ?? ""),
+      query,
+      summary.data?.revision,
+    ],
     queryFn: ({ signal }) => fetchInboxNotifications(query, signal),
     enabled,
-    retry: (count, error) => shouldRetryNotifications(count, getHttpStatus(error)),
+    retry: (count, error) =>
+      shouldRetryNotifications(count, getHttpStatus(error)),
     retryDelay: notificationsRetryDelay,
   });
   const mutations = useInboxMutations(userId);
@@ -67,12 +72,12 @@ export function NotificationsCenterPage() {
       setParams(
         (prev) => {
           const next = new URLSearchParams(prev);
-          if (key !== 'page') next.delete('page');
+          if (key !== "page") next.delete("page");
           if (value) next.set(key, value);
           else next.delete(key);
           return next;
         },
-        { replace: key === 'q' },
+        { replace: key === "q" },
       );
     },
     [setParams],
@@ -82,7 +87,8 @@ export function NotificationsCenterPage() {
     confirm(null);
   }, [params, userId]);
   useEffect(() => {
-    if (list.data && query.page > Math.max(1, pages)) change('page', String(Math.max(1, pages)));
+    if (list.data && query.page > Math.max(1, pages))
+      change("page", String(Math.max(1, pages)));
   }, [list.data, pages, query.page, change]);
   const options = {
     onSuccess: () => {
@@ -95,12 +101,17 @@ export function NotificationsCenterPage() {
     busy,
     status: (ids, read) => mutations.bulkStatus.mutate({ ids, read }, options),
     remove: confirm,
-    toggle: (item) => (item.readAt ? mutations.markUnread : mutations.markRead).mutate(item.id, options),
+    toggle: (item) =>
+      (item.readAt ? mutations.markUnread : mutations.markRead).mutate(
+        item.id,
+        options,
+      ),
   };
   function remove() {
     if (!deletion) return;
     if (!deletion.length) mutations.clearRead.mutate(undefined, options);
-    else if (deletion.length === 1) mutations.remove.mutate(deletion[0], options);
+    else if (deletion.length === 1)
+      mutations.remove.mutate(deletion[0], options);
     else mutations.bulkDelete.mutate(deletion, options);
     confirm(null);
   }
@@ -111,37 +122,37 @@ export function NotificationsCenterPage() {
       </Alert>
     );
   return (
-    <Box sx={{ bgcolor: '#f4f6f5', minHeight: '100vh', color: '#18201c' }}>
+    <Box sx={{ bgcolor: "#f4f6f5", minHeight: "100vh", color: "#18201c" }}>
       <Container
         disableGutters
         maxWidth={false}
         data-testid="notifications-center"
         sx={{
-          width: { xs: '98%', md: '90%' },
+          width: { xs: "98%", md: "90%" },
           py: { xs: 2, md: 4 },
-          '& .MuiPaper-root': {
-            borderRadius: '16px',
-            borderColor: '#dfe5e2',
-            boxShadow: '0 2px 5px #203a2c05',
+          "& .MuiPaper-root": {
+            borderRadius: "16px",
+            borderColor: "#dfe5e2",
+            boxShadow: "0 2px 5px #203a2c05",
           },
-          '& .MuiButton-root': {
-            textTransform: 'none',
-            borderRadius: '10px',
+          "& .MuiButton-root": {
+            textTransform: "none",
+            borderRadius: "10px",
             fontSize: 14,
           },
-          '& .MuiIconButton-root': {
+          "& .MuiIconButton-root": {
             height: 44,
             width: 44,
-            color: '#606d68',
-            '& svg': { fontSize: 20 },
+            color: "#606d68",
+            "& svg": { fontSize: 20 },
           },
-          '& .MuiCheckbox-root': {
-            color: '#89958f',
-            '&.Mui-checked, &.MuiCheckbox-indeterminate': { color: '#242d29' },
-            '& svg': { fontSize: 20 },
+          "& .MuiCheckbox-root": {
+            color: "#89958f",
+            "&.Mui-checked, &.MuiCheckbox-indeterminate": { color: "#242d29" },
+            "& svg": { fontSize: 20 },
           },
 
-          '& .MuiButton-root, & .MuiCheckbox-root, & .MuiPaginationItem-root': {
+          "& .MuiButton-root, & .MuiCheckbox-root, & .MuiPaginationItem-root": {
             minHeight: 44,
             minWidth: 44,
           },
@@ -156,20 +167,29 @@ export function NotificationsCenterPage() {
           />
           <Box
             sx={{
-              display: 'grid',
-              alignItems: 'start',
+              display: "grid",
+              alignItems: "start",
               gridTemplateColumns: {
-                xs: 'minmax(0,1fr)',
-                md: '260px minmax(0,1fr)',
+                xs: "minmax(0,1fr)",
+                md: "260px minmax(0,1fr)",
               },
               gap: { xs: 1.5, md: 3 },
             }}
           >
             <Stack spacing={2} sx={{ minWidth: 0 }}>
-              <NotificationSources role={role} query={query} sources={sources} change={change} />
+              <NotificationSources
+                role={role}
+                query={query}
+                sources={sources}
+                change={change}
+              />
               <ActivePendingsBanner {...pending} />
             </Stack>
-            <Paper variant="outlined" ref={top} sx={{ overflow: 'hidden', scrollMarginTop: 85, minWidth: 0 }}>
+            <Paper
+              variant="outlined"
+              ref={top}
+              sx={{ overflow: "hidden", scrollMarginTop: 85, minWidth: 0 }}
+            >
               <NotificationsFilterBar query={query} change={change} />
               {failed && (
                 <Alert
@@ -234,32 +254,40 @@ export function NotificationsCenterPage() {
                 <Pagination
                   data-testid="notifications-pagination"
                   sx={{
-                    display: 'flex',
-                    justifyContent: 'center',
+                    display: "flex",
+                    justifyContent: "center",
                     py: 2,
-                    borderTop: '1px solid #e6ebe8',
+                    borderTop: "1px solid #e6ebe8",
                   }}
                   count={pages}
                   page={query.page}
                   siblingCount={0}
                   onChange={(_, page) => {
-                    change('page', String(page));
-                    top.current?.scrollIntoView({ behavior: 'smooth' });
+                    change("page", String(page));
+                    top.current?.scrollIntoView({ behavior: "smooth" });
                   }}
                 />
               )}
             </Paper>
           </Box>
         </Stack>
-        <Dialog data-testid="notifications-confirm" open={!!deletion} onClose={() => confirm(null)}>
+        <Dialog
+          data-testid="notifications-confirm"
+          open={!!deletion}
+          onClose={() => confirm(null)}
+        >
           <DialogTitle>
             {deletion?.length
-              ? 'Excluir as notificações selecionadas?'
-              : 'Excluir todas as notificações lidas?'}
+              ? "Excluir as notificações selecionadas?"
+              : "Excluir todas as notificações lidas?"}
           </DialogTitle>
           <DialogActions>
             <Button onClick={() => confirm(null)}>Cancelar</Button>
-            <Button color="error" data-testid="notifications-confirm-delete" onClick={remove}>
+            <Button
+              color="error"
+              data-testid="notifications-confirm-delete"
+              onClick={remove}
+            >
               Excluir
             </Button>
           </DialogActions>

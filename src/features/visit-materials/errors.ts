@@ -1,6 +1,6 @@
-import { extractErrorMessage } from '@/utils/errorHandler';
+import { extractErrorMessage } from "@/utils/errorHandler";
 
-const GENERIC_ERROR_MESSAGE = 'Ocorreu um erro inesperado. Tente novamente.';
+const GENERIC_ERROR_MESSAGE = "Ocorreu um erro inesperado. Tente novamente.";
 
 export const visitMaterialErrorMessage = (
   error: unknown,

@@ -1,25 +1,29 @@
-import { logger } from '../logger';
-import { retryOperation } from './retry';
-import { handleError } from './handle';
+import { logger } from "../logger";
+import { retryOperation } from "./retry";
+import { handleError } from "./handle";
 
 export function createErrorBoundary<T extends Error>(
   errorClass: new (message: string) => T,
   message: string,
-  context?: string
+  context?: string,
 ): T {
   const error = new errorClass(message);
-  logger.error(`Error boundary triggered: ${message}`, {
-    feature: 'error-boundary',
-    context,
-    component: context,
-  }, error);
+  logger.error(
+    `Error boundary triggered: ${message}`,
+    {
+      feature: "error-boundary",
+      context,
+      component: context,
+    },
+    error,
+  );
   return error;
 }
 
 export function withErrorHandling<T>(
   operation: () => T,
   context?: string,
-  fallback?: T
+  fallback?: T,
 ): T | undefined {
   try {
     return operation();
@@ -36,7 +40,7 @@ export async function withAsyncErrorHandling<T>(
     showNotification?: boolean;
     retry?: boolean;
     fallback?: T;
-  } = {}
+  } = {},
 ): Promise<T | undefined> {
   const { showNotification = true, retry = false, fallback } = options;
 

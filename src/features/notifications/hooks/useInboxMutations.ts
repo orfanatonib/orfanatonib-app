@@ -1,7 +1,7 @@
-import * as api from '../api';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import * as api from "../api";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { notificationKeys } from '../queryKeys';
+import { notificationKeys } from "../queryKeys";
 
 /**
  * Marcar como lido. Sempre reconsulta resumo e lista ao terminar (sucesso ou erro), então o contador nunca
@@ -11,7 +11,9 @@ export function useInboxMutations(userId: string | null) {
   const client = useQueryClient();
   const refresh = () => {
     if (!userId) return;
-    void client.invalidateQueries({ queryKey: notificationKeys.summary(userId) });
+    void client.invalidateQueries({
+      queryKey: notificationKeys.summary(userId),
+    });
     void client.invalidateQueries({ queryKey: notificationKeys.lists(userId) });
   };
 

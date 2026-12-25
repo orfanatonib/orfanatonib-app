@@ -76,7 +76,9 @@ export function DashboardFilters({
           <Typography component="h2" variant="subtitle1" fontWeight={700}>
             Filtrar painel
           </Typography>
-          {hasFilters && <Chip size="small" color="primary" label="Filtros ativos" />}
+          {hasFilters && (
+            <Chip size="small" color="primary" label="Filtros ativos" />
+          )}
         </Stack>
       </AccordionSummary>
       <AccordionDetails>
@@ -97,7 +99,11 @@ export function DashboardFilters({
             sx={{
               display: "grid",
               gap: 2,
-              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "1fr 1fr 1fr" },
+              gridTemplateColumns: {
+                xs: "1fr",
+                sm: "1fr 1fr",
+                md: "1fr 1fr 1fr",
+              },
             }}
           >
             <DayPickerField
@@ -114,7 +120,11 @@ export function DashboardFilters({
               onChange={onEndDateChange}
               minDate={startDate || undefined}
               error={inverted}
-              helperText={inverted ? "A data final deve ser igual ou posterior à inicial." : undefined}
+              helperText={
+                inverted
+                  ? "A data final deve ser igual ou posterior à inicial."
+                  : undefined
+              }
               testId="content-studio-dashboard-end-date"
             />
             <FormControl fullWidth>
@@ -126,11 +136,16 @@ export function DashboardFilters({
                 label="Faixa etária"
                 value={audience}
                 onChange={(event) => onAudienceChange(event.target.value)}
-                inputProps={{ "data-testid": "content-studio-dashboard-audience" }}
+                inputProps={{
+                  "data-testid": "content-studio-dashboard-audience",
+                }}
               >
                 <MenuItem value="">Todas as faixas</MenuItem>
                 {audiences.map((definition) => (
-                  <MenuItem key={definition.audience} value={definition.audience}>
+                  <MenuItem
+                    key={definition.audience}
+                    value={definition.audience}
+                  >
                     {definition.name}
                   </MenuItem>
                 ))}

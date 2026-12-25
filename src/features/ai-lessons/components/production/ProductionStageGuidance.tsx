@@ -1,14 +1,20 @@
-import { Alert, Button, CircularProgress, Stack, Typography } from '@mui/material';
-import { AutoAwesome, AutoStories, RateReview } from '@mui/icons-material';
-import { GENERATION_TEXTS } from '../../generation.constants';
-import { VERSE_DEPENDENT_STAGES } from '../../presentation.constants';
-import { GenerationProgress } from '../generation/GenerationProgress';
-import { displayAiFailure, lessonStageLabel } from '../../presentation.utils';
-import { PRODUCTION_TEXTS } from '../../production.constants';
-import type { ProductionStageGuidanceProps } from '../../production.types';
-import { completionNoticeText } from '../../production.utils';
-import { LessonStageStatus, LessonStageType } from '../../types';
-import { formatElapsedTime } from '../../utils';
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { AutoAwesome, AutoStories, RateReview } from "@mui/icons-material";
+import { GENERATION_TEXTS } from "../../generation.constants";
+import { VERSE_DEPENDENT_STAGES } from "../../presentation.constants";
+import { GenerationProgress } from "../generation/GenerationProgress";
+import { displayAiFailure, lessonStageLabel } from "../../presentation.utils";
+import { PRODUCTION_TEXTS } from "../../production.constants";
+import type { ProductionStageGuidanceProps } from "../../production.types";
+import { completionNoticeText } from "../../production.utils";
+import { LessonStageStatus, LessonStageType } from "../../types";
+import { formatElapsedTime } from "../../utils";
 
 const ALERT_SX = { mb: 2, borderRadius: 2.5 } as const;
 
@@ -40,7 +46,7 @@ export function ProductionStageGuidance({
           role="status"
           onClose={onDismissCompletionNotice}
           closeText={PRODUCTION_TEXTS.dismissNotice}
-          sx={{ ...ALERT_SX, '& .MuiAlert-message': { flex: 1, minWidth: 0 } }}
+          sx={{ ...ALERT_SX, "& .MuiAlert-message": { flex: 1, minWidth: 0 } }}
         >
           {completionNoticeText({ category }, completionNotice)}
           {!completionNotice.next && (
@@ -50,7 +56,7 @@ export function ProductionStageGuidance({
               variant="outlined"
               startIcon={<RateReview />}
               onClick={onGoToReview}
-              sx={{ display: 'flex', mt: 1, minHeight: 44 }}
+              sx={{ display: "flex", mt: 1, minHeight: 44 }}
             >
               {PRODUCTION_TEXTS.goToReview}
             </Button>
@@ -64,12 +70,12 @@ export function ProductionStageGuidance({
         <Alert
           data-testid="ai-lesson-stage-generation-failed"
           severity="error"
-          sx={{ ...ALERT_SX, '& .MuiAlert-message': { flex: 1, minWidth: 0 } }}
+          sx={{ ...ALERT_SX, "& .MuiAlert-message": { flex: 1, minWidth: 0 } }}
         >
           <Typography variant="body2" fontWeight={700}>
             {PRODUCTION_TEXTS.generationFailedTitle}
           </Typography>
-          <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
+          <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>
             {displayAiFailure(stage.type, stage.failureMessage, category)}
           </Typography>
           {!canRetry && stage.type === LessonStageType.LESSON_VISUALS && (
@@ -77,7 +83,11 @@ export function ProductionStageGuidance({
               {PRODUCTION_TEXTS.retryNeedsVisualConfig}
             </Typography>
           )}
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 1 }}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={1}
+            sx={{ mt: 1 }}
+          >
             <Button
               data-testid="ai-lesson-stage-generation-retry"
               color="inherit"
@@ -114,7 +124,11 @@ export function ProductionStageGuidance({
 
       {(stage.status === LessonStageStatus.CHANGES_REQUESTED ||
         stage.status === LessonStageStatus.STALE) && (
-        <Alert data-testid="ai-lesson-stage-correction-guidance" severity="warning" sx={ALERT_SX}>
+        <Alert
+          data-testid="ai-lesson-stage-correction-guidance"
+          severity="warning"
+          sx={ALERT_SX}
+        >
           {stage.status === LessonStageStatus.CHANGES_REQUESTED
             ? PRODUCTION_TEXTS.changesRequested
             : `Esta etapa ficou desatualizada após alterações em ${
@@ -131,7 +145,7 @@ export function ProductionStageGuidance({
           severity="info"
           role="status"
           icon={<CircularProgress size={20} />}
-          sx={{ ...ALERT_SX, '& .MuiAlert-message': { flex: 1, minWidth: 0 } }}
+          sx={{ ...ALERT_SX, "& .MuiAlert-message": { flex: 1, minWidth: 0 } }}
         >
           <GenerationProgress progress={generation} elapsed={elapsed} />
           <Typography variant="body2" sx={{ mt: 0.75 }}>
@@ -143,7 +157,7 @@ export function ProductionStageGuidance({
         <Alert
           data-testid="ai-lesson-other-stage-generating"
           severity="info"
-          sx={{ ...ALERT_SX, '& .MuiAlert-message': { flex: 1, minWidth: 0 } }}
+          sx={{ ...ALERT_SX, "& .MuiAlert-message": { flex: 1, minWidth: 0 } }}
         >
           <GenerationProgress
             progress={generation}
@@ -151,7 +165,7 @@ export function ProductionStageGuidance({
             title={
               generation
                 ? `Gerando “${lessonStageLabel(generation.stage, category)}”`
-                : 'Outra etapa desta lição está sendo gerada'
+                : "Outra etapa desta lição está sendo gerada"
             }
           />
           <Typography variant="body2" sx={{ mt: 0.75 }}>
@@ -161,7 +175,11 @@ export function ProductionStageGuidance({
       )}
 
       {!dependencyReady && (
-        <Alert data-testid="ai-lesson-stage-dependency-missing" severity="warning" sx={ALERT_SX}>
+        <Alert
+          data-testid="ai-lesson-stage-dependency-missing"
+          severity="warning"
+          sx={ALERT_SX}
+        >
           {PRODUCTION_TEXTS.dependencyMissing}
         </Alert>
       )}

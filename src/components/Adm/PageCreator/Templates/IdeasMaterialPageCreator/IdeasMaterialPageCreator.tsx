@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 import {
   Accordion,
   AccordionDetails,
@@ -8,51 +8,56 @@ import {
   IconButton,
   Paper,
   Typography,
-} from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
-import { useNavigate } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from 'store/slices';
-import { fetchRoutes } from 'store/slices/route/routeSlice';
-import { clearIdeasData, IdeasSection } from 'store/slices/ideas/ideasSlice';
-import { apiSaveIdeasPage } from '@/features/ideas-pages/api';
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
-import DeleteConfirmationModal from '@/components/common/DeleteConfirmationModal';
-import { IdeasMaterialSection } from './IdeasMaterialSection';
-import {
-  IDEAS_PAGE_MESSAGES,
-  IDEAS_PAGE_TEST_ID,
-} from './constants';
-import { buildIdeasFormData, hasIdeasErrors } from './utils';
-import PageFormBase from '../shared/PageFormBase';
-import PageBasicInfoSection from '../shared/PageBasicInfoSection';
-import PageFormActions from '../shared/PageFormActions';
-import PageFeedbackSnackbar from '../shared/PageFeedbackSnackbar';
-import { PAGE_ACTION_BUTTON_SX, PAGE_PAPER_SX } from '../shared/styles';
-import { useTouchedFields } from '../shared/useTouchedFields';
-import { FeedbackSeverity } from '../shared/types';
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import AddIcon from "@mui/icons-material/Add";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "store/slices";
+import { fetchRoutes } from "store/slices/route/routeSlice";
+import { clearIdeasData, IdeasSection } from "store/slices/ideas/ideasSlice";
+import { apiSaveIdeasPage } from "@/features/ideas-pages/api";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
+import DeleteConfirmationModal from "@/components/common/DeleteConfirmationModal";
+import { IdeasMaterialSection } from "./IdeasMaterialSection";
+import { IDEAS_PAGE_MESSAGES, IDEAS_PAGE_TEST_ID } from "./constants";
+import { buildIdeasFormData, hasIdeasErrors } from "./utils";
+import PageFormBase from "../shared/PageFormBase";
+import PageBasicInfoSection from "../shared/PageBasicInfoSection";
+import PageFormActions from "../shared/PageFormActions";
+import PageFeedbackSnackbar from "../shared/PageFeedbackSnackbar";
+import { PAGE_ACTION_BUTTON_SX, PAGE_PAPER_SX } from "../shared/styles";
+import { useTouchedFields } from "../shared/useTouchedFields";
+import { FeedbackSeverity } from "../shared/types";
 
 interface PageCreatorProps {
   fromTemplatePage?: boolean;
 }
 
-export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps) {
+export function IdeasMaterialPageCreator({
+  fromTemplatePage,
+}: PageCreatorProps) {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const ideasData = useSelector((state: RootState) => state.ideas.ideasData);
 
-  const [pageTitle, setPageTitle] = useState('');
-  const [pageDescription, setPageDescription] = useState('');
+  const [pageTitle, setPageTitle] = useState("");
+  const [pageDescription, setPageDescription] = useState("");
   const [sections, setSections] = useState<IdeasSection[]>([]);
-  const [expandedSectionIndex, setExpandedSectionIndex] = useState<number | null>(null);
+  const [expandedSectionIndex, setExpandedSectionIndex] = useState<
+    number | null
+  >(null);
   const [loading, setLoading] = useState(false);
   const { touched, setField, touchAll } = useTouchedFields();
-  const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: FeedbackSeverity }>({
+  const [snackbar, setSnackbar] = useState<{
+    open: boolean;
+    message: string;
+    severity: FeedbackSeverity;
+  }>({
     open: false,
-    message: '',
-    severity: 'success',
+    message: "",
+    severity: "success",
   });
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [sectionToDelete, setSectionToDelete] = useState<number | null>(null);
@@ -60,20 +65,20 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
   useEffect(() => {
     if (fromTemplatePage) {
       dispatch(clearIdeasData());
-      setPageTitle('');
-      setPageDescription('');
+      setPageTitle("");
+      setPageDescription("");
       setSections([]);
     } else if (ideasData) {
-      setPageTitle(ideasData.title || '');
-      setPageDescription(ideasData.description || '');
+      setPageTitle(ideasData.title || "");
+      setPageDescription(ideasData.description || "");
       setSections(ideasData.sections || []);
     }
   }, [fromTemplatePage, ideasData, dispatch]);
 
   const handleAddSection = () => {
     const newSection: IdeasSection = {
-      title: '',
-      description: '',
+      title: "",
+      description: "",
       medias: [],
     };
     setSections((prev) => [...prev, newSection]);
@@ -81,7 +86,9 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
   };
 
   const handleUpdateSection = (index: number, updatedSection: IdeasSection) => {
-    setSections((prev) => prev.map((s, i) => (i === index ? updatedSection : s)));
+    setSections((prev) =>
+      prev.map((s, i) => (i === index ? updatedSection : s)),
+    );
   };
 
   const handleDeleteSectionClick = (index: number) => {
@@ -103,8 +110,18 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
   const handleSavePage = async () => {
     touchAll();
 
-    if (hasIdeasErrors({ title: pageTitle, description: pageDescription, sectionCount: sections.length })) {
-      setSnackbar({ open: true, message: IDEAS_PAGE_MESSAGES.REQUIRED, severity: 'error' });
+    if (
+      hasIdeasErrors({
+        title: pageTitle,
+        description: pageDescription,
+        sectionCount: sections.length,
+      })
+    ) {
+      setSnackbar({
+        open: true,
+        message: IDEAS_PAGE_MESSAGES.REQUIRED,
+        severity: "error",
+      });
       return;
     }
 
@@ -117,17 +134,24 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
         fromTemplatePage: Boolean(fromTemplatePage),
         existingId: ideasData?.id,
       });
-      const saved = await apiSaveIdeasPage(formData, fromTemplatePage ? undefined : ideasData?.id);
+      const saved = await apiSaveIdeasPage(
+        formData,
+        fromTemplatePage ? undefined : ideasData?.id,
+      );
       if (!saved?.route?.path) throw new Error(IDEAS_PAGE_MESSAGES.SAVE_FAILED);
 
-      setSnackbar({ open: true, message: IDEAS_PAGE_MESSAGES.SAVED, severity: 'success' });
+      setSnackbar({
+        open: true,
+        message: IDEAS_PAGE_MESSAGES.SAVED,
+        severity: "success",
+      });
       await dispatch(fetchRoutes());
       navigate(`/${saved.route.path}`);
     } catch (err) {
       setSnackbar({
         open: true,
         message: getApiErrorMessage(err, IDEAS_PAGE_MESSAGES.SAVE_ERROR),
-        severity: 'error',
+        severity: "error",
       });
     } finally {
       setLoading(false);
@@ -137,7 +161,11 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
   return (
     <PageFormBase
       testId={IDEAS_PAGE_TEST_ID}
-      heading={fromTemplatePage ? IDEAS_PAGE_MESSAGES.CREATE_HEADING : IDEAS_PAGE_MESSAGES.EDIT_HEADING}
+      heading={
+        fromTemplatePage
+          ? IDEAS_PAGE_MESSAGES.CREATE_HEADING
+          : IDEAS_PAGE_MESSAGES.EDIT_HEADING
+      }
       onBack={() => navigate(-1)}
     >
       <PageBasicInfoSection
@@ -156,8 +184,17 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
       />
 
       {sections.length > 0 && (
-        <Paper data-testid={`${IDEAS_PAGE_TEST_ID}-sections`} elevation={2} sx={PAGE_PAPER_SX}>
-          <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: 3 }}>
+        <Paper
+          data-testid={`${IDEAS_PAGE_TEST_ID}-sections`}
+          elevation={2}
+          sx={PAGE_PAPER_SX}
+        >
+          <Typography
+            variant="h6"
+            fontWeight="bold"
+            gutterBottom
+            sx={{ mb: 3 }}
+          >
             📚 Seções ({sections.length})
           </Typography>
           {sections.map((section, index) => (
@@ -165,14 +202,21 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
               data-testid={`${IDEAS_PAGE_TEST_ID}-section`}
               key={index}
               expanded={expandedSectionIndex === index}
-              onChange={() => setExpandedSectionIndex(expandedSectionIndex === index ? null : index)}
-              sx={{ mb: 2, borderRadius: 2, '&:before': { display: 'none' } }}
+              onChange={() =>
+                setExpandedSectionIndex(
+                  expandedSectionIndex === index ? null : index,
+                )
+              }
+              sx={{ mb: 2, borderRadius: 2, "&:before": { display: "none" } }}
             >
               <AccordionSummary
                 expandIcon={<ExpandMoreIcon />}
                 sx={{
                   borderRadius: 2,
-                  '&.Mui-expanded': { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 },
+                  "&.Mui-expanded": {
+                    borderBottomLeftRadius: 0,
+                    borderBottomRightRadius: 0,
+                  },
                 }}
               >
                 <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 600 }}>
@@ -182,16 +226,26 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
               <AccordionDetails>
                 <IdeasMaterialSection
                   section={section}
-                  onUpdate={(updatedSection) => handleUpdateSection(index, updatedSection)}
+                  onUpdate={(updatedSection) =>
+                    handleUpdateSection(index, updatedSection)
+                  }
                 />
               </AccordionDetails>
-              <Box sx={{ display: 'flex', justifyContent: 'flex-end', p: 1, borderTop: 1, borderColor: 'divider' }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "flex-end",
+                  p: 1,
+                  borderTop: 1,
+                  borderColor: "divider",
+                }}
+              >
                 <IconButton
                   data-testid={`${IDEAS_PAGE_TEST_ID}-section-delete`}
                   color="error"
                   aria-label="Excluir seção"
                   onClick={() => handleDeleteSectionClick(index)}
-                  sx={{ '&:hover': { bgcolor: 'error.lighter' } }}
+                  sx={{ "&:hover": { bgcolor: "error.lighter" } }}
                 >
                   <DeleteIcon />
                 </IconButton>
@@ -201,7 +255,7 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
         </Paper>
       )}
 
-      <Box sx={{ textAlign: 'center', mb: 4 }}>
+      <Box sx={{ textAlign: "center", mb: 4 }}>
         <Button
           data-testid={`${IDEAS_PAGE_TEST_ID}-add-section`}
           variant="outlined"
@@ -210,11 +264,11 @@ export function IdeasMaterialPageCreator({ fromTemplatePage }: PageCreatorProps)
           sx={{
             ...PAGE_ACTION_BUTTON_SX,
             borderWidth: 2,
-            '&:hover': {
+            "&:hover": {
               borderWidth: 2,
-              transform: 'translateY(-2px)',
+              transform: "translateY(-2px)",
               boxShadow: 3,
-              bgcolor: 'action.hover',
+              bgcolor: "action.hover",
             },
           }}
         >

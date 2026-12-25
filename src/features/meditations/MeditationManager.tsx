@@ -1,23 +1,27 @@
-import { useCallback, useMemo, useState } from 'react';
-import { Alert, Button, Snackbar } from '@mui/material';
-import { Add, MenuBook } from '@mui/icons-material';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { AdminCardGrid, AdminListScreen, useAdminList } from '@/components/common/admin-shell';
-import type { AdminFilterField } from '@/components/common/admin-shell';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import MediaDocumentPreviewModal from 'utils/MediaDocumentPreviewModal';
-import { getMediaPreviewUrl } from 'utils/getMediaPreviewUrl';
+import { useCallback, useMemo, useState } from "react";
+import { Alert, Button, Snackbar } from "@mui/material";
+import { Add, MenuBook } from "@mui/icons-material";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
+import type { AdminFilterField } from "@/components/common/admin-shell";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import MediaDocumentPreviewModal from "utils/MediaDocumentPreviewModal";
+import { getMediaPreviewUrl } from "utils/getMediaPreviewUrl";
 import {
   type DayItem,
   type MeditationData,
   setMeditationData,
-} from '@/store/slices/meditation/meditationSlice';
-import type { AppDispatch } from '@/store/slices';
-import MeditationCard from './components/MeditationCard';
-import MeditationDaysDialog from './components/MeditationDaysDialog';
-import DayDetailsDialog from './components/DayDetailsDialog';
-import { deleteMeditation, fetchMeditationsPage } from './api';
+} from "@/store/slices/meditation/meditationSlice";
+import type { AppDispatch } from "@/store/slices";
+import MeditationCard from "./components/MeditationCard";
+import MeditationDaysDialog from "./components/MeditationDaysDialog";
+import DayDetailsDialog from "./components/DayDetailsDialog";
+import { deleteMeditation, fetchMeditationsPage } from "./api";
 import {
   MEDITATIONS_DEFAULT_SORT,
   MEDITATIONS_LABELS,
@@ -27,30 +31,48 @@ import {
   MEDITATION_FILTER_KEYS,
   MEDITATION_PERIOD_FILTER_LABELS,
   MEDITATION_SORT_OPTIONS,
-} from './constants';
-import { MeditationPeriod } from './types';
+} from "./constants";
+import { MeditationPeriod } from "./types";
 
 const P = MEDITATIONS_TEST_ID_PREFIX;
 const K = MEDITATION_FILTER_KEYS;
 
 const FIELDS: AdminFilterField[] = [
   {
-    kind: 'select',
+    kind: "select",
     key: K.PERIOD,
     label: MEDITATIONS_LABELS.FILTER_PERIOD,
-    allLabel: 'Todos os períodos',
-    options: Object.values(MeditationPeriod).map((value) => ({ value, label: MEDITATION_PERIOD_FILTER_LABELS[value] })),
+    allLabel: "Todos os períodos",
+    options: Object.values(MeditationPeriod).map((value) => ({
+      value,
+      label: MEDITATION_PERIOD_FILTER_LABELS[value],
+    })),
   },
-  { kind: 'date', key: K.START_FROM, label: MEDITATIONS_LABELS.FILTER_START_FROM },
-  { kind: 'date', key: K.START_TO, label: MEDITATIONS_LABELS.FILTER_START_TO },
-  { kind: 'date', key: K.CREATED_FROM, label: MEDITATIONS_LABELS.FILTER_CREATED_FROM },
-  { kind: 'date', key: K.CREATED_TO, label: MEDITATIONS_LABELS.FILTER_CREATED_TO },
   {
-    kind: 'select',
+    kind: "date",
+    key: K.START_FROM,
+    label: MEDITATIONS_LABELS.FILTER_START_FROM,
+  },
+  { kind: "date", key: K.START_TO, label: MEDITATIONS_LABELS.FILTER_START_TO },
+  {
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: MEDITATIONS_LABELS.FILTER_CREATED_FROM,
+  },
+  {
+    kind: "date",
+    key: K.CREATED_TO,
+    label: MEDITATIONS_LABELS.FILTER_CREATED_TO,
+  },
+  {
+    kind: "select",
     key: K.SORT,
     label: MEDITATIONS_LABELS.FILTER_SORT,
     allLabel: null,
-    options: MEDITATION_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: MEDITATION_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -69,7 +91,7 @@ export default function MeditationManager() {
   const [selectedDay, setSelectedDay] = useState<DayItem | null>(null);
   const [materialOf, setMaterialOf] = useState<MeditationData | null>(null);
   const [toDelete, setToDelete] = useState<MeditationData | null>(null);
-  const [deleteError, setDeleteError] = useState('');
+  const [deleteError, setDeleteError] = useState("");
 
   const handleEdit = useCallback(
     (meditation: MeditationData) => {
@@ -92,7 +114,10 @@ export default function MeditationManager() {
   };
 
   const materialMedia = useMemo(
-    () => (materialOf ? { ...materialOf.media, url: getMediaPreviewUrl(materialOf.media) } : null),
+    () =>
+      materialOf
+        ? { ...materialOf.media, url: getMediaPreviewUrl(materialOf.media) }
+        : null,
     [materialOf],
   );
 
@@ -105,7 +130,7 @@ export default function MeditationManager() {
       fields={FIELDS}
       list={list}
       emptyMessage={MEDITATIONS_LABELS.EMPTY}
-      emptyIcon={<MenuBook sx={{ fontSize: 64, color: 'text.secondary' }} />}
+      emptyIcon={<MenuBook sx={{ fontSize: 64, color: "text.secondary" }} />}
       primaryAction={
         <Button
           data-testid={`${P}-create`}
@@ -113,19 +138,31 @@ export default function MeditationManager() {
           startIcon={<Add />}
           onClick={() => navigate(MEDITATION_CREATE_PATH)}
           fullWidth
-          sx={{ minHeight: 44, textTransform: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}
+          sx={{
+            minHeight: 44,
+            textTransform: "none",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+          }}
         >
           {MEDITATIONS_LABELS.CREATE}
         </Button>
       }
       overlays={
         <>
-          <MeditationDaysDialog meditation={daysOf} onClose={() => setDaysOf(null)} onDayClick={setSelectedDay} />
-          <DayDetailsDialog day={selectedDay} onClose={() => setSelectedDay(null)} />
+          <MeditationDaysDialog
+            meditation={daysOf}
+            onClose={() => setDaysOf(null)}
+            onDayClick={setSelectedDay}
+          />
+          <DayDetailsDialog
+            day={selectedDay}
+            onClose={() => setSelectedDay(null)}
+          />
           <MediaDocumentPreviewModal
             open={!!materialOf}
             onClose={() => setMaterialOf(null)}
-            media={materialMedia as MeditationData['media'] | null}
+            media={materialMedia as MeditationData["media"] | null}
           />
           <DeleteConfirmDialog
             testId={`${P}-delete-dialog`}
@@ -134,8 +171,17 @@ export default function MeditationManager() {
             onClose={() => setToDelete(null)}
             onConfirm={handleConfirmDelete}
           />
-          <Snackbar open={!!deleteError} autoHideDuration={5000} onClose={() => setDeleteError('')}>
-            <Alert data-testid={`${P}-delete-error`} severity="error" variant="filled" onClose={() => setDeleteError('')}>
+          <Snackbar
+            open={!!deleteError}
+            autoHideDuration={5000}
+            onClose={() => setDeleteError("")}
+          >
+            <Alert
+              data-testid={`${P}-delete-error`}
+              severity="error"
+              variant="filled"
+              onClose={() => setDeleteError("")}
+            >
               {deleteError}
             </Alert>
           </Snackbar>

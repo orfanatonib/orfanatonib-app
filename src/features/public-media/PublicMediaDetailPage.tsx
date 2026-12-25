@@ -1,9 +1,13 @@
-import React from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import React from "react";
+import { Navigate, useParams } from "react-router-dom";
 
-import PageRenderer from '@/components/PageRenderer/PageRenderer';
+import PageRenderer from "@/components/PageRenderer/PageRenderer";
 
-import { PUBLIC_MEDIA_BASE_PATH, PUBLIC_MEDIA_ENTITY_BY_KIND, PublicMediaKind } from './constants';
+import {
+  PUBLIC_MEDIA_BASE_PATH,
+  PUBLIC_MEDIA_ENTITY_BY_KIND,
+  PublicMediaKind,
+} from "./constants";
 
 interface Props {
   kind: PublicMediaKind;

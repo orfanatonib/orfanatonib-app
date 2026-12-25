@@ -9,7 +9,10 @@ interface RequireAdminProps {
   redirectTo?: string;
 }
 
-export default function RequireAdmin({ children, redirectTo = "/adm" }: RequireAdminProps) {
+export default function RequireAdmin({
+  children,
+  redirectTo = "/adm",
+}: RequireAdminProps) {
   const user = useSelector((state: RootState) => state.auth.user);
 
   if (user?.role !== UserRole.ADMIN) {

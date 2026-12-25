@@ -10,23 +10,23 @@ import type {
   LessonVisualType,
   ProductionConfirmation,
   TiptapDocument,
-} from './types';
-import type { ImageRegeneration } from './useImageRegeneration';
-import type { useLessonPdfPreview } from './useLessonPdfPreview';
-import type { useProductionStage } from './useProductionStage';
-import type { useProductionWorkflow } from './useProductionWorkflow';
+} from "./types";
+import type { ImageRegeneration } from "./useImageRegeneration";
+import type { useLessonPdfPreview } from "./useLessonPdfPreview";
+import type { useProductionStage } from "./useProductionStage";
+import type { useProductionWorkflow } from "./useProductionWorkflow";
 
 /** The actions of an item that can be the highlighted (contained) one. */
 export enum ProductionStageAction {
-  GENERATE = 'generate',
-  SAVE = 'save',
-  COMPLETE = 'complete',
+  GENERATE = "generate",
+  SAVE = "save",
+  COMPLETE = "complete",
 }
 
 /** Where the header's highlighted button takes the producer. */
 export enum ProductionHeaderTarget {
-  STAGE = 'stage',
-  REVIEW = 'review',
+  STAGE = "stage",
+  REVIEW = "review",
 }
 
 export interface ProductionHeaderStep {
@@ -51,7 +51,9 @@ export interface ProductionCompletionNotice {
   next: LessonStageType | null;
 }
 
-export type ProductionInstructionsMap = Partial<Record<LessonStageType, string>>;
+export type ProductionInstructionsMap = Partial<
+  Record<LessonStageType, string>
+>;
 
 /** Instructions sent with a generation, kept until the background job ends. */
 export interface PendingInstructions {
@@ -62,24 +64,24 @@ export interface PendingInstructions {
 
 export enum InstructionsOutcome {
   /** The job is still running (or was not picked up yet). */
-  WAIT = 'wait',
+  WAIT = "wait",
   /** A new version arrived: the text did its job. */
-  CLEAR = 'clear',
+  CLEAR = "clear",
   /** The generation failed: the text stays for the retry. */
-  KEEP = 'keep',
+  KEEP = "keep",
 }
 
 export interface VisualConfigForm {
-  visualType: LessonVisualType | '';
-  visualOrientation: LessonVisualOrientation | '';
-  visualQuantity: number | '';
+  visualType: LessonVisualType | "";
+  visualOrientation: LessonVisualOrientation | "";
+  visualQuantity: number | "";
   visualStyle: LessonVisualStyle;
 }
 
 export interface ProductionConfirmCopy {
   title: (stageLabel: string) => string;
   confirmText: string;
-  confirmColor: 'primary' | 'error';
+  confirmColor: "primary" | "error";
 }
 
 export interface SaveShortcutEvent {
@@ -105,7 +107,7 @@ export interface ProductionHeaderProps {
 }
 
 export interface ProductionDetailSkeletonProps {
-  'data-testid': string;
+  "data-testid": string;
 }
 
 export interface ProductionNoticesProps {
@@ -130,7 +132,10 @@ export interface ProductionStageCardProps {
   onGoToReview: () => void;
   onOpenProviderSettings: () => void;
   /** The memory verse was changed: the screen returns to item 1 and says what is left to do. */
-  onVerseChanged: (verse: { reference: string; text: string }, outdated: LessonStageType[]) => void;
+  onVerseChanged: (
+    verse: { reference: string; text: string },
+    outdated: LessonStageType[],
+  ) => void;
 }
 
 export interface ImageRegenerationDialogProps {

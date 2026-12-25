@@ -1,14 +1,23 @@
-import { Alert, Box, Button, Card, CardContent, Stack, TextField, Typography } from '@mui/material';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import {
   ArrowForward as NextIcon,
   CheckCircle as ApproveIcon,
   PictureAsPdf,
   RateReview as ChangesIcon,
-} from '@mui/icons-material';
-import { LESSON_ACTION_NOTE_MAX_LENGTH } from '../../constants';
-import { REVIEW_TEXTS } from '../../review.constants';
-import type { ReviewDecisionCardProps } from '../../review.types';
-import { LessonCommentsPanel } from '../LessonCommentsPanel';
+} from "@mui/icons-material";
+import { LESSON_ACTION_NOTE_MAX_LENGTH } from "../../constants";
+import { REVIEW_TEXTS } from "../../review.constants";
+import type { ReviewDecisionCardProps } from "../../review.types";
+import { LessonCommentsPanel } from "../LessonCommentsPanel";
 
 /** The reviewer's decision on the selected item: approve, send back or reopen. */
 export function ReviewDecisionCard({
@@ -44,7 +53,7 @@ export function ReviewDecisionCard({
       aria-labelledby="ai-lesson-review-decision-title"
       data-testid="ai-lesson-review-decision"
       elevation={0}
-      sx={{ borderRadius: 4, border: '1px solid', borderColor: 'divider' }}
+      sx={{ borderRadius: 4, border: "1px solid", borderColor: "divider" }}
     >
       <CardContent sx={{ p: 2.5 }}>
         <Typography
@@ -55,7 +64,9 @@ export function ReviewDecisionCard({
           color="text.primary"
           gutterBottom
         >
-          {decisionOpen ? REVIEW_TEXTS.decisionTitle : REVIEW_TEXTS.noDecisionTitle}
+          {decisionOpen
+            ? REVIEW_TEXTS.decisionTitle
+            : REVIEW_TEXTS.noDecisionTitle}
         </Typography>
 
         {decisionOpen ? (
@@ -78,7 +89,7 @@ export function ReviewDecisionCard({
                 inputLabel: { shrink: true },
                 htmlInput: {
                   maxLength: LESSON_ACTION_NOTE_MAX_LENGTH,
-                  'data-testid': 'ai-lesson-review-feedback-input',
+                  "data-testid": "ai-lesson-review-feedback-input",
                 },
               }}
               helperText={`${feedback.length}/${LESSON_ACTION_NOTE_MAX_LENGTH} · só é enviado ao devolver o item`}
@@ -95,10 +106,15 @@ export function ReviewDecisionCard({
                 data-testid="ai-lesson-review-approve"
                 disabled={approveDisabled}
                 onClick={onApprove}
-                sx={{ borderRadius: 2.5, fontWeight: 800, minHeight: 48, textTransform: 'none' }}
+                sx={{
+                  borderRadius: 2.5,
+                  fontWeight: 800,
+                  minHeight: 48,
+                  textTransform: "none",
+                }}
               >
                 {approving
-                  ? 'Gerando o PDF e aprovando…'
+                  ? "Gerando o PDF e aprovando…"
                   : stageApproved
                     ? REVIEW_TEXTS.approved
                     : REVIEW_TEXTS.approve}
@@ -110,8 +126,8 @@ export function ReviewDecisionCard({
                   variant="caption"
                   color="text.secondary"
                 >
-                  A aprovação confere se o PDF deste item pode ser gerado; isso pode levar alguns
-                  segundos.
+                  A aprovação confere se o PDF deste item pode ser gerado; isso
+                  pode levar alguns segundos.
                 </Typography>
               )}
               {approvePdfErrorMessage && (
@@ -119,7 +135,7 @@ export function ReviewDecisionCard({
                   data-testid="ai-lesson-review-approve-pdf-error"
                   severity="error"
                   onClose={onDismissApprovePdfError}
-                  sx={{ '& .MuiAlert-message': { width: '100%' } }}
+                  sx={{ "& .MuiAlert-message": { width: "100%" } }}
                 >
                   <Typography variant="body2" sx={{ mb: 1 }}>
                     {approvePdfErrorMessage}
@@ -132,7 +148,7 @@ export function ReviewDecisionCard({
                     startIcon={<PictureAsPdf />}
                     disabled={previewDisabled}
                     onClick={onOpenPreview}
-                    sx={{ minHeight: 44, textTransform: 'none' }}
+                    sx={{ minHeight: 44, textTransform: "none" }}
                   >
                     Visualizar PDF do item
                   </Button>
@@ -147,9 +163,16 @@ export function ReviewDecisionCard({
                 disabled={requestChangesDisabled}
                 data-testid="ai-lesson-review-request-changes"
                 onClick={onRequestChanges}
-                sx={{ borderRadius: 2.5, fontWeight: 700, minHeight: 44, textTransform: 'none' }}
+                sx={{
+                  borderRadius: 2.5,
+                  fontWeight: 700,
+                  minHeight: 44,
+                  textTransform: "none",
+                }}
               >
-                {requestingChanges ? 'Devolvendo…' : REVIEW_TEXTS.requestChanges}
+                {requestingChanges
+                  ? "Devolvendo…"
+                  : REVIEW_TEXTS.requestChanges}
               </Button>
               {canRequestChanges && !feedback.trim() && (
                 <Typography
@@ -169,9 +192,14 @@ export function ReviewDecisionCard({
                   disabled={reopenDisabled}
                   data-testid="ai-lesson-review-reopen"
                   onClick={onReopen}
-                  sx={{ borderRadius: 2.5, fontWeight: 700, minHeight: 44, textTransform: 'none' }}
+                  sx={{
+                    borderRadius: 2.5,
+                    fontWeight: 700,
+                    minHeight: 44,
+                    textTransform: "none",
+                  }}
                 >
-                  {reopening ? 'Reabrindo…' : REVIEW_TEXTS.reopen}
+                  {reopening ? "Reabrindo…" : REVIEW_TEXTS.reopen}
                 </Button>
               )}
               {blockReason && (
@@ -189,7 +217,7 @@ export function ReviewDecisionCard({
                   data-testid="ai-lesson-review-next-pending"
                   endIcon={<NextIcon />}
                   onClick={() => onSelectStage(nextPending)}
-                  sx={{ minHeight: 44, fontWeight: 700, textTransform: 'none' }}
+                  sx={{ minHeight: 44, fontWeight: 700, textTransform: "none" }}
                 >
                   {REVIEW_TEXTS.nextPending} ({pendingCount})
                 </Button>

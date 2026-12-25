@@ -3,7 +3,27 @@ import api from "@/config/axiosConfig";
 import { PUBLISH_REQUEST_TIMEOUT_MS } from "./publication.constants";
 import { parseSseText } from "./sse.utils";
 import type { ContentAudience, ExportFormat } from "./types";
-import type { AiProviderResponse, ApproveReviewStagePayload, ContentGenerationJobResponse, ContentPackageResponse, ContentPublicationResponse, PublishContentPackagePayload, ContentStudioCatalogResponse, ContentStudioDashboardResponse, ContentStudioDashboardQuery, CreateContentPackagePayload, GenerationActivityResponse, PaginatedContentPackagesResponse, QueryContentPackagesParams, RegenerateStageImagesPayload, RequestStageChangesPayload, RequestStageGenerationPayload, SaveStageContentPayload, StageDocumentResponse, StageImagesResponse } from "./types";
+import type {
+  AiProviderResponse,
+  ApproveReviewStagePayload,
+  ContentGenerationJobResponse,
+  ContentPackageResponse,
+  ContentPublicationResponse,
+  PublishContentPackagePayload,
+  ContentStudioCatalogResponse,
+  ContentStudioDashboardResponse,
+  ContentStudioDashboardQuery,
+  CreateContentPackagePayload,
+  GenerationActivityResponse,
+  PaginatedContentPackagesResponse,
+  QueryContentPackagesParams,
+  RegenerateStageImagesPayload,
+  RequestStageChangesPayload,
+  RequestStageGenerationPayload,
+  SaveStageContentPayload,
+  StageDocumentResponse,
+  StageImagesResponse,
+} from "./types";
 
 export async function getContentStudioCatalog(
   signal?: AbortSignal,
@@ -35,7 +55,10 @@ export async function getContentPackages(
   const { data } = await api.get<PaginatedContentPackagesResponse>(
     "/content-studio/packages",
     {
-      params: { ...rest, ...(statuses?.length ? { statuses: statuses.join(",") } : {}) },
+      params: {
+        ...rest,
+        ...(statuses?.length ? { statuses: statuses.join(",") } : {}),
+      },
       signal,
     },
   );

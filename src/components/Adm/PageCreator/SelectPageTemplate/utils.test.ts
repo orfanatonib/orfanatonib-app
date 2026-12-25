@@ -5,7 +5,9 @@ import { getTemplateOptionByKey } from "./utils";
 
 describe("getTemplateOptionByKey", () => {
   it("devolve o modelo do tipo pedido", () => {
-    expect(getTemplateOptionByKey(PageTemplateType.GALLERY)?.title).toBe("Galeria de Fotos");
+    expect(getTemplateOptionByKey(PageTemplateType.GALLERY)?.title).toBe(
+      "Galeria de Fotos",
+    );
   });
 
   it("chave vazia (nada escolhido) não tem modelo", () => {

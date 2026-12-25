@@ -1,0 +1,11 @@
+# Saídas geradas / artefatos — nunca formatar (o escopo do check é src/, isto é cinto e suspensório)
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+e2e/.output/
+e2e/.output-live/
+e2e/.report/
+package-lock.json

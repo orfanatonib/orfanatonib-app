@@ -1,7 +1,11 @@
-import api from '@/config/axiosConfig';
-import type { AxiosRequestConfig } from 'axios';
-import { FEED_COMMENT_ITEMS_ENDPOINT, FEED_IMAGE_PAGES_ENDPOINT, FEED_SECTIONS_ENDPOINT } from './constants';
-import { buildFeedSectionsQuery } from './feedData.utils';
+import api from "@/config/axiosConfig";
+import type { AxiosRequestConfig } from "axios";
+import {
+  FEED_COMMENT_ITEMS_ENDPOINT,
+  FEED_IMAGE_PAGES_ENDPOINT,
+  FEED_SECTIONS_ENDPOINT,
+} from "./constants";
+import { buildFeedSectionsQuery } from "./feedData.utils";
 import type {
   CelebrationState,
   CreateFeedCommentRequest,
@@ -10,9 +14,11 @@ import type {
   ListFeedCommentsParams,
   PaginatedFeedComments,
   QueryFeedSectionsParams,
-} from './types';
+} from "./types";
 
-export async function apiToggleCelebration(sectionId: string): Promise<CelebrationState> {
+export async function apiToggleCelebration(
+  sectionId: string,
+): Promise<CelebrationState> {
   const { data } = await api.post<CelebrationState>(
     `${FEED_SECTIONS_ENDPOINT}/${sectionId}/celebration/toggle`,
   );
@@ -56,10 +62,13 @@ export async function apiGetShelterFeedSections(
   params: QueryFeedSectionsParams,
   config?: AxiosRequestConfig,
 ): Promise<FeedPageDto> {
-  const { data } = await api.get<FeedPageDto>(`${FEED_IMAGE_PAGES_ENDPOINT}/${pageId}/sections`, {
-    skipGlobalError: true,
-    ...config,
-    params: buildFeedSectionsQuery(params.page, params.limit),
-  });
+  const { data } = await api.get<FeedPageDto>(
+    `${FEED_IMAGE_PAGES_ENDPOINT}/${pageId}/sections`,
+    {
+      skipGlobalError: true,
+      ...config,
+      params: buildFeedSectionsQuery(params.page, params.limit),
+    },
+  );
   return data;
 }

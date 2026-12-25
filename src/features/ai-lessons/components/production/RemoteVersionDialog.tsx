@@ -1,9 +1,15 @@
-import { useId } from 'react';
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
-import { EMPTY_STRUCTURED_DATA } from '../../constants';
-import { PRODUCTION_TEXTS } from '../../production.constants';
-import type { RemoteVersionDialogProps } from '../../production.types';
-import { LessonStageContentViewer } from '../LessonStageContentViewer';
+import { useId } from "react";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+} from "@mui/material";
+import { EMPTY_STRUCTURED_DATA } from "../../constants";
+import { PRODUCTION_TEXTS } from "../../production.constants";
+import type { RemoteVersionDialogProps } from "../../production.types";
+import { LessonStageContentViewer } from "../LessonStageContentViewer";
 
 /** Read-only look at what the server holds, to compare before reapplying a local edit. */
 export function RemoteVersionDialog({
@@ -33,7 +39,9 @@ export function RemoteVersionDialog({
             stage={stage}
             version={version}
             document={document}
-            structuredData={version?.structuredDataJson ?? EMPTY_STRUCTURED_DATA}
+            structuredData={
+              version?.structuredDataJson ?? EMPTY_STRUCTURED_DATA
+            }
             editable={false}
             readOnly
           />

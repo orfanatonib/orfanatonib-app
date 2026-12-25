@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react';
-import { useErrorHandler } from './useErrorHandler';
-import { handleError } from '@/utils/errorHandler';
-import type { AppError, ErrorHandlingOptions } from '@/types/error';
+import { useCallback, useState } from "react";
+import { useErrorHandler } from "./useErrorHandler";
+import { handleError } from "@/utils/errorHandler";
+import type { AppError, ErrorHandlingOptions } from "@/types/error";
 
 export interface UseFormSubmitResult<T = unknown> {
   submit: (data: T, options?: ErrorHandlingOptions) => Promise<boolean>;
@@ -21,12 +21,12 @@ export function useFormSubmit<T = unknown>(
     clearErrorOnSubmit?: boolean;
     showSuccessNotification?: boolean;
     successMessage?: string;
-  } = {}
+  } = {},
 ): UseFormSubmitResult<T> {
   const {
     clearErrorOnSubmit = true,
     showSuccessNotification = true,
-    successMessage = 'Dados salvos com sucesso!',
+    successMessage = "Dados salvos com sucesso!",
   } = options;
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,57 +41,64 @@ export function useFormSubmit<T = unknown>(
     executeWithErrorHandling,
   } = useErrorHandler(context);
 
-  const submit = useCallback(async (data: T, submitOptions?: ErrorHandlingOptions): Promise<boolean> => {
-    if (clearErrorOnSubmit) {
-      clearError();
-    }
+  const submit = useCallback(
+    async (data: T, submitOptions?: ErrorHandlingOptions): Promise<boolean> => {
+      if (clearErrorOnSubmit) {
+        clearError();
+      }
 
-    setIsSubmitting(true);
-    setLastSubmissionData(data);
-    setSubmissionCount(prev => prev + 1);
+      setIsSubmitting(true);
+      setLastSubmissionData(data);
+      setSubmissionCount((prev) => prev + 1);
 
-    try {
-      await executeWithErrorHandling(
-        () => submitFunction(data),
-        {
+      try {
+        await executeWithErrorHandling(() => submitFunction(data), {
           showNotification: false,
           ...submitOptions,
-        }
-      );
-
-      setIsSubmitting(false);
-
-      if (showSuccessNotification && submitOptions?.showNotification !== false) {
-        import('@/store/slices').then(({ store }) => {
-          import('@/store/slices/notification/notificationSlice').then(({ showNotification }) => {
-            store.dispatch(showNotification({
-              message: successMessage,
-              type: 'success',
-              duration: 4000,
-            }));
-          });
         });
+
+        setIsSubmitting(false);
+
+        if (
+          showSuccessNotification &&
+          submitOptions?.showNotification !== false
+        ) {
+          import("@/store/slices").then(({ store }) => {
+            import("@/store/slices/notification/notificationSlice").then(
+              ({ showNotification }) => {
+                store.dispatch(
+                  showNotification({
+                    message: successMessage,
+                    type: "success",
+                    duration: 4000,
+                  }),
+                );
+              },
+            );
+          });
+        }
+
+        return true;
+      } catch (error) {
+        setIsSubmitting(false);
+
+        if (submitOptions?.showNotification !== false) {
+          handleError(error, `${context} - Form submission failed`);
+        }
+
+        return false;
       }
-
-      return true;
-    } catch (error) {
-      setIsSubmitting(false);
-
-      if (submitOptions?.showNotification !== false) {
-        handleError(error, `${context} - Form submission failed`);
-      }
-
-      return false;
-    }
-  }, [
-    submitFunction,
-    context,
-    clearErrorOnSubmit,
-    showSuccessNotification,
-    successMessage,
-    executeWithErrorHandling,
-    clearError,
-  ]);
+    },
+    [
+      submitFunction,
+      context,
+      clearErrorOnSubmit,
+      showSuccessNotification,
+      successMessage,
+      executeWithErrorHandling,
+      clearError,
+    ],
+  );
 
   return {
     submit,

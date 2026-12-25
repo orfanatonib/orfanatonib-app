@@ -14,11 +14,16 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '@mui/material';
-import { Delete, Edit } from '@mui/icons-material';
-import { Fragment, useState } from 'react';
-import { validateMediaURL } from 'utils/validateMediaURL';
-import { MediaItem, MediaType, MediaUploadType, MediaPlatform } from 'store/slices/types';
+} from "@mui/material";
+import { Delete, Edit } from "@mui/icons-material";
+import { Fragment, useState } from "react";
+import { validateMediaURL } from "utils/validateMediaURL";
+import {
+  MediaItem,
+  MediaType,
+  MediaUploadType,
+  MediaPlatform,
+} from "store/slices/types";
 
 interface Props {
   videos: MediaItem[];
@@ -27,15 +32,15 @@ interface Props {
 
 export default function VisitVideos({ videos, setVideos }: Props) {
   const [newVideo, setNewVideo] = useState<MediaItem>({
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     mediaType: MediaType.VIDEO,
     uploadType: MediaUploadType.LINK,
-    url: '',
+    url: "",
     platformType: MediaPlatform.YOUTUBE,
   });
 
-  const [fileName, setFileName] = useState<string>('');
+  const [fileName, setFileName] = useState<string>("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
 
@@ -60,7 +65,7 @@ export default function VisitVideos({ videos, setVideos }: Props) {
 
   const handleAddOrUpdate = () => {
     setTouched({ title: true, description: true, url: true });
-    
+
     const isValid =
       newVideo.uploadType === MediaUploadType.UPLOAD ||
       validateMediaURL(newVideo.url, newVideo.platformType);
@@ -73,7 +78,9 @@ export default function VisitVideos({ videos, setVideos }: Props) {
     setErrors({
       title: !newVideo.title,
       description: !newVideo.description,
-      url: !newVideo.url || (newVideo.uploadType === MediaUploadType.LINK && !isValid),
+      url:
+        !newVideo.url ||
+        (newVideo.uploadType === MediaUploadType.LINK && !isValid),
     });
 
     if (hasError) return;
@@ -88,20 +95,20 @@ export default function VisitVideos({ videos, setVideos }: Props) {
 
     setVideos(updatedList);
     setNewVideo({
-      title: '',
-      description: '',
+      title: "",
+      description: "",
       mediaType: MediaType.VIDEO,
       uploadType: MediaUploadType.LINK,
-      url: '',
+      url: "",
       platformType: MediaPlatform.YOUTUBE,
     });
-    setFileName('');
+    setFileName("");
     setTouched({ title: false, description: false, url: false });
   };
 
   const handleEdit = (index: number) => {
     setNewVideo(videos[index]);
-    setFileName(videos[index].file?.name || '');
+    setFileName(videos[index].file?.name || "");
     setEditingIndex(index);
   };
 
@@ -113,7 +120,10 @@ export default function VisitVideos({ videos, setVideos }: Props) {
   };
 
   return (
-    <Box data-testid="visit-material-video-editor" sx={{ width: { xs: '95%', md: '100%' }, mx: 'auto' }}>
+    <Box
+      data-testid="visit-material-video-editor"
+      sx={{ width: { xs: "95%", md: "100%" }, mx: "auto" }}
+    >
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6}>
           <TextField
@@ -123,30 +133,33 @@ export default function VisitVideos({ videos, setVideos }: Props) {
             value={newVideo.title}
             onChange={(e) => {
               setNewVideo((prev) => ({ ...prev, title: e.target.value }));
-              if (touched.title) setTouched((prev) => ({ ...prev, title: false }));
+              if (touched.title)
+                setTouched((prev) => ({ ...prev, title: false }));
             }}
             onBlur={() => setTouched((prev) => ({ ...prev, title: true }))}
             error={touched.title && errors.title}
-            helperText={touched.title && errors.title ? 'Campo obrigatório' : ''}
+            helperText={
+              touched.title && errors.title ? "Campo obrigatório" : ""
+            }
             sx={{
-              '& .MuiOutlinedInput-root': {
+              "& .MuiOutlinedInput-root": {
                 borderRadius: 2,
-                transition: 'all 0.2s ease',
-                '&:hover:not(.Mui-error)': {
-                  '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                transition: "all 0.2s ease",
+                "&:hover:not(.Mui-error)": {
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
                 },
-                '&.Mui-focused': {
-                  '& .MuiOutlinedInput-notchedOutline': {
+                "&.Mui-focused": {
+                  "& .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 },
               },
-              '& .MuiFormHelperText-root': {
+              "& .MuiFormHelperText-root": {
                 marginLeft: 0,
                 marginTop: 1,
-                fontSize: '0.75rem',
+                fontSize: "0.75rem",
               },
             }}
           />
@@ -159,30 +172,37 @@ export default function VisitVideos({ videos, setVideos }: Props) {
             value={newVideo.description}
             onChange={(e) => {
               setNewVideo((prev) => ({ ...prev, description: e.target.value }));
-              if (touched.description) setTouched((prev) => ({ ...prev, description: false }));
+              if (touched.description)
+                setTouched((prev) => ({ ...prev, description: false }));
             }}
-            onBlur={() => setTouched((prev) => ({ ...prev, description: true }))}
+            onBlur={() =>
+              setTouched((prev) => ({ ...prev, description: true }))
+            }
             error={touched.description && errors.description}
-            helperText={touched.description && errors.description ? 'Campo obrigatório' : ''}
+            helperText={
+              touched.description && errors.description
+                ? "Campo obrigatório"
+                : ""
+            }
             sx={{
-              '& .MuiOutlinedInput-root': {
+              "& .MuiOutlinedInput-root": {
                 borderRadius: 2,
-                transition: 'all 0.2s ease',
-                '&:hover:not(.Mui-error)': {
-                  '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                transition: "all 0.2s ease",
+                "&:hover:not(.Mui-error)": {
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
                 },
-                '&.Mui-focused': {
-                  '& .MuiOutlinedInput-notchedOutline': {
+                "&.Mui-focused": {
+                  "& .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 },
               },
-              '& .MuiFormHelperText-root': {
+              "& .MuiFormHelperText-root": {
                 marginLeft: 0,
                 marginTop: 1,
-                fontSize: '0.75rem',
+                fontSize: "0.75rem",
               },
             }}
           />
@@ -200,8 +220,10 @@ export default function VisitVideos({ videos, setVideos }: Props) {
                   ...newVideo,
                   uploadType,
                   platformType:
-                    uploadType === MediaUploadType.LINK ? MediaPlatform.YOUTUBE : undefined,
-                  url: '',
+                    uploadType === MediaUploadType.LINK
+                      ? MediaPlatform.YOUTUBE
+                      : undefined,
+                  url: "",
                   file: undefined,
                 });
               }}
@@ -219,7 +241,7 @@ export default function VisitVideos({ videos, setVideos }: Props) {
                 <InputLabel>Plataforma</InputLabel>
                 <Select
                   label="Plataforma"
-                  value={newVideo.platformType || ''}
+                  value={newVideo.platformType || ""}
                   onChange={(e) =>
                     setNewVideo((prev) => ({
                       ...prev,
@@ -228,7 +250,9 @@ export default function VisitVideos({ videos, setVideos }: Props) {
                   }
                 >
                   <MenuItem value={MediaPlatform.YOUTUBE}>YouTube</MenuItem>
-                  <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>Google Drive</MenuItem>
+                  <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>
+                    Google Drive
+                  </MenuItem>
                   <MenuItem value={MediaPlatform.ONEDRIVE}>OneDrive</MenuItem>
                   <MenuItem value={MediaPlatform.DROPBOX}>Dropbox</MenuItem>
                 </Select>
@@ -243,30 +267,33 @@ export default function VisitVideos({ videos, setVideos }: Props) {
                 value={newVideo.url}
                 onChange={(e) => {
                   setNewVideo((prev) => ({ ...prev, url: e.target.value }));
-                  if (touched.url) setTouched((prev) => ({ ...prev, url: false }));
+                  if (touched.url)
+                    setTouched((prev) => ({ ...prev, url: false }));
                 }}
                 onBlur={() => setTouched((prev) => ({ ...prev, url: true }))}
                 error={touched.url && errors.url}
-                helperText={touched.url && errors.url ? 'URL inválida ou obrigatória' : ''}
+                helperText={
+                  touched.url && errors.url ? "URL inválida ou obrigatória" : ""
+                }
                 sx={{
-                  '& .MuiOutlinedInput-root': {
+                  "& .MuiOutlinedInput-root": {
                     borderRadius: 2,
-                    transition: 'all 0.2s ease',
-                    '&:hover:not(.Mui-error)': {
-                      '& .MuiOutlinedInput-notchedOutline': {
-                        borderColor: 'primary.main',
+                    transition: "all 0.2s ease",
+                    "&:hover:not(.Mui-error)": {
+                      "& .MuiOutlinedInput-notchedOutline": {
+                        borderColor: "primary.main",
                       },
                     },
-                    '&.Mui-focused': {
-                      '& .MuiOutlinedInput-notchedOutline': {
+                    "&.Mui-focused": {
+                      "& .MuiOutlinedInput-notchedOutline": {
                         borderWidth: 2,
                       },
                     },
                   },
-                  '& .MuiFormHelperText-root': {
+                  "& .MuiFormHelperText-root": {
                     marginLeft: 0,
                     marginTop: 1,
-                    fontSize: '0.75rem',
+                    fontSize: "0.75rem",
                   },
                 }}
               />
@@ -278,7 +305,12 @@ export default function VisitVideos({ videos, setVideos }: Props) {
           <Grid item xs={12}>
             <Button variant="outlined" component="label">
               Upload de Vídeo
-              <input type="file" hidden accept="video/*" onChange={handleUpload} />
+              <input
+                type="file"
+                hidden
+                accept="video/*"
+                onChange={handleUpload}
+              />
             </Button>
             {fileName && (
               <Typography variant="body2" mt={1}>
@@ -296,17 +328,17 @@ export default function VisitVideos({ videos, setVideos }: Props) {
             onClick={handleAddOrUpdate}
             sx={{
               borderRadius: 2,
-              textTransform: 'none',
+              textTransform: "none",
               fontWeight: 600,
               py: 1.5,
-              '&:hover': {
-                transform: 'translateY(-2px)',
+              "&:hover": {
+                transform: "translateY(-2px)",
                 boxShadow: 4,
               },
-              transition: 'all 0.2s ease',
+              transition: "all 0.2s ease",
             }}
           >
-            {editingIndex !== null ? 'Salvar Alterações' : 'Adicionar Vídeo'}
+            {editingIndex !== null ? "Salvar Alterações" : "Adicionar Vídeo"}
           </Button>
         </Grid>
       </Grid>
@@ -314,33 +346,50 @@ export default function VisitVideos({ videos, setVideos }: Props) {
       <Grid container spacing={3} mt={4}>
         {videos.map((video, index) => (
           <Grid item xs={12} sm={6} md={4} key={index}>
-            <Box data-testid="visit-material-video-item" border={1} borderRadius={2} p={2} position="relative">
+            <Box
+              data-testid="visit-material-video-item"
+              border={1}
+              borderRadius={2}
+              p={2}
+              position="relative"
+            >
               <Typography fontWeight="bold">{video.title}</Typography>
               <Typography variant="body2" mb={1}>
                 {video.description}
               </Typography>
               {video.uploadType === MediaUploadType.LINK ? (
-                <Box sx={{ aspectRatio: '16/9' }}>
+                <Box sx={{ aspectRatio: "16/9" }}>
                   <iframe
                     src={video.url}
                     title={video.title}
                     allowFullScreen
-                    style={{ width: '100%', height: '100%', border: 0 }}
+                    style={{ width: "100%", height: "100%", border: 0 }}
                   />
                 </Box>
               ) : (
-                <video controls style={{ width: '100%', marginTop: 8 }}>
+                <video controls style={{ width: "100%", marginTop: 8 }}>
                   <source src={video.url} />
                 </video>
               )}
               <Box position="absolute" top={8} right={8} display="flex" gap={1}>
                 <Tooltip title="Editar">
-                  <IconButton data-testid="visit-material-video-edit" aria-label="Editar vídeo" size="small" onClick={() => handleEdit(index)}>
+                  <IconButton
+                    data-testid="visit-material-video-edit"
+                    aria-label="Editar vídeo"
+                    size="small"
+                    onClick={() => handleEdit(index)}
+                  >
                     <Edit fontSize="small" />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title="Remover">
-                  <IconButton data-testid="visit-material-video-remove" aria-label="Remover vídeo" size="small" color="error" onClick={() => setDeleteIndex(index)}>
+                  <IconButton
+                    data-testid="visit-material-video-remove"
+                    aria-label="Remover vídeo"
+                    size="small"
+                    color="error"
+                    onClick={() => setDeleteIndex(index)}
+                  >
                     <Delete fontSize="small" />
                   </IconButton>
                 </Tooltip>
@@ -350,7 +399,11 @@ export default function VisitVideos({ videos, setVideos }: Props) {
         ))}
       </Grid>
 
-      <Dialog data-testid="visit-material-video-remove-dialog" open={deleteIndex !== null} onClose={() => setDeleteIndex(null)}>
+      <Dialog
+        data-testid="visit-material-video-remove-dialog"
+        open={deleteIndex !== null}
+        onClose={() => setDeleteIndex(null)}
+      >
         <DialogTitle>Confirmar Exclusão</DialogTitle>
         <DialogContent>
           <Typography>Deseja realmente remover este vídeo?</Typography>

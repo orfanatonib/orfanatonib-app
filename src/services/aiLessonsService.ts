@@ -1,11 +1,11 @@
 /** Kept for existing imports; the Studio API client lives in the feature. */
-export { aiLessonsService } from '@/features/ai-lessons/api';
+export { aiLessonsService } from "@/features/ai-lessons/api";
 export {
   LessonStageStatus,
   LessonStageType,
   LessonVisualOrientation,
   LessonVisualType,
-} from '@/features/ai-lessons/types';
+} from "@/features/ai-lessons/types";
 export type {
   TiptapDocument,
   LessonVersion,
@@ -18,4 +18,4 @@ export type {
   RegenerateSectionPayload,
   AdminPromptPreference,
   GetLessonDraftsParams,
-} from '@/features/ai-lessons/types';
+} from "@/features/ai-lessons/types";

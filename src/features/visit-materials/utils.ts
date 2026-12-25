@@ -4,7 +4,7 @@ import {
   VISIT_MATERIAL_DESCRIPTION_MAX_LENGTH,
   VISIT_MATERIAL_MEDIA_CONFIG,
   VISIT_MATERIAL_SECTION_CATEGORIES,
-} from './constants';
+} from "./constants";
 import {
   ListVisitMaterialsQueryDto,
   TestamentType,
@@ -17,7 +17,7 @@ import {
   VisitMaterialMediaSection,
   VisitMaterialMediaSectionView,
   VisitMaterialPageResponseDto,
-} from './types';
+} from "./types";
 
 export const truncate = (
   text: string,
@@ -25,7 +25,7 @@ export const truncate = (
 ): string => (text.length > max ? `${text.slice(0, max)}...` : text);
 
 export const formatDate = (date?: string): string =>
-  date ? new Date(date).toLocaleString('pt-BR') : 'Não disponível';
+  date ? new Date(date).toLocaleString("pt-BR") : "Não disponível";
 
 export const buildVisitMaterialQuery = (
   search: string,
@@ -78,7 +78,7 @@ export const buildVisitMaterialMediaSections = (
 
 type MediaBuckets = Pick<
   VisitMaterialPageResponseDto,
-  'videos' | 'documents' | 'images' | 'audios'
+  "videos" | "documents" | "images" | "audios"
 >;
 
 const bucketsOf = (source: MediaBuckets): MediaBuckets => ({
@@ -89,7 +89,7 @@ const bucketsOf = (source: MediaBuckets): MediaBuckets => ({
 });
 
 type MediaCounts = Record<
-  'videos' | 'documents' | 'images' | 'audios',
+  "videos" | "documents" | "images" | "audios",
   readonly unknown[]
 >;
 
@@ -100,8 +100,8 @@ const countMedia = (source: MediaCounts): number =>
   source.audios.length;
 
 export const emptyCategoryDraft = (): VisitMaterialCategoryDraft => ({
-  title: '',
-  description: '',
+  title: "",
+  description: "",
   videos: [],
   documents: [],
   images: [],
@@ -126,8 +126,8 @@ export const isCategoryDraftFilled = (
   draft: VisitMaterialCategoryDraft,
 ): boolean =>
   categoryDraftMediaCount(draft) > 0 ||
-  draft.title.trim() !== '' ||
-  draft.description.trim() !== '';
+  draft.title.trim() !== "" ||
+  draft.description.trim() !== "";
 
 /** Monta os rascunhos do editor a partir da página: Geral = mídias da página; as demais, as seções. */
 export const draftsFromMaterial = (
@@ -143,8 +143,8 @@ export const draftsFromMaterial = (
   };
   for (const section of material.sections ?? []) {
     drafts[section.category] = {
-      title: section.title ?? '',
-      description: section.description ?? '',
+      title: section.title ?? "",
+      description: section.description ?? "",
       videos: section.videos,
       documents: section.documents,
       images: section.images,
@@ -190,38 +190,40 @@ const sectionOf = (
 export const buildVisitMaterialCategoryViews = (
   material: VisitMaterialPageResponseDto,
 ): VisitMaterialCategoryView[] =>
-  VISIT_MATERIAL_CATEGORY_ORDER.flatMap((category): VisitMaterialCategoryView[] => {
-    if (category === VisitMaterialCategory.GENERAL) {
-      const total = countMedia(material);
-      return total === 0
+  VISIT_MATERIAL_CATEGORY_ORDER.flatMap(
+    (category): VisitMaterialCategoryView[] => {
+      if (category === VisitMaterialCategory.GENERAL) {
+        const total = countMedia(material);
+        return total === 0
+          ? []
+          : [
+              {
+                category,
+                label: VISIT_MATERIAL_CATEGORY_LABELS[category],
+                title: null,
+                description: null,
+                mediaSections: toMediaSectionViews(bucketsOf(material)),
+                totalMedia: total,
+              },
+            ];
+      }
+      const section = sectionOf(material.sections ?? [], category);
+      if (!section) return [];
+      const total = countMedia(section);
+      return total === 0 && !section.description
         ? []
         : [
             {
               category,
               label: VISIT_MATERIAL_CATEGORY_LABELS[category],
-              title: null,
-              description: null,
-              mediaSections: toMediaSectionViews(bucketsOf(material)),
+              title: section.title,
+              description: section.description,
+              mediaSections: toMediaSectionViews(bucketsOf(section)),
               totalMedia: total,
             },
           ];
-    }
-    const section = sectionOf(material.sections ?? [], category);
-    if (!section) return [];
-    const total = countMedia(section);
-    return total === 0 && !section.description
-      ? []
-      : [
-          {
-            category,
-            label: VISIT_MATERIAL_CATEGORY_LABELS[category],
-            title: section.title,
-            description: section.description,
-            mediaSections: toMediaSectionViews(bucketsOf(section)),
-            totalMedia: total,
-          },
-        ];
-  });
+    },
+  );
 
 /** Categorias que a página cobre (para as etiquetas do cartão); o Geral só conta se for a única. */
 export const materialCategoryLabels = (

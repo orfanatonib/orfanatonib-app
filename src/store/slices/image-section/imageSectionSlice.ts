@@ -1,6 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { MediaItem } from '@/store/slices/types';
-import type { ImageSectionReviewStatus } from '@/features/image-sections/types';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { MediaItem } from "@/store/slices/types";
+import type { ImageSectionReviewStatus } from "@/features/image-sections/types";
 
 export interface SectionData {
   id?: string;
@@ -26,7 +26,7 @@ const initialState: ImageSectionState = {
 };
 
 const imageSectionSlice = createSlice({
-  name: 'imageSection',
+  name: "imageSection",
   initialState,
   reducers: {
     setData: (state, action: PayloadAction<SectionData>) => {

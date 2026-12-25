@@ -22,24 +22,42 @@ export interface Period {
 }
 
 /** Período de um atalho, em `YYYY-MM-DD`; `today` é injetado para o cálculo ser testável. */
-export function periodForPreset(preset: PeriodPreset, today: Dayjs = dayjs()): Period {
+export function periodForPreset(
+  preset: PeriodPreset,
+  today: Dayjs = dayjs(),
+): Period {
   const end = today.format(PERIOD_VALUE_FORMAT);
   switch (preset) {
     case PeriodPreset.LAST_7_DAYS:
-      return { startDate: today.subtract(6, "day").format(PERIOD_VALUE_FORMAT), endDate: end };
+      return {
+        startDate: today.subtract(6, "day").format(PERIOD_VALUE_FORMAT),
+        endDate: end,
+      };
     case PeriodPreset.LAST_30_DAYS:
-      return { startDate: today.subtract(29, "day").format(PERIOD_VALUE_FORMAT), endDate: end };
+      return {
+        startDate: today.subtract(29, "day").format(PERIOD_VALUE_FORMAT),
+        endDate: end,
+      };
     case PeriodPreset.THIS_MONTH:
-      return { startDate: today.startOf("month").format(PERIOD_VALUE_FORMAT), endDate: end };
+      return {
+        startDate: today.startOf("month").format(PERIOD_VALUE_FORMAT),
+        endDate: end,
+      };
   }
 }
 
 /** Atalho cujo período é exatamente o que está nos campos (para destacar o chip ativo). */
-export function activePreset(period: Period, today: Dayjs = dayjs()): PeriodPreset | null {
+export function activePreset(
+  period: Period,
+  today: Dayjs = dayjs(),
+): PeriodPreset | null {
   return (
     Object.values(PeriodPreset).find((preset) => {
       const candidate = periodForPreset(preset, today);
-      return candidate.startDate === period.startDate && candidate.endDate === period.endDate;
+      return (
+        candidate.startDate === period.startDate &&
+        candidate.endDate === period.endDate
+      );
     }) ?? null
   );
 }
@@ -49,7 +67,13 @@ export function isPeriodInverted({ startDate, endDate }: Period): boolean {
   return !!startDate && !!endDate && startDate > endDate;
 }
 
-type ChipColor = "default" | "primary" | "info" | "warning" | "success" | "error";
+type ChipColor =
+  | "default"
+  | "primary"
+  | "info"
+  | "warning"
+  | "success"
+  | "error";
 
 /** Cor do chip de situação do pacote: o que pede ação aparece em destaque. */
 export const PACKAGE_STATUS_COLORS: Record<ContentPackageStatus, ChipColor> = {

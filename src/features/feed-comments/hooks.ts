@@ -1,5 +1,10 @@
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { SHELTER_FEED_QUERY_ROOT } from '@/features/shelter-feed/constants';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { SHELTER_FEED_QUERY_ROOT } from "@/features/shelter-feed/constants";
 import {
   apiApproveFeedComment,
   apiCreateOwnFeedComment,
@@ -7,29 +12,33 @@ import {
   apiGetPendingFeedCommentsCount,
   apiListMyFeedComments,
   apiRejectFeedComment,
-} from './api';
+} from "./api";
 import {
   FEED_COMMENTS_INITIAL_PAGE,
   FEED_COMMENTS_MINE_PAGE_SIZE,
   FEED_COMMENTS_PENDING_POLL_MS,
   FEED_COMMENTS_STALE_TIME_MS,
   feedCommentKeys,
-} from './constants';
-import { FeedCommentStatus } from './types';
+} from "./constants";
+import { FeedCommentStatus } from "./types";
 import type {
   DecideFeedCommentVariables,
   OwnFeedComment,
   OwnFeedCommentsPage,
-} from './types';
+} from "./types";
 
 /** Chave dos comentários de uma publicação: a lista pública e a pessoal compartilham o prefixo. */
 const sectionCommentsKey = (viewerId: string, sectionId: string) =>
-  [SHELTER_FEED_QUERY_ROOT, 'comments', viewerId, sectionId] as const;
+  [SHELTER_FEED_QUERY_ROOT, "comments", viewerId, sectionId] as const;
 
 /** Comentários do próprio usuário na publicação (pendentes e reprovados, com o motivo). */
-export function useMyFeedComments(sectionId: string, viewerId: string, enabled: boolean) {
+export function useMyFeedComments(
+  sectionId: string,
+  viewerId: string,
+  enabled: boolean,
+) {
   return useInfiniteQuery<OwnFeedCommentsPage>({
-    queryKey: [...sectionCommentsKey(viewerId, sectionId), 'mine'],
+    queryKey: [...sectionCommentsKey(viewerId, sectionId), "mine"],
     queryFn: ({ pageParam, signal }) =>
       apiListMyFeedComments(
         sectionId,
@@ -37,7 +46,8 @@ export function useMyFeedComments(sectionId: string, viewerId: string, enabled: 
         signal,
       ),
     initialPageParam: FEED_COMMENTS_INITIAL_PAGE,
-    getNextPageParam: (last) => (last.page * last.limit < last.total ? last.page + 1 : undefined),
+    getNextPageParam: (last) =>
+      last.page * last.limit < last.total ? last.page + 1 : undefined,
     enabled,
   });
 }
@@ -45,15 +55,24 @@ export function useMyFeedComments(sectionId: string, viewerId: string, enabled: 
 /** Envia o comentário (nasce pendente) e atualiza a lista pessoal. */
 export function useSubmitFeedComment(sectionId: string, viewerId: string) {
   const queryClient = useQueryClient();
-  return useMutation<OwnFeedComment, Error, { content: string; requestId: string }>({
+  return useMutation<
+    OwnFeedComment,
+    Error,
+    { content: string; requestId: string }
+  >({
     mutationFn: (payload) => apiCreateOwnFeedComment(sectionId, payload),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: sectionCommentsKey(viewerId, sectionId) }),
+      queryClient.invalidateQueries({
+        queryKey: sectionCommentsKey(viewerId, sectionId),
+      }),
   });
 }
 
 /** Pendentes para o selo do menu. Só liga quando `enabled` (admin com a flag). */
-export function usePendingFeedCommentsCount(userId: string | null, enabled: boolean) {
+export function usePendingFeedCommentsCount(
+  userId: string | null,
+  enabled: boolean,
+) {
   return useQuery({
     queryKey: feedCommentKeys.pendingCount(userId),
     queryFn: ({ signal }) => apiGetPendingFeedCommentsCount(signal),
@@ -72,7 +91,8 @@ export function useDecideFeedComment() {
       decision.status === FeedCommentStatus.APPROVED
         ? apiApproveFeedComment(id)
         : apiRejectFeedComment(id, { reason: decision.reason }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: feedCommentKeys.all }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: feedCommentKeys.all }),
   });
 }
 
@@ -82,7 +102,9 @@ export function useDeleteModerationComment() {
     mutationFn: apiDeleteModerationComment,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: feedCommentKeys.all });
-      await queryClient.invalidateQueries({ queryKey: [SHELTER_FEED_QUERY_ROOT] });
+      await queryClient.invalidateQueries({
+        queryKey: [SHELTER_FEED_QUERY_ROOT],
+      });
     },
   });
 }

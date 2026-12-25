@@ -32,9 +32,7 @@ export function useShelterDetails() {
   return { viewing, setViewing, loading, fetchShelter };
 }
 
-export function useShelterMutations(
-  onSuccess?: () => Promise<void>
-) {
+export function useShelterMutations(onSuccess?: () => Promise<void>) {
   const [dialogLoading, setDialogLoading] = useState(false);
   const [dialogError, setDialogError] = useState("");
 
@@ -48,7 +46,11 @@ export function useShelterMutations(
         return result;
       } catch (err: unknown) {
         if (err instanceof AxiosError) {
-          setDialogError(err.response?.data?.message || err.message || "Erro ao criar abrigo");
+          setDialogError(
+            err.response?.data?.message ||
+              err.message ||
+              "Erro ao criar abrigo",
+          );
         } else {
           setDialogError("Erro ao criar abrigo");
         }
@@ -57,7 +59,7 @@ export function useShelterMutations(
         setDialogLoading(false);
       }
     },
-    [onSuccess]
+    [onSuccess],
   );
 
   const updateShelter = useCallback(
@@ -70,7 +72,11 @@ export function useShelterMutations(
         return result;
       } catch (err: unknown) {
         if (err instanceof AxiosError) {
-          setDialogError(err.response?.data?.message || err.message || "Erro ao atualizar abrigo");
+          setDialogError(
+            err.response?.data?.message ||
+              err.message ||
+              "Erro ao atualizar abrigo",
+          );
         } else {
           setDialogError("Erro ao atualizar abrigo");
         }
@@ -79,7 +85,7 @@ export function useShelterMutations(
         setDialogLoading(false);
       }
     },
-    [onSuccess]
+    [onSuccess],
   );
 
   const deleteShelter = useCallback(
@@ -91,7 +97,11 @@ export function useShelterMutations(
         if (onSuccess) await onSuccess();
       } catch (err: unknown) {
         if (err instanceof AxiosError) {
-          setDialogError(err.response?.data?.message || err.message || "Erro ao remover abrigo");
+          setDialogError(
+            err.response?.data?.message ||
+              err.message ||
+              "Erro ao remover abrigo",
+          );
         } else {
           setDialogError("Erro ao remover abrigo");
         }
@@ -100,10 +110,17 @@ export function useShelterMutations(
         setDialogLoading(false);
       }
     },
-    [onSuccess]
+    [onSuccess],
   );
 
-  return { dialogLoading, dialogError, setDialogError, createShelter, updateShelter, deleteShelter };
+  return {
+    dialogLoading,
+    dialogError,
+    setDialogError,
+    createShelter,
+    updateShelter,
+    deleteShelter,
+  };
 }
 
 export function useOptions() {
@@ -112,35 +129,38 @@ export function useOptions() {
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
-  const loadRefs = useCallback(async (force = false) => {
-    if (loaded && !force) return;
-    
-    setLoading(true);
-    try {
-      const [coordsApi, membersApi] = await Promise.all([
-        apiListLeadersSimple(),
-        apiListMembersSimple(),
-      ]);
+  const loadRefs = useCallback(
+    async (force = false) => {
+      if (loaded && !force) return;
 
-      const mappedCoords: LeaderOption[] = (coordsApi ?? []).map((c) => ({
-        leaderProfileId: c.leaderProfileId,
-        name: c.name,
-        vinculado: c.vinculado,
-      }));
+      setLoading(true);
+      try {
+        const [coordsApi, membersApi] = await Promise.all([
+          apiListLeadersSimple(),
+          apiListMembersSimple(),
+        ]);
 
-      const mappedMembers: MemberOption[] = (membersApi ?? []).map((t) => ({
-        memberProfileId: t.memberProfileId,
-        name: t.name,
-        vinculado: !!t.vinculado,
-      }));
+        const mappedCoords: LeaderOption[] = (coordsApi ?? []).map((c) => ({
+          leaderProfileId: c.leaderProfileId,
+          name: c.name,
+          vinculado: c.vinculado,
+        }));
 
-      setLeaders(mappedCoords);
-      setMembers(mappedMembers);
-      setLoaded(true);
-    } finally {
-      setLoading(false);
-    }
-  }, [loaded]);
+        const mappedMembers: MemberOption[] = (membersApi ?? []).map((t) => ({
+          memberProfileId: t.memberProfileId,
+          name: t.name,
+          vinculado: !!t.vinculado,
+        }));
+
+        setLeaders(mappedCoords);
+        setMembers(mappedMembers);
+        setLoaded(true);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [loaded],
+  );
 
   const reloadOptions = useCallback(async () => {
     setLoaded(false);
@@ -149,4 +169,3 @@ export function useOptions() {
 
   return { leaders, members, loading, reloadOptions, loadRefs };
 }
-

@@ -1,5 +1,5 @@
-import dayjs from 'dayjs';
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import dayjs from "dayjs";
+import React, { Fragment, useEffect, useRef, useState } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -13,16 +13,16 @@ import {
   MenuItem,
   Snackbar,
   Alert,
-} from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import DeleteIcon from '@mui/icons-material/Delete';
-import api from '@/config/axiosConfig';
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import DeleteIcon from "@mui/icons-material/Delete";
+import api from "@/config/axiosConfig";
 
 interface EventFormModalProps {
   open: boolean;
   onClose: () => void;
   onSuccess: () => Promise<void>;
-  mode: 'add' | 'edit';
+  mode: "add" | "edit";
   initialData?: {
     id?: string;
     title: string;
@@ -42,51 +42,55 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
   initialData,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [title, setTitle] = useState('');
-  const [date, setDate] = useState('');
-  const [time, setTime] = useState('');
-  const [location, setLocation] = useState('');
-  const [description, setDescription] = useState('');
+  const [title, setTitle] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [location, setLocation] = useState("");
+  const [description, setDescription] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [existingImageUrl, setExistingImageUrl] = useState<string | null>(null);
   const [removeImage, setRemoveImage] = useState(false);
-  const [audience, setAudience] = useState<'all' | 'members' | 'leaders'>('all');
+  const [audience, setAudience] = useState<"all" | "members" | "leaders">(
+    "all",
+  );
   const [loading, setLoading] = useState(false);
   const [snackbar, setSnackbar] = useState({
     open: false,
-    message: '',
-    severity: 'success' as 'success' | 'error',
+    message: "",
+    severity: "success" as "success" | "error",
   });
 
   useEffect(() => {
     if (initialData && open) {
-      setTitle(initialData.title || '');
+      setTitle(initialData.title || "");
 
       if (initialData.date) {
-
         const local = dayjs(initialData.date);
-        setDate(local.format('YYYY-MM-DD'));
-        setTime(local.format('HH:mm'));
+        setDate(local.format("YYYY-MM-DD"));
+        setTime(local.format("HH:mm"));
       } else {
-        setDate('');
-        setTime('');
+        setDate("");
+        setTime("");
       }
-      setLocation(initialData.location || '');
-      setDescription(initialData.description || '');
-      setAudience(initialData.audience === "leaders" || initialData.audience === "members" ? initialData.audience : "all");
+      setLocation(initialData.location || "");
+      setDescription(initialData.description || "");
+      setAudience(
+        initialData.audience === "leaders" || initialData.audience === "members"
+          ? initialData.audience
+          : "all",
+      );
       setImageFile(null);
       setExistingImageUrl(initialData.media?.url || null);
       setRemoveImage(false);
     } else {
-
-      setTitle('');
-      const today = dayjs().format('YYYY-MM-DD');
+      setTitle("");
+      const today = dayjs().format("YYYY-MM-DD");
       setDate(today);
-      setTime('19:36');
-      setLocation('');
-      setDescription('');
-      setAudience('all');
+      setTime("19:36");
+      setLocation("");
+      setDescription("");
+      setAudience("all");
       setImageFile(null);
       setExistingImageUrl(null);
       setRemoveImage(false);
@@ -110,8 +114,8 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
     if (!title || !date || !time || !location || !description || !audience) {
       setSnackbar({
         open: true,
-        message: 'Preencha todos os campos obrigatórios.',
-        severity: 'error',
+        message: "Preencha todos os campos obrigatórios.",
+        severity: "error",
       });
       return;
     }
@@ -122,7 +126,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
       const formData = new FormData();
 
       if (imageFile) {
-        formData.append('file', imageFile);
+        formData.append("file", imageFile);
       }
 
       const dateTimeLocal = `${date}T${time}:00`;
@@ -130,7 +134,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
       const isoDateTimeUtc = dateObj.toISOString();
 
       const eventData = {
-        ...(mode === 'edit' && initialData?.id ? { id: initialData.id } : {}),
+        ...(mode === "edit" && initialData?.id ? { id: initialData.id } : {}),
         title: title.trim(),
         date: isoDateTimeUtc,
         audience,
@@ -139,42 +143,47 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
         media: {
           title: title.trim(),
           description: `Imagem do evento: ${title.trim()}`,
-          mediaType: 'image',
-          uploadType: 'upload',
+          mediaType: "image",
+          uploadType: "upload",
           isLocalFile: !!imageFile,
-          ...(imageFile ? { originalName: imageFile.name, size: imageFile.size } : {}),
-          ...(mode === 'edit' && initialData?.media && !imageFile && !removeImage
+          ...(imageFile
+            ? { originalName: imageFile.name, size: imageFile.size }
+            : {}),
+          ...(mode === "edit" &&
+          initialData?.media &&
+          !imageFile &&
+          !removeImage
             ? { url: initialData.media.url }
             : {}),
           ...(removeImage ? { url: null } : {}),
         },
       };
 
-      formData.append('eventData', JSON.stringify(eventData));
+      formData.append("eventData", JSON.stringify(eventData));
 
-      if (mode === 'add') {
-        await api.post('/events', formData, {
-          headers: { 'Content-Type': 'multipart/form-data' },
+      if (mode === "add") {
+        await api.post("/events", formData, {
+          headers: { "Content-Type": "multipart/form-data" },
         });
-      } else if (mode === 'edit' && initialData?.id) {
+      } else if (mode === "edit" && initialData?.id) {
         await api.patch(`/events/${initialData.id}`, formData, {
-          headers: { 'Content-Type': 'multipart/form-data' },
+          headers: { "Content-Type": "multipart/form-data" },
         });
       }
 
       await onSuccess();
       setSnackbar({
         open: true,
-        message: `Evento ${mode === 'add' ? 'criado' : 'atualizado'} com sucesso!`,
-        severity: 'success',
+        message: `Evento ${mode === "add" ? "criado" : "atualizado"} com sucesso!`,
+        severity: "success",
       });
       onClose();
     } catch (error) {
       const errMessage =
         error instanceof Error && error.message
           ? error.message
-          : 'Erro ao salvar evento.';
-      setSnackbar({ open: true, message: errMessage, severity: 'error' });
+          : "Erro ao salvar evento.";
+      setSnackbar({ open: true, message: errMessage, severity: "error" });
     } finally {
       setLoading(false);
     }
@@ -187,12 +196,12 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
   return (
     <Fragment>
       <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-        <DialogTitle sx={{ fontFamily: 'Roboto, sans-serif' }}>
-          {mode === 'add' ? 'Adicionar Evento' : 'Editar Evento'}
+        <DialogTitle sx={{ fontFamily: "Roboto, sans-serif" }}>
+          {mode === "add" ? "Adicionar Evento" : "Editar Evento"}
           <IconButton
             aria-label="close"
             onClick={onClose}
-            sx={{ position: 'absolute', right: 8, top: 8 }}
+            sx={{ position: "absolute", right: 8, top: 8 }}
           >
             <CloseIcon />
           </IconButton>
@@ -216,7 +225,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
                 required
                 InputLabelProps={{ shrink: true }}
                 inputProps={{
-                  placeholder: 'DD/MM/YYYY',
+                  placeholder: "DD/MM/YYYY",
                 }}
               />
               <TextField
@@ -229,7 +238,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
                 InputLabelProps={{ shrink: true }}
                 inputProps={{
                   step: 60,
-                  pattern: '[0-23]:[0-59]',
+                  pattern: "[0-23]:[0-59]",
                 }}
               />
             </Box>
@@ -253,7 +262,9 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
               label="Público"
               select
               value={audience}
-              onChange={(e) => setAudience(e.target.value as 'all' | 'members' | 'leaders')}
+              onChange={(e) =>
+                setAudience(e.target.value as "all" | "members" | "leaders")
+              }
               fullWidth
               required
             >
@@ -265,12 +276,21 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
             <Box>
               {existingImageUrl && !removeImage && !imagePreview && (
                 <Box sx={{ mb: 2 }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                    <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>Imagem Atual:</span>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      mb: 1,
+                    }}
+                  >
+                    <span style={{ fontWeight: 600, fontSize: "0.9rem" }}>
+                      Imagem Atual:
+                    </span>
                     <IconButton
                       size="small"
                       onClick={() => setRemoveImage(true)}
-                      sx={{ color: 'error.main' }}
+                      sx={{ color: "error.main" }}
                     >
                       <DeleteIcon fontSize="small" />
                     </IconButton>
@@ -279,10 +299,10 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
                     src={existingImageUrl}
                     alt="Imagem do evento"
                     style={{
-                      maxWidth: '100%',
-                      maxHeight: '200px',
-                      borderRadius: '8px',
-                      objectFit: 'cover',
+                      maxWidth: "100%",
+                      maxHeight: "200px",
+                      borderRadius: "8px",
+                      objectFit: "cover",
                     }}
                   />
                 </Box>
@@ -290,18 +310,27 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 
               {imagePreview && (
                 <Box sx={{ mb: 2 }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                    <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>Nova Imagem (Preview):</span>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      mb: 1,
+                    }}
+                  >
+                    <span style={{ fontWeight: 600, fontSize: "0.9rem" }}>
+                      Nova Imagem (Preview):
+                    </span>
                     <IconButton
                       size="small"
                       onClick={() => {
                         setImageFile(null);
                         setImagePreview(null);
                         if (fileInputRef.current) {
-                          fileInputRef.current.value = '';
+                          fileInputRef.current.value = "";
                         }
                       }}
-                      sx={{ color: 'error.main' }}
+                      sx={{ color: "error.main" }}
                     >
                       <DeleteIcon fontSize="small" />
                     </IconButton>
@@ -310,10 +339,10 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
                     src={imagePreview}
                     alt="Preview da nova imagem"
                     style={{
-                      maxWidth: '100%',
-                      maxHeight: '200px',
-                      borderRadius: '8px',
-                      objectFit: 'cover',
+                      maxWidth: "100%",
+                      maxHeight: "200px",
+                      borderRadius: "8px",
+                      objectFit: "cover",
                     }}
                   />
                 </Box>
@@ -337,7 +366,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 
               {!imagePreview && (
                 <Button variant="outlined" component="label" fullWidth>
-                  {imageFile?.name || 'Selecionar Imagem'}
+                  {imageFile?.name || "Selecionar Imagem"}
                   <input
                     type="file"
                     hidden
@@ -361,7 +390,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
             disabled={loading}
             startIcon={loading ? <CircularProgress size={18} /> : undefined}
           >
-            {mode === 'add' ? 'Adicionar' : 'Salvar'}
+            {mode === "add" ? "Adicionar" : "Salvar"}
           </Button>
         </DialogActions>
       </Dialog>
@@ -369,7 +398,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
         open={snackbar.open}
         autoHideDuration={5000}
         onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert severity={snackbar.severity} variant="filled">
           {snackbar.message}

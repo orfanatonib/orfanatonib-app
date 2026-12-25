@@ -1,6 +1,11 @@
 export const TZ = "America/Manaus";
 
-export type MinimalUser = { id: string; name?: string; email?: string; phone?: string };
+export type MinimalUser = {
+  id: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+};
 
 export type ShelterSimple = {
   id: string;

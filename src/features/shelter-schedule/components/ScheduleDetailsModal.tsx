@@ -117,8 +117,13 @@ export default function ScheduleDetailsModal({
             {schedule.shelter.name}
           </Typography>
           {isAddressEnabled && schedule.shelter.address && (
-            <Typography variant="caption" color="text.secondary" display="block">
-              {schedule.shelter.address.street}, {schedule.shelter.address.number} -{" "}
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              display="block"
+            >
+              {schedule.shelter.address.street},{" "}
+              {schedule.shelter.address.number} -{" "}
               {schedule.shelter.address.city}/{schedule.shelter.address.state}
             </Typography>
           )}
@@ -183,7 +188,11 @@ export default function ScheduleDetailsModal({
                 borderRadius: 2,
               }}
             >
-              <Typography variant="body2" color="text.secondary" fontStyle="italic">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                fontStyle="italic"
+              >
                 {schedule.observation}
               </Typography>
             </Paper>

@@ -1,15 +1,22 @@
-import { useState } from 'react';
-import { Add, Campaign } from '@mui/icons-material';
-import { Alert, Button, Snackbar } from '@mui/material';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from 'store/slices';
-import { setInformativeBanner, InformativeBannerData } from 'store/slices/informative/informativeBannerSlice';
-import { AdminCardGrid, AdminListScreen, useAdminList } from '@/components/common/admin-shell';
-import type { AdminFilterField } from '@/components/common/admin-shell';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import InformativeBannerModal from './components/InformativeBannerModal';
-import InformativeCard from './components/InformativeCard';
-import { deleteBannerApi, fetchBannersPage } from './api';
+import { useState } from "react";
+import { Add, Campaign } from "@mui/icons-material";
+import { Alert, Button, Snackbar } from "@mui/material";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "store/slices";
+import {
+  setInformativeBanner,
+  InformativeBannerData,
+} from "store/slices/informative/informativeBannerSlice";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
+import type { AdminFilterField } from "@/components/common/admin-shell";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import InformativeBannerModal from "./components/InformativeBannerModal";
+import InformativeCard from "./components/InformativeCard";
+import { deleteBannerApi, fetchBannersPage } from "./api";
 import {
   INFORMATIVES_DEFAULT_SORT,
   INFORMATIVES_LABELS,
@@ -17,27 +24,41 @@ import {
   INFORMATIVE_FILTER_KEYS,
   INFORMATIVE_SORT_OPTIONS,
   INFORMATIVE_VISIBILITY_OPTIONS,
-} from './constants';
+} from "./constants";
 
 const P = INFORMATIVES_TEST_ID_PREFIX;
 const K = INFORMATIVE_FILTER_KEYS;
 
 const FIELDS: AdminFilterField[] = [
   {
-    kind: 'select',
+    kind: "select",
     key: K.PUBLIC,
     label: INFORMATIVES_LABELS.FILTER_VISIBILITY,
     allLabel: INFORMATIVES_LABELS.FILTER_VISIBILITY_ALL,
-    options: INFORMATIVE_VISIBILITY_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: INFORMATIVE_VISIBILITY_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
-  { kind: 'date', key: K.CREATED_FROM, label: INFORMATIVES_LABELS.FILTER_CREATED_FROM },
-  { kind: 'date', key: K.CREATED_TO, label: INFORMATIVES_LABELS.FILTER_CREATED_TO },
   {
-    kind: 'select',
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: INFORMATIVES_LABELS.FILTER_CREATED_FROM,
+  },
+  {
+    kind: "date",
+    key: K.CREATED_TO,
+    label: INFORMATIVES_LABELS.FILTER_CREATED_TO,
+  },
+  {
+    kind: "select",
     key: K.SORT,
     label: INFORMATIVES_LABELS.FILTER_SORT,
     allLabel: null,
-    options: INFORMATIVE_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: INFORMATIVE_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -53,8 +74,9 @@ export default function InformativeBannerLManager() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editData, setEditData] = useState<InformativeBannerData | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<InformativeBannerData | null>(null);
-  const [deleteError, setDeleteError] = useState('');
+  const [deleteTarget, setDeleteTarget] =
+    useState<InformativeBannerData | null>(null);
+  const [deleteError, setDeleteError] = useState("");
 
   const handleOpenCreate = () => {
     setEditData(null);
@@ -70,7 +92,7 @@ export default function InformativeBannerLManager() {
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
-      await deleteBannerApi(deleteTarget.id || '');
+      await deleteBannerApi(deleteTarget.id || "");
       list.reload();
     } catch {
       setDeleteError(INFORMATIVES_LABELS.DELETE_ERROR);
@@ -88,7 +110,7 @@ export default function InformativeBannerLManager() {
       fields={FIELDS}
       list={list}
       emptyMessage={INFORMATIVES_LABELS.EMPTY}
-      emptyIcon={<Campaign sx={{ fontSize: 64, color: 'text.secondary' }} />}
+      emptyIcon={<Campaign sx={{ fontSize: 64, color: "text.secondary" }} />}
       primaryAction={
         <Button
           data-testid={`${P}-create`}
@@ -96,7 +118,12 @@ export default function InformativeBannerLManager() {
           startIcon={<Add />}
           onClick={handleOpenCreate}
           fullWidth
-          sx={{ minHeight: 44, textTransform: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}
+          sx={{
+            minHeight: 44,
+            textTransform: "none",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+          }}
         >
           {INFORMATIVES_LABELS.CREATE}
         </Button>
@@ -116,8 +143,17 @@ export default function InformativeBannerLManager() {
             onClose={() => setDeleteTarget(null)}
             onConfirm={handleDelete}
           />
-          <Snackbar open={!!deleteError} autoHideDuration={5000} onClose={() => setDeleteError('')}>
-            <Alert data-testid={`${P}-delete-error`} severity="error" variant="filled" onClose={() => setDeleteError('')}>
+          <Snackbar
+            open={!!deleteError}
+            autoHideDuration={5000}
+            onClose={() => setDeleteError("")}
+          >
+            <Alert
+              data-testid={`${P}-delete-error`}
+              severity="error"
+              variant="filled"
+              onClose={() => setDeleteError("")}
+            >
               {deleteError}
             </Alert>
           </Snackbar>
@@ -126,7 +162,12 @@ export default function InformativeBannerLManager() {
     >
       <AdminCardGrid testId={`${P}-cards`}>
         {list.items.map((banner) => (
-          <InformativeCard key={banner.id} banner={banner} onEdit={handleOpenEdit} onDeleteAsk={setDeleteTarget} />
+          <InformativeCard
+            key={banner.id}
+            banner={banner}
+            onEdit={handleOpenEdit}
+            onDeleteAsk={setDeleteTarget}
+          />
         ))}
       </AdminCardGrid>
     </AdminListScreen>

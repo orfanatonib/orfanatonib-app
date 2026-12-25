@@ -35,7 +35,12 @@ import SearchIcon from "@mui/icons-material/Search";
 import FilterListIcon from "@mui/icons-material/FilterList";
 import type { SortingState } from "@tanstack/react-table";
 import { useIntegrations, useIntegrationMutations } from "./hooks";
-import type { IntegrationFilters, IntegrationResponseDto, CreateIntegrationDto, UpdateIntegrationDto } from "./types";
+import type {
+  IntegrationFilters,
+  IntegrationResponseDto,
+  CreateIntegrationDto,
+  UpdateIntegrationDto,
+} from "./types";
 import IntegrationFormDialog from "./components/IntegrationFormDialog";
 import IntegrationViewDialog from "./components/IntegrationViewDialog";
 import ImageCarouselDialog from "./components/ImageCarouselDialog";
@@ -56,7 +61,6 @@ export default function IntegrationManager() {
   const { rows, total, loading, error, setError, fetchPage, refreshOne } =
     useIntegrations(pageIndex, pageSize, sorting, filters);
 
-
   const [snack, setSnack] = React.useState<{
     open: boolean;
     message: string;
@@ -67,7 +71,7 @@ export default function IntegrationManager() {
     (message: string, severity: typeof snack.severity = "success") => {
       setSnack({ open: true, message, severity });
     },
-    []
+    [],
   );
 
   const closeSnack = (_?: unknown, reason?: string) => {
@@ -75,11 +79,20 @@ export default function IntegrationManager() {
     setSnack((s) => ({ ...s, open: false }));
   };
 
-  const [viewing, setViewing] = React.useState<IntegrationResponseDto | null>(null);
-  const [viewingImages, setViewingImages] = React.useState<{ integration: IntegrationResponseDto; startIndex: number } | null>(null);
-  const [editing, setEditing] = React.useState<IntegrationResponseDto | null>(null);
+  const [viewing, setViewing] = React.useState<IntegrationResponseDto | null>(
+    null,
+  );
+  const [viewingImages, setViewingImages] = React.useState<{
+    integration: IntegrationResponseDto;
+    startIndex: number;
+  } | null>(null);
+  const [editing, setEditing] = React.useState<IntegrationResponseDto | null>(
+    null,
+  );
   const [creating, setCreating] = React.useState(false);
-  const [deleting, setDeleting] = React.useState<IntegrationResponseDto | null>(null);
+  const [deleting, setDeleting] = React.useState<IntegrationResponseDto | null>(
+    null,
+  );
   const [showTop, setShowTop] = React.useState(false);
   const [imageErrors, setImageErrors] = React.useState<Set<string>>(new Set());
 
@@ -95,17 +108,26 @@ export default function IntegrationManager() {
     setCreating(true);
   }, []);
 
-  const handleEdit = React.useCallback((integration: IntegrationResponseDto) => {
-    setEditing(integration);
-  }, []);
+  const handleEdit = React.useCallback(
+    (integration: IntegrationResponseDto) => {
+      setEditing(integration);
+    },
+    [],
+  );
 
-  const handleView = React.useCallback((integration: IntegrationResponseDto) => {
-    setViewing(integration);
-  }, []);
+  const handleView = React.useCallback(
+    (integration: IntegrationResponseDto) => {
+      setViewing(integration);
+    },
+    [],
+  );
 
-  const handleDeleteClick = React.useCallback((integration: IntegrationResponseDto) => {
-    setDeleting(integration);
-  }, []);
+  const handleDeleteClick = React.useCallback(
+    (integration: IntegrationResponseDto) => {
+      setDeleting(integration);
+    },
+    [],
+  );
 
   const handleConfirmDelete = React.useCallback(async () => {
     if (!deleting) return;
@@ -116,24 +138,44 @@ export default function IntegrationManager() {
         setDeleting(null);
       });
     } catch (error) {
-      showSnack(getApiErrorMessage(error, "Erro ao deletar integração"), "error");
+      showSnack(
+        getApiErrorMessage(error, "Erro ao deletar integração"),
+        "error",
+      );
     }
   }, [deleting, handleDelete, showSnack]);
 
-  const handleCreateSubmit = React.useCallback(async (data: CreateIntegrationDto | UpdateIntegrationDto, files?: File[]) => {
-    await handleCreate(data as CreateIntegrationDto, files, () => {
-      showSnack("Integração criada com sucesso!", "success");
-      setCreating(false);
-    });
-  }, [handleCreate, showSnack]);
+  const handleCreateSubmit = React.useCallback(
+    async (
+      data: CreateIntegrationDto | UpdateIntegrationDto,
+      files?: File[],
+    ) => {
+      await handleCreate(data as CreateIntegrationDto, files, () => {
+        showSnack("Integração criada com sucesso!", "success");
+        setCreating(false);
+      });
+    },
+    [handleCreate, showSnack],
+  );
 
-  const handleEditSubmit = React.useCallback(async (data: CreateIntegrationDto | UpdateIntegrationDto, files?: File[]) => {
-    if (!editing) return;
-    await handleUpdate(editing.id, data as UpdateIntegrationDto, files, () => {
-      showSnack("Integração atualizada com sucesso!", "success");
-      setEditing(null);
-    });
-  }, [handleUpdate, editing, showSnack]);
+  const handleEditSubmit = React.useCallback(
+    async (
+      data: CreateIntegrationDto | UpdateIntegrationDto,
+      files?: File[],
+    ) => {
+      if (!editing) return;
+      await handleUpdate(
+        editing.id,
+        data as UpdateIntegrationDto,
+        files,
+        () => {
+          showSnack("Integração atualizada com sucesso!", "success");
+          setEditing(null);
+        },
+      );
+    },
+    [handleUpdate, editing, showSnack],
+  );
 
   const handleCloseDialogs = React.useCallback(() => {
     setCreating(false);
@@ -142,7 +184,7 @@ export default function IntegrationManager() {
   }, []);
 
   const handleImageError = React.useCallback((integrationId: string) => {
-    setImageErrors(prev => new Set(prev).add(integrationId));
+    setImageErrors((prev) => new Set(prev).add(integrationId));
   }, []);
 
   React.useEffect(() => {
@@ -160,25 +202,28 @@ export default function IntegrationManager() {
         pb: 4,
       }}
     >
-
-      <Container maxWidth={false} disableGutters sx={{ pt: { xs: 2, md: 0 }, px: 0 }}>
+      <Container
+        maxWidth={false}
+        disableGutters
+        sx={{ pt: { xs: 2, md: 0 }, px: 0 }}
+      >
         {error && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <Alert
-              severity="error"
-              sx={{ mb: 2 }}
-              onClose={() => setError("")}
-            >
+            <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>
               {error}
             </Alert>
           </motion.div>
         )}
 
-        <Paper data-testid="integration-manager-card" elevation={0} sx={{ ...MEMBER_CARD_SX, mb: 3 }}>
+        <Paper
+          data-testid="integration-manager-card"
+          elevation={0}
+          sx={{ ...MEMBER_CARD_SX, mb: 3 }}
+        >
           <Box
             sx={{
               display: "flex",
@@ -190,7 +235,13 @@ export default function IntegrationManager() {
               variant="contained"
               startIcon={<AddIcon />}
               onClick={handleCreateClick}
-              sx={{ minHeight: 44, px: 3, textTransform: "none", fontWeight: 700, width: { xs: "100%", md: "auto" } }}
+              sx={{
+                minHeight: 44,
+                px: 3,
+                textTransform: "none",
+                fontWeight: 700,
+                width: { xs: "100%", md: "auto" },
+              }}
             >
               Nova integração
             </Button>
@@ -206,7 +257,12 @@ export default function IntegrationManager() {
               borderColor: "divider",
             }}
           >
-            <Typography variant="subtitle2" fontWeight="bold" gutterBottom sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Typography
+              variant="subtitle2"
+              fontWeight="bold"
+              gutterBottom
+              sx={{ display: "flex", alignItems: "center", gap: 1 }}
+            >
               <FilterListIcon fontSize="small" />
               Filtros
             </Typography>
@@ -220,9 +276,13 @@ export default function IntegrationManager() {
                 size="small"
                 placeholder="Buscar por nome, telefone ou líder..."
                 value={filters.search || ""}
-                onChange={(e) => setFilters(prev => ({ ...prev, search: e.target.value }))}
+                onChange={(e) =>
+                  setFilters((prev) => ({ ...prev, search: e.target.value }))
+                }
                 InputProps={{
-                  startAdornment: <SearchIcon sx={{ color: "text.secondary", mr: 1 }} />,
+                  startAdornment: (
+                    <SearchIcon sx={{ color: "text.secondary", mr: 1 }} />
+                  ),
                 }}
                 sx={{ flex: 1, minWidth: { xs: "100%", sm: "250px" } }}
               />
@@ -232,10 +292,14 @@ export default function IntegrationManager() {
                 <Select
                   value={filters.integrationYear || ""}
                   label="Ano da Integração"
-                  onChange={(e) => setFilters(prev => ({
-                    ...prev,
-                    integrationYear: e.target.value ? parseInt(e.target.value as string) : undefined
-                  }))}
+                  onChange={(e) =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      integrationYear: e.target.value
+                        ? parseInt(e.target.value as string)
+                        : undefined,
+                    }))
+                  }
                 >
                   <MenuItem value="">
                     <em>Todos os anos</em>
@@ -296,7 +360,11 @@ export default function IntegrationManager() {
 
               {rows.length === 0 ? (
                 <Box sx={{ textAlign: "center", py: 6 }}>
-                  <Typography variant="body1" color="text.secondary" gutterBottom>
+                  <Typography
+                    variant="body1"
+                    color="text.secondary"
+                    gutterBottom
+                  >
                     Nenhuma integração encontrada
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
@@ -326,11 +394,20 @@ export default function IntegrationManager() {
                           }}
                         >
                           <Box sx={{ flex: 1, minWidth: 0 }}>
-                            <Typography variant="subtitle1" fontWeight="bold" sx={{ mb: 0.5, fontSize: '1rem' }}>
+                            <Typography
+                              variant="subtitle1"
+                              fontWeight="bold"
+                              sx={{ mb: 0.5, fontSize: "1rem" }}
+                            >
                               {integration.name || "Nome não informado"}
                             </Typography>
-                            <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5, fontSize: '0.8rem' }}>
-                              Ano: {integration.integrationYear || "Não informado"}
+                            <Typography
+                              variant="body2"
+                              color="text.secondary"
+                              sx={{ mb: 1.5, fontSize: "0.8rem" }}
+                            >
+                              Ano:{" "}
+                              {integration.integrationYear || "Não informado"}
                             </Typography>
 
                             <Box sx={{ display: "flex", gap: 0.3 }}>
@@ -339,7 +416,7 @@ export default function IntegrationManager() {
                                 variant="outlined"
                                 fullWidth
                                 onClick={() => handleView(integration)}
-                                sx={{ flex: 1, fontSize: '0.75rem', py: 0.5 }}
+                                sx={{ flex: 1, fontSize: "0.75rem", py: 0.5 }}
                               >
                                 Ver
                               </Button>
@@ -348,7 +425,7 @@ export default function IntegrationManager() {
                                 variant="outlined"
                                 fullWidth
                                 onClick={() => handleEdit(integration)}
-                                sx={{ flex: 1, fontSize: '0.75rem', py: 0.5 }}
+                                sx={{ flex: 1, fontSize: "0.75rem", py: 0.5 }}
                               >
                                 Editar
                               </Button>
@@ -358,7 +435,7 @@ export default function IntegrationManager() {
                                 color="error"
                                 fullWidth
                                 onClick={() => handleDeleteClick(integration)}
-                                sx={{ flex: 1, fontSize: '0.75rem', py: 0.5 }}
+                                sx={{ flex: 1, fontSize: "0.75rem", py: 0.5 }}
                               >
                                 Deletar
                               </Button>
@@ -373,18 +450,33 @@ export default function IntegrationManager() {
                               overflow: "hidden",
                               flexShrink: 0,
                               position: "relative",
-                              cursor: (integration.images && integration.images.length > 0) ? "pointer" : "default",
+                              cursor:
+                                integration.images &&
+                                integration.images.length > 0
+                                  ? "pointer"
+                                  : "default",
                             }}
                             onClick={() => {
-                              if (integration.images && integration.images.length > 0) {
-                                setViewingImages({ integration, startIndex: 0 });
+                              if (
+                                integration.images &&
+                                integration.images.length > 0
+                              ) {
+                                setViewingImages({
+                                  integration,
+                                  startIndex: 0,
+                                });
                               }
                             }}
                           >
-                            {integration.images && integration.images.length > 0 ? (
+                            {integration.images &&
+                            integration.images.length > 0 ? (
                               <>
                                 <img
-                                  src={imageErrors.has(integration.id) ? "/pwa-512.png" : integration.images[0].url}
+                                  src={
+                                    imageErrors.has(integration.id)
+                                      ? "/pwa-512.png"
+                                      : integration.images[0].url
+                                  }
                                   alt={`Foto de ${integration.name || "integração"}`}
                                   style={{
                                     width: "100%",
@@ -392,7 +484,9 @@ export default function IntegrationManager() {
                                     objectFit: "cover",
                                     borderRadius: 8,
                                   }}
-                                  onError={() => handleImageError(integration.id)}
+                                  onError={() =>
+                                    handleImageError(integration.id)
+                                  }
                                 />
 
                                 {integration.images.length > 1 && (
@@ -469,17 +563,20 @@ export default function IntegrationManager() {
               )}
 
               {total > 0 && (
-                <Box sx={{
-                  display: "flex",
-                  flexDirection: { xs: "column", sm: "row" },
-                  justifyContent: "space-between",
-                  alignItems: { xs: "stretch", sm: "center" },
-                  mt: 3,
-                  gap: 2,
-                }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: { xs: "column", sm: "row" },
+                    justifyContent: "space-between",
+                    alignItems: { xs: "stretch", sm: "center" },
+                    mt: 3,
+                    gap: 2,
+                  }}
+                >
                   <Typography variant="body2" color="text.secondary">
                     Mostrando {rows.length} de {total} integrações
-                    {total > pageSize && ` (página ${pageIndex + 1} de ${Math.ceil(total / pageSize)})`}
+                    {total > pageSize &&
+                      ` (página ${pageIndex + 1} de ${Math.ceil(total / pageSize)})`}
                   </Typography>
 
                   {total > 12 && (
@@ -570,7 +667,9 @@ export default function IntegrationManager() {
         open={!!viewing}
         onClose={handleCloseDialogs}
         integration={viewing}
-        onImageClick={(integration, startIndex) => setViewingImages({ integration, startIndex })}
+        onImageClick={(integration, startIndex) =>
+          setViewingImages({ integration, startIndex })
+        }
       />
 
       <ImageCarouselDialog
@@ -602,8 +701,8 @@ export default function IntegrationManager() {
             fontWeight="bold"
             color="error"
             sx={{
-              fontSize: isXs ? '1.5rem' : '1.25rem',
-              textAlign: isXs ? 'center' : 'left',
+              fontSize: isXs ? "1.5rem" : "1.25rem",
+              textAlign: isXs ? "center" : "left",
             }}
           >
             ⚠️ Confirmar Exclusão
@@ -613,7 +712,7 @@ export default function IntegrationManager() {
           <DialogContentText
             id="delete-dialog-description"
             sx={{
-              fontSize: isXs ? '1rem' : '0.95rem',
+              fontSize: isXs ? "1rem" : "0.95rem",
               mb: 1,
             }}
           >
@@ -624,8 +723,8 @@ export default function IntegrationManager() {
             sx={{
               mt: 1,
               color: "text.secondary",
-              fontSize: isXs ? '0.9rem' : '0.875rem',
-              textAlign: isXs ? 'center' : 'left',
+              fontSize: isXs ? "0.9rem" : "0.875rem",
+              textAlign: isXs ? "center" : "left",
             }}
           >
             Esta ação não pode ser desfeita.
@@ -636,9 +735,9 @@ export default function IntegrationManager() {
             px: isXs ? 3 : 3,
             pb: isXs ? 3 : 2,
             pt: isXs ? 1 : 0,
-            flexDirection: isXs ? 'column' : 'row',
+            flexDirection: isXs ? "column" : "row",
             gap: isXs ? 1.5 : 1,
-            '& > :not(:first-of-type)': {
+            "& > :not(:first-of-type)": {
               ml: isXs ? 0 : 1,
             },
           }}
@@ -649,7 +748,7 @@ export default function IntegrationManager() {
             fullWidth={isXs}
             sx={{
               minHeight: isXs ? 48 : 36,
-              fontSize: isXs ? '1rem' : '0.875rem',
+              fontSize: isXs ? "1rem" : "0.875rem",
               fontWeight: 600,
               order: isXs ? 2 : 1,
             }}
@@ -665,13 +764,13 @@ export default function IntegrationManager() {
             startIcon={dialogLoading ? <CircularProgress size={16} /> : null}
             sx={{
               minHeight: isXs ? 48 : 36,
-              fontSize: isXs ? '1rem' : '0.875rem',
+              fontSize: isXs ? "1rem" : "0.875rem",
               fontWeight: 600,
-              background: 'linear-gradient(135deg, #f44336 0%, #d32f2f 100%)',
-              boxShadow: '0 4px 12px rgba(244, 67, 54, 0.3)',
-              '&:hover': {
-                background: 'linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%)',
-                boxShadow: '0 6px 20px rgba(244, 67, 54, 0.4)',
+              background: "linear-gradient(135deg, #f44336 0%, #d32f2f 100%)",
+              boxShadow: "0 4px 12px rgba(244, 67, 54, 0.3)",
+              "&:hover": {
+                background: "linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%)",
+                boxShadow: "0 6px 20px rgba(244, 67, 54, 0.4)",
               },
               order: isXs ? 1 : 2,
             }}

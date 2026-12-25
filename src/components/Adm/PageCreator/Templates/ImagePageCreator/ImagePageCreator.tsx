@@ -1,29 +1,36 @@
-import { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { Button } from '@mui/material';
-import { AppDispatch } from '@/store/slices';
-import { apiCreateImagePage, apiUpdateImagePage } from '@/features/image-pages/api';
-import type { ImagePageEditState } from '@/features/image-pages/types';
-import { fetchRoutes } from '@/store/slices/route/routeSlice';
-import DeleteConfirmationModal from '@/components/common/DeleteConfirmationModal';
-import { MediaItem } from 'store/slices/types';
-import { SectionData } from '@/store/slices/image-section/imageSectionSlice';
-import { AddImageModal } from './AddImageModal';
-import { LoadingSpinner } from './LoadingSpinner';
-import ImageSection from './ImageSection';
+import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { Button } from "@mui/material";
+import { AppDispatch } from "@/store/slices";
+import {
+  apiCreateImagePage,
+  apiUpdateImagePage,
+} from "@/features/image-pages/api";
+import type { ImagePageEditState } from "@/features/image-pages/types";
+import { fetchRoutes } from "@/store/slices/route/routeSlice";
+import DeleteConfirmationModal from "@/components/common/DeleteConfirmationModal";
+import { MediaItem } from "store/slices/types";
+import { SectionData } from "@/store/slices/image-section/imageSectionSlice";
+import { AddImageModal } from "./AddImageModal";
+import { LoadingSpinner } from "./LoadingSpinner";
+import ImageSection from "./ImageSection";
 import {
   GALLERY_FALLBACK_PATH,
   IMAGE_PAGE_MESSAGES,
   IMAGE_PAGE_TEST_ID,
-} from './constants';
-import { buildImageFormData, sectionToEditable, validateImageDraft } from './utils';
-import PageFormBase from '../shared/PageFormBase';
-import PageBasicInfoSection from '../shared/PageBasicInfoSection';
-import PageFormActions from '../shared/PageFormActions';
-import PageFeedbackSnackbar from '../shared/PageFeedbackSnackbar';
-import { PAGE_ACTION_BUTTON_SX } from '../shared/styles';
-import { useTouchedFields } from '../shared/useTouchedFields';
+} from "./constants";
+import {
+  buildImageFormData,
+  sectionToEditable,
+  validateImageDraft,
+} from "./utils";
+import PageFormBase from "../shared/PageFormBase";
+import PageBasicInfoSection from "../shared/PageBasicInfoSection";
+import PageFormActions from "../shared/PageFormActions";
+import PageFeedbackSnackbar from "../shared/PageFeedbackSnackbar";
+import { PAGE_ACTION_BUTTON_SX } from "../shared/styles";
+import { useTouchedFields } from "../shared/useTouchedFields";
 
 interface ImageProps {
   fromTemplatePage?: boolean;
@@ -33,22 +40,25 @@ export default function ImagePageCreator({ fromTemplatePage }: ImageProps) {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const location = useLocation();
-  const imageData = (location.state as ImagePageEditState | null)?.imagePage ?? null;
+  const imageData =
+    (location.state as ImagePageEditState | null)?.imagePage ?? null;
 
   const [sections, setSections] = useState<SectionData[]>([]);
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const { touched, setField, touchAll } = useTouchedFields();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [currentEditingIndex, setCurrentEditingIndex] = useState<number | null>(null);
+  const [currentEditingIndex, setCurrentEditingIndex] = useState<number | null>(
+    null,
+  );
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
-  const [confirmMessage, setConfirmMessage] = useState('');
-  const [onConfirmAction, setOnConfirmAction] = useState<() => void>(() => { });
+  const [confirmMessage, setConfirmMessage] = useState("");
+  const [onConfirmAction, setOnConfirmAction] = useState<() => void>(() => {});
   const [isSaving, setIsSaving] = useState(false);
   const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
   const [errorSnackbarOpen, setErrorSnackbarOpen] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!imageData && !fromTemplatePage) {
@@ -56,7 +66,7 @@ export default function ImagePageCreator({ fromTemplatePage }: ImageProps) {
       return;
     }
     if (imageData) {
-      setTitle(imageData.title ?? '');
+      setTitle(imageData.title ?? "");
       setDescription(imageData.description);
       setIsPublic(imageData.public ?? true);
       setSections(imageData.sections.map(sectionToEditable));
@@ -83,7 +93,7 @@ export default function ImagePageCreator({ fromTemplatePage }: ImageProps) {
       });
       const saved = fromTemplatePage
         ? await apiCreateImagePage(formData)
-        : await apiUpdateImagePage(imageData?.id ?? '', formData);
+        : await apiUpdateImagePage(imageData?.id ?? "", formData);
 
       await dispatch(fetchRoutes());
       navigate(`/${saved.route?.path}`);
@@ -111,11 +121,19 @@ export default function ImagePageCreator({ fromTemplatePage }: ImageProps) {
     closeModal();
   };
 
-  const updateSection = (index: number, change: (section: SectionData) => SectionData) =>
-    setSections((prev) => prev.map((section, i) => (i === index ? change(section) : section)));
+  const updateSection = (
+    index: number,
+    change: (section: SectionData) => SectionData,
+  ) =>
+    setSections((prev) =>
+      prev.map((section, i) => (i === index ? change(section) : section)),
+    );
 
   const addSection = () =>
-    setSections((prev) => [...prev, { caption: '', description: '', public: true, mediaItems: [] }]);
+    setSections((prev) => [
+      ...prev,
+      { caption: "", description: "", public: true, mediaItems: [] },
+    ]);
 
   const askConfirmation = (message: string, action: () => void) => {
     setConfirmMessage(message);
@@ -139,7 +157,11 @@ export default function ImagePageCreator({ fromTemplatePage }: ImageProps) {
   return (
     <PageFormBase
       testId={IMAGE_PAGE_TEST_ID}
-      heading={fromTemplatePage ? IMAGE_PAGE_MESSAGES.CREATE_HEADING : IMAGE_PAGE_MESSAGES.EDIT_HEADING}
+      heading={
+        fromTemplatePage
+          ? IMAGE_PAGE_MESSAGES.CREATE_HEADING
+          : IMAGE_PAGE_MESSAGES.EDIT_HEADING
+      }
       onBack={() => navigate(-1)}
     >
       <LoadingSpinner open={isSaving} />
@@ -193,10 +215,18 @@ export default function ImagePageCreator({ fromTemplatePage }: ImageProps) {
           caption={section.caption}
           description={section.description}
           isPublic={section.public}
-          onCaptionChange={(caption) => updateSection(index, (s) => ({ ...s, caption }))}
-          onDescriptionChange={(value) => updateSection(index, (s) => ({ ...s, description: value }))}
-          onPublicChange={(value) => updateSection(index, (s) => ({ ...s, public: value }))}
-          onRemoveMedia={(mediaIndex) => removeMediaFromSection(index, mediaIndex)}
+          onCaptionChange={(caption) =>
+            updateSection(index, (s) => ({ ...s, caption }))
+          }
+          onDescriptionChange={(value) =>
+            updateSection(index, (s) => ({ ...s, description: value }))
+          }
+          onPublicChange={(value) =>
+            updateSection(index, (s) => ({ ...s, public: value }))
+          }
+          onRemoveMedia={(mediaIndex) =>
+            removeMediaFromSection(index, mediaIndex)
+          }
           onOpenModal={() => openModal(index)}
           onRemoveSection={() => removeSection(index)}
         />
@@ -215,13 +245,20 @@ export default function ImagePageCreator({ fromTemplatePage }: ImageProps) {
           variant="contained"
           size="large"
           onClick={addSection}
-          sx={{ ...PAGE_ACTION_BUTTON_SX, '&:hover': { transform: 'translateY(-2px)', boxShadow: 3 } }}
+          sx={{
+            ...PAGE_ACTION_BUTTON_SX,
+            "&:hover": { transform: "translateY(-2px)", boxShadow: 3 },
+          }}
         >
           {IMAGE_PAGE_MESSAGES.NEW_SECTION}
         </Button>
       </PageFormActions>
 
-      <AddImageModal isOpen={isModalOpen} onClose={closeModal} onSubmit={handleModalSubmit} />
+      <AddImageModal
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        onSubmit={handleModalSubmit}
+      />
     </PageFormBase>
   );
 }

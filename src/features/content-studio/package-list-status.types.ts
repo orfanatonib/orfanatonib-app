@@ -41,7 +41,13 @@ export enum ReviewListStatus {
   NOT_SENT = "NOT_SENT",
 }
 
-export type ListChipColor = "default" | "primary" | "info" | "warning" | "success" | "error";
+export type ListChipColor =
+  | "default"
+  | "primary"
+  | "info"
+  | "warning"
+  | "success"
+  | "error";
 
 /** Como um status aparece no cartão: a etiqueta e o botão principal. */
 export interface ListStatusView {

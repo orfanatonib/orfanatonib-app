@@ -1,19 +1,53 @@
 import * as React from "react";
 import {
-  Box, Alert, Grid, Paper, TextField, InputAdornment,
-  Typography, CircularProgress, Button, Fab, IconButton, Tooltip,
-  useMediaQuery, useTheme, Pagination, Stack,
-  FormControl, InputLabel, Select, MenuItem, LinearProgress, Fade
+  Box,
+  Alert,
+  Grid,
+  Paper,
+  TextField,
+  InputAdornment,
+  Typography,
+  CircularProgress,
+  Button,
+  Fab,
+  IconButton,
+  Tooltip,
+  useMediaQuery,
+  useTheme,
+  Pagination,
+  Stack,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  LinearProgress,
+  Fade,
 } from "@mui/material";
-import { Search, PersonAdd, ArrowBack, Favorite, CheckCircle, Cancel, Clear } from "@mui/icons-material";
+import {
+  Search,
+  PersonAdd,
+  ArrowBack,
+  Favorite,
+  CheckCircle,
+  Cancel,
+  Clear,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState, AppDispatch } from "@/store/slices";
-import { selectIsAdmin, selectIsLeader, selectIsMember } from "@/store/selectors/routeSelectors";
+import {
+  selectIsAdmin,
+  selectIsLeader,
+  selectIsMember,
+} from "@/store/selectors/routeSelectors";
 
 import { useShelteredBrowser } from "./hooks";
 import ShelteredCard from "./components/ShelteredCard";
-import { CreateShelteredForm, EditShelteredForm, ShelteredResponseDto } from "../sheltered/types";
+import {
+  CreateShelteredForm,
+  EditShelteredForm,
+  ShelteredResponseDto,
+} from "../sheltered/types";
 import { ShelteredFormMode, ShelteredGender } from "../sheltered/enums";
 import { useShelteredMutations } from "../sheltered/hooks";
 import ShelteredFormDialog from "../sheltered/components/ShelteredFormDialog";
@@ -21,9 +55,12 @@ import { apiFetchSheltered } from "../sheltered/api";
 import NoShelterLinkedPage from "./NoShelterLinkedPage";
 import { useDispatch } from "react-redux";
 import { fetchCurrentUser } from "@/store/slices/auth/authSlice";
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
-import { logger } from '@/utils/logger';
-import { MIN_TOUCH_TARGET_PX, SHELTERED_AREA_TESTID_PREFIX as TID } from "./constants";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
+import { logger } from "@/utils/logger";
+import {
+  MIN_TOUCH_TARGET_PX,
+  SHELTERED_AREA_TESTID_PREFIX as TID,
+} from "./constants";
 
 export default function ShelteredBrowserPage() {
   const nav = useNavigate();
@@ -41,13 +78,11 @@ export default function ShelteredBrowserPage() {
   const hasCheckedProfileRef = React.useRef(false);
 
   const memberShelter = React.useMemo(() => {
-
     if (fullProfile?.memberProfile?.team?.shelter?.id) {
       return fullProfile.memberProfile.team.shelter;
     }
 
     if (user?.memberProfile) {
-
       if (user.memberProfile?.team?.shelter?.id) {
         return user.memberProfile.team.shelter;
       }
@@ -61,9 +96,10 @@ export default function ShelteredBrowserPage() {
   }, [user?.memberProfile, fullProfile]);
 
   const leaderShelter = React.useMemo(() => {
-
     if (fullProfile?.leaderProfile?.teams) {
-      const teamWithShelter = fullProfile.leaderProfile.teams.find((t) => t?.shelter?.id);
+      const teamWithShelter = fullProfile.leaderProfile.teams.find(
+        (t) => t?.shelter?.id,
+      );
       if (teamWithShelter?.shelter) {
         return teamWithShelter.shelter;
       }
@@ -74,7 +110,9 @@ export default function ShelteredBrowserPage() {
     }
 
     if (user?.leaderProfile?.teams) {
-      const teamWithShelter = user.leaderProfile.teams.find((t) => t?.shelter?.id);
+      const teamWithShelter = user.leaderProfile.teams.find(
+        (t) => t?.shelter?.id,
+      );
       if (teamWithShelter?.shelter) {
         return teamWithShelter.shelter;
       }
@@ -88,7 +126,6 @@ export default function ShelteredBrowserPage() {
   }, [user?.leaderProfile, fullProfile]);
 
   React.useEffect(() => {
-
     if (hasCheckedProfileRef.current) return;
 
     if (fullProfile) {
@@ -96,16 +133,17 @@ export default function ShelteredBrowserPage() {
       return;
     }
 
-    const hasMemberShelter = isMember && (
-      user?.memberProfile?.team?.shelter?.id ||
-      user?.memberProfile?.shelter?.id
-    );
+    const hasMemberShelter =
+      isMember &&
+      (user?.memberProfile?.team?.shelter?.id ||
+        user?.memberProfile?.shelter?.id);
 
-    const hasLeaderShelter = isLeader && (
-      user?.leaderProfile?.team?.shelter?.id ||
-      (user?.leaderProfile?.teams && Array.isArray(user.leaderProfile.teams) &&
-        user.leaderProfile.teams.some((t) => t?.shelter?.id))
-    );
+    const hasLeaderShelter =
+      isLeader &&
+      (user?.leaderProfile?.team?.shelter?.id ||
+        (user?.leaderProfile?.teams &&
+          Array.isArray(user.leaderProfile.teams) &&
+          user.leaderProfile.teams.some((t) => t?.shelter?.id)));
 
     const hasShelterFromRedux = hasMemberShelter || hasLeaderShelter;
 
@@ -130,7 +168,11 @@ export default function ShelteredBrowserPage() {
 
         setFullProfile(updatedUser);
       } catch (error) {
-        logger.error('Falha ao verificar vínculo com abrigo:', undefined, error);
+        logger.error(
+          "Falha ao verificar vínculo com abrigo:",
+          undefined,
+          error,
+        );
         hasCheckedProfileRef.current = false;
       } finally {
         setCheckingShelter(false);
@@ -147,7 +189,6 @@ export default function ShelteredBrowserPage() {
       return !!shelterId;
     }
     if (isLeader) {
-
       const shelterId =
         leaderShelter?.id ||
         user?.leaderProfile?.team?.shelter?.id ||
@@ -157,7 +198,13 @@ export default function ShelteredBrowserPage() {
       return !!shelterId;
     }
     return true;
-  }, [isMember, isLeader, memberShelter?.id, leaderShelter?.id, user?.leaderProfile]);
+  }, [
+    isMember,
+    isLeader,
+    memberShelter?.id,
+    leaderShelter?.id,
+    user?.leaderProfile,
+  ]);
 
   const shelterName = React.useMemo(() => {
     if (isMember && memberShelter?.name) {
@@ -192,7 +239,9 @@ export default function ShelteredBrowserPage() {
   } = useShelteredBrowser(canAccess);
 
   const hasFilters = Boolean(q) || acceptedJesus !== "all" || active !== "all";
-  const [creating, setCreating] = React.useState<CreateShelteredForm | null>(null);
+  const [creating, setCreating] = React.useState<CreateShelteredForm | null>(
+    null,
+  );
   const [editing, setEditing] = React.useState<EditShelteredForm | null>(null);
 
   const {
@@ -214,7 +263,13 @@ export default function ShelteredBrowserPage() {
       birthDate: "",
       joinedAt: null,
       shelterId: null,
-      address: { street: "", district: "", city: "", state: "", postalCode: "" },
+      address: {
+        street: "",
+        district: "",
+        city: "",
+        state: "",
+        postalCode: "",
+      },
     });
 
   const submitCreate = async () => {
@@ -241,19 +296,29 @@ export default function ShelteredBrowserPage() {
         shelterId: full.shelter?.id ?? null,
         address: full.address
           ? {
-            street: full.address.street ?? "",
-            number: full.address.number ?? "",
-            district: full.address.district ?? "",
-            city: full.address.city,
-            state: full.address.state,
-            postalCode: full.address.postalCode ?? "",
-            complement: full.address.complement ?? "",
-          }
-          : { street: "", number: "", district: "", city: "", state: "", postalCode: "", complement: "" },
+              street: full.address.street ?? "",
+              number: full.address.number ?? "",
+              district: full.address.district ?? "",
+              city: full.address.city,
+              state: full.address.state,
+              postalCode: full.address.postalCode ?? "",
+              complement: full.address.complement ?? "",
+            }
+          : {
+              street: "",
+              number: "",
+              district: "",
+              city: "",
+              state: "",
+              postalCode: "",
+              complement: "",
+            },
       });
       setDialogError("");
     } catch (e: unknown) {
-      setDialogError(getApiErrorMessage(e, "Não foi possível abrir o acolhido para edição"));
+      setDialogError(
+        getApiErrorMessage(e, "Não foi possível abrir o acolhido para edição"),
+      );
     }
   };
 
@@ -279,7 +344,7 @@ export default function ShelteredBrowserPage() {
         pt: { xs: 1.5, sm: 2, md: 4 },
         pb: { xs: 2, sm: 2, md: 4 },
         minHeight: "100vh",
-        bgcolor: "#f8f9fa"
+        bgcolor: "#f8f9fa",
       }}
     >
       <Box
@@ -317,7 +382,10 @@ export default function ShelteredBrowserPage() {
               data-testid={`${TID}-heading`}
               variant="h5"
               fontWeight={900}
-              sx={{ color: "#2c3e50", fontSize: { xs: "1.25rem", md: "1.75rem" } }}
+              sx={{
+                color: "#2c3e50",
+                fontSize: { xs: "1.25rem", md: "1.75rem" },
+              }}
             >
               Área dos acolhidos
             </Typography>
@@ -333,7 +401,14 @@ export default function ShelteredBrowserPage() {
           </Box>
         </Box>
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 2,
+            flexWrap: "wrap",
+          }}
+        >
           {shelterName && (
             <Typography
               variant="body1"
@@ -343,7 +418,7 @@ export default function ShelteredBrowserPage() {
                 fontSize: { xs: "0.875rem", sm: "1rem", md: "1.125rem" },
                 color: "primary.main",
                 textAlign: "right",
-                display: { xs: "none", sm: "block" }
+                display: { xs: "none", sm: "block" },
               }}
             >
               Acolhidos do Abrigo {shelterName}
@@ -355,7 +430,10 @@ export default function ShelteredBrowserPage() {
               startIcon={<PersonAdd />}
               variant="contained"
               data-testid={`${TID}-create`}
-              sx={{ display: { xs: "none", md: "inline-flex" }, minHeight: MIN_TOUCH_TARGET_PX }}
+              sx={{
+                display: { xs: "none", md: "inline-flex" },
+                minHeight: MIN_TOUCH_TARGET_PX,
+              }}
             >
               Cadastrar acolhido
             </Button>
@@ -382,12 +460,15 @@ export default function ShelteredBrowserPage() {
       )}
 
       {!canAccess ? (
-        <Alert severity="warning" sx={{ mt: 4 }} data-testid={`${TID}-unauthorized`}>
-          <Typography fontWeight="bold">
-            Acesso não autorizado
-          </Typography>
+        <Alert
+          severity="warning"
+          sx={{ mt: 4 }}
+          data-testid={`${TID}-unauthorized`}
+        >
+          <Typography fontWeight="bold">Acesso não autorizado</Typography>
           <Typography>
-            Você precisa ser um Administrador, Líder ou Membro para acessar esta área.
+            Você precisa ser um Administrador, Líder ou Membro para acessar esta
+            área.
           </Typography>
         </Alert>
       ) : (
@@ -400,7 +481,7 @@ export default function ShelteredBrowserPage() {
               mb: { xs: 1.5, sm: 2 },
               borderRadius: { xs: 2, sm: 3 },
               border: "1px solid",
-              borderColor: "divider"
+              borderColor: "divider",
             }}
           >
             <Typography
@@ -409,7 +490,7 @@ export default function ShelteredBrowserPage() {
               sx={{
                 mb: { xs: 0.75, sm: 1 },
                 color: "#2c3e50",
-                fontSize: { xs: "1rem", sm: "1.25rem" }
+                fontSize: { xs: "1rem", sm: "1.25rem" },
               }}
             >
               Selecionar Acolhido
@@ -419,22 +500,29 @@ export default function ShelteredBrowserPage() {
                 display: "flex",
                 flexDirection: { xs: "column", sm: "row" },
                 gap: { xs: 1.5, sm: 1.5 },
-                flexWrap: "wrap"
+                flexWrap: "wrap",
               }}
             >
               <TextField
                 value={q}
                 onChange={(e) => onChangeQ(e.target.value)}
                 size="small"
-                inputProps={{ "data-testid": `${TID}-search`, "aria-label": "Buscar acolhido" }}
+                inputProps={{
+                  "data-testid": `${TID}-search`,
+                  "aria-label": "Buscar acolhido",
+                }}
                 sx={{
                   flex: { xs: "1 1 100%", sm: "0 0 40%" },
                   width: { xs: "100%", sm: "40%" },
                   "& .MuiInputBase-root": {
-                    fontSize: { xs: "0.875rem", sm: "1rem" }
+                    fontSize: { xs: "0.875rem", sm: "1rem" },
                   },
                 }}
-                placeholder={isXs ? "Buscar acolhido…" : "Buscar por nome do abrigo, nome do responsável ou telefone do responsável…"}
+                placeholder={
+                  isXs
+                    ? "Buscar acolhido…"
+                    : "Buscar por nome do abrigo, nome do responsável ou telefone do responsável…"
+                }
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -448,25 +536,42 @@ export default function ShelteredBrowserPage() {
                 size="small"
                 sx={{
                   flex: { xs: "1 1 100%", sm: "0 0 20%" },
-                  width: { xs: "100%", sm: "20%" }
+                  width: { xs: "100%", sm: "20%" },
                 }}
               >
                 <InputLabel id="accepted-jesus-label">Aceitou Jesus</InputLabel>
                 <Select
                   labelId="accepted-jesus-label"
                   value={acceptedJesus}
-                  onChange={(e) => onChangeAcceptedJesus(e.target.value as "all" | "accepted" | "not_accepted")}
+                  onChange={(e) =>
+                    onChangeAcceptedJesus(
+                      e.target.value as "all" | "accepted" | "not_accepted",
+                    )
+                  }
                   label="Aceitou Jesus"
                   data-testid={`${TID}-filter-accepted`}
                 >
-                  <MenuItem value="all" data-testid={`${TID}-filter-accepted-option-all`}>Todos</MenuItem>
-                  <MenuItem value="accepted" data-testid={`${TID}-filter-accepted-option-accepted`}>
+                  <MenuItem
+                    value="all"
+                    data-testid={`${TID}-filter-accepted-option-all`}
+                  >
+                    Todos
+                  </MenuItem>
+                  <MenuItem
+                    value="accepted"
+                    data-testid={`${TID}-filter-accepted-option-accepted`}
+                  >
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <Favorite fontSize="small" />
                       Aceitou Jesus
                     </Box>
                   </MenuItem>
-                  <MenuItem value="not_accepted" data-testid={`${TID}-filter-accepted-option-not-accepted`}>Não aceitou</MenuItem>
+                  <MenuItem
+                    value="not_accepted"
+                    data-testid={`${TID}-filter-accepted-option-not-accepted`}
+                  >
+                    Não aceitou
+                  </MenuItem>
                 </Select>
               </FormControl>
 
@@ -474,25 +579,40 @@ export default function ShelteredBrowserPage() {
                 size="small"
                 sx={{
                   flex: { xs: "1 1 100%", sm: "0 0 20%" },
-                  width: { xs: "100%", sm: "20%" }
+                  width: { xs: "100%", sm: "20%" },
                 }}
               >
                 <InputLabel id="active-label">Status</InputLabel>
                 <Select
                   labelId="active-label"
                   value={active}
-                  onChange={(e) => onChangeActive(e.target.value as "all" | "active" | "inactive")}
+                  onChange={(e) =>
+                    onChangeActive(
+                      e.target.value as "all" | "active" | "inactive",
+                    )
+                  }
                   label="Status"
                   data-testid={`${TID}-filter-active`}
                 >
-                  <MenuItem value="all" data-testid={`${TID}-filter-active-option-all`}>Todos</MenuItem>
-                  <MenuItem value="active" data-testid={`${TID}-filter-active-option-active`}>
+                  <MenuItem
+                    value="all"
+                    data-testid={`${TID}-filter-active-option-all`}
+                  >
+                    Todos
+                  </MenuItem>
+                  <MenuItem
+                    value="active"
+                    data-testid={`${TID}-filter-active-option-active`}
+                  >
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <CheckCircle fontSize="small" />
                       Ativos
                     </Box>
                   </MenuItem>
-                  <MenuItem value="inactive" data-testid={`${TID}-filter-active-option-inactive`}>
+                  <MenuItem
+                    value="inactive"
+                    data-testid={`${TID}-filter-active-option-inactive`}
+                  >
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <Cancel fontSize="small" />
                       Inativos
@@ -535,23 +655,39 @@ export default function ShelteredBrowserPage() {
           </Paper>
 
           {error && (
-            <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")} data-testid={`${TID}-error`}>
+            <Alert
+              severity="error"
+              sx={{ mb: 2 }}
+              onClose={() => setError("")}
+              data-testid={`${TID}-error`}
+            >
               {error}
             </Alert>
           )}
 
           {loading && !items.length ? (
-            <Box textAlign="center" my={{ xs: 4, sm: 6 }} data-testid={`${TID}-loading`}>
+            <Box
+              textAlign="center"
+              my={{ xs: 4, sm: 6 }}
+              data-testid={`${TID}-loading`}
+            >
               <CircularProgress size={isXs ? 32 : 40} />
             </Box>
           ) : items.length === 0 ? (
-            <Box textAlign="center" my={{ xs: 4, sm: 6 }} px={2} data-testid={`${TID}-empty`}>
+            <Box
+              textAlign="center"
+              my={{ xs: 4, sm: 6 }}
+              px={2}
+              data-testid={`${TID}-empty`}
+            >
               <Typography
                 variant="body1"
                 color="text.secondary"
                 sx={{ fontSize: { xs: "0.875rem", sm: "1rem" } }}
               >
-                {hasFilters ? "Nenhum acolhido encontrado com os filtros aplicados." : "Nenhum acolhido cadastrado."}
+                {hasFilters
+                  ? "Nenhum acolhido encontrado com os filtros aplicados."
+                  : "Nenhum acolhido cadastrado."}
               </Typography>
 
               {!hasFilters && (
@@ -587,23 +723,38 @@ export default function ShelteredBrowserPage() {
                     height: 3,
                     "& .MuiLinearProgress-bar": {
                       borderRadius: 1,
-                    }
+                    },
                   }}
                 />
               </Fade>
 
-              <Box data-testid={`${TID}-list`} sx={{
-                position: "relative",
-                opacity: loading && items.length > 0 ? 0.6 : 1,
-                transition: "opacity 0.2s ease",
-                pointerEvents: loading && items.length > 0 ? "none" : "auto"
-              }}>
+              <Box
+                data-testid={`${TID}-list`}
+                sx={{
+                  position: "relative",
+                  opacity: loading && items.length > 0 ? 0.6 : 1,
+                  transition: "opacity 0.2s ease",
+                  pointerEvents: loading && items.length > 0 ? "none" : "auto",
+                }}
+              >
                 <Grid container spacing={{ xs: 1.5, sm: 1.5, md: 2 }}>
                   {items.map((sheltered) => (
-                    <Grid key={sheltered.id} item xs={12} sm={6} md={4} lg={3} xl={2.4}>
+                    <Grid
+                      key={sheltered.id}
+                      item
+                      xs={12}
+                      sm={6}
+                      md={4}
+                      lg={3}
+                      xl={2.4}
+                    >
                       <ShelteredCard
                         sheltered={sheltered}
-                        onClick={(c) => nav(`/area-dos-acolhidos/${c.id}`, { state: { sheltered: c } })}
+                        onClick={(c) =>
+                          nav(`/area-dos-acolhidos/${c.id}`, {
+                            state: { sheltered: c },
+                          })
+                        }
                         onEdit={(c) => openEdit(c.id)}
                         onRefresh={refetch}
                         onToggleStatus={updateStatus}
@@ -614,9 +765,26 @@ export default function ShelteredBrowserPage() {
               </Box>
 
               {pagination.totalPages > 1 && (
-                <Stack spacing={2} alignItems="center" data-testid={`${TID}-pagination`} sx={{ mt: { xs: 3, md: 4 }, mb: { xs: 2, md: 2 }, position: "relative" }}>
+                <Stack
+                  spacing={2}
+                  alignItems="center"
+                  data-testid={`${TID}-pagination`}
+                  sx={{
+                    mt: { xs: 3, md: 4 },
+                    mb: { xs: 2, md: 2 },
+                    position: "relative",
+                  }}
+                >
                   {loading && items.length > 0 && (
-                    <Box sx={{ position: "absolute", top: -8, left: "50%", transform: "translateX(-50%)", zIndex: 1 }}>
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        top: -8,
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        zIndex: 1,
+                      }}
+                    >
                       <CircularProgress size={16} thickness={4} />
                     </Box>
                   )}
@@ -639,7 +807,8 @@ export default function ShelteredBrowserPage() {
                     data-testid={`${TID}-pagination-summary`}
                     sx={{ fontSize: { xs: "0.75rem", sm: "0.875rem" } }}
                   >
-                    Mostrando {items.length} de {pagination.totalItems} acolhido(s)
+                    Mostrando {items.length} de {pagination.totalItems}{" "}
+                    acolhido(s)
                   </Typography>
                 </Stack>
               )}

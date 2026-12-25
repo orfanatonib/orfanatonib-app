@@ -1,6 +1,6 @@
-import React from 'react';
-import { Dialog, IconButton, Box } from '@mui/material';
-import { Close as CloseIcon } from '@mui/icons-material';
+import React from "react";
+import { Dialog, IconButton, Box } from "@mui/material";
+import { Close as CloseIcon } from "@mui/icons-material";
 
 interface ImagePreviewDialogProps {
   imageUrl: string | null;
@@ -11,7 +11,7 @@ interface ImagePreviewDialogProps {
 const ImagePreviewDialog: React.FC<ImagePreviewDialogProps> = ({
   imageUrl,
   onClose,
-  alt = 'Preview',
+  alt = "Preview",
 }) => {
   return (
     <Dialog
@@ -23,23 +23,23 @@ const ImagePreviewDialog: React.FC<ImagePreviewDialogProps> = ({
       PaperProps={{
         elevation: 0,
         sx: {
-          bgcolor: 'transparent',
-          boxShadow: 'none',
-          overflow: 'hidden',
+          bgcolor: "transparent",
+          boxShadow: "none",
+          overflow: "hidden",
           m: 0,
           p: 0,
-          maxWidth: '100vw',
-          maxHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          maxWidth: "100vw",
+          maxHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
         },
       }}
       slotProps={{
         backdrop: {
           sx: {
-            bgcolor: 'rgba(0, 0, 0, 0.9)',
-            backdropFilter: 'blur(4px)',
+            bgcolor: "rgba(0, 0, 0, 0.9)",
+            backdropFilter: "blur(4px)",
           },
         },
       }}
@@ -49,13 +49,13 @@ const ImagePreviewDialog: React.FC<ImagePreviewDialogProps> = ({
         aria-label="Fechar"
         onClick={onClose}
         sx={{
-          position: 'fixed',
+          position: "fixed",
           top: 16,
           right: 16,
-          color: 'white',
-          bgcolor: 'rgba(0,0,0,0.5)',
+          color: "white",
+          bgcolor: "rgba(0,0,0,0.5)",
           zIndex: 1301,
-          '&:hover': { bgcolor: 'rgba(0,0,0,0.7)' },
+          "&:hover": { bgcolor: "rgba(0,0,0,0.7)" },
         }}
       >
         <CloseIcon />
@@ -66,11 +66,11 @@ const ImagePreviewDialog: React.FC<ImagePreviewDialogProps> = ({
           src={imageUrl}
           alt={alt}
           sx={{
-            maxWidth: '95vw',
-            maxHeight: '90vh',
-            objectFit: 'contain',
+            maxWidth: "95vw",
+            maxHeight: "90vh",
+            objectFit: "contain",
             borderRadius: 2,
-            boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+            boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
           }}
         />
       )}

@@ -1,5 +1,5 @@
-import type { RouteData } from '@/store/slices/route/routeSlice';
-import type { SectionData } from '@/store/slices/image-section/imageSectionSlice';
+import type { RouteData } from "@/store/slices/route/routeSlice";
+import type { SectionData } from "@/store/slices/image-section/imageSectionSlice";
 
 export type { SectionData };
 
@@ -7,7 +7,7 @@ export type { SectionData };
 export interface ImagePageData {
   id?: string;
   public: boolean;
-  title?: string | '';
+  title?: string | "";
   description: string;
   createdAt?: string;
   updatedAt?: string;

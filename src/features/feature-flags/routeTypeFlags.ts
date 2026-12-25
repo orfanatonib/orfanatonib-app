@@ -1,4 +1,4 @@
-import { FeatureFlagKeys } from './types';
+import { FeatureFlagKeys } from "./types";
 
 /**
  * Flag(s) de cada TIPO de página dinâmica (`entityType` da rota). Basta UMA ligada
@@ -8,7 +8,9 @@ import { FeatureFlagKeys } from './types';
  *
  * Valores de `entityType`: `MediaTargetType` (+ `MeditationDay`, tipo de ROTA da meditação).
  */
-export const ROUTE_TYPE_FLAG: Readonly<Record<string, readonly FeatureFlagKeys[]>> = {
+export const ROUTE_TYPE_FLAG: Readonly<
+  Record<string, readonly FeatureFlagKeys[]>
+> = {
   ImagesPage: [FeatureFlagKeys.PUBLIC_GALLERIES],
   VideosPage: [FeatureFlagKeys.PUBLIC_VIDEOS, FeatureFlagKeys.TRAINING_VIDEOS],
   VisitMaterialsPage: [FeatureFlagKeys.VISIT_MATERIALS],
@@ -31,5 +33,7 @@ export function filterVisibleRoutes<T extends { entityType: string }>(
   routes: readonly T[],
   isEnabled: (flag: FeatureFlagKeys) => boolean,
 ): T[] {
-  return routes.filter((route) => isRouteTypeEnabled(route.entityType, isEnabled));
+  return routes.filter((route) =>
+    isRouteTypeEnabled(route.entityType, isEnabled),
+  );
 }

@@ -1,33 +1,35 @@
-import React from 'react';
-import { Alert, Button, Box, useMediaQuery, useTheme } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import React from "react";
+import { Alert, Button, Box, useMediaQuery, useTheme } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 interface EmailVerificationAlertProps {
   message: string;
 }
 
-const EmailVerificationAlert: React.FC<EmailVerificationAlertProps> = ({ message }) => {
+const EmailVerificationAlert: React.FC<EmailVerificationAlertProps> = ({
+  message,
+}) => {
   const navigate = useNavigate();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <Alert
       severity="info"
       sx={{
         mb: 2,
-        display: 'flex',
-        alignItems: 'center',
+        display: "flex",
+        alignItems: "center",
         p: { xs: 1.5, md: 2 },
       }}
     >
       <Box
         sx={{
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          alignItems: { xs: 'flex-start', sm: 'center' },
-          justifyContent: 'space-between',
-          width: '100%',
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          alignItems: { xs: "flex-start", sm: "center" },
+          justifyContent: "space-between",
+          width: "100%",
           gap: { xs: 1.5, sm: 2 },
         }}
       >
@@ -36,8 +38,8 @@ const EmailVerificationAlert: React.FC<EmailVerificationAlertProps> = ({ message
             component="span"
             sx={{
               fontWeight: 600,
-              fontSize: { xs: '0.9rem', md: '1rem' },
-              display: 'block',
+              fontSize: { xs: "0.9rem", md: "1rem" },
+              display: "block",
               mb: 0.5,
             }}
           >
@@ -46,7 +48,7 @@ const EmailVerificationAlert: React.FC<EmailVerificationAlertProps> = ({ message
           <Box
             component="span"
             sx={{
-              fontSize: { xs: '0.85rem', md: '0.95rem' },
+              fontSize: { xs: "0.85rem", md: "0.95rem" },
               lineHeight: 1.4,
             }}
           >
@@ -56,15 +58,15 @@ const EmailVerificationAlert: React.FC<EmailVerificationAlertProps> = ({ message
 
         <Button
           variant="contained"
-          size={isMobile ? 'small' : 'medium'}
-          onClick={() => navigate('/verificar-email')}
+          size={isMobile ? "small" : "medium"}
+          onClick={() => navigate("/verificar-email")}
           sx={{
-            whiteSpace: 'nowrap',
+            whiteSpace: "nowrap",
             flexShrink: 0,
-            textTransform: 'none',
-            fontWeight: 'bold',
-            fontSize: { xs: '0.8rem', md: '0.9rem' },
-            alignSelf: { xs: 'stretch', sm: 'center' },
+            textTransform: "none",
+            fontWeight: "bold",
+            fontSize: { xs: "0.8rem", md: "0.9rem" },
+            alignSelf: { xs: "stretch", sm: "center" },
           }}
         >
           VER INSTRUÇÕES

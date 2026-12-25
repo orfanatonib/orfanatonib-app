@@ -20,7 +20,8 @@ export default function AttendancePendingCard({
   entry,
 }: AttendancePendingCardProps) {
   const { team, pending } = entry;
-  const kindLabel = pending.category === EventCategory.VISIT ? "Visita" : "Reunião";
+  const kindLabel =
+    pending.category === EventCategory.VISIT ? "Visita" : "Reunião";
 
   return (
     <Box
@@ -36,7 +37,13 @@ export default function AttendancePendingCard({
       }}
     >
       <Box>
-        <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1} sx={{ mb: 0.75 }}>
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          gap={1}
+          sx={{ mb: 0.75 }}
+        >
           <AttendanceCategoryBadge category={pending.category} />
           <Chip
             size="small"
@@ -46,10 +53,19 @@ export default function AttendancePendingCard({
             sx={{ fontWeight: 700 }}
           />
         </Stack>
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: "block" }}
+        >
           {team.shelterName} · {team.teamName}
         </Typography>
-        <Typography component="h3" variant="subtitle1" fontWeight={800} sx={{ color: attendanceColors.ink }}>
+        <Typography
+          component="h3"
+          variant="subtitle1"
+          fontWeight={800}
+          sx={{ color: attendanceColors.ink }}
+        >
           {kindLabel} · {formatDateBR(pending.date)}
         </Typography>
         {pending.lessonContent ? (
@@ -65,7 +81,11 @@ export default function AttendancePendingCard({
 
       <Button
         component={Link}
-        to={attendanceTeamPath(team.teamId, pending.scheduleId, pending.category)}
+        to={attendanceTeamPath(
+          team.teamId,
+          pending.scheduleId,
+          pending.category,
+        )}
         variant="contained"
         startIcon={<EditNoteOutlined />}
         data-testid={`attendance-pending-card-fill-${entry.id}`}

@@ -1,17 +1,22 @@
-import React from 'react';
-import { Controller, type Control, type FieldErrors, type UseFormSetValue } from 'react-hook-form';
-import { Button, CircularProgress, MenuItem, TextField } from '@mui/material';
+import React from "react";
+import {
+  Controller,
+  type Control,
+  type FieldErrors,
+  type UseFormSetValue,
+} from "react-hook-form";
+import { Button, CircularProgress, MenuItem, TextField } from "@mui/material";
 
-import { REGISTER_VALIDATION_MESSAGES } from '@/constants/errors';
+import { REGISTER_VALIDATION_MESSAGES } from "@/constants/errors";
 import {
   REGISTER_ROLE_OPTIONS,
   REGISTER_SUBMIT_LABELS,
   REGISTER_TEAM_HELPER_TEXT,
-} from '@/features/auth/register.constants';
-import type { RegisterFormData } from '@/features/auth/register.types';
-import type { ShelterTeamOption } from '@/features/auth/types';
-import { maskPhoneBR } from '@/utils/masks';
-import { normalizeName } from '@/utils/textUtils';
+} from "@/features/auth/register.constants";
+import type { RegisterFormData } from "@/features/auth/register.types";
+import type { ShelterTeamOption } from "@/features/auth/types";
+import { maskPhoneBR } from "@/utils/masks";
+import { normalizeName } from "@/utils/textUtils";
 
 interface RegisterFormProps {
   commonUser: boolean;
@@ -48,14 +53,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <TextField
           {...field}
           label="Nome"
-          inputProps={{ 'data-testid': 'register-name' }}
+          inputProps={{ "data-testid": "register-name" }}
           fullWidth
           margin="normal"
           error={!!errors.name}
           helperText={errors.name?.message}
           onBlur={() => {
             field.onBlur();
-            setValue('name', normalizeName(field.value || ''));
+            setValue("name", normalizeName(field.value || ""));
           }}
         />
       )}
@@ -68,7 +73,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <TextField
           {...field}
           label="Email"
-          inputProps={{ 'data-testid': 'register-email' }}
+          inputProps={{ "data-testid": "register-email" }}
           type="email"
           fullWidth
           margin="normal"
@@ -87,7 +92,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           <TextField
             {...field}
             label="Confirmar Email"
-            inputProps={{ 'data-testid': 'register-confirm-email' }}
+            inputProps={{ "data-testid": "register-confirm-email" }}
             type="email"
             fullWidth
             margin="normal"
@@ -105,13 +110,13 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <TextField
           {...field}
           label="Telefone"
-          inputProps={{ 'data-testid': 'register-phone' }}
+          inputProps={{ "data-testid": "register-phone" }}
           fullWidth
           margin="normal"
           error={!!errors.phone}
           helperText={errors.phone?.message}
           inputMode="numeric"
-          value={maskPhoneBR(field.value || '')}
+          value={maskPhoneBR(field.value || "")}
           onChange={(e) => field.onChange(maskPhoneBR(e.target.value))}
           placeholder="(DD) 9XXXX-XXXX"
         />
@@ -126,18 +131,28 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           {...field}
           select
           label="Você é"
-          inputProps={{ 'data-testid': 'register-role' }}
-          SelectProps={{ SelectDisplayProps: { "data-testid": "register-role-select" } as React.HTMLAttributes<HTMLDivElement> }}
+          inputProps={{ "data-testid": "register-role" }}
+          SelectProps={{
+            SelectDisplayProps: {
+              "data-testid": "register-role-select",
+            } as React.HTMLAttributes<HTMLDivElement>,
+          }}
           fullWidth
           margin="normal"
           error={!!errors.role}
-          helperText={errors.role?.message || REGISTER_VALIDATION_MESSAGES.ROLE_HELPER}
+          helperText={
+            errors.role?.message || REGISTER_VALIDATION_MESSAGES.ROLE_HELPER
+          }
         >
           <MenuItem value="">
             <em>Selecione</em>
           </MenuItem>
           {REGISTER_ROLE_OPTIONS.map((option) => (
-            <MenuItem key={option.value} value={option.value} data-testid={`register-role-${option.value}`}>
+            <MenuItem
+              key={option.value}
+              value={option.value}
+              data-testid={`register-role-${option.value}`}
+            >
               {option.label}
             </MenuItem>
           ))}
@@ -154,7 +169,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
             {...field}
             select
             label="Equipe (opcional)"
-            inputProps={{ 'data-testid': 'register-team' }}
+            inputProps={{ "data-testid": "register-team" }}
             fullWidth
             margin="normal"
             disabled={loadingTeams}
@@ -183,7 +198,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
               {...field}
               label="Senha"
               type="password"
-              inputProps={{ 'data-testid': 'register-password' }}
+              inputProps={{ "data-testid": "register-password" }}
               fullWidth
               margin="normal"
               error={!!errors.password}
@@ -200,7 +215,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
               {...field}
               label="Confirmar Senha"
               type="password"
-              inputProps={{ 'data-testid': 'register-confirm-password' }}
+              inputProps={{ "data-testid": "register-confirm-password" }}
               fullWidth
               margin="normal"
               error={!!errors.confirmPassword}
@@ -217,7 +232,12 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       variant="contained"
       fullWidth
       disabled={loading || !isValid}
-      sx={{ mt: { xs: 2, md: 3 }, py: { xs: 1.5, md: 1 }, fontSize: { xs: '0.95rem', md: '1rem' }, fontWeight: 'bold' }}
+      sx={{
+        mt: { xs: 2, md: 3 },
+        py: { xs: 1.5, md: 1 },
+        fontSize: { xs: "0.95rem", md: "1rem" },
+        fontWeight: "bold",
+      }}
     >
       {loading ? (
         <CircularProgress size={24} color="inherit" />
@@ -233,7 +253,12 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
       variant="outlined"
       fullWidth
       onClick={onBackToLogin}
-      sx={{ mt: { xs: 2, md: 2.5 }, py: { xs: 1.4, md: 1 }, fontSize: { xs: '0.9rem', md: '1rem' }, fontWeight: 'bold' }}
+      sx={{
+        mt: { xs: 2, md: 2.5 },
+        py: { xs: 1.4, md: 1 },
+        fontSize: { xs: "0.9rem", md: "1rem" },
+        fontWeight: "bold",
+      }}
     >
       Já tem conta?
     </Button>

@@ -1,41 +1,61 @@
-import { MediaType } from '@/store/slices/types';
-import { useState } from 'react';
-import { Box, Button } from '@mui/material';
-import CollectionsOutlinedIcon from '@mui/icons-material/CollectionsOutlined';
-import ExpandLessRoundedIcon from '@mui/icons-material/ExpandLessRounded';
+import { MediaType } from "@/store/slices/types";
+import { useState } from "react";
+import { Box, Button } from "@mui/material";
+import CollectionsOutlinedIcon from "@mui/icons-material/CollectionsOutlined";
+import ExpandLessRoundedIcon from "@mui/icons-material/ExpandLessRounded";
 
 import {
   FEED_COLLAGE_PREVIEW_LIMIT,
   FEED_PALETTE,
   FEED_TEST_IDS,
   FEED_MIN_TOUCH_TARGET_PX,
-} from '../constants';
-import type { AdaptiveMediaCollageProps, FeedMediaFrameProps } from '../componentTypes';
-import { CollageLayoutKind } from '../types';
-import { resolveCollageLayout } from '../feedLayout.utils';
-import { FeedMediaFrame } from './FeedMediaFrame';
+} from "../constants";
+import type {
+  AdaptiveMediaCollageProps,
+  FeedMediaFrameProps,
+} from "../componentTypes";
+import { CollageLayoutKind } from "../types";
+import { resolveCollageLayout } from "../feedLayout.utils";
+import { FeedMediaFrame } from "./FeedMediaFrame";
 
-import { FeedVideoPlayer } from './FeedVideoPlayer';
+import { FeedVideoPlayer } from "./FeedVideoPlayer";
 
-type CollageFrameProps = Omit<FeedMediaFrameProps, 'src' | 'mediaType'> & {
-  item: AdaptiveMediaCollageProps['mediaItems'][number];
+type CollageFrameProps = Omit<FeedMediaFrameProps, "src" | "mediaType"> & {
+  item: AdaptiveMediaCollageProps["mediaItems"][number];
 };
 
 function CollageFrame({ item, ...frame }: CollageFrameProps) {
   if (item.mediaType !== MediaType.VIDEO) {
-    return <FeedMediaFrame {...frame} src={item.previewUrl} mediaType={item.mediaType} />;
+    return (
+      <FeedMediaFrame
+        {...frame}
+        src={item.previewUrl}
+        mediaType={item.mediaType}
+      />
+    );
   }
 
   return (
-    <Box sx={{ minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-      <FeedVideoPlayer src={item.originalUrl} title={item.title || frame.ariaLabel} />
+    <Box
+      sx={{
+        minWidth: 0,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+      }}
+    >
+      <FeedVideoPlayer
+        src={item.originalUrl}
+        title={item.title || frame.ariaLabel}
+      />
       <Button
         data-testid={frame.testId}
         aria-label={frame.ariaLabel}
         onClick={frame.onClick}
-        sx={{ minHeight: FEED_MIN_TOUCH_TARGET_PX, textTransform: 'none' }}
+        sx={{ minHeight: FEED_MIN_TOUCH_TARGET_PX, textTransform: "none" }}
       >
-        Ampliar vídeo{frame.moreCountOverlay ? ` (+${frame.moreCountOverlay})` : ''}
+        Ampliar vídeo
+        {frame.moreCountOverlay ? ` (+${frame.moreCountOverlay})` : ""}
       </Button>
     </Box>
   );
@@ -54,11 +74,11 @@ export function AdaptiveMediaCollage({
   const rootTestId = `${FEED_TEST_IDS.COLLAGE_PREFIX}-${sectionId}`;
 
   if (layout === CollageLayoutKind.EMPTY) {
-    return <Box data-testid={rootTestId} sx={{ display: 'none' }} />;
+    return <Box data-testid={rootTestId} sx={{ display: "none" }} />;
   }
 
   const buildFrameLabel = (index: number) =>
-    `Abrir ${mediaItems[index]?.mediaType === MediaType.VIDEO ? 'vídeo' : 'foto'} ${index + 1} de ${total} da publicação ${caption}`;
+    `Abrir ${mediaItems[index]?.mediaType === MediaType.VIDEO ? "vídeo" : "foto"} ${index + 1} de ${total} da publicação ${caption}`;
   const buildFrameTestId = (index: number) =>
     `${FEED_TEST_IDS.MEDIA_FRAME_PREFIX}-${sectionId}-${index}`;
 
@@ -83,8 +103,8 @@ export function AdaptiveMediaCollage({
       <Box
         data-testid={rootTestId}
         sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr 1fr' },
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr 1fr" },
           gap: { xs: 1, sm: 1.25 },
         }}
       >
@@ -109,16 +129,20 @@ export function AdaptiveMediaCollage({
       <Box
         data-testid={rootTestId}
         sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr 1fr', sm: '1.35fr 1fr' },
-          gridTemplateRows: { xs: '220px 140px', sm: '190px 190px', md: '210px 210px' },
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr 1fr", sm: "1.35fr 1fr" },
+          gridTemplateRows: {
+            xs: "220px 140px",
+            sm: "190px 190px",
+            md: "210px 210px",
+          },
           gap: { xs: 1, sm: 1.25 },
         }}
       >
         <Box
           sx={{
-            gridColumn: { xs: '1 / span 2', sm: '1 / span 1' },
-            gridRow: { xs: '1 / span 1', sm: '1 / span 2' },
+            gridColumn: { xs: "1 / span 2", sm: "1 / span 1" },
+            gridRow: { xs: "1 / span 1", sm: "1 / span 2" },
             minHeight: 0,
           }}
         >
@@ -154,8 +178,8 @@ export function AdaptiveMediaCollage({
       <Box
         data-testid={rootTestId}
         sx={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
           gap: { xs: 1, sm: 1.25 },
         }}
       >
@@ -183,16 +207,20 @@ export function AdaptiveMediaCollage({
     <Box data-testid={rootTestId}>
       <Box
         sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr 1fr', sm: '1.3fr 1fr 1fr' },
-          gridTemplateRows: { xs: '220px 130px 130px', sm: '190px 190px', md: '210px 210px' },
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr 1fr", sm: "1.3fr 1fr 1fr" },
+          gridTemplateRows: {
+            xs: "220px 130px 130px",
+            sm: "190px 190px",
+            md: "210px 210px",
+          },
           gap: { xs: 1, sm: 1.25 },
         }}
       >
         <Box
           sx={{
-            gridColumn: { xs: '1 / span 2', sm: '1 / span 1' },
-            gridRow: { xs: '1 / span 1', sm: '1 / span 2' },
+            gridColumn: { xs: "1 / span 2", sm: "1 / span 1" },
+            gridRow: { xs: "1 / span 1", sm: "1 / span 2" },
             minHeight: 0,
           }}
         >
@@ -209,7 +237,8 @@ export function AdaptiveMediaCollage({
         {mediaItems.slice(1, FEED_COLLAGE_PREVIEW_LIMIT).map((item, offset) => {
           const idx = offset + 1;
           const isLastPreviewTile = idx === FEED_COLLAGE_PREVIEW_LIMIT - 1;
-          const overlayCount = !expandedAll && isLastPreviewTile ? remainingCount : 0;
+          const overlayCount =
+            !expandedAll && isLastPreviewTile ? remainingCount : 0;
 
           return (
             <Box key={item.key} sx={{ minHeight: 0 }}>
@@ -235,8 +264,11 @@ export function AdaptiveMediaCollage({
           {expandedAll && (
             <Box
               sx={{
-                display: 'grid',
-                gridTemplateColumns: { xs: 'repeat(3, 1fr)', sm: 'repeat(4, 1fr)' },
+                display: "grid",
+                gridTemplateColumns: {
+                  xs: "repeat(3, 1fr)",
+                  sm: "repeat(4, 1fr)",
+                },
                 gap: 1,
                 mb: 1.5,
               }}
@@ -259,29 +291,35 @@ export function AdaptiveMediaCollage({
             </Box>
           )}
 
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+          <Box sx={{ display: "flex", justifyContent: "center" }}>
             <Button
               data-testid={`${FEED_TEST_IDS.COLLAGE_EXPAND_PREFIX}-${sectionId}`}
               type="button"
               size="small"
               variant="text"
               onClick={() => setExpandedAll((prev) => !prev)}
-              startIcon={expandedAll ? <ExpandLessRoundedIcon /> : <CollectionsOutlinedIcon />}
+              startIcon={
+                expandedAll ? (
+                  <ExpandLessRoundedIcon />
+                ) : (
+                  <CollectionsOutlinedIcon />
+                )
+              }
               sx={{
                 minHeight: FEED_MIN_TOUCH_TARGET_PX,
                 px: 2,
                 borderRadius: 99,
-                textTransform: 'none',
+                textTransform: "none",
                 fontWeight: 700,
                 color: FEED_PALETTE.brandForest,
-                bgcolor: 'rgba(129, 215, 66, 0.12)',
-                '&:hover': {
-                  bgcolor: 'rgba(129, 215, 66, 0.22)',
+                bgcolor: "rgba(129, 215, 66, 0.12)",
+                "&:hover": {
+                  bgcolor: "rgba(129, 215, 66, 0.22)",
                 },
               }}
             >
               {expandedAll
-                ? 'Recolher miniaturas extras'
+                ? "Recolher miniaturas extras"
                 : `Expandir todas as ${total} fotos`}
             </Button>
           </Box>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 import {
   Alert,
   Box,
@@ -9,24 +9,28 @@ import {
   Stack,
   TextField,
   Typography,
-} from '@mui/material';
+} from "@mui/material";
 import {
   CloudUploadOutlined,
   DeleteOutline,
   PhotoLibraryOutlined,
   VideocamOutlined,
-} from '@mui/icons-material';
-import { MediaType } from '@/store/slices/types';
-import type { ShelterMediaEditorProps } from '../types';
+} from "@mui/icons-material";
+import { MediaType } from "@/store/slices/types";
+import type { ShelterMediaEditorProps } from "../types";
 import {
   SHELTER_CAPTION_MAX_LENGTH,
   SHELTER_IMAGE_ACCEPT,
   SHELTER_MAX_PHOTOS,
   SHELTER_VIDEO_ACCEPT,
   TOUCH_TARGET_PX,
-} from '../constants';
-import { countByType, toShelterUploadMedia, validateShelterSelection } from '../media-utils';
-import { ShelterMediaPreview } from './ShelterMediaPreview';
+} from "../constants";
+import {
+  countByType,
+  toShelterUploadMedia,
+  validateShelterSelection,
+} from "../media-utils";
+import { ShelterMediaPreview } from "./ShelterMediaPreview";
 
 /**
  * Editor de uma publicação: título, descrição e mídia (até 10 fotos E 1 vídeo
@@ -37,12 +41,12 @@ export function ShelterMediaEditor({
   initialDescription,
   initialMediaItems,
   onChange,
-  captionPlaceholder = 'Ex.: Abrigo São Lucas — Visita de sábado com as crianças',
-  descriptionPlaceholder = 'Conte o que aconteceu nesta visita e o que tornou esse momento especial.',
+  captionPlaceholder = "Ex.: Abrigo São Lucas — Visita de sábado com as crianças",
+  descriptionPlaceholder = "Conte o que aconteceu nesta visita e o que tornou esse momento especial.",
   disabled = false,
   isEditMode = false,
 }: ShelterMediaEditorProps) {
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const photoInput = useRef<HTMLInputElement>(null);
   const videoInput = useRef<HTMLInputElement>(null);
   const { photos, videos } = countByType(initialMediaItems);
@@ -55,18 +59,25 @@ export function ShelterMediaEditor({
       currentPhotos: photos,
       currentVideos: videos,
     });
-    setError(message ?? '');
+    setError(message ?? "");
     if (!message && files.length) {
       onChange({
-        mediaItems: [...initialMediaItems, ...files.map((file) => toShelterUploadMedia(file, mediaType))],
+        mediaItems: [
+          ...initialMediaItems,
+          ...files.map((file) => toShelterUploadMedia(file, mediaType)),
+        ],
       });
     }
   };
 
   /** Arrastar/soltar: cada arquivo vai para o tipo certo pelo MIME. */
   const addDropped = (files: File[]) => {
-    const videosDropped = files.filter((file) => file.type.startsWith('video/'));
-    const photosDropped = files.filter((file) => !file.type.startsWith('video/'));
+    const videosDropped = files.filter((file) =>
+      file.type.startsWith("video/"),
+    );
+    const photosDropped = files.filter(
+      (file) => !file.type.startsWith("video/"),
+    );
     if (photosDropped.length) addFiles(photosDropped, MediaType.IMAGE);
     if (videosDropped.length) addFiles(videosDropped, MediaType.VIDEO);
   };
@@ -75,24 +86,49 @@ export function ShelterMediaEditor({
     <Box
       data-testid="shelter-upload-editor"
       sx={{
-        display: 'grid',
-        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1.25fr) minmax(0, 1fr)' },
+        display: "grid",
+        gridTemplateColumns: {
+          xs: "minmax(0, 1fr)",
+          md: "minmax(0, 1.25fr) minmax(0, 1fr)",
+        },
         gap: 3,
-        alignItems: 'start',
+        alignItems: "start",
       }}
     >
-      <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, minWidth: 0 }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2} gap={1} flexWrap="wrap">
+      <Paper
+        variant="outlined"
+        sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, minWidth: 0 }}
+      >
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          mb={2}
+          gap={1}
+          flexWrap="wrap"
+        >
           <Typography component="h2" variant="h6" fontWeight={700}>
             1. Escolha o registro
           </Typography>
           <Stack direction="row" gap={0.5}>
-            <Chip data-testid="shelter-upload-photos-count" size="small" label={`${photos}/${SHELTER_MAX_PHOTOS} fotos`} />
-            <Chip data-testid="shelter-upload-videos-count" size="small" label={`${videos}/1 vídeo`} />
+            <Chip
+              data-testid="shelter-upload-photos-count"
+              size="small"
+              label={`${photos}/${SHELTER_MAX_PHOTOS} fotos`}
+            />
+            <Chip
+              data-testid="shelter-upload-videos-count"
+              size="small"
+              label={`${videos}/1 vídeo`}
+            />
           </Stack>
         </Stack>
         {error && (
-          <Alert data-testid="shelter-upload-validation" severity="warning" sx={{ mb: 2 }}>
+          <Alert
+            data-testid="shelter-upload-validation"
+            severity="warning"
+            sx={{ mb: 2 }}
+          >
             {error}
           </Alert>
         )}
@@ -103,20 +139,31 @@ export function ShelterMediaEditor({
             addDropped(Array.from(event.dataTransfer.files));
           }}
           sx={{
-            border: '2px dashed',
-            borderColor: 'divider',
+            border: "2px dashed",
+            borderColor: "divider",
             borderRadius: 3,
-            textAlign: 'center',
+            textAlign: "center",
             p: { xs: 2, sm: 3 },
-            bgcolor: 'action.hover',
+            bgcolor: "action.hover",
           }}
         >
           <CloudUploadOutlined color="primary" sx={{ fontSize: 40, mb: 1 }} />
-          <Typography fontWeight={600}>Cada foto e cada vídeo contam a visita</Typography>
-          <Typography color="text.secondary" variant="body2" sx={{ mt: 0.5, mb: 2 }}>
-            Fotos JPG, PNG, WebP ou GIF (até 10 MB cada) e um vídeo MP4, WebM ou MOV (até 100 MB).
+          <Typography fontWeight={600}>
+            Cada foto e cada vídeo contam a visita
           </Typography>
-          <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5} justifyContent="center">
+          <Typography
+            color="text.secondary"
+            variant="body2"
+            sx={{ mt: 0.5, mb: 2 }}
+          >
+            Fotos JPG, PNG, WebP ou GIF (até 10 MB cada) e um vídeo MP4, WebM ou
+            MOV (até 100 MB).
+          </Typography>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            gap={1.5}
+            justifyContent="center"
+          >
             <Button
               data-testid="shelter-upload-photos-button"
               type="button"
@@ -150,7 +197,7 @@ export function ShelterMediaEditor({
             accept={SHELTER_IMAGE_ACCEPT}
             onChange={(event) => {
               addFiles(Array.from(event.target.files ?? []), MediaType.IMAGE);
-              event.target.value = '';
+              event.target.value = "";
             }}
           />
           <input
@@ -162,10 +209,15 @@ export function ShelterMediaEditor({
             accept={SHELTER_VIDEO_ACCEPT}
             onChange={(event) => {
               addFiles(Array.from(event.target.files ?? []), MediaType.VIDEO);
-              event.target.value = '';
+              event.target.value = "";
             }}
           />
-          <Typography variant="caption" display="block" color="text.secondary" mt={1}>
+          <Typography
+            variant="caption"
+            display="block"
+            color="text.secondary"
+            mt={1}
+          >
             Ou arraste os arquivos até aqui
           </Typography>
         </Box>
@@ -173,24 +225,44 @@ export function ShelterMediaEditor({
           <Box
             data-testid="shelter-upload-previews"
             sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(3, minmax(0, 1fr))' },
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "1fr 1fr",
+                sm: "repeat(3, minmax(0, 1fr))",
+              },
               gap: 1.5,
               mt: 2,
             }}
           >
             {initialMediaItems.map((media, index) => {
-              const label = media.originalName || media.title || `Arquivo ${index + 1}`;
+              const label =
+                media.originalName || media.title || `Arquivo ${index + 1}`;
               const isVideo = media.mediaType === MediaType.VIDEO;
               return (
                 <Box
                   key={media.id ?? `${media.originalName}-${index}`}
-                  data-testid={isVideo ? 'shelter-upload-preview-video' : 'shelter-upload-preview-photo'}
-                  sx={{ minWidth: 0, gridColumn: isVideo ? '1 / -1' : undefined }}
+                  data-testid={
+                    isVideo
+                      ? "shelter-upload-preview-video"
+                      : "shelter-upload-preview-photo"
+                  }
+                  sx={{
+                    minWidth: 0,
+                    gridColumn: isVideo ? "1 / -1" : undefined,
+                  }}
                 >
                   <ShelterMediaPreview media={media} />
-                  <Stack direction="row" alignItems="center" justifyContent="space-between" gap={0.5}>
-                    <Typography variant="caption" noWrap sx={{ minWidth: 0, flex: 1 }}>
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    gap={0.5}
+                  >
+                    <Typography
+                      variant="caption"
+                      noWrap
+                      sx={{ minWidth: 0, flex: 1 }}
+                    >
                       {label}
                     </Typography>
                     <IconButton
@@ -198,10 +270,17 @@ export function ShelterMediaEditor({
                       disabled={disabled}
                       aria-label={`Remover ${label}`}
                       onClick={() => {
-                        onChange({ mediaItems: initialMediaItems.filter((_, position) => position !== index) });
-                        setError('');
+                        onChange({
+                          mediaItems: initialMediaItems.filter(
+                            (_, position) => position !== index,
+                          ),
+                        });
+                        setError("");
                       }}
-                      sx={{ minWidth: TOUCH_TARGET_PX, minHeight: TOUCH_TARGET_PX }}
+                      sx={{
+                        minWidth: TOUCH_TARGET_PX,
+                        minHeight: TOUCH_TARGET_PX,
+                      }}
                     >
                       <DeleteOutline fontSize="small" />
                     </IconButton>
@@ -212,7 +291,10 @@ export function ShelterMediaEditor({
           </Box>
         )}
       </Paper>
-      <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, minWidth: 0 }}>
+      <Paper
+        variant="outlined"
+        sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, minWidth: 0 }}
+      >
         <Stack spacing={2.5}>
           <Typography component="h2" variant="h6" fontWeight={700}>
             2. Conte essa história
@@ -224,7 +306,10 @@ export function ShelterMediaEditor({
             value={initialCaption}
             disabled={disabled}
             placeholder={captionPlaceholder}
-            inputProps={{ maxLength: SHELTER_CAPTION_MAX_LENGTH, 'data-testid': 'shelter-upload-caption' }}
+            inputProps={{
+              maxLength: SHELTER_CAPTION_MAX_LENGTH,
+              "data-testid": "shelter-upload-caption",
+            }}
             onChange={(event) => onChange({ caption: event.target.value })}
             helperText="Inclua o nome do abrigo para facilitar a identificação."
           />
@@ -237,13 +322,13 @@ export function ShelterMediaEditor({
             value={initialDescription}
             disabled={disabled}
             placeholder={descriptionPlaceholder}
-            inputProps={{ 'data-testid': 'shelter-upload-description' }}
+            inputProps={{ "data-testid": "shelter-upload-description" }}
             onChange={(event) => onChange({ description: event.target.value })}
           />
           {!isEditMode && (
             <Alert severity="info">
-              Seu envio passa pela revisão da equipe antes de aparecer no feed. O nome de quem enviou
-              acompanha a publicação.
+              Seu envio passa pela revisão da equipe antes de aparecer no feed.
+              O nome de quem enviou acompanha a publicação.
             </Alert>
           )}
         </Stack>

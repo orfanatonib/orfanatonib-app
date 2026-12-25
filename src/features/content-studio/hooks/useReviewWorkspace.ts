@@ -4,7 +4,11 @@ import { useSearchParams } from "react-router-dom";
 import { FeatureFlagKeys, useIsFeatureEnabled } from "@/features/feature-flags";
 import { getHttpStatus } from "@/utils/apiError";
 
-import { approveReviewStage, requestStageChanges, resolveReviewComment } from "../api";
+import {
+  approveReviewStage,
+  requestStageChanges,
+  resolveReviewComment,
+} from "../api";
 import {
   BULK_BUSY_ID,
   HTTP_STATUS_CONFLICT,
@@ -25,7 +29,11 @@ import {
   reviewSummary,
 } from "../review-workspace.utils";
 import { ReviewBlockReason } from "../review-workspace.types";
-import { ContentPackageStatus, ContentStageStatus, type ContentStageResponse } from "../types";
+import {
+  ContentPackageStatus,
+  ContentStageStatus,
+  type ContentStageResponse,
+} from "../types";
 import type { FeedbackState } from "../workspace.types";
 import { useAcknowledgedVersions } from "./useAcknowledgedVersions";
 import { useContentPackage } from "./useContentPackage";
@@ -33,11 +41,17 @@ import { useReviewNotes } from "./useReviewNotes";
 
 /** Estado e ações da tela de revisão de um material: só as categorias liberadas, uma etapa por vez. */
 export function useReviewWorkspace(packageId: string | undefined) {
-  const { contentPackage, loading, error, reload } = useContentPackage(packageId);
-  const reviewEnabled = useIsFeatureEnabled(FeatureFlagKeys.CONTENT_STUDIO_REVIEW);
+  const { contentPackage, loading, error, reload } =
+    useContentPackage(packageId);
+  const reviewEnabled = useIsFeatureEnabled(
+    FeatureFlagKeys.CONTENT_STUDIO_REVIEW,
+  );
   const [params, setParams] = useSearchParams();
   const notes = useReviewNotes(packageId);
-  const acknowledged = useAcknowledgedVersions(packageId, contentPackage?.tracks);
+  const acknowledged = useAcknowledgedVersions(
+    packageId,
+    contentPackage?.tracks,
+  );
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
   const [busyStageId, setBusyStageId] = useState<string | null>(null);
   /** Cada incremento pede ao componente de publicação para abrir o diálogo (depois de "Aprovar tudo"). */
@@ -45,16 +59,26 @@ export function useReviewWorkspace(packageId: string | undefined) {
 
   const allTracks = contentPackage?.tracks;
   const tracks = useMemo(() => releasedTracks(allTracks ?? []), [allTracks]);
-  const track = tracks.find((item) => item.audience === params.get(REVIEW_QUERY.audience)) ?? tracks[0];
+  const track =
+    tracks.find(
+      (item) => item.audience === params.get(REVIEW_QUERY.audience),
+    ) ?? tracks[0];
   const stages = useMemo(() => releasedStages(track), [track]);
-  const stage = stages.find((item) => item.stageType === params.get(REVIEW_QUERY.stage)) ?? pendingStages(track)[0] ?? stages[0];
+  const stage =
+    stages.find((item) => item.stageType === params.get(REVIEW_QUERY.stage)) ??
+    pendingStages(track)[0] ??
+    stages[0];
 
   // A URL sempre diz onde o revisor está: o link copiado ou recarregado volta exatamente para esta etapa.
   const audienceKey = track?.audience;
   const stageKey = stage?.stageType;
   useEffect(() => {
     if (!audienceKey || !stageKey) return;
-    if (params.get(REVIEW_QUERY.audience) === audienceKey && params.get(REVIEW_QUERY.stage) === stageKey) return;
+    if (
+      params.get(REVIEW_QUERY.audience) === audienceKey &&
+      params.get(REVIEW_QUERY.stage) === stageKey
+    )
+      return;
     const next = new URLSearchParams(params);
     next.set(REVIEW_QUERY.audience, audienceKey);
     next.set(REVIEW_QUERY.stage, stageKey);
@@ -82,29 +106,59 @@ export function useReviewWorkspace(packageId: string | undefined) {
   const summary = useMemo(() => reviewSummary(allTracks ?? []), [allTracks]);
   const versionChanged = acknowledged.hasChanged(stage);
   // Categoria já em Materiais de Visita: nada mais a decidir nela.
-  const trackPublished = !!contentPackage && !!track && isTrackPublished(track, contentPackage.status);
+  const trackPublished =
+    !!contentPackage &&
+    !!track &&
+    isTrackPublished(track, contentPackage.status);
   const block = contentPackage
-    ? reviewBlockReason({ reviewEnabled, packageStatus: contentPackage.status, stage, versionChanged, trackPublished })
+    ? reviewBlockReason({
+        reviewEnabled,
+        packageStatus: contentPackage.status,
+        stage,
+        versionChanged,
+        trackPublished,
+      })
     : null;
   const packageStatus = contentPackage?.status ?? ContentPackageStatus.DRAFT;
   // "Aprovar tudo": etapas pendentes de todas as categorias liberadas e ainda não publicadas.
-  const approvable = useMemo(() => approvableStages(allTracks ?? [], packageStatus), [allTracks, packageStatus]);
-  const approveAllBlocked = approvable.some((item) => acknowledged.hasChanged(item));
+  const approvable = useMemo(
+    () => approvableStages(allTracks ?? [], packageStatus),
+    [allTracks, packageStatus],
+  );
+  const approveAllBlocked = approvable.some((item) =>
+    acknowledged.hasChanged(item),
+  );
   // Só os itens pendentes da categoria aberta (e só enquanto a revisão ainda pode decidir).
   const categoryPending = useMemo(
     () =>
-      trackPublished || block === ReviewBlockReason.DISABLED || block === ReviewBlockReason.PACKAGE_CLOSED ? [] : pendingStages(track),
+      trackPublished ||
+      block === ReviewBlockReason.DISABLED ||
+      block === ReviewBlockReason.PACKAGE_CLOSED
+        ? []
+        : pendingStages(track),
     [trackPublished, block, track],
   );
-  const categoryBlocked = categoryPending.some((item) => acknowledged.hasChanged(item));
-  const publishable = useMemo(() => publishableTracks(allTracks ?? [], packageStatus), [allTracks, packageStatus]);
-  const firstPublication = !(allTracks ?? []).some((item) => isTrackPublished(item, packageStatus));
+  const categoryBlocked = categoryPending.some((item) =>
+    acknowledged.hasChanged(item),
+  );
+  const publishable = useMemo(
+    () => publishableTracks(allTracks ?? [], packageStatus),
+    [allTracks, packageStatus],
+  );
+  const firstPublication = !(allTracks ?? []).some((item) =>
+    isTrackPublished(item, packageStatus),
+  );
   const note = stage ? (notes.notes[stage.id] ?? "") : "";
   const next = nextPendingStage(track, stage?.id);
   const busy = busyStageId !== null;
 
   /** Roda a decisão, recarrega o material e, se deu certo, leva o revisor à próxima etapa pendente. */
-  const decide = async (target: ContentStageResponse, run: () => Promise<void>, success: string, failure: string) => {
+  const decide = async (
+    target: ContentStageResponse,
+    run: () => Promise<void>,
+    success: string,
+    failure: string,
+  ) => {
     setFeedback(null);
     setBusyStageId(target.id);
     try {
@@ -116,7 +170,10 @@ export function useReviewWorkspace(packageId: string | undefined) {
     } catch (caught) {
       if (getHttpStatus(caught) === HTTP_STATUS_CONFLICT) {
         // Alguém mexeu na etapa: traz a versão atual e exige reler antes de decidir de novo.
-        setFeedback({ severity: "error", message: REVIEW_FEEDBACK_TEXTS.stale });
+        setFeedback({
+          severity: "error",
+          message: REVIEW_FEEDBACK_TEXTS.stale,
+        });
         await reload();
       } else {
         setFeedback({ severity: "error", message: failure });
@@ -127,7 +184,12 @@ export function useReviewWorkspace(packageId: string | undefined) {
   };
 
   const approve = async (target: ContentStageResponse) => {
-    if (!contentPackage || !target.currentVersion || target.status !== ContentStageStatus.IN_REVIEW) return;
+    if (
+      !contentPackage ||
+      !target.currentVersion ||
+      target.status !== ContentStageStatus.IN_REVIEW
+    )
+      return;
     const version = target.currentVersion;
     await decide(
       target,
@@ -144,10 +206,20 @@ export function useReviewWorkspace(packageId: string | undefined) {
   };
 
   const requestChanges = async (target: ContentStageResponse) => {
-    if (!contentPackage || !target.currentVersion || target.status !== ContentStageStatus.IN_REVIEW) return;
-    const message = (notes.notes[target.id] ?? "").trim().slice(0, REVIEW_NOTE_MAX_LENGTH);
+    if (
+      !contentPackage ||
+      !target.currentVersion ||
+      target.status !== ContentStageStatus.IN_REVIEW
+    )
+      return;
+    const message = (notes.notes[target.id] ?? "")
+      .trim()
+      .slice(0, REVIEW_NOTE_MAX_LENGTH);
     if (!message) {
-      setFeedback({ severity: "error", message: REVIEW_FEEDBACK_TEXTS.needNote });
+      setFeedback({
+        severity: "error",
+        message: REVIEW_FEEDBACK_TEXTS.needNote,
+      });
       return;
     }
     const version = target.currentVersion;
@@ -168,7 +240,10 @@ export function useReviewWorkspace(packageId: string | undefined) {
   };
 
   /** Aprova, um a um, os itens recebidos (o revisor confirmou antes). `thenPublish` pede para abrir a publicação se der. */
-  const approveStages = async (targets: readonly ContentStageResponse[], thenPublish: boolean) => {
+  const approveStages = async (
+    targets: readonly ContentStageResponse[],
+    thenPublish: boolean,
+  ) => {
     if (!contentPackage || targets.length === 0) return;
     setFeedback(null);
     setBusyStageId(BULK_BUSY_ID);
@@ -183,16 +258,24 @@ export function useReviewWorkspace(packageId: string | undefined) {
           contentChecksum: target.currentVersion.contentChecksum,
         });
         approved += 1;
-        readyToPublish = publishableTracks(updated.tracks, updated.status).length > 0;
+        readyToPublish =
+          publishableTracks(updated.tracks, updated.status).length > 0;
       }
       await reload();
-      setFeedback({ severity: "success", message: REVIEW_FEEDBACK_TEXTS.approvedAll(approved) });
-      if (thenPublish && readyToPublish) setPublishRequest((current) => current + 1);
+      setFeedback({
+        severity: "success",
+        message: REVIEW_FEEDBACK_TEXTS.approvedAll(approved),
+      });
+      if (thenPublish && readyToPublish)
+        setPublishRequest((current) => current + 1);
     } catch (caught) {
       // Parou no meio: o que já foi aprovado fica aprovado; a tela mostra o estado real.
       setFeedback({
         severity: "error",
-        message: getHttpStatus(caught) === HTTP_STATUS_CONFLICT ? REVIEW_FEEDBACK_TEXTS.stale : REVIEW_FEEDBACK_TEXTS.approveFailed,
+        message:
+          getHttpStatus(caught) === HTTP_STATUS_CONFLICT
+            ? REVIEW_FEEDBACK_TEXTS.stale
+            : REVIEW_FEEDBACK_TEXTS.approveFailed,
       });
       await reload();
     } finally {
@@ -201,19 +284,28 @@ export function useReviewWorkspace(packageId: string | undefined) {
   };
 
   /** "Aprovar esta categoria": todos os itens pendentes da categoria aberta. */
-  const approveCategory = () => (categoryBlocked ? Promise.resolve() : approveStages(categoryPending, false));
+  const approveCategory = () =>
+    categoryBlocked ? Promise.resolve() : approveStages(categoryPending, false);
 
   /** "Aprovar tudo": todos os itens pendentes de todas as categorias e, se der, abre a publicação. */
-  const approveAll = () => (approveAllBlocked ? Promise.resolve() : approveStages(approvable, true));
+  const approveAll = () =>
+    approveAllBlocked ? Promise.resolve() : approveStages(approvable, true);
 
-  const resolveComment = async (commentId: string, stageId: string, message: string) => {
+  const resolveComment = async (
+    commentId: string,
+    stageId: string,
+    message: string,
+  ) => {
     if (!contentPackage) return;
     setBusyStageId(stageId);
     try {
       await resolveReviewComment(contentPackage.id, commentId, message);
       await reload();
     } catch {
-      setFeedback({ severity: "error", message: REVIEW_FEEDBACK_TEXTS.resolveFailed });
+      setFeedback({
+        severity: "error",
+        message: REVIEW_FEEDBACK_TEXTS.resolveFailed,
+      });
     } finally {
       setBusyStageId(null);
     }
@@ -230,7 +322,9 @@ export function useReviewWorkspace(packageId: string | undefined) {
     stages,
     stage,
     summary,
-    headerStatus: contentPackage ? reviewHeaderStatus(contentPackage.status, summary) : null,
+    headerStatus: contentPackage
+      ? reviewHeaderStatus(contentPackage.status, summary)
+      : null,
     block,
     canDecide: block === null && !busy,
     versionChanged,

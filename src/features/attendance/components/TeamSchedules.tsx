@@ -6,9 +6,9 @@ import {
   Skeleton,
   Stack,
   Typography,
-} from '@mui/material';
-import type { TeamScheduleDto } from '../types';
-import { formatDayBR } from 'utils/dateUtils';
+} from "@mui/material";
+import type { TeamScheduleDto } from "../types";
+import { formatDayBR } from "utils/dateUtils";
 
 interface Props {
   schedules: TeamScheduleDto[];
@@ -18,7 +18,7 @@ interface Props {
 const formatScheduleLabel = (schedule: TeamScheduleDto) => {
   const date = schedule.visitDate || schedule.meetingDate;
   const readableDate = formatDayBR(date);
-  const kind = schedule.visitDate ? 'Visita' : 'Reunião';
+  const kind = schedule.visitDate ? "Visita" : "Reunião";
   return `${kind} #${schedule.visitNumber} • ${readableDate}`;
 };
 
@@ -31,11 +31,16 @@ const TeamSchedules = ({ schedules, loading }: Props) => {
 
           {loading && (
             <Stack spacing={1.5}>
-              {[1, 2, 3].map(i => (
-                <Card key={i} variant="outlined" sx={{ bgcolor: 'grey.50' }}>
+              {[1, 2, 3].map((i) => (
+                <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
                   <CardContent>
                     <Stack spacing={1}>
-                      <Stack direction="row" alignItems="center" gap={1} flexWrap="wrap">
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        gap={1}
+                        flexWrap="wrap"
+                      >
                         <Skeleton width={200} height={24} />
                         <Skeleton width={60} height={24} variant="rounded" />
                         <Skeleton width={80} height={24} variant="rounded" />
@@ -53,19 +58,39 @@ const TeamSchedules = ({ schedules, loading }: Props) => {
           )}
 
           {!loading && schedules.length === 0 && (
-            <Alert severity="info">Nenhum evento retornado para este time.</Alert>
+            <Alert severity="info">
+              Nenhum evento retornado para este time.
+            </Alert>
           )}
 
           {!loading && schedules.length > 0 && (
             <Stack spacing={1.5}>
-              {schedules.map(schedule => (
-                <Card key={schedule.id} variant="outlined" sx={{ bgcolor: 'grey.50' }}>
+              {schedules.map((schedule) => (
+                <Card
+                  key={schedule.id}
+                  variant="outlined"
+                  sx={{ bgcolor: "grey.50" }}
+                >
                   <CardContent>
                     <Stack spacing={1}>
-                      <Stack direction="row" alignItems="center" gap={1} flexWrap="wrap">
-                        <Typography variant="subtitle1">{formatScheduleLabel(schedule)}</Typography>
-                        {schedule.teamNumber && <Chip label={`Equipe ${schedule.teamNumber}`} size="small" />}
-                        {schedule.shelterName && <Chip label={schedule.shelterName} size="small" />}
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        gap={1}
+                        flexWrap="wrap"
+                      >
+                        <Typography variant="subtitle1">
+                          {formatScheduleLabel(schedule)}
+                        </Typography>
+                        {schedule.teamNumber && (
+                          <Chip
+                            label={`Equipe ${schedule.teamNumber}`}
+                            size="small"
+                          />
+                        )}
+                        {schedule.shelterName && (
+                          <Chip label={schedule.shelterName} size="small" />
+                        )}
                       </Stack>
                       {schedule.lessonContent && (
                         <Typography variant="body2" color="text.secondary">
@@ -74,8 +99,12 @@ const TeamSchedules = ({ schedules, loading }: Props) => {
                       )}
                       {(schedule.meetingRoom || schedule.observation) && (
                         <Typography variant="body2">
-                          {schedule.meetingRoom ? `Sala: ${schedule.meetingRoom}` : ''}{' '}
-                          {schedule.observation ? `Obs.: ${schedule.observation}` : ''}
+                          {schedule.meetingRoom
+                            ? `Sala: ${schedule.meetingRoom}`
+                            : ""}{" "}
+                          {schedule.observation
+                            ? `Obs.: ${schedule.observation}`
+                            : ""}
                         </Typography>
                       )}
                     </Stack>

@@ -1,13 +1,13 @@
-import { Box, LinearProgress } from '@mui/material';
+import { Box, LinearProgress } from "@mui/material";
 import {
   ADMIN_CONTENT_MIN_HEIGHT,
   ADMIN_FETCH_BAR_HEIGHT_PX,
-} from './constants';
-import AdminEmptyState from './AdminEmptyState';
-import AdminErrorAlert from './AdminErrorAlert';
-import AdminListSkeleton from './AdminListSkeleton';
-import { resolveEmptyMessage } from './utils';
-import type { AdminListContentProps } from './types';
+} from "./constants";
+import AdminEmptyState from "./AdminEmptyState";
+import AdminErrorAlert from "./AdminErrorAlert";
+import AdminListSkeleton from "./AdminListSkeleton";
+import { resolveEmptyMessage } from "./utils";
+import type { AdminListContentProps } from "./types";
 
 /**
  * Área de conteúdo com altura mínima fixa: esqueleto, erro, vazio e lista ocupam o mesmo espaço,
@@ -28,9 +28,20 @@ export default function AdminListContent({
 }: AdminListContentProps) {
   let body;
   if (initialLoading) {
-    body = <AdminListSkeleton testId={`${testIdPrefix}-loading`} withCover={skeletonWithCover} />;
+    body = (
+      <AdminListSkeleton
+        testId={`${testIdPrefix}-loading`}
+        withCover={skeletonWithCover}
+      />
+    );
   } else if (error) {
-    body = <AdminErrorAlert testId={`${testIdPrefix}-error`} message={error} onRetry={onRetry} />;
+    body = (
+      <AdminErrorAlert
+        testId={`${testIdPrefix}-error`}
+        message={error}
+        onRetry={onRetry}
+      />
+    );
   } else if (isEmpty) {
     body = (
       <AdminEmptyState
@@ -51,14 +62,17 @@ export default function AdminListContent({
     >
       <Box sx={{ height: ADMIN_FETCH_BAR_HEIGHT_PX, mb: 1 }}>
         {fetching && !initialLoading ? (
-          <LinearProgress data-testid={`${testIdPrefix}-fetching`} sx={{ borderRadius: 1 }} />
+          <LinearProgress
+            data-testid={`${testIdPrefix}-fetching`}
+            sx={{ borderRadius: 1 }}
+          />
         ) : null}
       </Box>
       <Box
         sx={{
           opacity: fetching && !initialLoading ? 0.6 : 1,
-          transition: 'opacity .15s',
-          pointerEvents: fetching && !initialLoading ? 'none' : 'auto',
+          transition: "opacity .15s",
+          pointerEvents: fetching && !initialLoading ? "none" : "auto",
         }}
       >
         {body}

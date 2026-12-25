@@ -1,23 +1,25 @@
-import { AuthErrorStatus } from '@/constants/errors/auth';
+import { AuthErrorStatus } from "@/constants/errors/auth";
 export interface ForgotPasswordResponse {
-    status: AuthErrorStatus;
-    message: string;
-    verificationEmailSent?: boolean;
+  status: AuthErrorStatus;
+  message: string;
+  verificationEmailSent?: boolean;
 }
 
 export interface ValidateTokenResponse {
-    valid: boolean;
-    email?: string;
+  valid: boolean;
+  email?: string;
 }
 
 export interface ResetPasswordResponse {
-    message: string;
+  message: string;
 }
 
 export interface AuthErrorResponse {
-    statusCode: number;
-    message: string | {
+  statusCode: number;
+  message:
+    | string
+    | {
         status: string;
         message: string;
-    };
+      };
 }

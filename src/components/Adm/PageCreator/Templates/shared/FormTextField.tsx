@@ -1,7 +1,7 @@
-import { TextField, TextFieldProps } from '@mui/material';
-import { useState } from 'react';
+import { TextField, TextFieldProps } from "@mui/material";
+import { useState } from "react";
 
-interface FormTextFieldProps extends Omit<TextFieldProps, 'error'> {
+interface FormTextFieldProps extends Omit<TextFieldProps, "error"> {
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
@@ -32,7 +32,7 @@ export function FormTextField({
         required ? (
           <span>
             {label}
-            <span style={{ color: '#d32f2f', marginLeft: '4px' }}>*</span>
+            <span style={{ color: "#d32f2f", marginLeft: "4px" }}>*</span>
           </span>
         ) : (
           label
@@ -42,37 +42,41 @@ export function FormTextField({
       onChange={onChange}
       onBlur={() => setIsBlurred(true)}
       error={displayError}
-      helperText={displayError ? errorMessage || 'Campo obrigatório' : props.helperText || ''}
+      helperText={
+        displayError
+          ? errorMessage || "Campo obrigatório"
+          : props.helperText || ""
+      }
       sx={{
-        '& .MuiOutlinedInput-root': {
+        "& .MuiOutlinedInput-root": {
           borderRadius: 2,
-          transition: 'all 0.2s ease',
-          '&:hover': {
-            '& .MuiOutlinedInput-notchedOutline': {
-              borderColor: displayError ? '#d32f2f' : 'primary.main',
+          transition: "all 0.2s ease",
+          "&:hover": {
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: displayError ? "#d32f2f" : "primary.main",
             },
           },
-          '&.Mui-focused': {
-            '& .MuiOutlinedInput-notchedOutline': {
+          "&.Mui-focused": {
+            "& .MuiOutlinedInput-notchedOutline": {
               borderWidth: 2,
-              borderColor: displayError ? '#d32f2f' : 'primary.main',
+              borderColor: displayError ? "#d32f2f" : "primary.main",
             },
           },
-          '&.Mui-error': {
-            '& .MuiOutlinedInput-notchedOutline': {
-              borderColor: '#d32f2f',
+          "&.Mui-error": {
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#d32f2f",
             },
           },
         },
-        '& .MuiFormHelperText-root': {
+        "& .MuiFormHelperText-root": {
           marginLeft: 0,
           marginTop: 1,
-          fontSize: '0.75rem',
-          transition: 'all 0.2s ease',
+          fontSize: "0.75rem",
+          transition: "all 0.2s ease",
         },
-        '& .MuiInputLabel-root': {
-          '&.Mui-focused': {
-            color: displayError ? '#d32f2f' : 'primary.main',
+        "& .MuiInputLabel-root": {
+          "&.Mui-focused": {
+            color: displayError ? "#d32f2f" : "primary.main",
           },
         },
         ...props.sx,

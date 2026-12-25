@@ -1,5 +1,15 @@
 import React from "react";
-import { Alert, Box, Button, Divider, Paper, TextField, Typography, CircularProgress, Grid } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Divider,
+  Paper,
+  TextField,
+  Typography,
+  CircularProgress,
+  Grid,
+} from "@mui/material";
 import AddressFields from "./form/AddressFields";
 import ShelterMediaForm from "./form/ShelterMediaForm";
 import { useIsFeatureEnabled, FeatureFlagKeys } from "@/features/feature-flags";
@@ -56,7 +66,11 @@ export default function ShelterFormLeftPanel({
   return (
     <Paper elevation={2} className="shelterFormCard">
       {!!error && (
-        <Alert severity="error" className="shelterFormCard__alert" onClose={onCloseError}>
+        <Alert
+          severity="error"
+          className="shelterFormCard__alert"
+          onClose={onCloseError}
+        >
           {error}
         </Alert>
       )}
@@ -89,13 +103,20 @@ export default function ShelterFormLeftPanel({
           <>
             <Divider className="shelterFormCard__divider" />
 
-            <Typography variant="subtitle1" fontWeight={700} className="shelterFormCard__sectionTitle">
+            <Typography
+              variant="subtitle1"
+              fontWeight={700}
+              className="shelterFormCard__sectionTitle"
+            >
               Endereço
             </Typography>
 
             <Box className="shelterFormAddress">
               <Grid container spacing={2}>
-                <AddressFields value={address ?? {}} onChange={onChangeAddress} />
+                <AddressFields
+                  value={address ?? {}}
+                  onChange={onChangeAddress}
+                />
               </Grid>
             </Box>
           </>
@@ -122,11 +143,21 @@ export default function ShelterFormLeftPanel({
 
         {showActions && (
           <div className="shelterFormCard__actions">
-            <Button variant="outlined" onClick={onCancel} disabled={dialogLoading} className="shelterFormBtn">
+            <Button
+              variant="outlined"
+              onClick={onCancel}
+              disabled={dialogLoading}
+              className="shelterFormBtn"
+            >
               Cancelar
             </Button>
 
-            <Button variant="contained" onClick={onSubmit} disabled={dialogLoading} className="shelterFormBtn">
+            <Button
+              variant="contained"
+              onClick={onSubmit}
+              disabled={dialogLoading}
+              className="shelterFormBtn"
+            >
               {isEdit ? "Salvar" : "Criar"}
             </Button>
           </div>

@@ -157,7 +157,8 @@ export default function ListSheets() {
             Histórico de presenças
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Consulte o histórico de encontros, filtre por período, abrigo ou situação e veja a chamada completa.
+            Consulte o histórico de encontros, filtre por período, abrigo ou
+            situação e veja a chamada completa.
           </Typography>
         </Box>
         {!resource.loading && !resource.error ? (
@@ -315,7 +316,9 @@ export default function ListSheets() {
             minDate={start || undefined}
             error={!valid}
             helperText={
-              !valid ? "A data final deve ser igual ou posterior à inicial." : undefined
+              !valid
+                ? "A data final deve ser igual ou posterior à inicial."
+                : undefined
             }
             testId={`${ATTENDANCE_HISTORY_PREFIX}-filter-end`}
           />
@@ -384,7 +387,9 @@ export default function ListSheets() {
                 onChange={(event) => setFilter("shelterId", event.target.value)}
                 InputLabelProps={{ shrink: true }}
                 SelectProps={{ displayEmpty: true }}
-                inputProps={{ "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-shelter` }}
+                inputProps={{
+                  "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-shelter`,
+                }}
                 sx={FIELD_SX}
               >
                 <MenuItem value="">Todos os abrigos</MenuItem>
@@ -403,7 +408,9 @@ export default function ListSheets() {
                 onChange={(event) => setFilter("category", event.target.value)}
                 InputLabelProps={{ shrink: true }}
                 SelectProps={{ displayEmpty: true }}
-                inputProps={{ "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-category` }}
+                inputProps={{
+                  "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-category`,
+                }}
                 sx={FIELD_SX}
               >
                 <MenuItem value="">Todos</MenuItem>
@@ -422,10 +429,14 @@ export default function ListSheets() {
                 onChange={(event) => setFilter("status", event.target.value)}
                 InputLabelProps={{ shrink: true }}
                 SelectProps={{ displayEmpty: true }}
-                inputProps={{ "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-status` }}
+                inputProps={{
+                  "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-status`,
+                }}
                 sx={FIELD_SX}
               >
-                <MenuItem value={AttendanceSheetStatusFilter.ALL}>Todas</MenuItem>
+                <MenuItem value={AttendanceSheetStatusFilter.ALL}>
+                  Todas
+                </MenuItem>
                 {ATTENDANCE_STATUS_FILTER_OPTIONS.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
@@ -441,7 +452,9 @@ export default function ListSheets() {
                   value={filters.sort}
                   onChange={(event) => setFilter("sort", event.target.value)}
                   InputLabelProps={{ shrink: true }}
-                  inputProps={{ "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-sort` }}
+                  inputProps={{
+                    "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-sort`,
+                  }}
                   sx={FIELD_SX}
                 >
                   {ATTENDANCE_HISTORY_SORT_OPTIONS.map((option) => (

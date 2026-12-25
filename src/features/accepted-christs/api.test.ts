@@ -10,9 +10,15 @@ describe("apiCreateAcceptedChrist", () => {
   beforeEach(() => post.mockReset());
 
   it("envia o payload para POST /accepted-christs e devolve o corpo", async () => {
-    const payload = { shelteredId: "s1", decision: "ACCEPTED", notes: "n" } as never;
+    const payload = {
+      shelteredId: "s1",
+      decision: "ACCEPTED",
+      notes: "n",
+    } as never;
     post.mockResolvedValue({ data: { id: "a1" } });
-    await expect(apiCreateAcceptedChrist(payload)).resolves.toEqual({ id: "a1" });
+    await expect(apiCreateAcceptedChrist(payload)).resolves.toEqual({
+      id: "a1",
+    });
     expect(post).toHaveBeenCalledWith("/accepted-christs", payload);
   });
 });

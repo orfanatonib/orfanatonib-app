@@ -62,8 +62,12 @@ export default function PagelaList({
     filters.visit !== undefined ||
     filters.presentQ !== "any";
 
-  const [yearText, setYearText] = React.useState<string>(filters.year?.toString() ?? "");
-  const [visitText, setVisitText] = React.useState<string>(filters.visit?.toString() ?? "");
+  const [yearText, setYearText] = React.useState<string>(
+    filters.year?.toString() ?? "",
+  );
+  const [visitText, setVisitText] = React.useState<string>(
+    filters.visit?.toString() ?? "",
+  );
 
   React.useEffect(() => {
     setYearText(filters.year?.toString() ?? "");
@@ -85,7 +89,7 @@ export default function PagelaList({
     if (!Number.isFinite(n)) return;
     const clamped = Math.max(2000, Math.min(9999, n));
     if (clamped !== filters.year) filters.setYear(clamped);
-    setYearText(String(clamped)); 
+    setYearText(String(clamped));
   }, [yearText, filters.year, filters.setYear]);
 
   const applyVisitFromText = React.useCallback(() => {
@@ -128,7 +132,7 @@ export default function PagelaList({
         return;
       }
       const digits = raw.replace(/\D+/g, "");
-      if (digits.length < 1) return; 
+      if (digits.length < 1) return;
       const n = Number(digits);
       if (!Number.isFinite(n)) return;
       const clamped = Math.max(1, Math.min(53, Math.floor(n)));
@@ -147,8 +151,7 @@ export default function PagelaList({
   };
 
   const onKeyDownApply =
-    (apply: () => void) =>
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
+    (apply: () => void) => (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter") apply();
     };
 
@@ -159,7 +162,10 @@ export default function PagelaList({
           display: "grid",
           gap: 1,
           pt: 1,
-          gridTemplateColumns: { xs: "1fr", sm: "repeat(5, minmax(140px, 1fr))" },
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "repeat(5, minmax(140px, 1fr))",
+          },
           alignItems: "center",
           overflowX: "auto",
           pb: 0.5,
@@ -174,7 +180,12 @@ export default function PagelaList({
           onChange={(e) => handleYearChange(e.target.value)}
           onBlur={applyYearFromText}
           onKeyDown={onKeyDownApply(applyYearFromText)}
-          inputProps={{ inputMode: "numeric", pattern: "[0-9]*", maxLength: 4, "data-testid": `${TID}-filter-year` }}
+          inputProps={{
+            inputMode: "numeric",
+            pattern: "[0-9]*",
+            maxLength: 4,
+            "data-testid": `${TID}-filter-year`,
+          }}
           fullWidth
         />
 
@@ -187,7 +198,12 @@ export default function PagelaList({
           onChange={(e) => handleVisitChange(e.target.value)}
           onBlur={applyVisitFromText}
           onKeyDown={onKeyDownApply(applyVisitFromText)}
-          inputProps={{ inputMode: "numeric", pattern: "[0-9]*", maxLength: 2, "data-testid": `${TID}-filter-week` }}
+          inputProps={{
+            inputMode: "numeric",
+            pattern: "[0-9]*",
+            maxLength: 2,
+            "data-testid": `${TID}-filter-week`,
+          }}
           sx={{ width: { xs: "100%", sm: "100%" } }}
         />
 
@@ -199,22 +215,37 @@ export default function PagelaList({
             onChange={(e) => filters.setPresentQ(e.target.value as Tri)}
             data-testid={`${TID}-filter-present`}
           >
-            <MenuItem value="any" data-testid={`${TID}-filter-present-option-any`}>
+            <MenuItem
+              value="any"
+              data-testid={`${TID}-filter-present-option-any`}
+            >
               <AllInclusiveIcon fontSize="small" style={{ marginRight: 8 }} />
               Qualquer
             </MenuItem>
-            <MenuItem value="yes" data-testid={`${TID}-filter-present-option-yes`}>
+            <MenuItem
+              value="yes"
+              data-testid={`${TID}-filter-present-option-yes`}
+            >
               <CheckCircleIcon fontSize="small" style={{ marginRight: 8 }} />
               Sim
             </MenuItem>
-            <MenuItem value="no" data-testid={`${TID}-filter-present-option-no`}>
+            <MenuItem
+              value="no"
+              data-testid={`${TID}-filter-present-option-no`}
+            >
               <HighlightOffIcon fontSize="small" style={{ marginRight: 8 }} />
               Não
             </MenuItem>
           </Select>
         </FormControl>
 
-        <Box sx={{ gridColumn: { xs: "1 / -1", sm: "auto" }, display: "flex", justifyContent: "flex-end" }}>
+        <Box
+          sx={{
+            gridColumn: { xs: "1 / -1", sm: "auto" },
+            display: "flex",
+            justifyContent: "flex-end",
+          }}
+        >
           {hasAny && (
             <Button
               onClick={() => {
@@ -225,7 +256,11 @@ export default function PagelaList({
               size="small"
               variant="text"
               data-testid={`${TID}-clear-filters`}
-              sx={{ fontWeight: 700, textTransform: "none", minHeight: MIN_TOUCH_TARGET_PX }}
+              sx={{
+                fontWeight: 700,
+                textTransform: "none",
+                minHeight: MIN_TOUCH_TARGET_PX,
+              }}
             >
               Limpar filtros
             </Button>
@@ -242,7 +277,16 @@ export default function PagelaList({
           ))}
         </Grid>
       ) : (
-        <Paper variant="outlined" data-testid={`${TID}-empty`} sx={{ p: 2, borderRadius: 3, textAlign: "center", color: "text.secondary" }}>
+        <Paper
+          variant="outlined"
+          data-testid={`${TID}-empty`}
+          sx={{
+            p: 2,
+            borderRadius: 3,
+            textAlign: "center",
+            color: "text.secondary",
+          }}
+        >
           <Typography variant="body2">Sem registros para a busca.</Typography>
         </Paper>
       )}

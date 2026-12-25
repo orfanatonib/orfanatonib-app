@@ -1,2 +1,2 @@
-export { default as FofinhoButton } from './FofinhoButton';
-export { default as MemberQuickActions } from './MemberQuickActions';
+export { default as FofinhoButton } from "./FofinhoButton";
+export { default as MemberQuickActions } from "./MemberQuickActions";

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { apiListMyTeams } from "./api";
 import { MyTeamResponseDto } from "./types";
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 export function useMyTeams() {
   const [teams, setTeams] = useState<MyTeamResponseDto[]>([]);

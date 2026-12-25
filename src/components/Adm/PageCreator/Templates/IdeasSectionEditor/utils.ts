@@ -1,21 +1,27 @@
-import type { IdeasSection } from '@/store/slices/ideas/ideasSlice';
-import { buildIdeasSectionFormData } from '@/features/ideas-sections/payload';
-import { IDEA_MEDIA_STATUS_MESSAGES } from './constants';
+import type { IdeasSection } from "@/store/slices/ideas/ideasSlice";
+import { buildIdeasSectionFormData } from "@/features/ideas-sections/payload";
+import { IDEA_MEDIA_STATUS_MESSAGES } from "./constants";
 import {
   AdminSaveIssue,
   IdeaMediaStatus,
   type AdminSaveValidationInput,
   type IdeasPageOption,
-} from './types';
+} from "./types";
 
 /** Estado das mídias do rascunho: quantas estão prontas e quantas existem. */
-export function getIdeaMediaStatus(sendableCount: number, totalCount: number): IdeaMediaStatus {
+export function getIdeaMediaStatus(
+  sendableCount: number,
+  totalCount: number,
+): IdeaMediaStatus {
   if (sendableCount > 0) return IdeaMediaStatus.READY;
   return totalCount > 0 ? IdeaMediaStatus.INCOMPLETE : IdeaMediaStatus.EMPTY;
 }
 
 /** Texto do aviso de mídias do membro. */
-export function getIdeaMediaStatusMessage(status: IdeaMediaStatus, sendableCount: number): string {
+export function getIdeaMediaStatusMessage(
+  status: IdeaMediaStatus,
+  sendableCount: number,
+): string {
   switch (status) {
     case IdeaMediaStatus.READY:
       return `${sendableCount} mídia(s) pronta(s) para envio`;
@@ -27,7 +33,10 @@ export function getIdeaMediaStatusMessage(status: IdeaMediaStatus, sendableCount
 }
 
 /** Primeira pendência que impede salvar (página de destino antes do id). */
-export function validateAdminSave({ pageId, sectionId }: AdminSaveValidationInput): AdminSaveIssue | null {
+export function validateAdminSave({
+  pageId,
+  sectionId,
+}: AdminSaveValidationInput): AdminSaveIssue | null {
   if (!pageId) return AdminSaveIssue.MISSING_PAGE;
   if (!sectionId) return AdminSaveIssue.MISSING_SECTION_ID;
   return null;
@@ -61,5 +70,6 @@ export function buildMemberIdeaFormData(section: IdeasSection): FormData {
   });
 }
 
-export const isPublicValue = (value: string): boolean => value === 'true';
-export const publicToValue = (isPublic: boolean | undefined): string => (isPublic ? 'true' : 'false');
+export const isPublicValue = (value: string): boolean => value === "true";
+export const publicToValue = (isPublic: boolean | undefined): string =>
+  isPublic ? "true" : "false";

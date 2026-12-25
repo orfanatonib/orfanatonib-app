@@ -1,6 +1,6 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { RouteData } from '@/store/slices/route/routeSlice';
-import { MediaItem } from '@/store/slices/types';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { RouteData } from "@/store/slices/route/routeSlice";
+import { MediaItem } from "@/store/slices/types";
 
 export interface IdeasSection {
   id?: string;
@@ -33,7 +33,7 @@ const initialState: IdeasState = {
 };
 
 const ideasSlice = createSlice({
-  name: 'ideas',
+  name: "ideas",
   initialState,
   reducers: {
     setIdeasData: (state, action: PayloadAction<IdeasPageData>) => {

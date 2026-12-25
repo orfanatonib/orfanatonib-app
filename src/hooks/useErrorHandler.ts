@@ -1,13 +1,13 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 import {
   handleError,
   handleSilentError,
   withAsyncErrorHandling,
   retryOperation,
   type AppError,
-  type ErrorHandlingOptions
-} from '@/utils/errorHandler';
-import type { ErrorState } from '@/types/error';
+  type ErrorHandlingOptions,
+} from "@/utils/errorHandler";
+import type { ErrorState } from "@/types/error";
 
 export interface UseErrorHandlerResult {
   error: AppError | null;
@@ -15,15 +15,18 @@ export interface UseErrorHandlerResult {
   isRetrying: boolean;
   retryCount: number;
   handleError: (error: unknown, options?: ErrorHandlingOptions) => AppError;
-  handleSilentError: (error: unknown, options?: Omit<ErrorHandlingOptions, 'showNotification'>) => AppError;
+  handleSilentError: (
+    error: unknown,
+    options?: Omit<ErrorHandlingOptions, "showNotification">,
+  ) => AppError;
   clearError: () => void;
   executeWithErrorHandling: <T>(
     operation: () => Promise<T>,
-    options?: ErrorHandlingOptions
+    options?: ErrorHandlingOptions,
   ) => Promise<T | undefined>;
   executeWithRetry: <T>(
     operation: () => Promise<T>,
-    options?: ErrorHandlingOptions & { maxRetries?: number }
+    options?: ErrorHandlingOptions & { maxRetries?: number },
   ) => Promise<T | undefined>;
 }
 
@@ -35,41 +38,54 @@ export function useErrorHandler(context?: string): UseErrorHandlerResult {
     retryCount: 0,
   });
 
-  const handleErrorWithContext = useCallback((error: unknown, options?: ErrorHandlingOptions) => {
-    const fullContext = [context, options?.context].filter(Boolean).join(' - ');
-    const appError = handleError(
-      error,
-      fullContext,
-      options?.showNotification ?? true,
-      options?.logError ?? true
-    );
+  const handleErrorWithContext = useCallback(
+    (error: unknown, options?: ErrorHandlingOptions) => {
+      const fullContext = [context, options?.context]
+        .filter(Boolean)
+        .join(" - ");
+      const appError = handleError(
+        error,
+        fullContext,
+        options?.showNotification ?? true,
+        options?.logError ?? true,
+      );
 
-    setErrorState(prev => ({
-      ...prev,
-      error: appError,
-      isLoading: false,
-      isRetrying: false,
-    }));
+      setErrorState((prev) => ({
+        ...prev,
+        error: appError,
+        isLoading: false,
+        isRetrying: false,
+      }));
 
-    return appError;
-  }, [context]);
+      return appError;
+    },
+    [context],
+  );
 
-  const handleSilentErrorWithContext = useCallback((error: unknown, options?: Omit<ErrorHandlingOptions, 'showNotification'>) => {
-    const fullContext = [context, options?.context].filter(Boolean).join(' - ');
-    const appError = handleSilentError(error, fullContext);
+  const handleSilentErrorWithContext = useCallback(
+    (
+      error: unknown,
+      options?: Omit<ErrorHandlingOptions, "showNotification">,
+    ) => {
+      const fullContext = [context, options?.context]
+        .filter(Boolean)
+        .join(" - ");
+      const appError = handleSilentError(error, fullContext);
 
-    setErrorState(prev => ({
-      ...prev,
-      error: appError,
-      isLoading: false,
-      isRetrying: false,
-    }));
+      setErrorState((prev) => ({
+        ...prev,
+        error: appError,
+        isLoading: false,
+        isRetrying: false,
+      }));
 
-    return appError;
-  }, [context]);
+      return appError;
+    },
+    [context],
+  );
 
   const clearError = useCallback(() => {
-    setErrorState(prev => ({
+    setErrorState((prev) => ({
       ...prev,
       error: null,
       isLoading: false,
@@ -78,55 +94,57 @@ export function useErrorHandler(context?: string): UseErrorHandlerResult {
     }));
   }, []);
 
-  const executeWithErrorHandling = useCallback(async <T,>(
-    operation: () => Promise<T>,
-    options?: ErrorHandlingOptions
-  ): Promise<T | undefined> => {
-    setErrorState(prev => ({ ...prev, isLoading: true, error: null }));
+  const executeWithErrorHandling = useCallback(
+    async <T>(
+      operation: () => Promise<T>,
+      options?: ErrorHandlingOptions,
+    ): Promise<T | undefined> => {
+      setErrorState((prev) => ({ ...prev, isLoading: true, error: null }));
 
-    const fullContext = [context, options?.context].filter(Boolean).join(' - ');
+      const fullContext = [context, options?.context]
+        .filter(Boolean)
+        .join(" - ");
 
-    const result = await withAsyncErrorHandling(
-      operation,
-      fullContext,
-      {
+      const result = await withAsyncErrorHandling(operation, fullContext, {
         showNotification: options?.showNotification ?? true,
         retry: false,
         fallback: options?.fallback as T | undefined,
-      }
-    );
+      });
 
-    setErrorState(prev => ({
-      ...prev,
-      isLoading: false,
-    }));
+      setErrorState((prev) => ({
+        ...prev,
+        isLoading: false,
+      }));
 
-    return result;
-  }, [context]);
+      return result;
+    },
+    [context],
+  );
 
-  const executeWithRetry = useCallback(async <T,>(
-    operation: () => Promise<T>,
-    options?: ErrorHandlingOptions & { maxRetries?: number }
-  ): Promise<T | undefined> => {
-    setErrorState(prev => ({
-      ...prev,
-      isLoading: true,
-      error: null,
-      isRetrying: false,
-      retryCount: 0
-    }));
+  const executeWithRetry = useCallback(
+    async <T>(
+      operation: () => Promise<T>,
+      options?: ErrorHandlingOptions & { maxRetries?: number },
+    ): Promise<T | undefined> => {
+      setErrorState((prev) => ({
+        ...prev,
+        isLoading: true,
+        error: null,
+        isRetrying: false,
+        retryCount: 0,
+      }));
 
-    const fullContext = [context, options?.context].filter(Boolean).join(' - ');
-    const { maxRetries } = options || {};
+      const fullContext = [context, options?.context]
+        .filter(Boolean)
+        .join(" - ");
+      const { maxRetries } = options || {};
 
-    try {
-      const result = await retryOperation(
-        operation,
-        {
+      try {
+        const result = await retryOperation(operation, {
           maxRetries,
           context: fullContext,
           onRetry: (attempt, error) => {
-            setErrorState(prev => ({
+            setErrorState((prev) => ({
               ...prev,
               isRetrying: true,
               retryCount: attempt,
@@ -134,36 +152,37 @@ export function useErrorHandler(context?: string): UseErrorHandlerResult {
 
             handleSilentError(error, `${fullContext} - Retry ${attempt}`);
           },
-        }
-      );
+        });
 
-      setErrorState(prev => ({
-        ...prev,
-        isLoading: false,
-        isRetrying: false,
-        retryCount: 0,
-        error: null,
-      }));
+        setErrorState((prev) => ({
+          ...prev,
+          isLoading: false,
+          isRetrying: false,
+          retryCount: 0,
+          error: null,
+        }));
 
-      return result;
-    } catch (error) {
-      const appError = handleError(
-        error,
-        fullContext,
-        options?.showNotification ?? true,
-        options?.logError ?? true
-      );
+        return result;
+      } catch (error) {
+        const appError = handleError(
+          error,
+          fullContext,
+          options?.showNotification ?? true,
+          options?.logError ?? true,
+        );
 
-      setErrorState(prev => ({
-        ...prev,
-        isLoading: false,
-        isRetrying: false,
-        error: appError,
-      }));
+        setErrorState((prev) => ({
+          ...prev,
+          isLoading: false,
+          isRetrying: false,
+          error: appError,
+        }));
 
-      return options?.fallback as T | undefined;
-    }
-  }, [context]);
+        return options?.fallback as T | undefined;
+      }
+    },
+    [context],
+  );
 
   return {
     error: errorState.error,

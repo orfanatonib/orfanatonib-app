@@ -1,12 +1,40 @@
 import React, { useMemo } from "react";
-import { Dialog, DialogContent, DialogActions, Button, Box, Typography, Chip, Grid, Stack, Tooltip, IconButton, Alert, Link, Paper, useMediaQuery, useTheme, Avatar } from "@mui/material";
-import { WhatsApp, PhoneIphone, AlternateEmail, Badge, AccessTime } from "@mui/icons-material";
+import {
+  Dialog,
+  DialogContent,
+  DialogActions,
+  Button,
+  Box,
+  Typography,
+  Chip,
+  Grid,
+  Stack,
+  Tooltip,
+  IconButton,
+  Alert,
+  Link,
+  Paper,
+  useMediaQuery,
+  useTheme,
+  Avatar,
+} from "@mui/material";
+import {
+  WhatsApp,
+  PhoneIphone,
+  AlternateEmail,
+  Badge,
+  AccessTime,
+} from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import { UserRow } from "../types";
 import { UserRole } from "@/store/slices/auth/authSlice";
 import { buildWhatsappLink } from "@/utils/whatsapp";
 import { formatDate } from "@/utils/dateUtils";
-import { roleChipColor, anchorProps, isCoreOrSensitive } from "@/utils/textUtils";
+import {
+  roleChipColor,
+  anchorProps,
+  isCoreOrSensitive,
+} from "@/utils/textUtils";
 import { CopyButton } from "@/components/common/CopyButton";
 import { initials } from "@/utils/textUtils";
 import { RootState } from "@/store/slices";
@@ -30,7 +58,11 @@ function LineCard({
   children: React.ReactNode;
 }) {
   return (
-    <Paper data-testid="user-view-card" variant="outlined" sx={{ p: 1.25, borderRadius: 2 }}>
+    <Paper
+      data-testid="user-view-card"
+      variant="outlined"
+      sx={{ p: 1.25, borderRadius: 2 }}
+    >
       <Stack spacing={0.5}>
         <Stack direction="row" spacing={0.75} alignItems="center">
           {icon}
@@ -48,11 +80,20 @@ export default function UserViewDialog({ open, user, onClose }: Props) {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
-const { user: loggedUser } = useSelector((state: RootState) => state.auth);
-const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.name, user.phone) ?? undefined : undefined), [user, loggedUser?.name]);
+  const { user: loggedUser } = useSelector((state: RootState) => state.auth);
+  const waLink = useMemo(
+    () =>
+      user
+        ? (buildWhatsappLink(user.name, loggedUser?.name, user.phone) ??
+          undefined)
+        : undefined,
+    [user, loggedUser?.name],
+  );
   const telLink = user?.phone ? `tel:${user.phone}` : undefined;
 
-  const teamLabel = useMemberTeamLabel(open && user?.role === UserRole.MEMBER ? user.id : undefined);
+  const teamLabel = useMemberTeamLabel(
+    open && user?.role === UserRole.MEMBER ? user.id : undefined,
+  );
 
   return (
     <Dialog
@@ -120,10 +161,8 @@ const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.na
                     variant="outlined"
                   />
                 </Stack>
-
               </Box>
             </Stack>
-
           </Stack>
         )}
       </Box>
@@ -135,9 +174,21 @@ const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.na
           <Stack spacing={2}>
             <Grid container spacing={1.25}>
               <Grid item xs={12} sm={6}>
-                <LineCard icon={<AlternateEmail fontSize="small" />} title="E-mail">
-                  <Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap">
-                    <Link href={`mailto:${user.email}`} underline="hover" sx={{ fontSize: ".95rem" }}>
+                <LineCard
+                  icon={<AlternateEmail fontSize="small" />}
+                  title="E-mail"
+                >
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    alignItems="center"
+                    flexWrap="wrap"
+                  >
+                    <Link
+                      href={`mailto:${user.email}`}
+                      underline="hover"
+                      sx={{ fontSize: ".95rem" }}
+                    >
                       {user.email}
                     </Link>
                     <CopyButton value={user.email} title="Copiar e-mail" />
@@ -145,15 +196,32 @@ const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.na
                 </LineCard>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <LineCard icon={<PhoneIphone fontSize="small" />} title="Telefone">
+                <LineCard
+                  icon={<PhoneIphone fontSize="small" />}
+                  title="Telefone"
+                >
                   {user.phone ? (
-                    <Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap">
-                      <Link href={telLink} underline="hover" sx={{ fontSize: ".95rem" }}>
+                    <Stack
+                      direction="row"
+                      spacing={0.5}
+                      alignItems="center"
+                      flexWrap="wrap"
+                    >
+                      <Link
+                        href={telLink}
+                        underline="hover"
+                        sx={{ fontSize: ".95rem" }}
+                      >
                         {user.phone}
                       </Link>
                       <Tooltip title={waLink ? "Abrir WhatsApp" : "Sem número"}>
                         <span>
-                          <IconButton size="small" color="success" {...anchorProps(waLink)} disabled={!waLink}>
+                          <IconButton
+                            size="small"
+                            color="success"
+                            {...anchorProps(waLink)}
+                            disabled={!waLink}
+                          >
                             <WhatsApp fontSize="small" />
                           </IconButton>
                         </span>
@@ -191,24 +259,34 @@ const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.na
             </Paper>
 
             {user.role === UserRole.MEMBER && (
-              <LineCard icon={<Badge fontSize="small" />} title="Equipe informada">
+              <LineCard
+                icon={<Badge fontSize="small" />}
+                title="Equipe informada"
+              >
                 <Typography data-testid="user-view-team" variant="body2">
                   {teamLabel}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
-                  Esta é a equipe que o membro informou no cadastro ou que foi atribuída pela coordenação.
+                  Esta é a equipe que o membro informou no cadastro ou que foi
+                  atribuída pela coordenação.
                 </Typography>
               </LineCard>
             )}
 
             <Grid container spacing={1.25}>
               <Grid item xs={12} sm={6}>
-                <LineCard icon={<AccessTime fontSize="small" />} title="Criado em">
+                <LineCard
+                  icon={<AccessTime fontSize="small" />}
+                  title="Criado em"
+                >
                   <Typography>{formatDate(user.createdAt)}</Typography>
                 </LineCard>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <LineCard icon={<AccessTime fontSize="small" />} title="Atualizado em">
+                <LineCard
+                  icon={<AccessTime fontSize="small" />}
+                  title="Atualizado em"
+                >
                   <Typography>{formatDate(user.updatedAt)}</Typography>
                 </LineCard>
               </Grid>
@@ -267,7 +345,11 @@ const waLink = useMemo(() => (user ? buildWhatsappLink(user.name, loggedUser?.na
           </span>
         </Tooltip>
 
-        <Button fullWidth={isXs} onClick={onClose} data-testid="user-view-close">
+        <Button
+          fullWidth={isXs}
+          onClick={onClose}
+          data-testid="user-view-close"
+        >
           Fechar
         </Button>
       </DialogActions>

@@ -1,13 +1,15 @@
-import { logger } from '../logger';
-import { RETRY_CONFIG } from './constants';
-import { analyzeError } from './analyze';
+import { logger } from "../logger";
+import { RETRY_CONFIG } from "./constants";
+import { analyzeError } from "./analyze";
 
 export async function sleep(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function calculateRetryDelay(attempt: number): number {
-  const delay = RETRY_CONFIG.baseDelay * Math.pow(RETRY_CONFIG.backoffMultiplier, attempt - 1);
+  const delay =
+    RETRY_CONFIG.baseDelay *
+    Math.pow(RETRY_CONFIG.backoffMultiplier, attempt - 1);
   return Math.min(delay, RETRY_CONFIG.maxDelay);
 }
 
@@ -17,7 +19,7 @@ export async function retryOperation<T>(
     maxRetries?: number;
     context?: string;
     onRetry?: (attempt: number, error: unknown) => void;
-  } = {}
+  } = {},
 ): Promise<T> {
   const { maxRetries = RETRY_CONFIG.maxRetries, context, onRetry } = options;
   let lastError: unknown;
@@ -29,15 +31,13 @@ export async function retryOperation<T>(
       lastError = error;
       const errorAnalysis = analyzeError(error);
 
-
       if (!errorAnalysis.retryable || attempt > maxRetries) {
         break;
       }
 
-
       logger.warn(`Retry attempt ${attempt}/${maxRetries}`, {
-        feature: 'error-handler',
-        action: 'retry',
+        feature: "error-handler",
+        action: "retry",
         context,
         metadata: {
           attempt,
@@ -48,7 +48,6 @@ export async function retryOperation<T>(
       });
 
       onRetry?.(attempt, error);
-
 
       const delay = calculateRetryDelay(attempt);
       await sleep(delay);

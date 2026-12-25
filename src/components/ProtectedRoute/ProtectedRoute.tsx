@@ -1,7 +1,10 @@
 import React from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { RootState as RootStateType, AppDispatch as AppDispatchType } from "@/store/slices";
+import {
+  RootState as RootStateType,
+  AppDispatch as AppDispatchType,
+} from "@/store/slices";
 import { Box, CircularProgress, Typography, Button } from "@mui/material";
 import { UserRole, logout } from "@/store/slices/auth/authSlice";
 
@@ -18,9 +21,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 }) => {
   const location = useLocation();
   const dispatch = useDispatch<AppDispatchType>();
-  const { isAuthenticated, user, loadingUser, initialized, accessToken } = useSelector(
-    (state: RootStateType) => state.auth
-  );
+  const { isAuthenticated, user, loadingUser, initialized, accessToken } =
+    useSelector((state: RootStateType) => state.auth);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -52,10 +54,10 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
           sx={{
             mt: 2,
             borderWidth: 2,
-            '&:hover': {
+            "&:hover": {
               borderWidth: 2,
-              bgcolor: 'rgba(211, 47, 47, 0.04)',
-            }
+              bgcolor: "rgba(211, 47, 47, 0.04)",
+            },
           }}
         >
           Sair
@@ -69,7 +71,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   if (requiredRole) {
-    const rolesArray = Array.isArray(requiredRole) ? requiredRole : [requiredRole];
+    const rolesArray = Array.isArray(requiredRole)
+      ? requiredRole
+      : [requiredRole];
     const userRole = user?.role as UserRole | undefined;
 
     if (adminBypass && userRole === UserRole.ADMIN) {
@@ -77,7 +81,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     }
 
     if (!userRole || !rolesArray.includes(userRole)) {
-      return <Navigate to={redirectTo} state={{ error: "Acesso negado" }} replace />;
+      return (
+        <Navigate to={redirectTo} state={{ error: "Acesso negado" }} replace />
+      );
     }
   }
 

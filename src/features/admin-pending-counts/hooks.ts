@@ -1,16 +1,20 @@
-import { useCallback } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { getPendingCount } from './api';
+import { getPendingCount } from "./api";
 import {
   PENDING_COUNT_POLL_MS,
   PENDING_COUNT_STALE_TIME_MS,
   pendingCountKeys,
-} from './constants';
-import type { PendingCountKind } from './types';
+} from "./constants";
+import type { PendingCountKind } from "./types";
 
 /** Pendentes de uma fila para o selo. Só liga quando `enabled` (admin logado). */
-export function usePendingCount(kind: PendingCountKind, userId: string | null, enabled: boolean) {
+export function usePendingCount(
+  kind: PendingCountKind,
+  userId: string | null,
+  enabled: boolean,
+) {
   return useQuery({
     queryKey: pendingCountKeys.byKind(kind, userId),
     queryFn: ({ signal }) => getPendingCount(kind, signal),

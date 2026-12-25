@@ -35,7 +35,14 @@ export type ListingPagination = {
 /** Selo colorido exibido no canto do card. */
 export type ListingBadge = {
   label: string;
-  color: "default" | "primary" | "secondary" | "success" | "warning" | "error" | "info";
+  color:
+    | "default"
+    | "primary"
+    | "secondary"
+    | "success"
+    | "warning"
+    | "error"
+    | "info";
 };
 
 /** Uma informação curta na faixa de metadados do card. */

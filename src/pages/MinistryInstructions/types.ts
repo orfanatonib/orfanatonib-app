@@ -1,10 +1,10 @@
-import type { ComponentType } from 'react';
+import type { ComponentType } from "react";
 
 export enum ManualSectionVariant {
   /** Cartão com fundo em gradiente e texto claro (o conteúdo foi desenhado para fundo escuro). */
-  Gradient = 'gradient',
+  Gradient = "gradient",
   /** Cartão branco com título escuro. */
-  Light = 'light',
+  Light = "light",
 }
 
 export interface ManualSectionDefinition {

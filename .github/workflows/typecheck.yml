@@ -1,50 +1,39 @@
-name: Type Check
+name: TypeCheck
 
 on:
   push:
-    branches:
-      - main
-      - develop
-      - staging
+    branches: [main, develop, staging]
   pull_request:
-    branches:
-      - main
-      - develop
-      - staging
+    branches: [main, develop, staging]
+
+concurrency:
+  group: typecheck-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
 
 jobs:
-  type-check:
-    name: TypeScript Type Check
+  typecheck:
+    name: TypeCheck
     runs-on: ubuntu-latest
-    
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-      
+
       - name: Install dependencies
         run: npm ci
-      
+
       - name: Run type check
         run: npm run type-check
 
-      - name: Run unit tests (Vitest)
-        run: npm run test:unit
-
-      - name: Coverage da lógica pura (piso 100%)
-        run: npm run test:coverage
-
-      - name: Matriz de cenários do Estúdio (100% dos IDs com teste)
-        run: npm run check:scenarios:studio
-
-      - name: Build
-        run: npm run build
-      
       - name: Comment on PR (on failure)
         if: failure() && github.event_name == 'pull_request'
         uses: actions/github-script@v7

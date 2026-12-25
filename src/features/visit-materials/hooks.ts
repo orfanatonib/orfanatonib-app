@@ -1,31 +1,35 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   deleteVisitMaterial,
   getVisitMaterialById,
   listVisitMaterials,
   setCurrentMaterial,
-} from './api';
+} from "./api";
 import {
   VISIT_MATERIAL_FILTER_DEBOUNCE_MS,
   VISIT_MATERIAL_MESSAGES,
-} from './constants';
-import { visitMaterialErrorMessage } from './errors';
+} from "./constants";
+import { visitMaterialErrorMessage } from "./errors";
 import {
   TestamentType,
   VisitMaterialMutation,
   VisitMaterialSectionCategory,
   VisitMaterialPageResponseDto,
-} from './types';
-import { buildVisitMaterialQuery } from './utils';
+} from "./types";
+import { buildVisitMaterialQuery } from "./utils";
 
 export function useVisitMaterials() {
-  const [materials, setMaterials] = useState<VisitMaterialPageResponseDto[]>([]);
-  const [search, setSearch] = useState('');
+  const [materials, setMaterials] = useState<VisitMaterialPageResponseDto[]>(
+    [],
+  );
+  const [search, setSearch] = useState("");
   const [testament, setTestament] = useState<TestamentType | undefined>();
-  const [category, setCategory] = useState<VisitMaterialSectionCategory | undefined>();
+  const [category, setCategory] = useState<
+    VisitMaterialSectionCategory | undefined
+  >();
   const [loading, setLoading] = useState(true);
   const [isFiltering, setIsFiltering] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [pendingMutation, setPendingMutation] =
     useState<VisitMaterialMutation | null>(null);
   const latestRequest = useRef(0);
@@ -39,7 +43,7 @@ export function useVisitMaterials() {
     ): Promise<void> => {
       const requestId = latestRequest.current + 1;
       latestRequest.current = requestId;
-      setError('');
+      setError("");
       if (hasLoaded.current) setIsFiltering(true);
       else setLoading(true);
 
@@ -80,7 +84,7 @@ export function useVisitMaterials() {
     async (id: string): Promise<boolean> => {
       if (pendingMutation) return false;
       setPendingMutation(VisitMaterialMutation.DELETE);
-      setError('');
+      setError("");
       try {
         await deleteVisitMaterial({ id });
         await fetchAll();
@@ -104,7 +108,7 @@ export function useVisitMaterials() {
     async (id: string): Promise<boolean> => {
       if (pendingMutation) return false;
       setPendingMutation(VisitMaterialMutation.SET_CURRENT);
-      setError('');
+      setError("");
       try {
         await setCurrentMaterial({ id });
         await fetchAll();
@@ -144,23 +148,21 @@ export function useVisitMaterials() {
 }
 
 export function useVisitMaterial(id: string) {
-  const [material, setMaterial] =
-    useState<VisitMaterialPageResponseDto | null>(null);
+  const [material, setMaterial] = useState<VisitMaterialPageResponseDto | null>(
+    null,
+  );
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const fetchMaterial = useCallback(async (): Promise<void> => {
     setLoading(true);
-    setError('');
+    setError("");
     try {
       setMaterial(await getVisitMaterialById({ id }));
     } catch (caught: unknown) {
       setMaterial(null);
       setError(
-        visitMaterialErrorMessage(
-          caught,
-          VISIT_MATERIAL_MESSAGES.DETAIL_ERROR,
-        ),
+        visitMaterialErrorMessage(caught, VISIT_MATERIAL_MESSAGES.DETAIL_ERROR),
       );
     } finally {
       setLoading(false);

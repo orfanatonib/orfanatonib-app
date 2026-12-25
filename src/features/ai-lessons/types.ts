@@ -1,65 +1,65 @@
 export enum LessonStatus {
-  DRAFT = 'DRAFT',
-  IN_PROGRESS = 'IN_PROGRESS',
-  PACKAGE_READY = 'PACKAGE_READY',
-  IN_REVIEW = 'IN_REVIEW',
-  CHANGES_REQUESTED = 'CHANGES_REQUESTED',
-  READY_FOR_PUBLICATION = 'READY_FOR_PUBLICATION',
-  PUBLISHING = 'PUBLISHING',
-  PUBLISHED = 'PUBLISHED',
-  ARCHIVED = 'ARCHIVED',
+  DRAFT = "DRAFT",
+  IN_PROGRESS = "IN_PROGRESS",
+  PACKAGE_READY = "PACKAGE_READY",
+  IN_REVIEW = "IN_REVIEW",
+  CHANGES_REQUESTED = "CHANGES_REQUESTED",
+  READY_FOR_PUBLICATION = "READY_FOR_PUBLICATION",
+  PUBLISHING = "PUBLISHING",
+  PUBLISHED = "PUBLISHED",
+  ARCHIVED = "ARCHIVED",
 }
 
 export enum LessonCategory {
-  REGULAR = 'REGULAR', // Material Semanal (8 etapas)
-  SPECIAL = 'SPECIAL', // Material Especial (3 etapas: LESSON, LESSON_VISUALS, VERSE_VISUALS)
+  REGULAR = "REGULAR", // Material Semanal (8 etapas)
+  SPECIAL = "SPECIAL", // Material Especial (3 etapas: LESSON, LESSON_VISUALS, VERSE_VISUALS)
 }
 
 export enum LessonStageStatus {
-  NOT_STARTED = 'NOT_STARTED',
-  GENERATING = 'GENERATING',
-  DRAFT = 'DRAFT',
-  PRODUCER_APPROVED = 'PRODUCER_APPROVED',
-  IN_REVIEW = 'IN_REVIEW',
-  CHANGES_REQUESTED = 'CHANGES_REQUESTED',
-  APPROVED = 'APPROVED',
-  FAILED = 'FAILED',
-  STALE = 'STALE',
+  NOT_STARTED = "NOT_STARTED",
+  GENERATING = "GENERATING",
+  DRAFT = "DRAFT",
+  PRODUCER_APPROVED = "PRODUCER_APPROVED",
+  IN_REVIEW = "IN_REVIEW",
+  CHANGES_REQUESTED = "CHANGES_REQUESTED",
+  APPROVED = "APPROVED",
+  FAILED = "FAILED",
+  STALE = "STALE",
 }
 
 export enum LessonStageType {
-  LESSON = 'LESSON',
-  LESSON_VISUALS = 'LESSON_VISUALS',
-  STANDARD_GAME = 'STANDARD_GAME',
-  VERSE_VISUALS = 'VERSE_VISUALS',
-  VERSE_FIXATION = 'VERSE_FIXATION',
-  MEDITATION_YOUNGER = 'MEDITATION_YOUNGER',
-  MEDITATION_OLDER = 'MEDITATION_OLDER',
-  MANUAL_WORK = 'MANUAL_WORK',
+  LESSON = "LESSON",
+  LESSON_VISUALS = "LESSON_VISUALS",
+  STANDARD_GAME = "STANDARD_GAME",
+  VERSE_VISUALS = "VERSE_VISUALS",
+  VERSE_FIXATION = "VERSE_FIXATION",
+  MEDITATION_YOUNGER = "MEDITATION_YOUNGER",
+  MEDITATION_OLDER = "MEDITATION_OLDER",
+  MANUAL_WORK = "MANUAL_WORK",
 }
 
 export enum LessonVisualType {
-  CUTOUT_KIT = 'CUTOUT_KIT',
-  STORY_SEQUENCE = 'STORY_SEQUENCE',
-  CHARACTER_AND_EMOTION = 'CHARACTER_AND_EMOTION',
-  VISUAL_ANCHORS = 'VISUAL_ANCHORS',
-  INTERACTIVE_COLORING = 'INTERACTIVE_COLORING',
+  CUTOUT_KIT = "CUTOUT_KIT",
+  STORY_SEQUENCE = "STORY_SEQUENCE",
+  CHARACTER_AND_EMOTION = "CHARACTER_AND_EMOTION",
+  VISUAL_ANCHORS = "VISUAL_ANCHORS",
+  INTERACTIVE_COLORING = "INTERACTIVE_COLORING",
 }
 
 /** Drawing style of the story visuals, independent of the format (kit or scenes). */
 export enum LessonVisualStyle {
-  CUTE_CARTOON = 'CUTE_CARTOON',
-  ILLUSTRATED = 'ILLUSTRATED',
-  CLASSIC_CARTOON = 'CLASSIC_CARTOON',
+  CUTE_CARTOON = "CUTE_CARTOON",
+  ILLUSTRATED = "ILLUSTRATED",
+  CLASSIC_CARTOON = "CLASSIC_CARTOON",
 }
 
 export enum CutoutCategory {
-  CHARACTERS = 'CHARACTERS',
-  ANIMALS = 'ANIMALS',
-  BUILDINGS = 'BUILDINGS',
-  SCENERY = 'SCENERY',
-  SKY_AND_NATURE = 'SKY_AND_NATURE',
-  OBJECTS = 'OBJECTS',
+  CHARACTERS = "CHARACTERS",
+  ANIMALS = "ANIMALS",
+  BUILDINGS = "BUILDINGS",
+  SCENERY = "SCENERY",
+  SKY_AND_NATURE = "SKY_AND_NATURE",
+  OBJECTS = "OBJECTS",
 }
 
 export interface CutoutKitItem {
@@ -69,12 +69,12 @@ export interface CutoutKitItem {
   storyEvidence?: string;
   variantOf?: string | null;
   extra?: boolean;
-  size?: 'LARGE' | 'MEDIUM' | 'SMALL';
+  size?: "LARGE" | "MEDIUM" | "SMALL";
 }
 
 export enum LessonVisualOrientation {
-  LANDSCAPE = 'LANDSCAPE',
-  PORTRAIT = 'PORTRAIT',
+  LANDSCAPE = "LANDSCAPE",
+  PORTRAIT = "PORTRAIT",
 }
 
 export interface VisualAsset {
@@ -95,17 +95,17 @@ export interface VisualAsset {
 
 export interface VisualCarouselProps {
   assets: VisualAsset[];
-  orientation: LessonVisualOrientation | '';
+  orientation: LessonVisualOrientation | "";
   title?: string;
   ariaLabel?: string;
   testIdPrefix?: string;
 }
 
 export interface StoryVisualConfigurationProps {
-  visualType: LessonVisualType | '';
+  visualType: LessonVisualType | "";
   isSpecial?: boolean;
-  visualOrientation: LessonVisualOrientation | '';
-  visualQuantity: number | '';
+  visualOrientation: LessonVisualOrientation | "";
+  visualQuantity: number | "";
   visualStyle: LessonVisualStyle;
   instructions: string;
   hasVersion: boolean;
@@ -113,7 +113,7 @@ export interface StoryVisualConfigurationProps {
   canGenerate: boolean;
   onVisualTypeChange: (value: LessonVisualType) => void;
   onVisualOrientationChange: (value: LessonVisualOrientation) => void;
-  onVisualQuantityChange: (value: number | '') => void;
+  onVisualQuantityChange: (value: number | "") => void;
   onVisualStyleChange: (value: LessonVisualStyle) => void;
   onInstructionsChange: (value: string) => void;
   onGenerate: () => void;
@@ -124,7 +124,7 @@ export interface StoryVisualConfigurationProps {
 }
 
 export interface TiptapDocument {
-  type: 'doc';
+  type: "doc";
   content?: Array<Record<string, unknown>>;
 }
 export interface LessonVersion {
@@ -146,10 +146,10 @@ export interface LessonStage {
   versions: LessonVersion[];
 }
 export enum LessonPublicationState {
-  IDLE = 'IDLE',
-  PUBLISHING = 'PUBLISHING',
-  FAILED = 'FAILED',
-  PUBLISHED = 'PUBLISHED',
+  IDLE = "IDLE",
+  PUBLISHING = "PUBLISHING",
+  FAILED = "FAILED",
+  PUBLISHED = "PUBLISHED",
 }
 export interface Lesson {
   id: string;
@@ -174,9 +174,9 @@ export interface Lesson {
   generation?: LessonGenerationProgress | null;
 }
 export enum LessonGenerationPhase {
-  WRITING = 'WRITING',
-  IMAGES = 'IMAGES',
-  SAVING = 'SAVING',
+  WRITING = "WRITING",
+  IMAGES = "IMAGES",
+  SAVING = "SAVING",
 }
 export interface LessonGenerationProgress {
   stage: LessonStageType;
@@ -211,32 +211,32 @@ export interface LessonDashboard {
 
 /** What the dashboard asks the user to do next with a lesson, most urgent first. */
 export enum StudioHubAction {
-  FIX_CHANGES = 'FIX_CHANGES',
-  RETRY_FAILED = 'RETRY_FAILED',
-  PUBLISH = 'PUBLISH',
-  REVIEW = 'REVIEW',
-  CONTINUE = 'CONTINUE',
-  START = 'START',
-  WAIT = 'WAIT',
+  FIX_CHANGES = "FIX_CHANGES",
+  RETRY_FAILED = "RETRY_FAILED",
+  PUBLISH = "PUBLISH",
+  REVIEW = "REVIEW",
+  CONTINUE = "CONTINUE",
+  START = "START",
+  WAIT = "WAIT",
 }
 
 /** How far a stage is, reduced to what one dot of the pipeline can show. */
 export enum StudioHubStageTone {
-  DONE = 'DONE',
-  PRODUCED = 'PRODUCED',
-  WORKING = 'WORKING',
-  PROBLEM = 'PROBLEM',
-  STALE = 'STALE',
-  TODO = 'TODO',
+  DONE = "DONE",
+  PRODUCED = "PRODUCED",
+  WORKING = "WORKING",
+  PROBLEM = "PROBLEM",
+  STALE = "STALE",
+  TODO = "TODO",
 }
 
 /** The buckets of the dashboard's counters. */
 export enum StudioHubMetric {
-  CHANGES = 'CHANGES',
-  PRODUCTION = 'PRODUCTION',
-  REVIEW = 'REVIEW',
-  READY = 'READY',
-  PUBLISHED = 'PUBLISHED',
+  CHANGES = "CHANGES",
+  PRODUCTION = "PRODUCTION",
+  REVIEW = "REVIEW",
+  READY = "READY",
+  PUBLISHED = "PUBLISHED",
 }
 
 export interface StudioHubStageDot {
@@ -304,44 +304,44 @@ export interface GetLessonDraftsParams {
 }
 
 export enum LessonSortField {
-  CREATED_AT = 'createdAt',
-  UPDATED_AT = 'updatedAt',
-  THEME = 'theme',
-  WEEK_NUMBER = 'weekNumber',
+  CREATED_AT = "createdAt",
+  UPDATED_AT = "updatedAt",
+  THEME = "theme",
+  WEEK_NUMBER = "weekNumber",
 }
 export enum LessonSortOrder {
-  ASC = 'ASC',
-  DESC = 'DESC',
+  ASC = "ASC",
+  DESC = "DESC",
 }
 export enum LessonStageAction {
-  COMPLETE = 'complete',
-  APPROVE = 'approve',
-  CHANGES = 'changes',
-  REOPEN = 'reopen',
+  COMPLETE = "complete",
+  APPROVE = "approve",
+  CHANGES = "changes",
+  REOPEN = "reopen",
 }
 export enum LessonArchiveAction {
-  ARCHIVE = 'archive',
-  UNARCHIVE = 'unarchive',
+  ARCHIVE = "archive",
+  UNARCHIVE = "unarchive",
 }
 export interface ResolveCommentVariables {
   id: string;
   commentId: string;
 }
 export enum LessonConnectionState {
-  CONNECTING = 'connecting',
-  CONNECTED = 'connected',
-  RECONNECTING = 'reconnecting',
-  DENIED = 'denied',
-  NOT_FOUND = 'not_found',
-  PAUSED = 'paused',
+  CONNECTING = "connecting",
+  CONNECTED = "connected",
+  RECONNECTING = "reconnecting",
+  DENIED = "denied",
+  NOT_FOUND = "not_found",
+  PAUSED = "paused",
 }
 export enum LessonStreamEnd {
-  CANCELLED = 'cancelled',
-  TRANSIENT = 'transient',
-  DENIED = 'denied',
-  NOT_FOUND = 'not_found',
-  ROTATED = 'rotated',
-  BYTE_LIMIT = 'byte_limit',
+  CANCELLED = "cancelled",
+  TRANSIENT = "transient",
+  DENIED = "denied",
+  NOT_FOUND = "not_found",
+  ROTATED = "rotated",
+  BYTE_LIMIT = "byte_limit",
 }
 export interface LessonStreamMetrics {
   bytes: number;
@@ -470,9 +470,9 @@ export interface StudioStorage {
   readonly length: number;
 }
 export enum StudioSnapshotScope {
-  LESSON_DRAFTS = 'drafts',
-  REVIEW_FEEDBACK = 'review',
-  PROMPT_DRAFTS = 'prompts',
+  LESSON_DRAFTS = "drafts",
+  REVIEW_FEEDBACK = "review",
+  PROMPT_DRAFTS = "prompts",
 }
 export interface PersistedPromptDraft {
   value: string;
@@ -482,25 +482,29 @@ export type PersistedPromptDrafts = Partial<
   Record<LessonCategory, Partial<Record<LessonStageType, PersistedPromptDraft>>>
 >;
 export type ReviewFeedbackMap = Partial<Record<LessonStageType, string>>;
-export type AcknowledgedStageVersions = Partial<Record<LessonStageType, string | null>>;
+export type AcknowledgedStageVersions = Partial<
+  Record<LessonStageType, string | null>
+>;
 export enum StageAssetIssue {
-  NONE = 'none',
-  MISSING = 'missing',
-  BROKEN = 'broken',
+  NONE = "none",
+  MISSING = "missing",
+  BROKEN = "broken",
 }
 export type LessonLocalDrafts = Record<string, LessonLocalDraft | undefined>;
 export interface PromptLocalDraft {
   value: string;
   base: AdminPromptPreference;
 }
-export type PromptLocalDrafts = Partial<Record<LessonStageType, PromptLocalDraft>>;
+export type PromptLocalDrafts = Partial<
+  Record<LessonStageType, PromptLocalDraft>
+>;
 export interface SavePromptVariables {
   item: AdminPromptPreference;
   draft: PromptLocalDraft;
 }
 export enum StudioFeedbackSeverity {
-  SUCCESS = 'success',
-  ERROR = 'error',
+  SUCCESS = "success",
+  ERROR = "error",
 }
 export interface StudioFeedback {
   severity: StudioFeedbackSeverity;
@@ -513,7 +517,7 @@ export interface ParsedSseChunk {
 }
 
 export interface LessonStreamTransport {
-  (config: import('axios').AxiosRequestConfig): Promise<unknown>;
+  (config: import("axios").AxiosRequestConfig): Promise<unknown>;
 }
 
 export interface LessonStageContentViewerProps {
@@ -521,7 +525,7 @@ export interface LessonStageContentViewerProps {
   version: LessonVersion | null | undefined;
   document: TiptapDocument;
   structuredData: Record<string, unknown>;
-  visualOrientation?: LessonVisualOrientation | '';
+  visualOrientation?: LessonVisualOrientation | "";
   editable?: boolean;
   onChangeDocument?: (document: TiptapDocument) => void;
   onOpenPdfPreview?: () => void;
@@ -554,11 +558,13 @@ export interface LessonDraftDialogsProps {
   onConfirmDelete: () => void;
 }
 
-export type PromptCategoryDrafts = Partial<Record<LessonCategory, PromptLocalDrafts>>;
+export type PromptCategoryDrafts = Partial<
+  Record<LessonCategory, PromptLocalDrafts>
+>;
 
 export enum StudioScreenKind {
-  PRODUCTION = 'production',
-  REVIEW = 'review',
+  PRODUCTION = "production",
+  REVIEW = "review",
 }
 export interface LessonConnectionAlertProps {
   state: LessonConnectionState;
@@ -568,7 +574,7 @@ export interface LessonConnectionAlertProps {
 export interface LessonCommentsPanelProps {
   comments: LessonComment[];
   title: string;
-  'data-testid': string;
+  "data-testid": string;
   /** When given, open notes can be marked as handled. */
   onResolve?: (commentId: string) => void;
   resolvingId?: string | null;
@@ -580,23 +586,23 @@ export interface LessonPdfPreviewDialogProps {
   error: string | null;
   loading: boolean;
   onClose: () => void;
-  'data-testid'?: string;
+  "data-testid"?: string;
 }
 export interface StageImpactListProps {
   stages: LessonStage[];
   category?: LessonCategory;
 }
 export type StudioChipColor =
-  | 'default'
-  | 'primary'
-  | 'secondary'
-  | 'error'
-  | 'info'
-  | 'success'
-  | 'warning';
+  | "default"
+  | "primary"
+  | "secondary"
+  | "error"
+  | "info"
+  | "success"
+  | "warning";
 export enum StageNavigationMode {
-  MOBILE = 'mobile',
-  DESKTOP = 'desktop',
+  MOBILE = "mobile",
+  DESKTOP = "desktop",
 }
 export interface LessonStageNavigationProps {
   stages: LessonStage[];
@@ -610,11 +616,11 @@ export interface LessonStageNavigationProps {
   onToggleCollapsed?: () => void;
 }
 export enum ProductionConfirmationKind {
-  SAVE = 'save',
-  COMPLETE_OUTDATED = 'complete_outdated',
-  REGENERATE = 'regenerate',
-  DISCARD = 'discard',
-  REBASE = 'rebase',
+  SAVE = "save",
+  COMPLETE_OUTDATED = "complete_outdated",
+  REGENERATE = "regenerate",
+  DISCARD = "discard",
+  REBASE = "rebase",
 }
 export interface ProductionConfirmation {
   kind: ProductionConfirmationKind;
@@ -627,11 +633,11 @@ export interface LessonAiGenerateModalProps {
 
 /** Recortes da fila de revisão, do que espera o revisor ao que já saiu. */
 export enum ReviewQueueView {
-  ALL = 'ALL',
-  TO_REVIEW = 'TO_REVIEW',
-  RETURNED = 'RETURNED',
-  READY = 'READY',
-  PUBLISHED = 'PUBLISHED',
+  ALL = "ALL",
+  TO_REVIEW = "TO_REVIEW",
+  RETURNED = "RETURNED",
+  READY = "READY",
+  PUBLISHED = "PUBLISHED",
 }
 
 /** Onde uma lição está na revisão, em números. */
@@ -648,8 +654,8 @@ export interface ReviewLessonSummary {
 /** O botão do cartão da fila de revisão. */
 export interface ReviewCardAction {
   label: string;
-  variant: 'contained' | 'outlined';
-  color: 'primary' | 'success' | 'warning';
+  variant: "contained" | "outlined";
+  color: "primary" | "success" | "warning";
 }
 /** One image of an item, as the regeneration dialog lists it. */
 export interface RegenerableImage {

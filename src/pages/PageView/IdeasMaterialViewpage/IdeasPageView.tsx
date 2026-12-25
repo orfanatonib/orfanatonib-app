@@ -1,10 +1,14 @@
-import { useSelector } from 'react-redux';
-import { Button, Container, Stack } from '@mui/material';
-import { DeleteOutline as DeleteIcon, EditOutlined as EditIcon, LightbulbOutlined as IdeasIcon } from '@mui/icons-material';
-import { RootState } from '@/store/slices';
-import { UserRole } from '@/store/slices/auth/authSlice';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import { useIdeasPage } from './hooks';
+import { useSelector } from "react-redux";
+import { Button, Container, Stack } from "@mui/material";
+import {
+  DeleteOutline as DeleteIcon,
+  EditOutlined as EditIcon,
+  LightbulbOutlined as IdeasIcon,
+} from "@mui/icons-material";
+import { RootState } from "@/store/slices";
+import { UserRole } from "@/store/slices/auth/authSlice";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import { useIdeasPage } from "./hooks";
 import {
   PAGE_VIEW_MIN_TOUCH_TARGET,
   PageViewEmpty,
@@ -13,10 +17,10 @@ import {
   PageViewLoading,
   PageViewType,
   formatCountLabel,
-} from '@/components/common/page-view';
-import { IdeaSectionCard } from './components';
-import { IDEAS_VIEW_COPY, IDEAS_VIEW_TEST_IDS } from './constants';
-import type { IdeaSectionView } from './types';
+} from "@/components/common/page-view";
+import { IdeaSectionCard } from "./components";
+import { IDEAS_VIEW_COPY, IDEAS_VIEW_TEST_IDS } from "./constants";
+import type { IdeaSectionView } from "./types";
 
 interface IdeasPageViewProps {
   idToFetch: string;
@@ -36,16 +40,31 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
     handleBack,
   } = useIdeasPage({ idToFetch });
 
-  const { isAuthenticated, user } = useSelector((state: RootState) => state.auth);
+  const { isAuthenticated, user } = useSelector(
+    (state: RootState) => state.auth,
+  );
   const isAdmin = isAuthenticated && user?.role === UserRole.ADMIN;
 
   let content: React.ReactNode;
   if (loading) {
-    content = <PageViewLoading type={PageViewType.IDEAS} testId={IDEAS_VIEW_TEST_IDS.LOADING} cardCount={2} />;
+    content = (
+      <PageViewLoading
+        type={PageViewType.IDEAS}
+        testId={IDEAS_VIEW_TEST_IDS.LOADING}
+        cardCount={2}
+      />
+    );
   } else if (error) {
-    content = <PageViewError testId={IDEAS_VIEW_TEST_IDS.ERROR} message={error} />;
+    content = (
+      <PageViewError testId={IDEAS_VIEW_TEST_IDS.ERROR} message={error} />
+    );
   } else if (!ideasPage) {
-    content = <PageViewEmpty testId={IDEAS_VIEW_TEST_IDS.EMPTY} heading={IDEAS_VIEW_COPY.EMPTY} />;
+    content = (
+      <PageViewEmpty
+        testId={IDEAS_VIEW_TEST_IDS.EMPTY}
+        heading={IDEAS_VIEW_COPY.EMPTY}
+      />
+    );
   } else {
     content = (
       <>
@@ -58,8 +77,12 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
             description={ideasPage.description}
             chips={[
               {
-                key: 'sections',
-                label: formatCountLabel(ideasPage.sections.length, IDEAS_VIEW_COPY.IDEA, IDEAS_VIEW_COPY.IDEAS),
+                key: "sections",
+                label: formatCountLabel(
+                  ideasPage.sections.length,
+                  IDEAS_VIEW_COPY.IDEA,
+                  IDEAS_VIEW_COPY.IDEAS,
+                ),
               },
             ]}
             onBack={handleBack}
@@ -77,7 +100,14 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
                     variant="contained"
                     startIcon={<EditIcon />}
                     onClick={handleEdit}
-                    sx={{ minHeight: PAGE_VIEW_MIN_TOUCH_TARGET, textTransform: 'none', fontWeight: 600, bgcolor: 'common.white', color: 'secondary.dark', '&:hover': { bgcolor: 'grey.100' } }}
+                    sx={{
+                      minHeight: PAGE_VIEW_MIN_TOUCH_TARGET,
+                      textTransform: "none",
+                      fontWeight: 600,
+                      bgcolor: "common.white",
+                      color: "secondary.dark",
+                      "&:hover": { bgcolor: "grey.100" },
+                    }}
                   >
                     {IDEAS_VIEW_COPY.EDIT}
                   </Button>
@@ -87,7 +117,11 @@ export default function IdeasPageView({ idToFetch }: IdeasPageViewProps) {
                     color="error"
                     startIcon={<DeleteIcon />}
                     onClick={() => setDeleteConfirmOpen(true)}
-                    sx={{ minHeight: PAGE_VIEW_MIN_TOUCH_TARGET, textTransform: 'none', fontWeight: 600 }}
+                    sx={{
+                      minHeight: PAGE_VIEW_MIN_TOUCH_TARGET,
+                      textTransform: "none",
+                      fontWeight: 600,
+                    }}
                   >
                     {IDEAS_VIEW_COPY.DELETE}
                   </Button>

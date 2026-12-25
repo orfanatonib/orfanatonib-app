@@ -1,21 +1,31 @@
-import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
-import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
-import { Badge, IconButton, Tooltip, useMediaQuery, useTheme } from '@mui/material';
-import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
-import { useNavigate } from 'react-router-dom';
-import type { RootState as RootStateType } from '@/store/slices';
-import NotificationsMenu from './completeProfileAlert/NotificationsMenu';
-import PendingAttendanceDialog from './completeProfileAlert/PendingAttendanceDialog';
+import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNoneOutlined";
+import React, { useState } from "react";
+import { useSelector } from "react-redux";
+import {
+  Badge,
+  IconButton,
+  Tooltip,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
+import NotificationsActiveIcon from "@mui/icons-material/NotificationsActive";
+import { useNavigate } from "react-router-dom";
+import type { RootState as RootStateType } from "@/store/slices";
+import NotificationsMenu from "./completeProfileAlert/NotificationsMenu";
+import PendingAttendanceDialog from "./completeProfileAlert/PendingAttendanceDialog";
 import {
   ALERT_TEXTS,
   LEADER_PENDINGS_ROUTE,
   NOTIFICATION_COLOR,
   VISIT_REPORT_PENDINGS_ROUTE,
-} from './completeProfileAlert/constants';
-import type { CompleteProfileAlertProps } from './completeProfileAlert/types';
-import { useAttendancePendingForm } from './completeProfileAlert/useAttendancePendingForm';
-import { compactAlerts, resolvePendingCounts, totalPendingCount } from './completeProfileAlert/utils';
+} from "./completeProfileAlert/constants";
+import type { CompleteProfileAlertProps } from "./completeProfileAlert/types";
+import { useAttendancePendingForm } from "./completeProfileAlert/useAttendancePendingForm";
+import {
+  compactAlerts,
+  resolvePendingCounts,
+  totalPendingCount,
+} from "./completeProfileAlert/utils";
 import {
   BellPreviewSection,
   NOTIFICATIONS_BADGE_MAX,
@@ -26,14 +36,14 @@ import {
   useInboxMutations,
   useInboxSummary,
   type InboxNotificationDto,
-} from '@/features/notifications';
-import { NOTIFICATION_FAINT_COLOR } from './completeProfileAlert/constants';
+} from "@/features/notifications";
+import { NOTIFICATION_FAINT_COLOR } from "./completeProfileAlert/constants";
 
 export type {
   AttendancePendingsProps,
   CompleteProfileAlertProps,
   ProfileAlert,
-} from './completeProfileAlert/types';
+} from "./completeProfileAlert/types";
 
 const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({
   alerts,
@@ -42,16 +52,23 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({
 }) => {
   const navigate = useNavigate();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const { isAuthenticated, user } = useSelector((state: RootStateType) => state.auth);
+  const { isAuthenticated, user } = useSelector(
+    (state: RootStateType) => state.auth,
+  );
 
   const memberPendings = attendancePendings?.memberPendings || [];
   const counts = resolvePendingCounts(attendancePendings);
   const pendingCount = totalPendingCount(counts, user?.role);
   const inboxAccess = useInboxAccess();
   const summary = useInboxSummary(inboxAccess.userId, inboxAccess.enabled);
-  const inboxList = useInboxPreview(inboxAccess.userId, inboxAccess.enabled, Boolean(anchorEl), summary.data);
+  const inboxList = useInboxPreview(
+    inboxAccess.userId,
+    inboxAccess.enabled,
+    Boolean(anchorEl),
+    summary.data,
+  );
   const { markRead, markAllRead } = useInboxMutations(inboxAccess.userId);
   const unreadCount = summary.data?.unreadCount ?? 0;
 
@@ -74,11 +91,22 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({
     }
   };
 
-  if (!isAuthenticated || ((!alerts || alerts.length === 0) && pendingCount === 0 && !hasInbox)) return null;
+  if (
+    !isAuthenticated ||
+    ((!alerts || alerts.length === 0) && pendingCount === 0 && !hasInbox)
+  )
+    return null;
 
   return (
     <>
-      <Tooltip title={badgeCount > 0 ? ALERT_TEXTS.tooltipWithAlerts : ALERT_TEXTS.tooltipEmpty} arrow>
+      <Tooltip
+        title={
+          badgeCount > 0
+            ? ALERT_TEXTS.tooltipWithAlerts
+            : ALERT_TEXTS.tooltipEmpty
+        }
+        arrow
+      >
         <IconButton
           color="warning"
           onClick={(event) => setAnchorEl(event.currentTarget)}
@@ -94,9 +122,13 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({
             data-testid="notifications-count"
           >
             {badgeCount > 0 ? (
-              <NotificationsActiveIcon sx={{ fontSize: 26, color: NOTIFICATION_COLOR }} />
+              <NotificationsActiveIcon
+                sx={{ fontSize: 26, color: NOTIFICATION_COLOR }}
+              />
             ) : (
-              <NotificationsNoneOutlinedIcon sx={{ fontSize: 26, color: NOTIFICATION_COLOR }} />
+              <NotificationsNoneOutlinedIcon
+                sx={{ fontSize: 26, color: NOTIFICATION_COLOR }}
+              />
             )}
           </Badge>
         </IconButton>
@@ -108,9 +140,11 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({
         alerts={compactAlerts(alerts)}
         counts={counts}
         pendingCount={pendingCount}
-        markAll={hasInbox && unreadCount > 0 ? () => markAllRead.mutate() : undefined}
+        markAll={
+          hasInbox && unreadCount > 0 ? () => markAllRead.mutate() : undefined
+        }
         busy={markAllRead.isPending}
-        onViewAll={() => goTo('/notificacoes')}
+        onViewAll={() => goTo("/notificacoes")}
         onAlert={(to) => {
           closeMenu();
           onAlertClick?.();
@@ -129,7 +163,10 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({
               showEmpty={!pendingCount && !alerts.length}
               loading={inboxList.isPending}
               failed={inboxList.isError}
-              colors={{ text: NOTIFICATION_COLOR, faint: NOTIFICATION_FAINT_COLOR }}
+              colors={{
+                text: NOTIFICATION_COLOR,
+                faint: NOTIFICATION_FAINT_COLOR,
+              }}
               onOpen={openNotice}
               onRetry={() => void inboxList.refetch()}
             />

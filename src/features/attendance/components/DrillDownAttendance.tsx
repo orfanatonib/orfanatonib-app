@@ -56,8 +56,20 @@ export default function DrillDownAttendance() {
       .map(([value, label]) => ({ value, label }))
       .sort((a, b) => a.label.localeCompare(b.label));
     return [
-      { kind: "select", key: "shelterId", label: "Abrigo", options: shelters, allLabel: "Todos os abrigos" },
-      { kind: "select", key: "sort", label: "Ordenar por", options: SORT_OPTIONS, allLabel: null },
+      {
+        kind: "select",
+        key: "shelterId",
+        label: "Abrigo",
+        options: shelters,
+        allLabel: "Todos os abrigos",
+      },
+      {
+        kind: "select",
+        key: "sort",
+        label: "Ordenar por",
+        options: SORT_OPTIONS,
+        allLabel: null,
+      },
     ];
   }, [leaderTeams]);
 

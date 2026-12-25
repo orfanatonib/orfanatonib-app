@@ -17,7 +17,11 @@ interface GenerationStepTrackProps {
 }
 
 /** Linha do tempo da geração: etapas concluídas com ✓, a atual pulsando e as próximas apagadas. */
-export function GenerationStepTrack({ steps, current, paused = false }: GenerationStepTrackProps) {
+export function GenerationStepTrack({
+  steps,
+  current,
+  paused = false,
+}: GenerationStepTrackProps) {
   return (
     <Stack
       direction="row"
@@ -30,7 +34,14 @@ export function GenerationStepTrack({ steps, current, paused = false }: Generati
         const done = index < current;
         const active = index === current;
         return (
-          <Stack key={step.key} role="listitem" aria-current={active ? "step" : undefined} alignItems="center" spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
+          <Stack
+            key={step.key}
+            role="listitem"
+            aria-current={active ? "step" : undefined}
+            alignItems="center"
+            spacing={0.5}
+            sx={{ flex: 1, minWidth: 0 }}
+          >
             <Box
               sx={(theme) => ({
                 width: 22,
@@ -38,18 +49,39 @@ export function GenerationStepTrack({ steps, current, paused = false }: Generati
                 borderRadius: "50%",
                 display: "grid",
                 placeItems: "center",
-                bgcolor: done ? theme.palette.success.main : active ? theme.palette.primary.main : theme.palette.action.disabledBackground,
-                color: done || active ? theme.palette.common.white : theme.palette.text.disabled,
-                animation: active && !paused ? `${pulse} 1.6s infinite` : "none",
-                "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+                bgcolor: done
+                  ? theme.palette.success.main
+                  : active
+                    ? theme.palette.primary.main
+                    : theme.palette.action.disabledBackground,
+                color:
+                  done || active
+                    ? theme.palette.common.white
+                    : theme.palette.text.disabled,
+                animation:
+                  active && !paused ? `${pulse} 1.6s infinite` : "none",
+                "@media (prefers-reduced-motion: reduce)": {
+                  animation: "none",
+                },
               })}
             >
-              {done ? <Check sx={{ fontSize: 15 }} /> : <Typography sx={{ fontSize: 11, fontWeight: 700 }}>{index + 1}</Typography>}
+              {done ? (
+                <Check sx={{ fontSize: 15 }} />
+              ) : (
+                <Typography sx={{ fontSize: 11, fontWeight: 700 }}>
+                  {index + 1}
+                </Typography>
+              )}
             </Box>
             <Typography
               variant="caption"
               noWrap
-              sx={{ maxWidth: "100%", fontWeight: active ? 700 : 400, color: active ? "text.primary" : "text.secondary", fontSize: 11 }}
+              sx={{
+                maxWidth: "100%",
+                fontWeight: active ? 700 : 400,
+                color: active ? "text.primary" : "text.secondary",
+                fontSize: 11,
+              }}
             >
               {step.label}
             </Typography>

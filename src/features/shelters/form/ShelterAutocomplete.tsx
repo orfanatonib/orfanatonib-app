@@ -4,7 +4,7 @@ import TextField from "@mui/material/TextField";
 import CircularProgress from "@mui/material/CircularProgress";
 import FormHelperText from "@mui/material/FormHelperText";
 import { apiFetchSheltersList } from "@/features/shelters/api";
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 export type SimpleShelterResponseDto = {
   id: string;
@@ -14,7 +14,10 @@ export type SimpleShelterResponseDto = {
 
 type Props = {
   value: string | null;
-  onChange: (id: string | null, option?: SimpleShelterResponseDto | null) => void;
+  onChange: (
+    id: string | null,
+    option?: SimpleShelterResponseDto | null,
+  ) => void;
   label?: string;
   placeholder?: string;
   helperText?: string;
@@ -54,11 +57,11 @@ export default function ShelterAutocomplete({
     try {
       const items = await apiFetchSheltersList();
       const safe: SimpleShelterResponseDto[] = Array.isArray(items)
-        ? items.map(item => ({
-          id: item.id,
-          name: item.name,
-          leader: item.leader,
-        }))
+        ? items.map((item) => ({
+            id: item.id,
+            name: item.name,
+            leader: item.leader,
+          }))
         : [];
       setOptions(safe);
 
@@ -103,7 +106,9 @@ export default function ShelterAutocomplete({
               ...params.InputProps,
               endAdornment: (
                 <>
-                  {loading ? <CircularProgress color="inherit" size={18} /> : null}
+                  {loading ? (
+                    <CircularProgress color="inherit" size={18} />
+                  ) : null}
                   {params.InputProps.endAdornment}
                 </>
               ),
@@ -112,7 +117,9 @@ export default function ShelterAutocomplete({
         )}
       />
       {showSelectedName && selected && !loadError && (
-        <FormHelperText sx={{ overflowWrap: "anywhere" }}>{selected.name}</FormHelperText>
+        <FormHelperText sx={{ overflowWrap: "anywhere" }}>
+          {selected.name}
+        </FormHelperText>
       )}
       {(helperText || loadError) && (
         <FormHelperText error={!!loadError}>

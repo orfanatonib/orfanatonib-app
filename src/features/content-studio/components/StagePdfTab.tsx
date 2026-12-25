@@ -1,7 +1,16 @@
 import Download from "@mui/icons-material/Download";
 import Refresh from "@mui/icons-material/Refresh";
 import OpenInNew from "@mui/icons-material/OpenInNew";
-import { Alert, Box, Button, CircularProgress, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import { useState } from "react";
 
 import { downloadExport, exportPath } from "../api";
@@ -33,16 +42,28 @@ export function StagePdfTab({
   readOnly = false,
 }: StagePdfTabProps) {
   const path = exportPath.stage(stageId, ExportFormat.PDF);
-  const { url, loading, error, reload } = useExportPreview(packageId, path, versionKey, active);
+  const { url, loading, error, reload } = useExportPreview(
+    packageId,
+    path,
+    versionKey,
+    active,
+  );
   const [downloadError, setDownloadError] = useState(false);
   const theme = useTheme();
   const compact = useMediaQuery(theme.breakpoints.down("md"));
-  const embed = canEmbedPdf(typeof navigator === "undefined" ? undefined : navigator.pdfViewerEnabled, compact);
+  const embed = canEmbedPdf(
+    typeof navigator === "undefined" ? undefined : navigator.pdfViewerEnabled,
+    compact,
+  );
 
   const download = async (format: ExportFormat) => {
     setDownloadError(false);
     try {
-      await downloadExport(packageId, exportPath.stage(stageId, format), `${fileBaseName}.${format}`);
+      await downloadExport(
+        packageId,
+        exportPath.stage(stageId, format),
+        `${fileBaseName}.${format}`,
+      );
     } catch {
       setDownloadError(true);
     }
@@ -50,11 +71,25 @@ export function StagePdfTab({
 
   return (
     <Stack spacing={2} data-testid="content-studio-pdf-tab">
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={1} justifyContent="space-between">
-        <Typography variant="body2" color="text.secondary" sx={{ alignSelf: "center" }}>
-          {readOnly ? "Documento desta versão, somente para leitura." : "Prévia do PDF da versão salva desta etapa."}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={1}
+        justifyContent="space-between"
+      >
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ alignSelf: "center" }}
+        >
+          {readOnly
+            ? "Documento desta versão, somente para leitura."
+            : "Prévia do PDF da versão salva desta etapa."}
         </Typography>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ width: { xs: "100%", sm: "auto" } }}>
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={1}
+          sx={{ width: { xs: "100%", sm: "auto" } }}
+        >
           <Button
             size="small"
             startIcon={<Refresh />}
@@ -89,9 +124,14 @@ export function StagePdfTab({
         </Stack>
       </Stack>
       {hasUnsavedChanges && (
-        <Alert severity="warning">Há alterações não salvas: a prévia mostra a versão já salva. Salve para vê-las aqui.</Alert>
+        <Alert severity="warning">
+          Há alterações não salvas: a prévia mostra a versão já salva. Salve
+          para vê-las aqui.
+        </Alert>
       )}
-      {downloadError && <Alert severity="error">Não foi possível baixar o arquivo agora.</Alert>}
+      {downloadError && (
+        <Alert severity="error">Não foi possível baixar o arquivo agora.</Alert>
+      )}
       {error && (
         <Alert
           severity="info"
@@ -106,9 +146,16 @@ export function StagePdfTab({
         </Alert>
       )}
       {loading && (
-        <Stack alignItems="center" spacing={1.5} sx={{ py: 6 }} data-testid="content-studio-pdf-loading">
+        <Stack
+          alignItems="center"
+          spacing={1.5}
+          sx={{ py: 6 }}
+          data-testid="content-studio-pdf-loading"
+        >
           <CircularProgress />
-          <Typography color="text.secondary">Gerando o PDF… a primeira vez pode levar alguns segundos.</Typography>
+          <Typography color="text.secondary">
+            Gerando o PDF… a primeira vez pode levar alguns segundos.
+          </Typography>
         </Stack>
       )}
       {url && !loading && !embed && (
@@ -116,10 +163,21 @@ export function StagePdfTab({
           spacing={1.5}
           alignItems="stretch"
           data-testid="content-studio-pdf-open-card"
-          sx={readOnly ? { py: 1 } : { p: 2, border: "1px solid", borderColor: "divider", borderRadius: 2, bgcolor: "grey.50" }}
+          sx={
+            readOnly
+              ? { py: 1 }
+              : {
+                  p: 2,
+                  border: "1px solid",
+                  borderColor: "divider",
+                  borderRadius: 2,
+                  bgcolor: "grey.50",
+                }
+          }
         >
           <Typography variant="body2" color="text.secondary">
-            O PDF está pronto. No celular ele abre no visualizador do aparelho, em tela cheia.
+            O PDF está pronto. No celular ele abre no visualizador do aparelho,
+            em tela cheia.
           </Typography>
           <Button
             variant="contained"

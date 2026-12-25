@@ -1,30 +1,31 @@
-import { Extension, type Extensions } from '@tiptap/core';
-import { Color } from '@tiptap/extension-color';
-import { Highlight } from '@tiptap/extension-highlight';
-import { Subscript } from '@tiptap/extension-subscript';
-import { Superscript } from '@tiptap/extension-superscript';
-import { Table } from '@tiptap/extension-table';
-import { TableCell } from '@tiptap/extension-table-cell';
-import { TableHeader } from '@tiptap/extension-table-header';
-import { TableRow } from '@tiptap/extension-table-row';
-import { TextAlign } from '@tiptap/extension-text-align';
-import { FontFamily, FontSize, TextStyle } from '@tiptap/extension-text-style';
-import StarterKit from '@tiptap/starter-kit';
+import { Extension, type Extensions } from "@tiptap/core";
+import { Color } from "@tiptap/extension-color";
+import { Highlight } from "@tiptap/extension-highlight";
+import { Subscript } from "@tiptap/extension-subscript";
+import { Superscript } from "@tiptap/extension-superscript";
+import { Table } from "@tiptap/extension-table";
+import { TableCell } from "@tiptap/extension-table-cell";
+import { TableHeader } from "@tiptap/extension-table-header";
+import { TableRow } from "@tiptap/extension-table-row";
+import { TextAlign } from "@tiptap/extension-text-align";
+import { FontFamily, FontSize, TextStyle } from "@tiptap/extension-text-style";
+import StarterKit from "@tiptap/starter-kit";
 
-import { BrandLogo, ColorBars, PageBreak } from './brand.extensions';
+import { BrandLogo, ColorBars, PageBreak } from "./brand.extensions";
 
 export const LessonParagraphSpacing = Extension.create({
-  name: 'lessonParagraphSpacing',
+  name: "lessonParagraphSpacing",
   addGlobalAttributes() {
     return [
       {
-        types: ['paragraph', 'heading'],
+        types: ["paragraph", "heading"],
         attributes: {
           lineHeight: {
             default: null,
-            parseHTML: (element: HTMLElement) => element.style.lineHeight || null,
+            parseHTML: (element: HTMLElement) =>
+              element.style.lineHeight || null,
             renderHTML: (attributes: Record<string, unknown>) =>
-              typeof attributes.lineHeight === 'string'
+              typeof attributes.lineHeight === "string"
                 ? { style: `line-height: ${attributes.lineHeight}` }
                 : {},
           },
@@ -46,7 +47,7 @@ export function createStudioEditorExtensions(): Extensions {
     FontSize,
     LessonParagraphSpacing,
     Color,
-    TextAlign.configure({ types: ['heading', 'paragraph', 'blockquote'] }),
+    TextAlign.configure({ types: ["heading", "paragraph", "blockquote"] }),
     Table.configure({ resizable: true }),
     TableRow,
     TableHeader,

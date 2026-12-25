@@ -26,7 +26,12 @@ import type { RootState } from "@/store/slices";
 import { UserRole } from "@/store/slices/auth/authSlice";
 
 /** Alvos de toque de 44 px nos links e ícones do rodapé. */
-const FOOTER_LINK_SX = { display: "inline-flex", alignItems: "center", minHeight: 44, px: 0.5 } as const;
+const FOOTER_LINK_SX = {
+  display: "inline-flex",
+  alignItems: "center",
+  minHeight: 44,
+  px: 0.5,
+} as const;
 const FOOTER_ICON_SX = { minWidth: 44, minHeight: 44 } as const;
 
 const FOOTER_ADMIN_LINK_SX = {
@@ -81,7 +86,13 @@ const Footer: React.FC = () => {
           justifyContent="center"
           flexWrap="wrap"
         >
-          <Link href="/" underline="hover" color="inherit" fontWeight="medium" sx={FOOTER_LINK_SX}>
+          <Link
+            href="/"
+            underline="hover"
+            color="inherit"
+            fontWeight="medium"
+            sx={FOOTER_LINK_SX}
+          >
             Início
           </Link>
           <Link

@@ -23,7 +23,10 @@ export function renderPublicRoutes() {
       />
       <Route
         path="/contato"
-        element={flaggedElement(FeatureFlagKeys.CONTACT_FORM, <Pages.Contact />)}
+        element={flaggedElement(
+          FeatureFlagKeys.CONTACT_FORM,
+          <Pages.Contact />,
+        )}
       />
       <Route
         path="/eventos"

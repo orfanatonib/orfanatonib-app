@@ -56,13 +56,27 @@ export default function AttendanceHistoryDetailDialog({
             }}
           >
             <Box sx={{ minWidth: 0 }}>
-              <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 0.5 }}>
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={1}
+                sx={{ mb: 0.5 }}
+              >
                 <AttendanceCategoryBadge category={entry.schedule.category} />
-                <Typography variant="caption" color="text.secondary" fontWeight={600}>
-                  Encontro #{entry.schedule.visitNumber} · {formatDateBR(entry.schedule.date)}
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  fontWeight={600}
+                >
+                  Encontro #{entry.schedule.visitNumber} ·{" "}
+                  {formatDateBR(entry.schedule.date)}
                 </Typography>
               </Stack>
-              <Typography variant="h6" fontWeight={800} sx={{ color: attendanceColors.ink }}>
+              <Typography
+                variant="h6"
+                fontWeight={800}
+                sx={{ color: attendanceColors.ink }}
+              >
                 {entry.shelter.shelterName} · Equipe {entry.team.teamNumber}
               </Typography>
             </Box>
@@ -70,7 +84,11 @@ export default function AttendanceHistoryDetailDialog({
               aria-label="Fechar detalhes da chamada"
               onClick={onClose}
               data-testid="attendance-history-detail-close"
-              sx={{ width: ATTENDANCE_TOUCH_SIZE, height: ATTENDANCE_TOUCH_SIZE, flexShrink: 0 }}
+              sx={{
+                width: ATTENDANCE_TOUCH_SIZE,
+                height: ATTENDANCE_TOUCH_SIZE,
+                flexShrink: 0,
+              }}
             >
               <Close />
             </IconButton>
@@ -79,10 +97,17 @@ export default function AttendanceHistoryDetailDialog({
           <DialogContent dividers>
             {entry.schedule.lessonContent ? (
               <Box sx={{ mb: 2 }}>
-                <Typography variant="caption" color="text.secondary" fontWeight={700}>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  fontWeight={700}
+                >
                   CONTEÚDO / LIÇÃO
                 </Typography>
-                <Typography variant="body2" sx={{ mt: 0.25, overflowWrap: "anywhere" }}>
+                <Typography
+                  variant="body2"
+                  sx={{ mt: 0.25, overflowWrap: "anywhere" }}
+                >
                   {entry.schedule.lessonContent}
                 </Typography>
               </Box>
@@ -108,7 +133,11 @@ export default function AttendanceHistoryDetailDialog({
                 <Typography variant="h6" fontWeight={800} color="success.dark">
                   {entry.schedule.presentCount}
                 </Typography>
-                <Typography variant="caption" color="success.dark" fontWeight={700}>
+                <Typography
+                  variant="caption"
+                  color="success.dark"
+                  fontWeight={700}
+                >
                   Presentes
                 </Typography>
               </Box>
@@ -124,7 +153,11 @@ export default function AttendanceHistoryDetailDialog({
                 <Typography variant="h6" fontWeight={800} color="error.dark">
                   {entry.schedule.absentCount}
                 </Typography>
-                <Typography variant="caption" color="error.dark" fontWeight={700}>
+                <Typography
+                  variant="caption"
+                  color="error.dark"
+                  fontWeight={700}
+                >
                   Faltas
                 </Typography>
               </Box>
@@ -132,22 +165,34 @@ export default function AttendanceHistoryDetailDialog({
                 sx={{
                   p: 1.25,
                   borderRadius: 2,
-                  bgcolor: entry.schedule.pendingCount > 0 ? "#fffbeb" : "#f8fafc",
+                  bgcolor:
+                    entry.schedule.pendingCount > 0 ? "#fffbeb" : "#f8fafc",
                   border: "1px solid",
-                  borderColor: entry.schedule.pendingCount > 0 ? "#fde68a" : attendanceColors.border,
+                  borderColor:
+                    entry.schedule.pendingCount > 0
+                      ? "#fde68a"
+                      : attendanceColors.border,
                   textAlign: "center",
                 }}
               >
                 <Typography
                   variant="h6"
                   fontWeight={800}
-                  color={entry.schedule.pendingCount > 0 ? "warning.dark" : "text.secondary"}
+                  color={
+                    entry.schedule.pendingCount > 0
+                      ? "warning.dark"
+                      : "text.secondary"
+                  }
                 >
                   {entry.schedule.pendingCount}
                 </Typography>
                 <Typography
                   variant="caption"
-                  color={entry.schedule.pendingCount > 0 ? "warning.dark" : "text.secondary"}
+                  color={
+                    entry.schedule.pendingCount > 0
+                      ? "warning.dark"
+                      : "text.secondary"
+                  }
                   fontWeight={700}
                 >
                   Pendentes
@@ -157,7 +202,11 @@ export default function AttendanceHistoryDetailDialog({
 
             <Divider sx={{ mb: 1.5 }} />
 
-            <Typography variant="subtitle2" fontWeight={800} sx={{ mb: 1, color: attendanceColors.ink }}>
+            <Typography
+              variant="subtitle2"
+              fontWeight={800}
+              sx={{ mb: 1, color: attendanceColors.ink }}
+            >
               Registros da chamada ({entry.schedule.attendanceRecords.length})
             </Typography>
 
@@ -196,8 +245,16 @@ export default function AttendanceHistoryDetailDialog({
                         borderColor: attendanceColors.border,
                       }}
                     >
-                      <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}>
-                        <Typography fontWeight={600} sx={{ overflowWrap: "anywhere" }}>
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        gap={1}
+                      >
+                        <Typography
+                          fontWeight={600}
+                          sx={{ overflowWrap: "anywhere" }}
+                        >
                           {record.memberName}
                         </Typography>
                         <Chip
@@ -211,7 +268,11 @@ export default function AttendanceHistoryDetailDialog({
                       {record.comment ? (
                         <Typography
                           variant="body2"
-                          sx={{ mt: 0.5, color: attendanceColors.muted, overflowWrap: "anywhere" }}
+                          sx={{
+                            mt: 0.5,
+                            color: attendanceColors.muted,
+                            overflowWrap: "anywhere",
+                          }}
                         >
                           {record.comment}
                         </Typography>
@@ -233,7 +294,11 @@ export default function AttendanceHistoryDetailDialog({
           >
             <Button
               onClick={onClose}
-              sx={{ minHeight: ATTENDANCE_TOUCH_SIZE, textTransform: "none", fontWeight: 600 }}
+              sx={{
+                minHeight: ATTENDANCE_TOUCH_SIZE,
+                textTransform: "none",
+                fontWeight: 600,
+              }}
             >
               Fechar
             </Button>

@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { Dialog, DialogContent, useMediaQuery, useTheme } from '@mui/material';
-import { motion, AnimatePresence } from 'framer-motion';
-import ErrorScreen, { type ErrorScreenType } from '../ErrorScreen/ErrorScreen';
-import ErrorState, { type ErrorType } from '../ErrorState/ErrorState';
-import { useElegantErrorDisplay } from '@/hooks/useElegantErrorDisplay';
-import type { AppError } from '@/types/error';
+import React, { useState, useEffect } from "react";
+import { Dialog, DialogContent, useMediaQuery, useTheme } from "@mui/material";
+import { motion, AnimatePresence } from "framer-motion";
+import ErrorScreen, { type ErrorScreenType } from "../ErrorScreen/ErrorScreen";
+import ErrorState, { type ErrorType } from "../ErrorState/ErrorState";
+import { useElegantErrorDisplay } from "@/hooks/useElegantErrorDisplay";
+import type { AppError } from "@/types/error";
 
 export interface ErrorDisplayProps {
   error: AppError | string | null;
   context?: string;
-  mode?: 'auto' | 'snackbar' | 'inline' | 'modal' | 'fullscreen';
+  mode?: "auto" | "snackbar" | "inline" | "modal" | "fullscreen";
   onRetry?: () => void;
   onClose?: () => void;
   autoHide?: boolean;
@@ -19,8 +19,8 @@ export interface ErrorDisplayProps {
 
 export default function ErrorDisplay({
   error,
-  context = 'unknown',
-  mode = 'auto',
+  context = "unknown",
+  mode = "auto",
   onRetry,
   onClose,
   autoHide = false,
@@ -28,8 +28,10 @@ export default function ErrorDisplay({
   showDetails = false,
 }: ErrorDisplayProps) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const [displayMode, setDisplayMode] = useState<'snackbar' | 'inline' | 'modal' | 'fullscreen'>(mode === 'auto' ? 'snackbar' : mode);
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const [displayMode, setDisplayMode] = useState<
+    "snackbar" | "inline" | "modal" | "fullscreen"
+  >(mode === "auto" ? "snackbar" : mode);
   const [isVisible, setIsVisible] = useState(false);
 
   const { displayError, clearCurrentError } = useElegantErrorDisplay(context);
@@ -51,36 +53,44 @@ export default function ErrorDisplay({
       return;
     }
 
-    let determinedMode: 'snackbar' | 'inline' | 'modal' | 'fullscreen' = 'snackbar';
+    let determinedMode: "snackbar" | "inline" | "modal" | "fullscreen" =
+      "snackbar";
 
-    if (mode !== 'auto') {
+    if (mode !== "auto") {
       determinedMode = mode;
     } else {
-      const errorObj: AppError = typeof error === 'string' ? { message: error, category: 'UNKNOWN' } : error;
+      const errorObj: AppError =
+        typeof error === "string"
+          ? { message: error, category: "UNKNOWN" }
+          : error;
 
       switch (errorObj.category) {
-        case 'NETWORK':
-          determinedMode = isMobile ? 'modal' : 'snackbar';
+        case "NETWORK":
+          determinedMode = isMobile ? "modal" : "snackbar";
           break;
-        case 'AUTHENTICATION':
-        case 'AUTHORIZATION':
-          determinedMode = 'modal';
+        case "AUTHENTICATION":
+        case "AUTHORIZATION":
+          determinedMode = "modal";
           break;
-        case 'SERVER':
-          determinedMode = errorObj.severity === 'CRITICAL' ? 'fullscreen' : 'modal';
+        case "SERVER":
+          determinedMode =
+            errorObj.severity === "CRITICAL" ? "fullscreen" : "modal";
           break;
-        case 'VALIDATION':
-          determinedMode = 'inline';
+        case "VALIDATION":
+          determinedMode = "inline";
           break;
-        case 'BUSINESS':
-          determinedMode = 'snackbar';
+        case "BUSINESS":
+          determinedMode = "snackbar";
           break;
         default:
-          determinedMode = context.includes('page') || context.includes('screen') ? 'fullscreen' : 'snackbar';
+          determinedMode =
+            context.includes("page") || context.includes("screen")
+              ? "fullscreen"
+              : "snackbar";
       }
 
-      if (isMobile && determinedMode === 'snackbar') {
-        determinedMode = 'modal';
+      if (isMobile && determinedMode === "snackbar") {
+        determinedMode = "modal";
       }
     }
 
@@ -96,8 +106,11 @@ export default function ErrorDisplay({
 
   const handleRetry = () => {
     onRetry?.();
-    if (mode === 'auto') {
-      displayError(error!, { mode: 'snackbar', action: { label: 'Tentando...', onClick: () => { } } });
+    if (mode === "auto") {
+      displayError(error!, {
+        mode: "snackbar",
+        action: { label: "Tentando...", onClick: () => {} },
+      });
     }
   };
 
@@ -105,46 +118,47 @@ export default function ErrorDisplay({
     return null;
   }
 
-  const errorObj: AppError = typeof error === 'string' ? { message: error, category: 'UNKNOWN' } : error;
+  const errorObj: AppError =
+    typeof error === "string" ? { message: error, category: "UNKNOWN" } : error;
 
   const getScreenType = (): ErrorScreenType => {
     switch (errorObj.category) {
-      case 'NETWORK':
-        return 'network';
-      case 'SERVER':
-        return 'server';
-      case 'AUTHENTICATION':
-        return 'forbidden';
-      case 'AUTHORIZATION':
-        return 'forbidden';
-      case 'VALIDATION':
-        return 'validation';
+      case "NETWORK":
+        return "network";
+      case "SERVER":
+        return "server";
+      case "AUTHENTICATION":
+        return "forbidden";
+      case "AUTHORIZATION":
+        return "forbidden";
+      case "VALIDATION":
+        return "validation";
       default:
-        return 'generic';
+        return "generic";
     }
   };
 
   const getErrorStateType = (): ErrorType => {
     switch (errorObj.category) {
-      case 'NETWORK':
-        return 'network';
-      case 'SERVER':
-        return '500';
+      case "NETWORK":
+        return "network";
+      case "SERVER":
+        return "500";
       default:
-        return 'generic';
+        return "generic";
     }
   };
 
   switch (displayMode) {
-    case 'snackbar':
+    case "snackbar":
       return null;
 
-    case 'inline':
+    case "inline":
       return (
         <AnimatePresence>
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
+            animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
           >
@@ -158,7 +172,7 @@ export default function ErrorDisplay({
         </AnimatePresence>
       );
 
-    case 'modal':
+    case "modal":
       return (
         <Dialog
           data-testid="error-display-modal"
@@ -185,22 +199,26 @@ export default function ErrorDisplay({
               onRetry={handleRetry}
               actions={[
                 {
-                  label: 'Fechar',
+                  label: "Fechar",
                   onClick: handleClose,
-                  variant: 'outlined' as const,
+                  variant: "outlined" as const,
                 },
-                ...(onRetry ? [{
-                  label: 'Tentar novamente',
-                  onClick: handleRetry,
-                  variant: 'contained' as const,
-                }] : []),
+                ...(onRetry
+                  ? [
+                      {
+                        label: "Tentar novamente",
+                        onClick: handleRetry,
+                        variant: "contained" as const,
+                      },
+                    ]
+                  : []),
               ]}
             />
           </DialogContent>
         </Dialog>
       );
 
-    case 'fullscreen':
+    case "fullscreen":
       return (
         <motion.div
           initial={{ opacity: 0 }}
@@ -208,14 +226,14 @@ export default function ErrorDisplay({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           style={{
-            position: 'fixed',
+            position: "fixed",
             top: 0,
             left: 0,
             right: 0,
             bottom: 0,
             zIndex: 9999,
-            backgroundColor: 'rgba(255, 255, 255, 0.95)',
-            backdropFilter: 'blur(4px)',
+            backgroundColor: "rgba(255, 255, 255, 0.95)",
+            backdropFilter: "blur(4px)",
           }}
         >
           <ErrorScreen
@@ -226,7 +244,7 @@ export default function ErrorDisplay({
             showBackButton={true}
             showRefreshButton={!!onRetry}
             onRetry={handleRetry}
-            onHome={() => window.location.href = '/'}
+            onHome={() => (window.location.href = "/")}
             onBack={() => window.history.back()}
             autoRetry={false}
           />

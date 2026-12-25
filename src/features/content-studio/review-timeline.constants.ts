@@ -9,7 +9,10 @@ export const REVIEW_TIMELINE_LABELS: Record<ReviewTimelineKind, string> = {
   [ReviewTimelineKind.APPROVED]: "Aprovado",
 };
 
-export const REVIEW_TIMELINE_COLORS: Record<ReviewTimelineKind, "info" | "warning" | "success"> = {
+export const REVIEW_TIMELINE_COLORS: Record<
+  ReviewTimelineKind,
+  "info" | "warning" | "success"
+> = {
   [ReviewTimelineKind.SUBMITTED]: "info",
   [ReviewTimelineKind.RESUBMITTED]: "info",
   [ReviewTimelineKind.CHANGES_REQUESTED]: "warning",

@@ -1,9 +1,14 @@
-import { Alert, Button } from '@mui/material';
-import { Send as PublishIcon } from '@mui/icons-material';
-import type { ReviewReadyNoticeProps } from '../../review.types';
+import { Alert, Button } from "@mui/material";
+import { Send as PublishIcon } from "@mui/icons-material";
+import type { ReviewReadyNoticeProps } from "../../review.types";
 
 /** Call to action shown once every item is approved. */
-export function ReviewReadyNotice({ isSpecial, disabled, onPublish, buttonRef }: ReviewReadyNoticeProps) {
+export function ReviewReadyNotice({
+  isSpecial,
+  disabled,
+  onPublish,
+  buttonRef,
+}: ReviewReadyNoticeProps) {
   return (
     <Alert
       data-testid="ai-lesson-review-ready-notice"
@@ -25,10 +30,10 @@ export function ReviewReadyNotice({ isSpecial, disabled, onPublish, buttonRef }:
         </Button>
       }
     >
-      Todos os itens foram aprovados!{' '}
+      Todos os itens foram aprovados!{" "}
       {isSpecial
-        ? 'O Material Especial está pronto para ser publicado em Materiais Semanais.'
-        : 'A lição está pronta para ir ao Materiais Semanais.'}
+        ? "O Material Especial está pronto para ser publicado em Materiais Semanais."
+        : "A lição está pronta para ir ao Materiais Semanais."}
     </Alert>
   );
 }

@@ -1,7 +1,10 @@
 import { ATTENDANCE_RECORDS_PAGE_SIZE } from "./constants";
 import api from "@/config/axiosConfig";
 import { fetchAdminPage } from "@/components/common/admin-shell/listQuery";
-import type { AdminListPage, AdminListParams } from "@/components/common/admin-shell/types";
+import type {
+  AdminListPage,
+  AdminListParams,
+} from "@/components/common/admin-shell/types";
 
 import type {
   AllPendingsResponseDto,

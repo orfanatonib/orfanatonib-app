@@ -14,11 +14,16 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '@mui/material';
-import { Delete, Edit } from '@mui/icons-material';
-import { Fragment, useState } from 'react';
-import { validateMediaURL } from 'utils/validateMediaURL';
-import { MediaItem, MediaType, MediaUploadType, MediaPlatform } from 'store/slices/types';
+} from "@mui/material";
+import { Delete, Edit } from "@mui/icons-material";
+import { Fragment, useState } from "react";
+import { validateMediaURL } from "utils/validateMediaURL";
+import {
+  MediaItem,
+  MediaType,
+  MediaUploadType,
+  MediaPlatform,
+} from "store/slices/types";
 
 interface Props {
   images: MediaItem[];
@@ -27,15 +32,15 @@ interface Props {
 
 export default function VisitImages({ images, setImages }: Props) {
   const [newImg, setNewImg] = useState<MediaItem>({
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     mediaType: MediaType.IMAGE,
     uploadType: MediaUploadType.LINK,
-    url: '',
+    url: "",
     platformType: MediaPlatform.GOOGLE_DRIVE,
   });
 
-  const [fileName, setFileName] = useState('');
+  const [fileName, setFileName] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
 
@@ -67,7 +72,8 @@ export default function VisitImages({ images, setImages }: Props) {
     setErrors({
       title: !newImg.title,
       description: !newImg.description,
-      url: !newImg.url || (newImg.uploadType === MediaUploadType.LINK && !isValid),
+      url:
+        !newImg.url || (newImg.uploadType === MediaUploadType.LINK && !isValid),
     });
 
     if (hasError) return;
@@ -82,20 +88,20 @@ export default function VisitImages({ images, setImages }: Props) {
 
     setImages(updated);
     setNewImg({
-      title: '',
-      description: '',
+      title: "",
+      description: "",
       mediaType: MediaType.IMAGE,
       uploadType: MediaUploadType.LINK,
-      url: '',
+      url: "",
       platformType: MediaPlatform.GOOGLE_DRIVE,
     });
-    setFileName('');
+    setFileName("");
   };
 
   const handleEdit = (index: number) => {
     setNewImg(images[index]);
     setEditingIndex(index);
-    setFileName(images[index].file?.name || '');
+    setFileName(images[index].file?.name || "");
   };
 
   const confirmRemove = () => {
@@ -106,16 +112,21 @@ export default function VisitImages({ images, setImages }: Props) {
   };
 
   return (
-    <Box data-testid="visit-material-image-editor" sx={{ width: { xs: '95%', md: '100%' }, mx: 'auto' }}>
+    <Box
+      data-testid="visit-material-image-editor"
+      sx={{ width: { xs: "95%", md: "100%" }, mx: "auto" }}
+    >
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6}>
           <TextField
             label="Título da Imagem"
             fullWidth
             value={newImg.title}
-            onChange={(e) => setNewImg((prev) => ({ ...prev, title: e.target.value }))}
+            onChange={(e) =>
+              setNewImg((prev) => ({ ...prev, title: e.target.value }))
+            }
             error={errors.title}
-            helperText={errors.title ? 'Campo obrigatório' : ''}
+            helperText={errors.title ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -123,9 +134,11 @@ export default function VisitImages({ images, setImages }: Props) {
             label="Descrição da Imagem"
             fullWidth
             value={newImg.description}
-            onChange={(e) => setNewImg((prev) => ({ ...prev, description: e.target.value }))}
+            onChange={(e) =>
+              setNewImg((prev) => ({ ...prev, description: e.target.value }))
+            }
             error={errors.description}
-            helperText={errors.description ? 'Campo obrigatório' : ''}
+            helperText={errors.description ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -138,7 +151,7 @@ export default function VisitImages({ images, setImages }: Props) {
                 setNewImg((prev) => ({
                   ...prev,
                   uploadType: e.target.value as MediaUploadType,
-                  url: '',
+                  url: "",
                   file: undefined,
                   platformType: MediaPlatform.GOOGLE_DRIVE,
                 }))
@@ -157,7 +170,7 @@ export default function VisitImages({ images, setImages }: Props) {
                 <InputLabel>Plataforma</InputLabel>
                 <Select
                   label="Plataforma"
-                  value={newImg.platformType || ''}
+                  value={newImg.platformType || ""}
                   onChange={(e) =>
                     setNewImg((prev) => ({
                       ...prev,
@@ -165,7 +178,9 @@ export default function VisitImages({ images, setImages }: Props) {
                     }))
                   }
                 >
-                  <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>Google Drive</MenuItem>
+                  <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>
+                    Google Drive
+                  </MenuItem>
                   <MenuItem value={MediaPlatform.ONEDRIVE}>OneDrive</MenuItem>
                   <MenuItem value={MediaPlatform.DROPBOX}>Dropbox</MenuItem>
                 </Select>
@@ -177,9 +192,11 @@ export default function VisitImages({ images, setImages }: Props) {
                 label="URL da Imagem"
                 fullWidth
                 value={newImg.url}
-                onChange={(e) => setNewImg((prev) => ({ ...prev, url: e.target.value }))}
+                onChange={(e) =>
+                  setNewImg((prev) => ({ ...prev, url: e.target.value }))
+                }
                 error={errors.url}
-                helperText={errors.url ? 'URL inválida ou obrigatória' : ''}
+                helperText={errors.url ? "URL inválida ou obrigatória" : ""}
               />
             </Grid>
           </Fragment>
@@ -189,7 +206,12 @@ export default function VisitImages({ images, setImages }: Props) {
           <Grid item xs={12}>
             <Button variant="outlined" component="label">
               Upload de Imagem
-              <input type="file" hidden accept="image/*" onChange={handleUpload} />
+              <input
+                type="file"
+                hidden
+                accept="image/*"
+                onChange={handleUpload}
+              />
             </Button>
             {fileName && (
               <Typography variant="body2" mt={1}>
@@ -200,8 +222,13 @@ export default function VisitImages({ images, setImages }: Props) {
         )}
 
         <Grid item xs={12}>
-          <Button data-testid="visit-material-image-add" variant="contained" fullWidth onClick={handleAddOrUpdate}>
-            {editingIndex !== null ? 'Salvar Alterações' : 'Adicionar Imagem'}
+          <Button
+            data-testid="visit-material-image-add"
+            variant="contained"
+            fullWidth
+            onClick={handleAddOrUpdate}
+          >
+            {editingIndex !== null ? "Salvar Alterações" : "Adicionar Imagem"}
           </Button>
         </Grid>
       </Grid>
@@ -209,7 +236,13 @@ export default function VisitImages({ images, setImages }: Props) {
       <Grid container spacing={3} mt={4}>
         {images.map((img, index) => (
           <Grid item xs={12} sm={6} md={4} key={index}>
-            <Box data-testid="visit-material-image-item" border={1} borderRadius={2} p={2} position="relative">
+            <Box
+              data-testid="visit-material-image-item"
+              border={1}
+              borderRadius={2}
+              p={2}
+              position="relative"
+            >
               <Typography fontWeight="bold">{img.title}</Typography>
               <Typography variant="body2" mb={1}>
                 {img.description}
@@ -217,16 +250,27 @@ export default function VisitImages({ images, setImages }: Props) {
               <img
                 src={img.url}
                 alt={img.title}
-                style={{ width: '100%', borderRadius: 8, marginTop: 8 }}
+                style={{ width: "100%", borderRadius: 8, marginTop: 8 }}
               />
               <Box position="absolute" top={8} right={8} display="flex" gap={1}>
                 <Tooltip title="Editar">
-                  <IconButton data-testid="visit-material-image-edit" aria-label="Editar imagem" size="small" onClick={() => handleEdit(index)}>
+                  <IconButton
+                    data-testid="visit-material-image-edit"
+                    aria-label="Editar imagem"
+                    size="small"
+                    onClick={() => handleEdit(index)}
+                  >
                     <Edit fontSize="small" />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title="Remover">
-                  <IconButton data-testid="visit-material-image-remove" aria-label="Remover imagem" size="small" color="error" onClick={() => setDeleteIndex(index)}>
+                  <IconButton
+                    data-testid="visit-material-image-remove"
+                    aria-label="Remover imagem"
+                    size="small"
+                    color="error"
+                    onClick={() => setDeleteIndex(index)}
+                  >
                     <Delete fontSize="small" />
                   </IconButton>
                 </Tooltip>
@@ -236,7 +280,11 @@ export default function VisitImages({ images, setImages }: Props) {
         ))}
       </Grid>
 
-      <Dialog data-testid="visit-material-image-remove-dialog" open={deleteIndex !== null} onClose={() => setDeleteIndex(null)}>
+      <Dialog
+        data-testid="visit-material-image-remove-dialog"
+        open={deleteIndex !== null}
+        onClose={() => setDeleteIndex(null)}
+      >
         <DialogTitle>Confirmar Exclusão</DialogTitle>
         <DialogContent>
           <Typography>Deseja realmente remover esta imagem?</Typography>

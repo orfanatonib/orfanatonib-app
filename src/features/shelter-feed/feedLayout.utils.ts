@@ -1,5 +1,8 @@
-import { FEED_MEDIA_QUERY_PARAM, FEED_SECTION_ANCHOR_PREFIX } from './constants';
-import { CollageLayoutKind } from './types';
+import {
+  FEED_MEDIA_QUERY_PARAM,
+  FEED_SECTION_ANCHOR_PREFIX,
+} from "./constants";
+import { CollageLayoutKind } from "./types";
 
 /** Define o arranjo da colagem conforme a quantidade de fotos da publicação. */
 export function resolveCollageLayout(mediaCount: number): CollageLayoutKind {
@@ -33,14 +36,18 @@ export function resolveBentoTileColSpan(index: number, total: number): number {
   return fourPattern[tailPos] ?? 6;
 }
 
-export function formatCountLabel(count: number, singular: string, plural: string): string {
+export function formatCountLabel(
+  count: number,
+  singular: string,
+  plural: string,
+): string {
   return `${count} ${count === 1 ? singular : plural}`;
 }
 
 /** Id HTML único e determinístico para rolar até uma publicação. */
 export function buildSectionAnchorId(sectionId: string): string {
-  const sanitized = sectionId.replace(/[^a-zA-Z0-9_-]/g, '');
-  return `${FEED_SECTION_ANCHOR_PREFIX}${sanitized || 'item'}`;
+  const sanitized = sectionId.replace(/[^a-zA-Z0-9_-]/g, "");
+  return `${FEED_SECTION_ANCHOR_PREFIX}${sanitized || "item"}`;
 }
 
 /** Link direto compartilhável para uma publicação do feed (preserva `?galeria=`). */
@@ -51,15 +58,19 @@ export function buildSectionShareUrl(
   sectionId: string,
   mediaIndex?: number,
 ): string {
-  const cleanOrigin = origin.replace(/\/+$/, '');
-  const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  const cleanOrigin = origin.replace(/\/+$/, "");
+  const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
   const params = new URLSearchParams(search);
   params.delete(FEED_MEDIA_QUERY_PARAM);
-  if (mediaIndex !== undefined && Number.isInteger(mediaIndex) && mediaIndex >= 0) {
+  if (
+    mediaIndex !== undefined &&
+    Number.isInteger(mediaIndex) &&
+    mediaIndex >= 0
+  ) {
     params.set(FEED_MEDIA_QUERY_PARAM, String(mediaIndex));
   }
   const query = params.toString();
-  return `${cleanOrigin}${cleanPath}${query ? `?${query}` : ''}#${buildSectionAnchorId(sectionId)}`;
+  return `${cleanOrigin}${cleanPath}${query ? `?${query}` : ""}#${buildSectionAnchorId(sectionId)}`;
 }
 
 /** Índice (base 0) da mídia pedida em `?midia=N`, ou `null` se ausente/inválido. */
@@ -74,22 +85,24 @@ export function stripSharedMediaParam(search: string): string {
   const params = new URLSearchParams(search);
   params.delete(FEED_MEDIA_QUERY_PARAM);
   const query = params.toString();
-  return query ? `?${query}` : '';
+  return query ? `?${query}` : "";
 }
 
 /** Âncora pedida na URL (`#publicacao-feed-<id>`), ou `null` se o hash for outro. */
 export function parseSectionAnchorHash(hash: string): string | null {
-  const raw = hash.replace(/^#/, '');
-  return raw.startsWith(FEED_SECTION_ANCHOR_PREFIX) && raw.length > FEED_SECTION_ANCHOR_PREFIX.length
+  const raw = hash.replace(/^#/, "");
+  return raw.startsWith(FEED_SECTION_ANCHOR_PREFIX) &&
+    raw.length > FEED_SECTION_ANCHOR_PREFIX.length
     ? raw
     : null;
 }
-
 
 /**
  * O cartão toca o vídeo direto (player) só quando o post é UM vídeo e mais nada; post com fotos (ou com várias
  * mídias) usa a colagem, em que o vídeo é um dos quadros e abre no lightbox.
  */
-export function shouldRenderSinglePlayer(mediaItems: ReadonlyArray<{ mediaType: string }>): boolean {
-  return mediaItems.length === 1 && mediaItems[0].mediaType === 'video';
+export function shouldRenderSinglePlayer(
+  mediaItems: ReadonlyArray<{ mediaType: string }>,
+): boolean {
+  return mediaItems.length === 1 && mediaItems[0].mediaType === "video";
 }

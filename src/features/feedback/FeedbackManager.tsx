@@ -1,14 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Snackbar } from '@mui/material';
-import { RateReview } from '@mui/icons-material';
-import { useRefreshPendingCounts } from '@/features/admin-pending-counts';
-import { AdminCardGrid, AdminListScreen, useAdminList } from '@/components/common/admin-shell';
-import type { AdminFilterField } from '@/components/common/admin-shell';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import { FeedbackData } from '@/store/slices/feedback/feedbackSlice';
-import FeedbackCard from './components/FeedbackCard';
-import FeedbackDetailsModal from './components/FeedbackDetailsModal';
-import { fetchFeedbacksPage } from './api';
+import React, { useCallback, useEffect, useState } from "react";
+import { Alert, Snackbar } from "@mui/material";
+import { RateReview } from "@mui/icons-material";
+import { useRefreshPendingCounts } from "@/features/admin-pending-counts";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
+import type { AdminFilterField } from "@/components/common/admin-shell";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import { FeedbackData } from "@/store/slices/feedback/feedbackSlice";
+import FeedbackCard from "./components/FeedbackCard";
+import FeedbackDetailsModal from "./components/FeedbackDetailsModal";
+import { fetchFeedbacksPage } from "./api";
 import {
   FEEDBACKS_DEFAULT_SORT,
   FEEDBACKS_LABELS,
@@ -17,17 +21,17 @@ import {
   FEEDBACK_FILTER_KEYS,
   FEEDBACK_RATING_OPTIONS,
   FEEDBACK_SORT_OPTIONS,
-} from './constants';
-import { useFeedbackMutations } from './hooks';
-import { FeedbackReadFilter } from './types';
-import type { SnackbarKind } from './types';
+} from "./constants";
+import { useFeedbackMutations } from "./hooks";
+import { FeedbackReadFilter } from "./types";
+import type { SnackbarKind } from "./types";
 
 const P = FEEDBACKS_TEST_ID_PREFIX;
 const K = FEEDBACK_FILTER_KEYS;
 
 const FIELDS: AdminFilterField[] = [
   {
-    kind: 'select',
+    kind: "select",
     key: K.READ,
     label: FEEDBACKS_LABELS.FILTER_STATUS,
     allLabel: FEEDBACKS_LABELS.FILTER_STATUS_ALL,
@@ -37,27 +41,38 @@ const FIELDS: AdminFilterField[] = [
     ],
   },
   {
-    kind: 'select',
+    kind: "select",
     key: K.CATEGORY,
     label: FEEDBACKS_LABELS.FILTER_CATEGORY,
     allLabel: FEEDBACKS_LABELS.FILTER_CATEGORY_ALL,
     options: FEEDBACK_CATEGORY_OPTIONS,
   },
   {
-    kind: 'select',
+    kind: "select",
     key: K.RATING,
     label: FEEDBACKS_LABELS.FILTER_RATING,
     allLabel: FEEDBACKS_LABELS.FILTER_RATING_ALL,
     options: FEEDBACK_RATING_OPTIONS,
   },
-  { kind: 'date', key: K.CREATED_FROM, label: FEEDBACKS_LABELS.FILTER_CREATED_FROM },
-  { kind: 'date', key: K.CREATED_TO, label: FEEDBACKS_LABELS.FILTER_CREATED_TO },
   {
-    kind: 'select',
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: FEEDBACKS_LABELS.FILTER_CREATED_FROM,
+  },
+  {
+    kind: "date",
+    key: K.CREATED_TO,
+    label: FEEDBACKS_LABELS.FILTER_CREATED_TO,
+  },
+  {
+    kind: "select",
     key: K.SORT,
     label: FEEDBACKS_LABELS.FILTER_SORT,
     allLabel: null,
-    options: FEEDBACK_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: FEEDBACK_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -84,10 +99,14 @@ const FeedbackManager: React.FC = () => {
 
   const [selected, setSelected] = useState<FeedbackData | null>(null);
   const [toDelete, setToDelete] = useState<FeedbackData | null>(null);
-  const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: SnackbarKind }>({
+  const [snackbar, setSnackbar] = useState<{
+    open: boolean;
+    message: string;
+    severity: SnackbarKind;
+  }>({
     open: false,
-    message: '',
-    severity: 'success',
+    message: "",
+    severity: "success",
   });
 
   const showSnackbar = (message: string, severity: SnackbarKind) =>
@@ -96,10 +115,10 @@ const FeedbackManager: React.FC = () => {
   const handleDelete = async () => {
     if (!toDelete) return;
     try {
-      await deleteOne(toDelete.id ?? '');
-      showSnackbar(FEEDBACKS_LABELS.DELETED_OK, 'success');
+      await deleteOne(toDelete.id ?? "");
+      showSnackbar(FEEDBACKS_LABELS.DELETED_OK, "success");
     } catch {
-      showSnackbar(FEEDBACKS_LABELS.DELETE_ERROR, 'error');
+      showSnackbar(FEEDBACKS_LABELS.DELETE_ERROR, "error");
     } finally {
       setToDelete(null);
     }
@@ -107,10 +126,10 @@ const FeedbackManager: React.FC = () => {
 
   const handleMarkAsRead = async (feedback: FeedbackData) => {
     try {
-      await markAsRead(feedback.id ?? '');
-      showSnackbar(FEEDBACKS_LABELS.MARKED_OK, 'success');
+      await markAsRead(feedback.id ?? "");
+      showSnackbar(FEEDBACKS_LABELS.MARKED_OK, "success");
     } catch {
-      showSnackbar(FEEDBACKS_LABELS.MARK_ERROR, 'error');
+      showSnackbar(FEEDBACKS_LABELS.MARK_ERROR, "error");
     }
   };
 
@@ -123,7 +142,7 @@ const FeedbackManager: React.FC = () => {
       fields={FIELDS}
       list={list}
       emptyMessage={FEEDBACKS_LABELS.EMPTY}
-      emptyIcon={<RateReview sx={{ fontSize: 64, color: 'text.secondary' }} />}
+      emptyIcon={<RateReview sx={{ fontSize: 64, color: "text.secondary" }} />}
       overlays={
         <>
           <FeedbackDetailsModal
@@ -139,7 +158,7 @@ const FeedbackManager: React.FC = () => {
           <DeleteConfirmDialog
             testId={`${P}-delete-dialog`}
             open={!!toDelete}
-            title={toDelete?.name ?? 'este usuário'}
+            title={toDelete?.name ?? "este usuário"}
             onClose={() => setToDelete(null)}
             onConfirm={handleDelete}
           />
@@ -147,8 +166,10 @@ const FeedbackManager: React.FC = () => {
           <Snackbar
             open={snackbar.open}
             autoHideDuration={5000}
-            onClose={() => setSnackbar((current) => ({ ...current, open: false }))}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+            onClose={() =>
+              setSnackbar((current) => ({ ...current, open: false }))
+            }
+            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
           >
             <Alert
               data-testid={`${P}-snackbar`}

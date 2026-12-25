@@ -5,11 +5,17 @@ import { ExportFormat } from "./types";
 
 describe("exportFileName", () => {
   it("tira acento, espaço e símbolo e põe a extensão", () => {
-    expect(exportFileName(["Esperança & Fé", "Crianças"], ExportFormat.PDF)).toBe("esperanca-fe-criancas.pdf");
+    expect(
+      exportFileName(["Esperança & Fé", "Crianças"], ExportFormat.PDF),
+    ).toBe("esperanca-fe-criancas.pdf");
   });
   it("sem nada aproveitável usa o nome padrão e limita o tamanho", () => {
-    expect(exportFileName(["***"], ExportFormat.DOCX)).toBe("material-para-visita.docx");
-    expect(exportFileName(["a".repeat(200)], ExportFormat.PDF).length).toBeLessThanOrEqual(84);
+    expect(exportFileName(["***"], ExportFormat.DOCX)).toBe(
+      "material-para-visita.docx",
+    );
+    expect(
+      exportFileName(["a".repeat(200)], ExportFormat.PDF).length,
+    ).toBeLessThanOrEqual(84);
   });
 });
 

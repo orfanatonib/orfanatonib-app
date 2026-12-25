@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { isRequestCanceled } from '@/utils/apiErrorMessage';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { isRequestCanceled } from "@/utils/apiErrorMessage";
 import {
   ADMIN_LIST_PAGE_SIZE,
   ADMIN_SEARCH_DEBOUNCE_MS,
   ADMIN_SORT_FILTER_KEY,
-} from './constants';
+} from "./constants";
 import type {
   AdminFilterValues,
   AdminListPage,
   UseAdminListOptions,
   UseAdminListResult,
-} from './types';
+} from "./types";
 
 const EMPTY_PAGE = { items: [] as never[], total: 0, totalPages: 1 };
 
@@ -22,7 +22,9 @@ export function countActiveFilters(
 ): number {
   const fromFilters = Object.entries(filters).filter(
     ([key, value]) =>
-      key !== ADMIN_SORT_FILTER_KEY && Boolean(value) && value !== neutralFilters[key],
+      key !== ADMIN_SORT_FILTER_KEY &&
+      Boolean(value) &&
+      value !== neutralFilters[key],
   ).length;
   return fromFilters + (search.trim() ? 1 : 0);
 }
@@ -47,8 +49,8 @@ export function useAdminList<TItem>({
   const fetcherRef = useRef(fetcher);
   fetcherRef.current = fetcher;
 
-  const [search, setSearchState] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [search, setSearchState] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [filters, setFilters] = useState<AdminFilterValues>(baseFilters);
   const [page, setPageState] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
@@ -59,7 +61,10 @@ export function useAdminList<TItem>({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(search), ADMIN_SEARCH_DEBOUNCE_MS);
+    const timer = setTimeout(
+      () => setDebouncedSearch(search),
+      ADMIN_SEARCH_DEBOUNCE_MS,
+    );
     return () => clearTimeout(timer);
   }, [search]);
 
@@ -69,7 +74,10 @@ export function useAdminList<TItem>({
     setError(null);
 
     fetcherRef
-      .current({ page, limit: pageSize, search: debouncedSearch, filters }, controller.signal)
+      .current(
+        { page, limit: pageSize, search: debouncedSearch, filters },
+        controller.signal,
+      )
       .then((next) => {
         if (controller.signal.aborted) return;
         if (next.items.length === 0 && page > 1) {
@@ -100,15 +108,20 @@ export function useAdminList<TItem>({
     setPageState(1);
   }, []);
 
-  const setPage = useCallback((next: number) => setPageState(Math.max(1, next)), []);
+  const setPage = useCallback(
+    (next: number) => setPageState(Math.max(1, next)),
+    [],
+  );
 
   const clearAll = useCallback(() => {
-    setSearchState('');
-    setDebouncedSearch('');
+    setSearchState("");
+    setDebouncedSearch("");
     // A ordenação escolhida não é filtro: continua depois de limpar (como a documentação do hook diz).
     setFilters((current) => {
       const sort = current[ADMIN_SORT_FILTER_KEY];
-      return sort ? { ...baseFilters, [ADMIN_SORT_FILTER_KEY]: sort } : baseFilters;
+      return sort
+        ? { ...baseFilters, [ADMIN_SORT_FILTER_KEY]: sort }
+        : baseFilters;
     });
     setPageState(1);
   }, [baseFilters]);
@@ -138,8 +151,20 @@ export function useAdminList<TItem>({
       activeFilterCount,
     }),
     [
-      result, page, pageSize, search, filters, loadedOnce, fetching, error,
-      setSearch, setFilter, setPage, clearAll, reload, activeFilterCount,
+      result,
+      page,
+      pageSize,
+      search,
+      filters,
+      loadedOnce,
+      fetching,
+      error,
+      setSearch,
+      setFilter,
+      setPage,
+      clearAll,
+      reload,
+      activeFilterCount,
     ],
   );
 }

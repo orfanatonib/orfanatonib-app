@@ -8,7 +8,7 @@ export type Pagela = {
   };
   member: {
     id: string;
-    user: Record<string, unknown>; 
+    user: Record<string, unknown>;
   };
   referenceDate: string;
   year: number;
@@ -17,11 +17,11 @@ export type Pagela = {
   notes: string | null;
 };
 
-export type PageDto<T> = { 
-  items: T[]; 
-  total: number; 
-  page: string; 
-  limit: string; 
+export type PageDto<T> = {
+  items: T[];
+  total: number;
+  page: string;
+  limit: string;
 };
 
 export type CreatePagelaPayload = {
@@ -35,4 +35,6 @@ export type CreatePagelaPayload = {
   notes?: string | null;
 };
 
-export type UpdatePagelaPayload = Partial<Omit<CreatePagelaPayload, "shelteredId">>;
+export type UpdatePagelaPayload = Partial<
+  Omit<CreatePagelaPayload, "shelteredId">
+>;

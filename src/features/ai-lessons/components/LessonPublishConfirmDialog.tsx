@@ -1,13 +1,20 @@
-import { Alert, Box, CircularProgress, Link, Stack, Typography } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
-import ConfirmDialog from '@/components/common/modal/ConfirmDialog';
+import {
+  Alert,
+  Box,
+  CircularProgress,
+  Link,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
+import ConfirmDialog from "@/components/common/modal/ConfirmDialog";
 import {
   publicationDuplicateWarning,
   publicationDuplicates,
   publicationKindLabel,
   publicationMaterialPath,
-} from '../publication';
-import type { LessonPublishConfirmDialogProps } from '../types';
+} from "../publication";
+import type { LessonPublishConfirmDialogProps } from "../types";
 
 /** Confirms a publication showing exactly what will be created and any same-week material. */
 export function LessonPublishConfirmDialog({
@@ -35,18 +42,19 @@ export function LessonPublishConfirmDialog({
         republish
           ? `Publicar novamente como ${kind}?`
           : isSpecial
-            ? 'Publicar como Material Especial?'
-            : 'Publicar no Materiais Semanais?'
+            ? "Publicar como Material Especial?"
+            : "Publicar no Materiais Semanais?"
       }
-      confirmText={republish ? 'Publicar novamente' : 'Publicar'}
+      confirmText={republish ? "Publicar novamente" : "Publicar"}
       confirmColor="success"
       onConfirm={onConfirm}
       onClose={onClose}
       autoCloseOnConfirm={false}
     >
       <Typography variant="body2" sx={{ mb: 1.5 }}>
-        Os {documentCount} itens aprovados de <strong>{lessonTheme}</strong> serão convertidos em{' '}
-        {documentCount} PDFs e publicados como um novo {kind} em Materiais Semanais.
+        Os {documentCount} itens aprovados de <strong>{lessonTheme}</strong>{" "}
+        serão convertidos em {documentCount} PDFs e publicados como um novo{" "}
+        {kind} em Materiais Semanais.
       </Typography>
 
       {previewLoading && (
@@ -72,14 +80,18 @@ export function LessonPublishConfirmDialog({
             mb: 1.5,
             p: 1.5,
             borderRadius: 2,
-            border: '1px solid',
-            borderColor: 'divider',
+            border: "1px solid",
+            borderColor: "divider",
           }}
         >
           <Typography variant="caption" color="text.secondary" fontWeight={700}>
             Título da página
           </Typography>
-          <Typography variant="body2" fontWeight={700} sx={{ overflowWrap: 'anywhere' }}>
+          <Typography
+            variant="body2"
+            fontWeight={700}
+            sx={{ overflowWrap: "anywhere" }}
+          >
             {preview.title}
           </Typography>
           {preview.coverImageUrl ? (
@@ -88,25 +100,47 @@ export function LessonPublishConfirmDialog({
               src={preview.coverImageUrl}
               alt="Imagem de apresentação que a rota vai usar"
               data-testid="ai-lesson-publish-cover"
-              sx={{ mt: 1, width: 140, maxWidth: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 1.5, display: 'block' }}
+              sx={{
+                mt: 1,
+                width: 140,
+                maxWidth: "100%",
+                aspectRatio: "3 / 2",
+                objectFit: "cover",
+                borderRadius: 1.5,
+                display: "block",
+              }}
             />
           ) : (
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
-              Esta lição não tem imagem de apresentação: a rota usará o card padrão.
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: "block", mt: 0.75 }}
+            >
+              Esta lição não tem imagem de apresentação: a rota usará o card
+              padrão.
             </Typography>
           )}
         </Box>
       )}
 
       {previewFailed && (
-        <Alert data-testid="ai-lesson-publish-preview-error" severity="info" sx={{ mb: 1.5 }}>
-          Não foi possível conferir agora se já existe material para esta semana. Você ainda pode
-          publicar; confira depois em Materiais Semanais.
+        <Alert
+          data-testid="ai-lesson-publish-preview-error"
+          severity="info"
+          sx={{ mb: 1.5 }}
+        >
+          Não foi possível conferir agora se já existe material para esta
+          semana. Você ainda pode publicar; confira depois em Materiais
+          Semanais.
         </Alert>
       )}
 
       {duplicates.length > 0 && (
-        <Alert data-testid="ai-lesson-publish-duplicates" severity="warning" sx={{ mb: 1.5 }}>
+        <Alert
+          data-testid="ai-lesson-publish-duplicates"
+          severity="warning"
+          sx={{ mb: 1.5 }}
+        >
           <Typography variant="body2">
             {publicationDuplicateWarning(isSpecial, duplicates.length)}
           </Typography>
@@ -122,7 +156,7 @@ export function LessonPublishConfirmDialog({
                       target="_blank"
                       rel="noopener noreferrer"
                       color="inherit"
-                      sx={{ overflowWrap: 'anywhere' }}
+                      sx={{ overflowWrap: "anywhere" }}
                     >
                       {item.title}
                     </Link>
@@ -137,9 +171,9 @@ export function LessonPublishConfirmDialog({
       )}
 
       <Alert severity="warning">
-        Esta ação não pode ser desfeita pelo Estúdio: depois de publicada, a lição não pode mais ser
-        editada nem excluída aqui, e os destinatários cadastrados são avisados por e-mail sobre o
-        novo material.
+        Esta ação não pode ser desfeita pelo Estúdio: depois de publicada, a
+        lição não pode mais ser editada nem excluída aqui, e os destinatários
+        cadastrados são avisados por e-mail sobre o novo material.
       </Alert>
     </ConfirmDialog>
   );

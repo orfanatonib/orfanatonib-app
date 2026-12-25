@@ -1,10 +1,22 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Alert, Button, CircularProgress, Container, Snackbar, Typography } from "@mui/material";
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Container,
+  Snackbar,
+  Typography,
+} from "@mui/material";
 import { motion } from "framer-motion";
 
 import BackHeader from "@/components/common/header/BackHeader";
-import { CreateShelterForm, EditShelterForm, EditableShelterTeam, TeamInputDto } from "./types";
+import {
+  CreateShelterForm,
+  EditShelterForm,
+  EditableShelterTeam,
+  TeamInputDto,
+} from "./types";
 import { useShelterMutations } from "./hooks";
 import { apiFetchShelter } from "./api";
 
@@ -12,7 +24,7 @@ import "./ShelterFormPage.css";
 import ShelterFormLeftPanel from "./ShelterFormLeftPanel";
 import ShelterFormRightPanel from "./ShelterFormRightPanel";
 import { TeamManagementRef } from "./components/TeamManagementSection";
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 type SnackbarState = { open: boolean; message: string };
 
@@ -21,11 +33,15 @@ export default function ShelterFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = !!id;
 
-  const [formData, setFormData] = useState<CreateShelterForm | EditShelterForm | null>(null);
+  const [formData, setFormData] = useState<
+    CreateShelterForm | EditShelterForm | null
+  >(null);
   const [initialLoading, setInitialLoading] = useState<boolean>(isEdit);
   const [error, setError] = useState<string>("");
 
-  const [savedShelterId, setSavedShelterId] = useState<string | null>(id || null);
+  const [savedShelterId, setSavedShelterId] = useState<string | null>(
+    id || null,
+  );
 
   const [file, setFile] = useState<File | null>(null);
 
@@ -43,7 +59,9 @@ export default function ShelterFormPage() {
     createShelter,
     updateShelter,
   } = useShelterMutations(async () => {
-    const message = isEdit ? "Abrigo atualizado com sucesso!" : "Abrigo criado com sucesso!";
+    const message = isEdit
+      ? "Abrigo atualizado com sucesso!"
+      : "Abrigo criado com sucesso!";
     setSuccessSnackbar({ open: true, message });
 
     await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -72,12 +90,12 @@ export default function ShelterFormPage() {
 
             mediaItem: shelter.mediaItem
               ? {
-                title: shelter.mediaItem.title,
-                description: shelter.mediaItem.description,
-                url: shelter.mediaItem.url,
-                isLocalFile: shelter.mediaItem.isLocalFile,
-                uploadType: shelter.mediaItem.uploadType,
-              }
+                  title: shelter.mediaItem.title,
+                  description: shelter.mediaItem.description,
+                  url: shelter.mediaItem.url,
+                  isLocalFile: shelter.mediaItem.isLocalFile,
+                  uploadType: shelter.mediaItem.uploadType,
+                }
               : undefined,
             file: undefined,
           } as EditShelterForm);
@@ -117,9 +135,9 @@ export default function ShelterFormPage() {
     };
   }, [id, isEdit]);
 
-  const name = useMemo(() => (formData)?.name ?? "", [formData]);
-  const description = useMemo(() => (formData)?.description ?? "", [formData]);
-  const teamsQuantity = useMemo(() => (formData)?.teamsQuantity ?? 1, [formData]);
+  const name = useMemo(() => formData?.name ?? "", [formData]);
+  const description = useMemo(() => formData?.description ?? "", [formData]);
+  const teamsQuantity = useMemo(() => formData?.teamsQuantity ?? 1, [formData]);
 
   const existingImageUrl = useMemo(() => formData?.mediaItem?.url, [formData]);
 
@@ -139,14 +157,18 @@ export default function ShelterFormPage() {
       ...formData,
 
       mediaItem: newFile
-        ? { title: "Foto do Abrigo", description: "Imagem do abrigo", uploadType: "upload", url: "" }
+        ? {
+            title: "Foto do Abrigo",
+            description: "Imagem do abrigo",
+            uploadType: "upload",
+            url: "",
+          }
         : formData.mediaItem,
       file: newFile || undefined,
     });
   };
 
   const handleRemoveExistingImage = () => {
-
     setFile(null);
 
     if (!formData) return;
@@ -158,12 +180,18 @@ export default function ShelterFormPage() {
     });
   };
 
-  const convertTeamsToInputDto = (teams: EditableShelterTeam[]): TeamInputDto[] => {
+  const convertTeamsToInputDto = (
+    teams: EditableShelterTeam[],
+  ): TeamInputDto[] => {
     return teams.map((team) => ({
       numberTeam: team.numberTeam,
       description: team.description || undefined,
-      leaderProfileIds: (team.leaders || []).map((l) => l.id).filter((x: string) => !!x),
-      memberProfileIds: (team.members || []).map((t) => t.id).filter((x: string) => !!x),
+      leaderProfileIds: (team.leaders || [])
+        .map((l) => l.id)
+        .filter((x: string) => !!x),
+      memberProfileIds: (team.members || [])
+        .map((t) => t.id)
+        .filter((x: string) => !!x),
     }));
   };
 
@@ -225,7 +253,8 @@ export default function ShelterFormPage() {
           await updateShelter(id, payload);
         }
       } else {
-        if (!rest.address || !rest.name || !rest.teamsQuantity) throw new Error("Preencha os dados do abrigo.");
+        if (!rest.address || !rest.name || !rest.teamsQuantity)
+          throw new Error("Preencha os dados do abrigo.");
         const payload: CreateShelterForm = {
           name: rest.name,
           description: rest.description,
@@ -266,7 +295,11 @@ export default function ShelterFormPage() {
       <Container maxWidth="md" className="shelterFormPage__loading">
         <div className="shelterFormPage__loadingInner">
           <CircularProgress size={48} />
-          <Typography variant="body2" color="text.secondary" className="shelterFormPage__loadingText">
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            className="shelterFormPage__loadingText"
+          >
             Carregando abrigo...
           </Typography>
         </div>
@@ -297,15 +330,30 @@ export default function ShelterFormPage() {
               isEdit={isEdit}
               name={name}
               description={description}
-              address={(formData).address ?? {}}
+              address={formData.address ?? {}}
               existingImageUrl={existingImageUrl}
               file={file}
               dialogLoading={dialogLoading}
               error={error || dialogError}
               onCloseError={clearErrors}
               onChangeName={(v) => setFormData({ ...formData, name: v })}
-              onChangeDescription={(v) => setFormData({ ...formData, description: v })}
-              onChangeAddress={(addr) => setFormData({ ...formData, address: { street: "", district: "", city: "", state: "", postalCode: "", ...formData.address, ...addr } })}
+              onChangeDescription={(v) =>
+                setFormData({ ...formData, description: v })
+              }
+              onChangeAddress={(addr) =>
+                setFormData({
+                  ...formData,
+                  address: {
+                    street: "",
+                    district: "",
+                    city: "",
+                    state: "",
+                    postalCode: "",
+                    ...formData.address,
+                    ...addr,
+                  },
+                })
+              }
               onChangeFile={handleFileChange}
               onRemoveExistingImage={handleRemoveExistingImage}
               onCancel={handleCancel}
@@ -316,7 +364,9 @@ export default function ShelterFormPage() {
             <ShelterFormRightPanel
               savedShelterId={savedShelterId}
               teamsQuantity={teamsQuantity}
-              onChangeTeamsQuantity={(q) => setFormData({ ...formData, teamsQuantity: q })}
+              onChangeTeamsQuantity={(q) =>
+                setFormData({ ...formData, teamsQuantity: q })
+              }
               teamManagementRef={teamManagementRef}
             />
           </div>
@@ -326,11 +376,21 @@ export default function ShelterFormPage() {
       <div className="shelterFormPage__bottomActions">
         <Container maxWidth={false} className="shelterFormPage__container">
           <div className="shelterFormPage__bottomInner">
-            <Button variant="outlined" onClick={handleCancel} disabled={dialogLoading} className="shelterFormBtn">
+            <Button
+              variant="outlined"
+              onClick={handleCancel}
+              disabled={dialogLoading}
+              className="shelterFormBtn"
+            >
               Cancelar
             </Button>
 
-            <Button variant="contained" onClick={handleSubmit} disabled={dialogLoading} className="shelterFormBtn">
+            <Button
+              variant="contained"
+              onClick={handleSubmit}
+              disabled={dialogLoading}
+              className="shelterFormBtn"
+            >
               {isEdit ? "Salvar" : "Criar"}
             </Button>
           </div>

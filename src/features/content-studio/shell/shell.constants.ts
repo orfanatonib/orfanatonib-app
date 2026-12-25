@@ -22,7 +22,8 @@ export const STUDIO_ROUTE_META: readonly StudioRouteMeta[] = [
   {
     path: `${STUDIO_ROOT}/pacotes`,
     title: "Material para visita",
-    description: "Gere, escreva e revise cada etapa; veja o PDF e baixe em DOCX.",
+    description:
+      "Gere, escreva e revise cada etapa; veja o PDF e baixe em DOCX.",
     backTo: `${STUDIO_ROOT}/producao`,
     backLabel: "Voltar aos materiais",
     detail: true,
@@ -30,7 +31,8 @@ export const STUDIO_ROUTE_META: readonly StudioRouteMeta[] = [
   {
     path: `${STUDIO_ROOT}/revisao`,
     title: "Revisão editorial",
-    description: "Confira segurança, fidelidade e adequação antes de aprovar uma versão.",
+    description:
+      "Confira segurança, fidelidade e adequação antes de aprovar uma versão.",
     backTo: `${STUDIO_ROOT}/revisao`,
     backLabel: "Voltar para a revisão",
     detail: true,
@@ -38,21 +40,24 @@ export const STUDIO_ROUTE_META: readonly StudioRouteMeta[] = [
   {
     path: `${STUDIO_ROOT}/producao`,
     title: "Materiais para visita",
-    description: "Produza o material de cada visita: gere, revise e aprove etapa por etapa.",
+    description:
+      "Produza o material de cada visita: gere, revise e aprove etapa por etapa.",
     backTo: STUDIO_ROOT,
     backLabel: "Voltar à visão geral",
   },
   {
     path: `${STUDIO_ROOT}/revisao`,
     title: "Revisão editorial",
-    description: "Confira segurança, fidelidade e adequação antes de aprovar uma versão.",
+    description:
+      "Confira segurança, fidelidade e adequação antes de aprovar uma versão.",
     backTo: STUDIO_ROOT,
     backLabel: "Voltar à visão geral",
   },
   {
     path: `${STUDIO_ROOT}/orientacoes`,
     title: "Orientações de criação",
-    description: "Diga à IA como você quer cada etapa. Ela soma o que você escrever às regras oficiais.",
+    description:
+      "Diga à IA como você quer cada etapa. Ela soma o que você escrever às regras oficiais.",
     backTo: STUDIO_ROOT,
     backLabel: "Voltar à visão geral",
   },
@@ -60,6 +65,7 @@ export const STUDIO_ROUTE_META: readonly StudioRouteMeta[] = [
     path: STUDIO_ROOT,
     exact: true,
     title: "Estúdio Orfanato",
-    description: "Acompanhe o fluxo editorial, identifique pendências e acesse produção e revisão.",
+    description:
+      "Acompanhe o fluxo editorial, identifique pendências e acesse produção e revisão.",
   },
 ];

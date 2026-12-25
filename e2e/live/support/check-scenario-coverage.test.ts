@@ -82,4 +82,14 @@ describe("check-scenario-coverage", () => {
     expect(code).toBe(0);
     expect(out).toContain("2/2");
   });
+
+  it("não chama de desconhecido um ID de integração da API citado por teste do app sem o repo irmão", () => {
+    // Regressão: o gate apagava esses IDs da matriz no CI e depois reprovava os testes do app
+    // que os citam como "não existem em nenhuma matriz" (87 falsos desconhecidos), embora os
+    // IDs existam na matriz — só a exigência de cobertura é dispensada sem o repo da API.
+    const withApiOnly = [...IDS, "demo.post.items#rollback-de-transacao", "demo.post.items#falha-do-colaborador-sem-efeito-parcial"];
+    const { code, out } = run(fixture(withApiOnly, { "demo/a.api.spec.ts": spec(...withApiOnly) }), "--unit=demo");
+    expect(code).toBe(0);
+    expect(out).not.toContain("não existem em nenhuma matriz");
+  });
 });

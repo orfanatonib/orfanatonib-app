@@ -8,7 +8,8 @@ vi.mock("./api", () => ({
   apiDeleteVideoPage: (...a: unknown[]) => apiDelete(...a),
 }));
 
-const { useVideoPageById, VIDEO_PAGE_LOAD_ERROR, VIDEO_PAGE_MISSING_ID } = await import("./hooks");
+const { useVideoPageById, VIDEO_PAGE_LOAD_ERROR, VIDEO_PAGE_MISSING_ID } =
+  await import("./hooks");
 
 const pages = [
   { id: "1", title: "Culto", description: "", public: true, videos: [] },

@@ -1,5 +1,5 @@
 /** Categoria de arquivo aceita pela API (`MediaType`). */
-export type UploadKind = 'image' | 'video' | 'document' | 'audio';
+export type UploadKind = "image" | "video" | "document" | "audio";
 
 /** Política de upload de uma categoria: espelha `MEDIA_UPLOAD_POLICIES` da API. */
 export interface UploadPolicy {
@@ -11,7 +11,7 @@ export interface UploadPolicy {
 }
 
 /** Por que o arquivo foi recusado antes do envio. */
-export type UploadRejection = 'empty' | 'type' | 'size';
+export type UploadRejection = "empty" | "type" | "size";
 
 export type UploadValidation =
   | { ok: true }

@@ -1,26 +1,38 @@
-import { useState, useEffect, useRef } from 'react';
-import { Alert, Box, Snackbar, Stack, Tab, Tabs, TextField, Typography } from '@mui/material';
+import { useState, useEffect, useRef } from "react";
+import {
+  Alert,
+  Box,
+  Snackbar,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Typography,
+} from "@mui/material";
 import {
   DescriptionOutlined as DocumentIcon,
   ImageOutlined as ImageIcon,
   VideocamOutlined as VideoIcon,
-} from '@mui/icons-material';
-import { IDEA_SHARE_COPY } from '@/features/ideas-sections';
-import { MEMBER_TABS_SX } from '@/pages/MemberArea/constants/navigation';
-import { IdeasSection } from 'store/slices/ideas/ideasSlice';
-import { IdeasMaterialDocumentsUser } from './IdeasMaterialDocumentsUser';
-import { IdeasMaterialImagesUser } from './IdeasMaterialImagesUser';
-import { IdeasMaterialVideosUser } from './IdeasMaterialVideosUser';
-import { MediaItem, MediaType } from 'store/slices/types';
+} from "@mui/icons-material";
+import { IDEA_SHARE_COPY } from "@/features/ideas-sections";
+import { MEMBER_TABS_SX } from "@/pages/MemberArea/constants/navigation";
+import { IdeasSection } from "store/slices/ideas/ideasSlice";
+import { IdeasMaterialDocumentsUser } from "./IdeasMaterialDocumentsUser";
+import { IdeasMaterialImagesUser } from "./IdeasMaterialImagesUser";
+import { IdeasMaterialVideosUser } from "./IdeasMaterialVideosUser";
+import { MediaItem, MediaType } from "store/slices/types";
 
 interface IdeasMaterialSectionUserProps {
   section: IdeasSection;
   onUpdate: (updatedSection: IdeasSection) => void;
 }
 
-export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSectionUserProps) {
-  const [title, setTitle] = useState(section.title || '');
-  const [description, setDescription] = useState(section.description || '');
+export function IdeasMaterialSectionUser({
+  section,
+  onUpdate,
+}: IdeasMaterialSectionUserProps) {
+  const [title, setTitle] = useState(section.title || "");
+  const [description, setDescription] = useState(section.description || "");
   const [medias, setMedias] = useState<MediaItem[]>(section.medias || []);
   const [tabIndex, setTabIndex] = useState(0);
   const [pendingMedia, setPendingMedia] = useState(false);
@@ -28,8 +40,8 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
   const lastMediaCountRef = useRef(medias.length);
 
   useEffect(() => {
-    setTitle(section.title || '');
-    setDescription(section.description || '');
+    setTitle(section.title || "");
+    setDescription(section.description || "");
     setMedias(section.medias || []);
   }, [section]);
 
@@ -42,10 +54,21 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
       };
 
       const updatedMedias = medias.map((media) => {
-        mediaCounters[media.mediaType as MediaType.DOCUMENT | MediaType.IMAGE | MediaType.VIDEO]++;
-        const mediaNumber = mediaCounters[media.mediaType as MediaType.DOCUMENT | MediaType.IMAGE | MediaType.VIDEO];
-        let generatedTitle = '';
-        let generatedDescription = '';
+        mediaCounters[
+          media.mediaType as
+            | MediaType.DOCUMENT
+            | MediaType.IMAGE
+            | MediaType.VIDEO
+        ]++;
+        const mediaNumber =
+          mediaCounters[
+            media.mediaType as
+              | MediaType.DOCUMENT
+              | MediaType.IMAGE
+              | MediaType.VIDEO
+          ];
+        let generatedTitle = "";
+        let generatedDescription = "";
 
         if (media.mediaType === MediaType.DOCUMENT) {
           generatedTitle = title.trim()
@@ -129,7 +152,7 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
           required
           value={title}
           onChange={handleTitleChange}
-          inputProps={{ 'data-testid': 'idea-title' }}
+          inputProps={{ "data-testid": "idea-title" }}
         />
         <TextField
           label={IDEA_SHARE_COPY.FORM_DESCRIPTION_LABEL}
@@ -139,12 +162,17 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
           minRows={3}
           value={description}
           onChange={handleDescriptionChange}
-          inputProps={{ 'data-testid': 'idea-description' }}
+          inputProps={{ "data-testid": "idea-description" }}
         />
       </Stack>
 
       <Box sx={{ mb: 1.5 }}>
-        <Typography component="h3" variant="subtitle1" fontWeight={800} color="#0f2942">
+        <Typography
+          component="h3"
+          variant="subtitle1"
+          fontWeight={800}
+          color="#0f2942"
+        >
           {IDEA_SHARE_COPY.MEDIA_SECTION_TITLE}
         </Typography>
         <Typography variant="caption" color="text.secondary">
@@ -159,16 +187,33 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
         scrollButtons="auto"
         sx={MEMBER_TABS_SX}
       >
-        <Tab icon={<DocumentIcon fontSize="small" />} iconPosition="start" label="Documentos" data-testid="idea-tab-documents" />
-        <Tab icon={<ImageIcon fontSize="small" />} iconPosition="start" label="Imagens" data-testid="idea-tab-images" />
-        <Tab icon={<VideoIcon fontSize="small" />} iconPosition="start" label="Vídeos" data-testid="idea-tab-videos" />
+        <Tab
+          icon={<DocumentIcon fontSize="small" />}
+          iconPosition="start"
+          label="Documentos"
+          data-testid="idea-tab-documents"
+        />
+        <Tab
+          icon={<ImageIcon fontSize="small" />}
+          iconPosition="start"
+          label="Imagens"
+          data-testid="idea-tab-images"
+        />
+        <Tab
+          icon={<VideoIcon fontSize="small" />}
+          iconPosition="start"
+          label="Vídeos"
+          data-testid="idea-tab-videos"
+        />
       </Tabs>
 
       {tabIndex === 0 && (
         <IdeasMaterialDocumentsUser
           documents={documents}
           setDocuments={(docs) => {
-            const otherMedias = medias.filter((i) => i.mediaType !== MediaType.DOCUMENT);
+            const otherMedias = medias.filter(
+              (i) => i.mediaType !== MediaType.DOCUMENT,
+            );
             handleMediasChange([...otherMedias, ...docs]);
           }}
           ideaTitle={title}
@@ -180,7 +225,9 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
         <IdeasMaterialImagesUser
           images={images}
           setImages={(imgs) => {
-            const otherMedias = medias.filter((i) => i.mediaType !== MediaType.IMAGE);
+            const otherMedias = medias.filter(
+              (i) => i.mediaType !== MediaType.IMAGE,
+            );
             handleMediasChange([...otherMedias, ...imgs]);
           }}
           ideaTitle={title}
@@ -192,7 +239,9 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
         <IdeasMaterialVideosUser
           videos={videos}
           setVideos={(vids) => {
-            const otherMedias = medias.filter((i) => i.mediaType !== MediaType.VIDEO);
+            const otherMedias = medias.filter(
+              (i) => i.mediaType !== MediaType.VIDEO,
+            );
             handleMediasChange([...otherMedias, ...vids]);
           }}
           ideaTitle={title}
@@ -205,19 +254,20 @@ export function IdeasMaterialSectionUser({ section, onUpdate }: IdeasMaterialSec
         open={showAlert}
         autoHideDuration={5000}
         onClose={() => setShowAlert(false)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
         sx={{ mb: 4, zIndex: 1400 }}
       >
         <Alert
           onClose={() => setShowAlert(false)}
           severity="warning"
           sx={{
-            width: '100%',
-            fontSize: '1rem',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.2)'
+            width: "100%",
+            fontSize: "1rem",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.2)",
           }}
         >
-          Você selecionou um arquivo mas não adicionou à lista. Clique em "Adicionar" antes de trocar de aba.
+          Você selecionou um arquivo mas não adicionou à lista. Clique em
+          "Adicionar" antes de trocar de aba.
         </Alert>
       </Snackbar>
     </Box>

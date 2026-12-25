@@ -1,14 +1,14 @@
-import { TextField } from '@mui/material';
-import { REQUIRED_FIELD_MESSAGE } from './constants';
-import { PAGE_FIELD_SX } from './styles';
-import type { TouchedTextFieldProps } from './types';
+import { TextField } from "@mui/material";
+import { REQUIRED_FIELD_MESSAGE } from "./constants";
+import { PAGE_FIELD_SX } from "./styles";
+import type { TouchedTextFieldProps } from "./types";
 
 /** Campo obrigatório que só mostra o erro depois de tocado (padrão dos criadores). */
 export default function TouchedTextField({
   testId,
   label,
   value,
-  type = 'text',
+  type = "text",
   touched,
   onChange,
   onTouchedChange,
@@ -24,15 +24,15 @@ export default function TouchedTextField({
       label={label}
       required
       value={value}
-      inputProps={{ 'data-testid': testId }}
-      {...(type === 'date' ? { InputLabelProps: { shrink: true } } : {})}
+      inputProps={{ "data-testid": testId }}
+      {...(type === "date" ? { InputLabelProps: { shrink: true } } : {})}
       onChange={(e) => {
         onChange(e.target.value);
         if (touched) onTouchedChange(false);
       }}
       onBlur={() => onTouchedChange(true)}
       error={showError}
-      helperText={showError ? REQUIRED_FIELD_MESSAGE : ''}
+      helperText={showError ? REQUIRED_FIELD_MESSAGE : ""}
       sx={PAGE_FIELD_SX}
     />
   );

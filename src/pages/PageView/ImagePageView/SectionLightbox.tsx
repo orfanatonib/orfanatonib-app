@@ -1,14 +1,14 @@
-import { Box, IconButton, Modal } from '@mui/material';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, EffectCoverflow } from 'swiper/modules';
-import CloseIcon from '@mui/icons-material/Close';
-import { motion } from 'framer-motion';
-import type { MediaItem } from 'store/slices/types';
-import { getMediaPreviewUrl } from 'utils/getMediaPreviewUrl';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/effect-coverflow';
+import { Box, IconButton, Modal } from "@mui/material";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, EffectCoverflow } from "swiper/modules";
+import CloseIcon from "@mui/icons-material/Close";
+import { motion } from "framer-motion";
+import type { MediaItem } from "store/slices/types";
+import { getMediaPreviewUrl } from "utils/getMediaPreviewUrl";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import "swiper/css/effect-coverflow";
 
 interface SectionLightboxProps {
   open: boolean;
@@ -31,11 +31,11 @@ export default function SectionLightbox({
       open={open}
       onClose={() => onClose()}
       sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        bgcolor: 'rgba(0,0,0,0.95)',
-        backdropFilter: 'blur(8px)',
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        bgcolor: "rgba(0,0,0,0.95)",
+        backdropFilter: "blur(8px)",
       }}
     >
       <motion.div
@@ -46,11 +46,11 @@ export default function SectionLightbox({
       >
         <Box
           sx={{
-            width: '90vw',
-            height: '90vh',
-            position: 'relative',
+            width: "90vw",
+            height: "90vh",
+            position: "relative",
             borderRadius: 2,
-            overflow: 'hidden',
+            overflow: "hidden",
           }}
         >
           <IconButton
@@ -58,15 +58,15 @@ export default function SectionLightbox({
             aria-label="Fechar"
             onClick={() => onClose()}
             sx={{
-              position: 'absolute',
+              position: "absolute",
               top: 16,
               right: 16,
-              bgcolor: 'rgba(255,255,255,0.1)',
-              color: 'white',
+              bgcolor: "rgba(255,255,255,0.1)",
+              color: "white",
               zIndex: 10,
-              backdropFilter: 'blur(8px)',
-              '&:hover': {
-                bgcolor: 'rgba(255,255,255,0.2)',
+              backdropFilter: "blur(8px)",
+              "&:hover": {
+                bgcolor: "rgba(255,255,255,0.2)",
               },
             }}
           >
@@ -86,7 +86,7 @@ export default function SectionLightbox({
               slideShadows: true,
             }}
             initialSlide={startIndex}
-            style={{ width: '100%', height: '100%' }}
+            style={{ width: "100%", height: "100%" }}
           >
             {mediaItems.map((item, index) => {
               const src = getMediaPreviewUrl(item);
@@ -94,21 +94,21 @@ export default function SectionLightbox({
                 <SwiperSlide key={item.id || index}>
                   <Box
                     sx={{
-                      width: '100%',
-                      height: '100%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      width: "100%",
+                      height: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
                     <Box
                       component="img"
-                      src={src || ''}
+                      src={src || ""}
                       alt={`${caption} - ${index + 1}`}
                       sx={{
-                        maxWidth: '100%',
-                        maxHeight: '100%',
-                        objectFit: 'contain',
+                        maxWidth: "100%",
+                        maxHeight: "100%",
+                        objectFit: "contain",
                         borderRadius: 1,
                       }}
                     />

@@ -13,11 +13,11 @@ export type ApiMessage = { message?: string };
 
 export async function apiCreateIntegration(
   data: CreateIntegrationDto,
-  files?: File[]
+  files?: File[],
 ): Promise<IntegrationResponseDto> {
   const formData = new FormData();
 
-  formData.append('integrationData', JSON.stringify(data));
+  formData.append("integrationData", JSON.stringify(data));
 
   if (files && files.length > 0) {
     files.forEach((file, index) => {
@@ -26,35 +26,41 @@ export async function apiCreateIntegration(
   }
 
   const { data: response } = await api.post<IntegrationResponseDto>(
-    '/integrations',
+    "/integrations",
     formData,
     {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        "Content-Type": "multipart/form-data",
       },
-    }
+    },
   );
   return response;
 }
 
 export async function apiListIntegrations(
-  params: ListIntegrationsParams
+  params: ListIntegrationsParams,
 ): Promise<PaginatedResponseDto<IntegrationResponseDto>> {
   const { data } = await api.get<PaginatedResponseDto<IntegrationResponseDto>>(
     "/integrations",
-    { params }
+    { params },
   );
   return data;
 }
 
-export async function apiListIntegrationsSimple(): Promise<IntegrationResponseDto[]> {
-  const { data } = await api.get<IntegrationResponseDto[]>("/integrations/simple");
+export async function apiListIntegrationsSimple(): Promise<
+  IntegrationResponseDto[]
+> {
+  const { data } = await api.get<IntegrationResponseDto[]>(
+    "/integrations/simple",
+  );
   return data;
 }
 
-export async function apiGetIntegration(integrationId: string): Promise<IntegrationResponseDto> {
+export async function apiGetIntegration(
+  integrationId: string,
+): Promise<IntegrationResponseDto> {
   const { data } = await api.get<IntegrationResponseDto>(
-    `/integrations/${integrationId}`
+    `/integrations/${integrationId}`,
   );
   return data;
 }
@@ -62,11 +68,11 @@ export async function apiGetIntegration(integrationId: string): Promise<Integrat
 export async function apiUpdateIntegration(
   integrationId: string,
   data: UpdateIntegrationDto,
-  files?: File[]
+  files?: File[],
 ): Promise<IntegrationResponseDto> {
   const formData = new FormData();
 
-  formData.append('integrationData', JSON.stringify(data));
+  formData.append("integrationData", JSON.stringify(data));
 
   if (files && files.length > 0) {
     files.forEach((file, index) => {
@@ -79,13 +85,15 @@ export async function apiUpdateIntegration(
     formData,
     {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        "Content-Type": "multipart/form-data",
       },
-    }
+    },
   );
   return response;
 }
 
-export async function apiDeleteIntegration(integrationId: string): Promise<void> {
+export async function apiDeleteIntegration(
+  integrationId: string,
+): Promise<void> {
   await api.delete(`/integrations/${integrationId}`);
 }

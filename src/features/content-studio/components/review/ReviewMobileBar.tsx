@@ -10,7 +10,13 @@ interface ReviewMobileBarProps {
 }
 
 /** No celular a decisão fica no fim da página: a barra a mantém à mão durante a leitura. */
-export function ReviewMobileBar({ approving, approveDisabled, requestChangesDisabled, onApprove, onFocusFeedback }: ReviewMobileBarProps) {
+export function ReviewMobileBar({
+  approving,
+  approveDisabled,
+  requestChangesDisabled,
+  onApprove,
+  onFocusFeedback,
+}: ReviewMobileBarProps) {
   return (
     <Paper
       elevation={6}
@@ -34,7 +40,13 @@ export function ReviewMobileBar({ approving, approveDisabled, requestChangesDisa
         color="error"
         disabled={requestChangesDisabled}
         onClick={onFocusFeedback}
-        sx={{ flex: 1, minHeight: 44, fontWeight: 700, textTransform: "none", borderRadius: 2.5 }}
+        sx={{
+          flex: 1,
+          minHeight: 44,
+          fontWeight: 700,
+          textTransform: "none",
+          borderRadius: 2.5,
+        }}
       >
         Pedir ajuste
       </Button>
@@ -44,7 +56,13 @@ export function ReviewMobileBar({ approving, approveDisabled, requestChangesDisa
         startIcon={<CheckCircle />}
         disabled={approveDisabled}
         onClick={onApprove}
-        sx={{ flex: 1.4, minHeight: 44, fontWeight: 800, textTransform: "none", borderRadius: 2.5 }}
+        sx={{
+          flex: 1.4,
+          minHeight: 44,
+          fontWeight: 800,
+          textTransform: "none",
+          borderRadius: 2.5,
+        }}
       >
         {approving ? "Aprovando…" : "Aprovar item"}
       </Button>

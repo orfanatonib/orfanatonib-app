@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { TouchEvent } from 'react';
-import { FEED_LIGHTBOX_SWIPE_THRESHOLD_PX } from './constants';
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { TouchEvent } from "react";
+import { FEED_LIGHTBOX_SWIPE_THRESHOLD_PX } from "./constants";
 
-import type { ActiveLightboxState } from './types';
+import type { ActiveLightboxState } from "./types";
 
 /**
  * Navegação do lightbox: índice circular, teclado (setas), deslize por toque e
@@ -19,14 +19,21 @@ export function useLightboxNavigation(activeState: ActiveLightboxState | null) {
 
   useEffect(() => {
     if (!activeState) return;
-    const bounded = Math.min(Math.max(activeState.initialIndex, 0), Math.max(activeState.section.mediaItems.length - 1, 0));
+    const bounded = Math.min(
+      Math.max(activeState.initialIndex, 0),
+      Math.max(activeState.section.mediaItems.length - 1, 0),
+    );
     setCurrentIndex(bounded);
     setImageFailed(false);
   }, [activeState]);
 
   useEffect(() => {
     setImageFailed(false);
-    activeThumbRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    activeThumbRef.current?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
   }, [currentIndex]);
 
   const handlePrev = useCallback(() => {
@@ -44,27 +51,31 @@ export function useLightboxNavigation(activeState: ActiveLightboxState | null) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
         event.target instanceof HTMLElement &&
-        event.target.closest('input, textarea, [contenteditable="true"], [role="tablist"], video')
+        event.target.closest(
+          'input, textarea, [contenteditable="true"], [role="tablist"], video',
+        )
       )
         return;
-      if (event.key === 'ArrowLeft') {
+      if (event.key === "ArrowLeft") {
         event.preventDefault();
         handlePrev();
-      } else if (event.key === 'ArrowRight') {
+      } else if (event.key === "ArrowRight") {
         event.preventDefault();
         handleNext();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, handlePrev, handleNext]);
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    touchStartXRef.current = event.touches.length === 1 ? event.touches[0].clientX : null;
+    touchStartXRef.current =
+      event.touches.length === 1 ? event.touches[0].clientX : null;
   };
 
   const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    if (touchStartXRef.current === null || event.changedTouches.length !== 1) return;
+    if (touchStartXRef.current === null || event.changedTouches.length !== 1)
+      return;
     const deltaX = event.changedTouches[0].clientX - touchStartXRef.current;
     touchStartXRef.current = null;
     if (Math.abs(deltaX) < FEED_LIGHTBOX_SWIPE_THRESHOLD_PX) return;

@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface InformativeBannerData {
   id?: string;
@@ -18,10 +18,13 @@ const initialState: InformativeBannerState = {
 };
 
 const informativeBannerSlice = createSlice({
-  name: 'informativeBanner',
+  name: "informativeBanner",
   initialState,
   reducers: {
-    setInformativeBanner: (state, action: PayloadAction<InformativeBannerData>) => {
+    setInformativeBanner: (
+      state,
+      action: PayloadAction<InformativeBannerData>,
+    ) => {
       state.banner = action.payload;
     },
     clearInformativeBanner: (state) => {
@@ -30,5 +33,6 @@ const informativeBannerSlice = createSlice({
   },
 });
 
-export const { setInformativeBanner, clearInformativeBanner } = informativeBannerSlice.actions;
+export const { setInformativeBanner, clearInformativeBanner } =
+  informativeBannerSlice.actions;
 export default informativeBannerSlice.reducer;

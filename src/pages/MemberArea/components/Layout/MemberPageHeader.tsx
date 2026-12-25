@@ -1,7 +1,7 @@
-import React from 'react';
-import { Box, Typography } from '@mui/material';
-import { MEMBER_SHELL_LAYOUT } from '../../constants/navigation';
-import type { MemberPageHeaderProps } from '../../types/navigation';
+import React from "react";
+import { Box, Typography } from "@mui/material";
+import { MEMBER_SHELL_LAYOUT } from "../../constants/navigation";
+import type { MemberPageHeaderProps } from "../../types/navigation";
 
 /**
  * Cabeçalho padrão de toda subpágina (ícone, título e descrição), desenhado pela
@@ -15,16 +15,16 @@ const MemberPageHeader: React.FC<MemberPageHeaderProps> = ({ item }) => {
       component="header"
       sx={{
         minHeight: MEMBER_SHELL_LAYOUT.pageHeaderMinHeight,
-        display: 'flex',
-        alignItems: 'center',
+        display: "flex",
+        alignItems: "center",
         gap: 2,
         mb: { xs: 2, md: 2.5 },
       }}
     >
       <Box
         sx={{
-          display: 'grid',
-          placeItems: 'center',
+          display: "grid",
+          placeItems: "center",
           flexShrink: 0,
           width: 48,
           height: 48,
@@ -42,7 +42,7 @@ const MemberPageHeader: React.FC<MemberPageHeaderProps> = ({ item }) => {
           variant="h5"
           fontWeight={800}
           color="#0f2942"
-          sx={{ fontSize: { xs: '1.25rem', md: '1.5rem' }, lineHeight: 1.2 }}
+          sx={{ fontSize: { xs: "1.25rem", md: "1.5rem" }, lineHeight: 1.2 }}
         >
           {item.label}
         </Typography>

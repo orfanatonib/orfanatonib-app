@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { clearSentNote, hasUnsentNotes, readReviewNotes, writeReviewNotes, type ReviewNotes } from "../review-notes.utils";
+import {
+  clearSentNote,
+  hasUnsentNotes,
+  readReviewNotes,
+  writeReviewNotes,
+  type ReviewNotes,
+} from "../review-notes.utils";
 
 /** Observações digitadas e ainda não enviadas: sobrevivem a recarregar a página ou a sessão expirar. */
 export function useReviewNotes(packageId: string | undefined) {
@@ -17,12 +23,18 @@ export function useReviewNotes(packageId: string | undefined) {
   }, [packageId, loadedFor]);
 
   useEffect(() => {
-    if (packageId && loadedFor === packageId) writeReviewNotes(packageId, notes);
+    if (packageId && loadedFor === packageId)
+      writeReviewNotes(packageId, notes);
   }, [packageId, loadedFor, notes]);
 
-  const change = useCallback((stageId: string, text: string) => setNotes((current) => ({ ...current, [stageId]: text })), []);
+  const change = useCallback(
+    (stageId: string, text: string) =>
+      setNotes((current) => ({ ...current, [stageId]: text })),
+    [],
+  );
   const clearSent = useCallback(
-    (stageId: string, sentText: string) => setNotes((current) => clearSentNote(current, stageId, sentText)),
+    (stageId: string, sentText: string) =>
+      setNotes((current) => clearSentNote(current, stageId, sentText)),
     [],
   );
 

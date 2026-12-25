@@ -1,51 +1,54 @@
-import React, { useState } from 'react';
-import { Alert, Box, Button } from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
-import { useNavigate, useParams } from 'react-router-dom';
-import UnsavedChangesDialog from '@/components/common/modal/UnsavedChangesDialog';
+import React, { useState } from "react";
+import { Alert, Box, Button } from "@mui/material";
+import { ArrowBack } from "@mui/icons-material";
+import { useNavigate, useParams } from "react-router-dom";
+import UnsavedChangesDialog from "@/components/common/modal/UnsavedChangesDialog";
 import {
   useLessonDraft,
   useLessonDraftEvents,
   useResolveLessonComment,
-} from '@/hooks/api/useAiLessons';
-import { LessonConnectionAlert } from '@/features/ai-lessons/components/LessonConnectionAlert';
-import { ProductionConfirmDialog } from '@/features/ai-lessons/components/production/ProductionConfirmDialog';
-import { ProductionDetailSkeleton } from '@/features/ai-lessons/components/production/ProductionDetailSkeleton';
-import { ProductionHeader } from '@/features/ai-lessons/components/production/ProductionHeader';
-import { ProductionNotices } from '@/features/ai-lessons/components/production/ProductionNotices';
-import { ProductionStageCard } from '@/features/ai-lessons/components/production/ProductionStageCard';
-import { ProductionUnsavedBar } from '@/features/ai-lessons/components/production/ProductionUnsavedBar';
-import { RemoteVersionDialog } from '@/features/ai-lessons/components/production/RemoteVersionDialog';
-import { LESSON_VERSE_TEXTS } from '@/features/ai-lessons/production.constants';
-import { STUDIO_ROUTES } from '@/features/ai-lessons/presentation.constants';
-import { lessonStageLabel } from '@/features/ai-lessons/presentation.utils';
+} from "@/hooks/api/useAiLessons";
+import { LessonConnectionAlert } from "@/features/ai-lessons/components/LessonConnectionAlert";
+import { ProductionConfirmDialog } from "@/features/ai-lessons/components/production/ProductionConfirmDialog";
+import { ProductionDetailSkeleton } from "@/features/ai-lessons/components/production/ProductionDetailSkeleton";
+import { ProductionHeader } from "@/features/ai-lessons/components/production/ProductionHeader";
+import { ProductionNotices } from "@/features/ai-lessons/components/production/ProductionNotices";
+import { ProductionStageCard } from "@/features/ai-lessons/components/production/ProductionStageCard";
+import { ProductionUnsavedBar } from "@/features/ai-lessons/components/production/ProductionUnsavedBar";
+import { RemoteVersionDialog } from "@/features/ai-lessons/components/production/RemoteVersionDialog";
+import { LESSON_VERSE_TEXTS } from "@/features/ai-lessons/production.constants";
+import { STUDIO_ROUTES } from "@/features/ai-lessons/presentation.constants";
+import { lessonStageLabel } from "@/features/ai-lessons/presentation.utils";
 import {
   AI_PROVIDER_SETTINGS_ROUTE,
   PRODUCTION_STAGE_CARD_ID,
   PRODUCTION_TEXTS,
   PRODUCTION_UNSAVED_BAR_CLEARANCE,
-} from '@/features/ai-lessons/production.constants';
-import { productionHeaderStep, productionProgress } from '@/features/ai-lessons/production.utils';
+} from "@/features/ai-lessons/production.constants";
+import {
+  productionHeaderStep,
+  productionProgress,
+} from "@/features/ai-lessons/production.utils";
 import {
   LessonConnectionState,
   StageNavigationMode,
   StudioScreenKind,
   LessonStageType,
-} from '@/features/ai-lessons/types';
-import { useLessonPdfPreview } from '@/features/ai-lessons/useLessonPdfPreview';
-import { useProductionStage } from '@/features/ai-lessons/useProductionStage';
-import { useProductionWorkflow } from '@/features/ai-lessons/useProductionWorkflow';
-import { useStageParam } from '@/features/ai-lessons/useStageParam';
-import { useStudioUnsavedChanges } from '@/features/ai-lessons/useStudioUnsavedChanges';
-import { canDeleteLesson } from '@/features/ai-lessons/workflow';
-import { LessonDraftDialogs } from './components/LessonDraftDialogs';
-import { STAGE_NAVIGATION_WIDTH } from '@/features/ai-lessons/production.constants';
-import { LessonStageNavigation } from './components/LessonStageNavigation';
+} from "@/features/ai-lessons/types";
+import { useLessonPdfPreview } from "@/features/ai-lessons/useLessonPdfPreview";
+import { useProductionStage } from "@/features/ai-lessons/useProductionStage";
+import { useProductionWorkflow } from "@/features/ai-lessons/useProductionWorkflow";
+import { useStageParam } from "@/features/ai-lessons/useStageParam";
+import { useStudioUnsavedChanges } from "@/features/ai-lessons/useStudioUnsavedChanges";
+import { canDeleteLesson } from "@/features/ai-lessons/workflow";
+import { LessonDraftDialogs } from "./components/LessonDraftDialogs";
+import { STAGE_NAVIGATION_WIDTH } from "@/features/ai-lessons/production.constants";
+import { LessonStageNavigation } from "./components/LessonStageNavigation";
 
-const PAGE_SX = { width: { xs: '98%', md: '95%' }, mx: 'auto' } as const;
+const PAGE_SX = { width: { xs: "98%", md: "95%" }, mx: "auto" } as const;
 
 export const LessonDraftDetailPage: React.FC = () => {
-  const { id = '' } = useParams();
+  const { id = "" } = useParams();
   const navigate = useNavigate();
 
   const { data: lesson, isLoading, error, refetch } = useLessonDraft(id);
@@ -57,9 +60,10 @@ export const LessonDraftDetailPage: React.FC = () => {
   const [remoteVersionOpen, setRemoteVersionOpen] = useState(false);
   const [navigationCollapsed, setNavigationCollapsed] = useState(false);
   /** What the admin has to do after changing the memory verse; stays until dismissed. */
-  const [verseNotice, setVerseNotice] = useState<{ reference: string; outdated: string[] } | null>(
-    null
-  );
+  const [verseNotice, setVerseNotice] = useState<{
+    reference: string;
+    outdated: string[];
+  } | null>(null);
 
   const data = useProductionStage(id, lesson, selectedType);
   const { stage, version, local, edited } = data;
@@ -67,7 +71,7 @@ export const LessonDraftDetailPage: React.FC = () => {
     id,
     selectedType,
     stage?.lockVersion,
-    stage?.currentVersionId
+    stage?.currentVersionId,
   );
   const workflow = useProductionWorkflow({
     id,
@@ -79,12 +83,17 @@ export const LessonDraftDetailPage: React.FC = () => {
     refetch,
     onDeleted: () => navigate(STUDIO_ROUTES.production),
   });
-  const leave = useStudioUnsavedChanges(local.hasDrafts || workflow.savePending);
+  const leave = useStudioUnsavedChanges(
+    local.hasDrafts || workflow.savePending,
+  );
 
-  const backToList = () => leave.requestLeave(() => navigate(STUDIO_ROUTES.production));
-  const goToReview = () => leave.requestLeave(() => navigate(`${STUDIO_ROUTES.review}/${id}`));
+  const backToList = () =>
+    leave.requestLeave(() => navigate(STUDIO_ROUTES.production));
+  const goToReview = () =>
+    leave.requestLeave(() => navigate(`${STUDIO_ROUTES.review}/${id}`));
 
-  if (isLoading) return <ProductionDetailSkeleton data-testid="ai-lessons-detail-loading" />;
+  if (isLoading)
+    return <ProductionDetailSkeleton data-testid="ai-lessons-detail-loading" />;
 
   if (error || !lesson) {
     return (
@@ -92,7 +101,11 @@ export const LessonDraftDetailPage: React.FC = () => {
         <Alert severity="error" sx={{ borderRadius: 3 }}>
           {PRODUCTION_TEXTS.loadError}
         </Alert>
-        <Button startIcon={<ArrowBack />} onClick={backToList} sx={{ mt: 2, minHeight: 44 }}>
+        <Button
+          startIcon={<ArrowBack />}
+          onClick={backToList}
+          sx={{ mt: 2, minHeight: 44 }}
+        >
           {PRODUCTION_TEXTS.backFromError}
         </Button>
         <UnsavedChangesDialog {...leave.dialog} />
@@ -100,14 +113,14 @@ export const LessonDraftDetailPage: React.FC = () => {
     );
   }
 
-  const stageLabel = stage ? lessonStageLabel(stage.type, lesson.category) : '';
+  const stageLabel = stage ? lessonStageLabel(stage.type, lesson.category) : "";
   const openStageFromHeader = (type: LessonStageType) => {
     workflow.openStage(type);
     // The header is far from the item on a phone: bring the item into view as well.
     requestAnimationFrame(() =>
       document
         .getElementById(PRODUCTION_STAGE_CARD_ID)
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        ?.scrollIntoView({ behavior: "smooth", block: "start" }),
     );
   };
   const navigation = (mode: StageNavigationMode) => (
@@ -131,14 +144,22 @@ export const LessonDraftDetailPage: React.FC = () => {
         ...PAGE_SX,
         py: { xs: 1.5, sm: 2.5, md: 3.5 },
         // Room for the fixed bar, so it never hides the end of the document on a phone.
-        pb: edited ? { xs: `${PRODUCTION_UNSAVED_BAR_CLEARANCE}px`, lg: 3.5 } : undefined,
+        pb: edited
+          ? { xs: `${PRODUCTION_UNSAVED_BAR_CLEARANCE}px`, lg: 3.5 }
+          : undefined,
       }}
     >
       <Button
         data-testid="ai-lesson-back-to-production"
         startIcon={<ArrowBack />}
         onClick={backToList}
-        sx={{ mb: 2, minHeight: 44, fontWeight: 700, textTransform: 'none', borderRadius: 2 }}
+        sx={{
+          mb: 2,
+          minHeight: 44,
+          fontWeight: 700,
+          textTransform: "none",
+          borderRadius: 2,
+        }}
       >
         {PRODUCTION_TEXTS.back}
       </Button>
@@ -165,8 +186,10 @@ export const LessonDraftDetailPage: React.FC = () => {
           onClose={() => setVerseNotice(null)}
           sx={{ mb: 2, borderRadius: 2 }}
         >
-          {LESSON_VERSE_TEXTS.done(verseNotice.reference)} {LESSON_VERSE_TEXTS.doneNext}
-          {verseNotice.outdated.length > 0 && ` Gerar de novo: ${verseNotice.outdated.join(', ')}.`}
+          {LESSON_VERSE_TEXTS.done(verseNotice.reference)}{" "}
+          {LESSON_VERSE_TEXTS.doneNext}
+          {verseNotice.outdated.length > 0 &&
+            ` Gerar de novo: ${verseNotice.outdated.join(", ")}.`}
         </Alert>
       )}
 
@@ -188,18 +211,18 @@ export const LessonDraftDetailPage: React.FC = () => {
 
       <Box
         sx={{
-          display: 'grid',
+          display: "grid",
           gridTemplateColumns: {
-            xs: 'minmax(0, 1fr)',
+            xs: "minmax(0, 1fr)",
             lg: `${
               navigationCollapsed
                 ? STAGE_NAVIGATION_WIDTH.collapsed
                 : STAGE_NAVIGATION_WIDTH.expanded
             }px minmax(0, 1fr)`,
           },
-          transition: 'grid-template-columns 200ms ease',
+          transition: "grid-template-columns 200ms ease",
           gap: { xs: 2.5, lg: 3 },
-          alignItems: 'start',
+          alignItems: "start",
         }}
       >
         {navigation(StageNavigationMode.DESKTOP)}
@@ -213,16 +236,22 @@ export const LessonDraftDetailPage: React.FC = () => {
               refetch={refetch}
               preview={preview}
               resolvingCommentId={
-                resolveComment.isPending ? (resolveComment.variables?.commentId ?? null) : null
+                resolveComment.isPending
+                  ? (resolveComment.variables?.commentId ?? null)
+                  : null
               }
-              onResolveComment={(commentId) => resolveComment.mutate({ id, commentId })}
+              onResolveComment={(commentId) =>
+                resolveComment.mutate({ id, commentId })
+              }
               onShowFailureDetails={() => setLlmErrorOpen(true)}
               onGoToReview={goToReview}
               onVerseChanged={(verse, outdated) => {
                 // The verse lives in item 1: the screen goes back there to conclude it again.
                 setVerseNotice({
                   reference: verse.reference,
-                  outdated: outdated.map((type) => lessonStageLabel(type, lesson.category)),
+                  outdated: outdated.map((type) =>
+                    lessonStageLabel(type, lesson.category),
+                  ),
                 });
                 selectStage(LessonStageType.LESSON);
               }}
@@ -231,7 +260,11 @@ export const LessonDraftDetailPage: React.FC = () => {
               }
             />
           ) : (
-            <Alert data-testid="ai-lesson-stage-missing" severity="error" sx={{ borderRadius: 3 }}>
+            <Alert
+              data-testid="ai-lesson-stage-missing"
+              severity="error"
+              sx={{ borderRadius: 3 }}
+            >
               {PRODUCTION_TEXTS.stageMissing}
             </Alert>
           )}

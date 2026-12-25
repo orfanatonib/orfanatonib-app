@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getImageSectionsPendingCount, listMyImageSections } from './api';
+import { useCallback, useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { getImageSectionsPendingCount, listMyImageSections } from "./api";
 import {
   IMAGE_SECTIONS_PENDING_POLL_MS,
   IMAGE_SECTIONS_STALE_TIME_MS,
   imageSectionKeys,
-} from './constants';
-import type { MyImageSection } from './types';
+} from "./constants";
+import type { MyImageSection } from "./types";
 
 /** "Minhas publicações" do autor logado; `reload` recarrega depois de um envio. */
 export function useMyImageSections() {
@@ -20,7 +20,7 @@ export function useMyImageSections() {
     try {
       setItems(await listMyImageSections());
     } catch (error: unknown) {
-      console.error('Falha ao listar as próprias publicações', error);
+      console.error("Falha ao listar as próprias publicações", error);
       setFailed(true);
     } finally {
       setLoading(false);
@@ -35,7 +35,10 @@ export function useMyImageSections() {
 }
 
 /** Pendentes para o selo do painel. Só liga quando `enabled` (admin logado). */
-export function usePendingImageSectionsCount(userId: string | null, enabled: boolean) {
+export function usePendingImageSectionsCount(
+  userId: string | null,
+  enabled: boolean,
+) {
   return useQuery({
     queryKey: imageSectionKeys.pendingCount(userId),
     queryFn: ({ signal }) => getImageSectionsPendingCount(signal),

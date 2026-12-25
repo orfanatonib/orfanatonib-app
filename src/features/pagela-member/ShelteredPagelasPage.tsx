@@ -26,7 +26,10 @@ import PagelaQuickForm from "./components/PagelaQuickForm";
 import type { ShelteredSimpleResponseDto } from "../sheltered/types";
 import type { Pagela } from "./types";
 import { getApiErrorMessage } from "@/utils/apiErrorMessage";
-import { MIN_TOUCH_TARGET_PX, SHELTERED_PAGELAS_TESTID_PREFIX as TID } from "./constants";
+import {
+  MIN_TOUCH_TARGET_PX,
+  SHELTERED_PAGELAS_TESTID_PREFIX as TID,
+} from "./constants";
 
 function genderPastel(seed: string, gender?: string) {
   const g = (gender || "").toUpperCase();
@@ -57,13 +60,16 @@ const MEMBER_PROFILE_ID: string | null = null;
 export default function ShelteredPagelasPage() {
   const { shelteredId = "" } = useParams();
   const nav = useNavigate();
-  const loc = useLocation() as { state?: { sheltered?: ShelteredSimpleResponseDto } };
+  const loc = useLocation() as {
+    state?: { sheltered?: ShelteredSimpleResponseDto };
+  };
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const [sheltered, setSheltered] = React.useState<ShelteredSimpleResponseDto | null>(
-    loc.state?.sheltered || null
-  );
+  const [sheltered, setSheltered] =
+    React.useState<ShelteredSimpleResponseDto | null>(
+      loc.state?.sheltered || null,
+    );
   const [loadingShelteredren, setLoadingShelteredren] = React.useState(false);
   const [cError, setCErr] = React.useState("");
 
@@ -94,12 +100,14 @@ export default function ShelteredPagelasPage() {
   }, [shelteredId, loc.state?.sheltered]);
   const colors = React.useMemo(
     () => genderPastel(sheltered?.name || shelteredId, sheltered?.gender),
-    [sheltered, shelteredId]
+    [sheltered, shelteredId],
   );
 
   const limit = React.useMemo(() => (isXs ? 5 : 9), [isXs]);
 
-  const { filters, list, actions } = useShelteredPagelas(shelteredId, { limit });
+  const { filters, list, actions } = useShelteredPagelas(shelteredId, {
+    limit,
+  });
 
   const [snack, setSnack] = React.useState({
     open: false,
@@ -114,13 +122,19 @@ export default function ShelteredPagelasPage() {
   };
 
   /** Grava e avisa; falha da API (ex.: semana já lançada em outra página) vira aviso em vez de erro solto. */
-  const runSave = async (save: () => Promise<void>, okMessage: string): Promise<boolean> => {
+  const runSave = async (
+    save: () => Promise<void>,
+    okMessage: string,
+  ): Promise<boolean> => {
     try {
       await save();
       showSnack(okMessage);
       return true;
     } catch (e: unknown) {
-      showSnack(getApiErrorMessage(e, "Não foi possível salvar a pagela"), "error");
+      showSnack(
+        getApiErrorMessage(e, "Não foi possível salvar a pagela"),
+        "error",
+      );
       void list.refresh();
       return false;
     }
@@ -131,8 +145,10 @@ export default function ShelteredPagelasPage() {
 
   const findPagela = React.useCallback(
     (y: number, v: number) =>
-      list.rows.find((r) => r.sheltered.id === shelteredId && r.year === y && r.visit === v) ?? null,
-    [list.rows, shelteredId]
+      list.rows.find(
+        (r) => r.sheltered.id === shelteredId && r.year === y && r.visit === v,
+      ) ?? null,
+    [list.rows, shelteredId],
   );
 
   const openCreate = () => {
@@ -176,14 +192,42 @@ export default function ShelteredPagelasPage() {
         }}
       >
         <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-          <Box sx={{ position: "absolute", top: -24, left: -24, width: 130, height: 130, borderRadius: "50%", bgcolor: "rgba(255,255,255,.28)", filter: "blur(3px)" }} />
-          <Box sx={{ position: "absolute", bottom: -28, right: -28, width: 160, height: 160, borderRadius: "50%", bgcolor: "rgba(255,255,255,.18)", filter: "blur(2px)" }} />
+          <Box
+            sx={{
+              position: "absolute",
+              top: -24,
+              left: -24,
+              width: 130,
+              height: 130,
+              borderRadius: "50%",
+              bgcolor: "rgba(255,255,255,.28)",
+              filter: "blur(3px)",
+            }}
+          />
+          <Box
+            sx={{
+              position: "absolute",
+              bottom: -28,
+              right: -28,
+              width: 160,
+              height: 160,
+              borderRadius: "50%",
+              bgcolor: "rgba(255,255,255,.18)",
+              filter: "blur(2px)",
+            }}
+          />
         </Box>
 
         {isXs ? (
           <Box sx={{ position: "relative", zIndex: 1 }}>
             <Stack spacing={0.75}>
-              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
                 <IconButton
                   size="small"
                   onClick={() => nav(-1)}
@@ -234,16 +278,36 @@ export default function ShelteredPagelasPage() {
                 {sheltered?.name || "Acolhido"}
               </Typography>
 
-              <Stack direction="row" spacing={0.75} alignItems="center" sx={{ color: "rgba(0,0,0,.75)" }}>
+              <Stack
+                direction="row"
+                spacing={0.75}
+                alignItems="center"
+                sx={{ color: "rgba(0,0,0,.75)" }}
+              >
                 <FamilyRestroom fontSize="small" />
-                <Typography variant="body2" noWrap title={sheltered?.guardianName || "—"} data-testid={`${TID}-guardian`}>
+                <Typography
+                  variant="body2"
+                  noWrap
+                  title={sheltered?.guardianName || "—"}
+                  data-testid={`${TID}-guardian`}
+                >
                   {sheltered?.guardianName || "—"}
                 </Typography>
               </Stack>
 
-              <Stack direction="row" spacing={0.75} alignItems="center" sx={{ color: "rgba(0,0,0,.75)" }}>
+              <Stack
+                direction="row"
+                spacing={0.75}
+                alignItems="center"
+                sx={{ color: "rgba(0,0,0,.75)" }}
+              >
                 <Phone fontSize="small" />
-                <Typography variant="body2" noWrap title={sheltered?.guardianPhone || "—"} data-testid={`${TID}-phone`}>
+                <Typography
+                  variant="body2"
+                  noWrap
+                  title={sheltered?.guardianPhone || "—"}
+                  data-testid={`${TID}-phone`}
+                >
                   {sheltered?.guardianPhone || "—"}
                 </Typography>
               </Stack>
@@ -253,7 +317,12 @@ export default function ShelteredPagelasPage() {
                   size="small"
                   color="success"
                   label="Abrigo"
-                  sx={{ fontWeight: 800, height: 22, alignSelf: "flex-start", "& .MuiChip-label": { px: 0.75 } }}
+                  sx={{
+                    fontWeight: 800,
+                    height: 22,
+                    alignSelf: "flex-start",
+                    "& .MuiChip-label": { px: 0.75 },
+                  }}
                 />
               )}
             </Stack>
@@ -286,7 +355,12 @@ export default function ShelteredPagelasPage() {
             </Grid>
 
             <Grid item xs>
-              <Stack direction="row" spacing={1.25} alignItems="center" sx={{ minWidth: 0 }}>
+              <Stack
+                direction="row"
+                spacing={1.25}
+                alignItems="center"
+                sx={{ minWidth: 0 }}
+              >
                 <Avatar
                   sx={{
                     width: 52,
@@ -314,8 +388,12 @@ export default function ShelteredPagelasPage() {
                       fontWeight: 700,
                     }}
                   >
-                    Pagela {(sheltered?.gender === "F" ? "da" : "do")}{" "}
-                    <Box component="span" sx={{ fontWeight: 900 }} data-testid={`${TID}-name`}>
+                    Pagela {sheltered?.gender === "F" ? "da" : "do"}{" "}
+                    <Box
+                      component="span"
+                      sx={{ fontWeight: 900 }}
+                      data-testid={`${TID}-name`}
+                    >
                       {sheltered?.name || "Acolhido"}
                     </Box>
                   </Typography>
@@ -328,13 +406,21 @@ export default function ShelteredPagelasPage() {
                   >
                     <Stack direction="row" spacing={0.5} alignItems="center">
                       <FamilyRestroom fontSize="small" />
-                      <Typography variant="body2" noWrap data-testid={`${TID}-guardian`}>
+                      <Typography
+                        variant="body2"
+                        noWrap
+                        data-testid={`${TID}-guardian`}
+                      >
                         {sheltered?.guardianName || "—"}
                       </Typography>
                     </Stack>
                     <Stack direction="row" spacing={0.5} alignItems="center">
                       <Phone fontSize="small" />
-                      <Typography variant="body2" noWrap data-testid={`${TID}-phone`}>
+                      <Typography
+                        variant="body2"
+                        noWrap
+                        data-testid={`${TID}-phone`}
+                      >
                         {sheltered?.guardianPhone || "—"}
                       </Typography>
                     </Stack>
@@ -351,7 +437,6 @@ export default function ShelteredPagelasPage() {
               </Stack>
             </Grid>
           </Grid>
-
         )}
       </Paper>
 
@@ -390,7 +475,10 @@ export default function ShelteredPagelasPage() {
                   await runSave(() => actions.create(p), "Pagela salva!");
                 }}
                 onUpdate={async (id, p) => {
-                  await runSave(() => actions.update(id, p), "Pagela atualizada!");
+                  await runSave(
+                    () => actions.update(id, p),
+                    "Pagela atualizada!",
+                  );
                 }}
               />
             )
@@ -455,7 +543,11 @@ export default function ShelteredPagelasPage() {
           data-testid={`${TID}-sheet`}
           ModalProps={{ keepMounted: true }}
           PaperProps={{
-            sx: { height: "86vh", borderTopLeftRadius: 24, borderTopRightRadius: 24 },
+            sx: {
+              height: "86vh",
+              borderTopLeftRadius: 24,
+              borderTopRightRadius: 24,
+            },
           }}
         >
           <Box sx={{ p: 1.25, pb: 2, height: "100%", overflow: "auto" }}>
@@ -469,10 +561,17 @@ export default function ShelteredPagelasPage() {
               memberProfileId={MEMBER_PROFILE_ID}
               findPagela={findPagela}
               onCreate={async (p) => {
-                if (await runSave(() => actions.create(p), "Pagela salva!")) closeSheet();
+                if (await runSave(() => actions.create(p), "Pagela salva!"))
+                  closeSheet();
               }}
               onUpdate={async (id, p) => {
-                if (await runSave(() => actions.update(id, p), "Pagela atualizada!")) closeSheet();
+                if (
+                  await runSave(
+                    () => actions.update(id, p),
+                    "Pagela atualizada!",
+                  )
+                )
+                  closeSheet();
               }}
               onClose={closeSheet}
             />
@@ -486,7 +585,13 @@ export default function ShelteredPagelasPage() {
         onClose={closeSnack}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
-        <MuiAlert elevation={6} variant="filled" severity={snack.severity} onClose={closeSnack} data-testid={`${TID}-snackbar`}>
+        <MuiAlert
+          elevation={6}
+          variant="filled"
+          severity={snack.severity}
+          onClose={closeSnack}
+          data-testid={`${TID}-snackbar`}
+        >
           {snack.message}
         </MuiAlert>
       </Snackbar>

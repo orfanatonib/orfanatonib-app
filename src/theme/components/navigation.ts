@@ -1,15 +1,15 @@
-import type { Components, Theme } from '@mui/material/styles';
+import type { Components, Theme } from "@mui/material/styles";
 
-import { colors } from '../colors';
+import { colors } from "../colors";
 
 export const navigationComponents: Components<Theme> = {
   MuiTabs: {
     styleOverrides: {
       root: {
-        '& .MuiTab-root.Mui-selected': {
+        "& .MuiTab-root.Mui-selected": {
           color: colors.primary,
         },
-        '& .MuiTabs-indicator': {
+        "& .MuiTabs-indicator": {
           backgroundColor: colors.primary,
         },
       },
@@ -18,12 +18,12 @@ export const navigationComponents: Components<Theme> = {
   MuiPagination: {
     styleOverrides: {
       root: {
-        '& .MuiPaginationItem-root': {
-          '&.Mui-selected': {
+        "& .MuiPaginationItem-root": {
+          "&.Mui-selected": {
             backgroundColor: colors.primary,
             color: colors.secondary,
-            '&:hover': {
-              backgroundColor: '#CCCC00',
+            "&:hover": {
+              backgroundColor: "#CCCC00",
             },
           },
         },
@@ -33,7 +33,7 @@ export const navigationComponents: Components<Theme> = {
   MuiBreadcrumbs: {
     styleOverrides: {
       root: {
-        '& .MuiBreadcrumbs-separator': {
+        "& .MuiBreadcrumbs-separator": {
           color: colors.primary,
         },
       },
@@ -43,8 +43,8 @@ export const navigationComponents: Components<Theme> = {
     styleOverrides: {
       root: {
         color: colors.primary,
-        '&:hover': {
-          color: '#CCCC00',
+        "&:hover": {
+          color: "#CCCC00",
         },
       },
     },
@@ -52,10 +52,10 @@ export const navigationComponents: Components<Theme> = {
   MuiStepper: {
     styleOverrides: {
       root: {
-        '& .MuiStepIcon-root.Mui-active': {
+        "& .MuiStepIcon-root.Mui-active": {
           color: colors.primary,
         },
-        '& .MuiStepIcon-root.Mui-completed': {
+        "& .MuiStepIcon-root.Mui-completed": {
           color: colors.success,
         },
       },

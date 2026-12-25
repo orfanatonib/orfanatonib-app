@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Box,
   TextField,
@@ -8,27 +8,32 @@ import {
   Alert,
   IconButton,
   InputAdornment,
-} from '@mui/material';
-import { motion } from 'framer-motion';
-import SaveIcon from '@mui/icons-material/Save';
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { ChangePasswordDto } from '../types';
-import { apiChangePassword } from '../api';
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+} from "@mui/material";
+import { motion } from "framer-motion";
+import SaveIcon from "@mui/icons-material/Save";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { ChangePasswordDto } from "../types";
+import { apiChangePassword } from "../api";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 interface PasswordChangeFormProps {
   onError: (error: string) => void;
   isCommonUser: boolean;
 }
 
-const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isCommonUser }) => {
+const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({
+  onError,
+  isCommonUser,
+}) => {
   const [formData, setFormData] = useState<ChangePasswordDto>({
-    currentPassword: '',
-    newPassword: '',
+    currentPassword: "",
+    newPassword: "",
   });
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [errors, setErrors] = useState<Partial<Record<keyof ChangePasswordDto | 'confirmPassword', string>>>({});
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof ChangePasswordDto | "confirmPassword", string>>
+  >({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
@@ -36,29 +41,48 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const validateLive = (
-    next: { currentPassword: string; newPassword: string; confirmPassword: string },
-    touched?: Partial<Record<'currentPassword' | 'newPassword' | 'confirmPassword', boolean>>
+    next: {
+      currentPassword: string;
+      newPassword: string;
+      confirmPassword: string;
+    },
+    touched?: Partial<
+      Record<"currentPassword" | "newPassword" | "confirmPassword", boolean>
+    >,
   ) => {
-    const newErrors: Partial<Record<keyof ChangePasswordDto | 'confirmPassword', string>> = {};
+    const newErrors: Partial<
+      Record<keyof ChangePasswordDto | "confirmPassword", string>
+    > = {};
 
-    const should = (key: 'currentPassword' | 'newPassword' | 'confirmPassword') =>
-      touched?.[key] ?? true;
+    const should = (
+      key: "currentPassword" | "newPassword" | "confirmPassword",
+    ) => touched?.[key] ?? true;
 
-    if (should('currentPassword') && isCommonUser) {
-      if (!next.currentPassword.trim()) newErrors.currentPassword = 'Senha atual é obrigatória';
+    if (should("currentPassword") && isCommonUser) {
+      if (!next.currentPassword.trim())
+        newErrors.currentPassword = "Senha atual é obrigatória";
     }
 
-    if (should('newPassword')) {
-      if (!next.newPassword.trim()) newErrors.newPassword = 'Nova senha é obrigatória';
-      else if (next.newPassword.length < 6) newErrors.newPassword = 'A nova senha deve ter pelo menos 6 caracteres';
-      else if (isCommonUser && next.currentPassword && next.currentPassword === next.newPassword) {
-        newErrors.newPassword = 'A nova senha deve ser diferente da senha atual';
+    if (should("newPassword")) {
+      if (!next.newPassword.trim())
+        newErrors.newPassword = "Nova senha é obrigatória";
+      else if (next.newPassword.length < 6)
+        newErrors.newPassword = "A nova senha deve ter pelo menos 6 caracteres";
+      else if (
+        isCommonUser &&
+        next.currentPassword &&
+        next.currentPassword === next.newPassword
+      ) {
+        newErrors.newPassword =
+          "A nova senha deve ser diferente da senha atual";
       }
     }
 
-    if (should('confirmPassword')) {
-      if (!next.confirmPassword.trim()) newErrors.confirmPassword = 'Confirmação de senha é obrigatória';
-      else if (next.newPassword !== next.confirmPassword) newErrors.confirmPassword = 'As senhas não coincidem';
+    if (should("confirmPassword")) {
+      if (!next.confirmPassword.trim())
+        newErrors.confirmPassword = "Confirmação de senha é obrigatória";
+      else if (next.newPassword !== next.confirmPassword)
+        newErrors.confirmPassword = "As senhas não coincidem";
     }
 
     setErrors(newErrors);
@@ -66,26 +90,28 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
   };
 
   const validate = (): boolean => {
-    const newErrors: Partial<Record<keyof ChangePasswordDto | 'confirmPassword', string>> = {};
+    const newErrors: Partial<
+      Record<keyof ChangePasswordDto | "confirmPassword", string>
+    > = {};
 
     if (isCommonUser && !formData.currentPassword?.trim()) {
-      newErrors.currentPassword = 'Senha atual é obrigatória';
+      newErrors.currentPassword = "Senha atual é obrigatória";
     }
 
     if (!formData.newPassword.trim()) {
-      newErrors.newPassword = 'Nova senha é obrigatória';
+      newErrors.newPassword = "Nova senha é obrigatória";
     } else if (formData.newPassword.length < 6) {
-      newErrors.newPassword = 'A nova senha deve ter pelo menos 6 caracteres';
+      newErrors.newPassword = "A nova senha deve ter pelo menos 6 caracteres";
     }
 
     if (!confirmPassword.trim()) {
-      newErrors.confirmPassword = 'Confirmação de senha é obrigatória';
+      newErrors.confirmPassword = "Confirmação de senha é obrigatória";
     } else if (formData.newPassword !== confirmPassword) {
-      newErrors.confirmPassword = 'As senhas não coincidem';
+      newErrors.confirmPassword = "As senhas não coincidem";
     }
 
     if (isCommonUser && formData.currentPassword === formData.newPassword) {
-      newErrors.newPassword = 'A nova senha deve ser diferente da senha atual';
+      newErrors.newPassword = "A nova senha deve ser diferente da senha atual";
     }
 
     setErrors(newErrors);
@@ -98,13 +124,15 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
     !!confirmPassword.trim() &&
     formData.newPassword.length >= 6 &&
     formData.newPassword === confirmPassword &&
-    (!isCommonUser || (formData.currentPassword && formData.currentPassword !== formData.newPassword)) &&
+    (!isCommonUser ||
+      (formData.currentPassword &&
+        formData.currentPassword !== formData.newPassword)) &&
     Object.keys(errors).length === 0;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSuccess(false);
-    onError('');
+    onError("");
 
     if (!validate()) {
       return;
@@ -114,19 +142,21 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
     try {
       const payload: ChangePasswordDto = {
         newPassword: formData.newPassword,
-        ...(isCommonUser && formData.currentPassword ? { currentPassword: formData.currentPassword } : {}),
+        ...(isCommonUser && formData.currentPassword
+          ? { currentPassword: formData.currentPassword }
+          : {}),
       };
       await apiChangePassword(payload);
       setSuccess(true);
-      setFormData({ currentPassword: '', newPassword: '' });
-      setConfirmPassword('');
+      setFormData({ currentPassword: "", newPassword: "" });
+      setConfirmPassword("");
       setTimeout(() => setSuccess(false), 5000);
     } catch (err: unknown) {
-      const errorMessage = getApiErrorMessage(err, 'Erro ao alterar senha');
+      const errorMessage = getApiErrorMessage(err, "Erro ao alterar senha");
       onError(errorMessage);
 
-      if (isCommonUser && errorMessage.includes('incorreta')) {
-        setErrors({ currentPassword: 'Senha atual incorreta' });
+      if (isCommonUser && errorMessage.includes("incorreta")) {
+        setErrors({ currentPassword: "Senha atual incorreta" });
       }
     } finally {
       setIsSubmitting(false);
@@ -139,7 +169,7 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <Box data-testid="password-change-form" sx={{ width: '100%' }}>
+      <Box data-testid="password-change-form" sx={{ width: "100%" }}>
         <form onSubmit={handleSubmit}>
           <Grid container spacing={2}>
             {isCommonUser && (
@@ -153,7 +183,8 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
             {!isCommonUser && (
               <Grid item xs={12}>
                 <Alert severity="info">
-                  Como você utiliza autenticação via Google, não é necessário informar a senha atual.
+                  Como você utiliza autenticação via Google, não é necessário
+                  informar a senha atual.
                 </Alert>
               </Grid>
             )}
@@ -162,18 +193,36 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  type={showCurrentPassword ? 'text' : 'password'}
+                  type={showCurrentPassword ? "text" : "password"}
                   label="Senha Atual"
                   value={formData.currentPassword}
                   onChange={(e) => {
-                    const next = { ...formData, currentPassword: e.target.value };
+                    const next = {
+                      ...formData,
+                      currentPassword: e.target.value,
+                    };
                     setFormData(next);
-                    validateLive({ ...next, confirmPassword, currentPassword: next.currentPassword || '' }, { currentPassword: true });
+                    validateLive(
+                      {
+                        ...next,
+                        confirmPassword,
+                        currentPassword: next.currentPassword || "",
+                      },
+                      { currentPassword: true },
+                    );
                   }}
                   onBlur={() =>
                     validateLive(
-                      { ...formData, confirmPassword, currentPassword: formData.currentPassword || '' },
-                      { currentPassword: true, newPassword: false, confirmPassword: false }
+                      {
+                        ...formData,
+                        confirmPassword,
+                        currentPassword: formData.currentPassword || "",
+                      },
+                      {
+                        currentPassword: true,
+                        newPassword: false,
+                        confirmPassword: false,
+                      },
                     )
                   }
                   error={!!errors.currentPassword}
@@ -184,19 +233,25 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
                       endAdornment: (
                         <InputAdornment position="end">
                           <IconButton
-                            onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                            onClick={() =>
+                              setShowCurrentPassword(!showCurrentPassword)
+                            }
                             edge="end"
                           >
-                            {showCurrentPassword ? <VisibilityOff /> : <Visibility />}
+                            {showCurrentPassword ? (
+                              <VisibilityOff />
+                            ) : (
+                              <Visibility />
+                            )}
                           </IconButton>
                         </InputAdornment>
                       ),
-                    }
+                    },
                   }}
                   sx={{
-                    '& .MuiOutlinedInput-root': {
-                      '&:hover fieldset': {
-                        borderColor: 'primary.main',
+                    "& .MuiOutlinedInput-root": {
+                      "&:hover fieldset": {
+                        borderColor: "primary.main",
                       },
                     },
                   }}
@@ -207,22 +262,37 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
             <Grid item xs={12} md={isCommonUser ? 6 : 6}>
               <TextField
                 fullWidth
-                type={showNewPassword ? 'text' : 'password'}
+                type={showNewPassword ? "text" : "password"}
                 label="Nova Senha"
                 value={formData.newPassword}
                 onChange={(e) => {
                   const next = { ...formData, newPassword: e.target.value };
                   setFormData(next);
-                  validateLive({ ...next, confirmPassword, currentPassword: next.currentPassword || '' }, { newPassword: true, confirmPassword: true });
+                  validateLive(
+                    {
+                      ...next,
+                      confirmPassword,
+                      currentPassword: next.currentPassword || "",
+                    },
+                    { newPassword: true, confirmPassword: true },
+                  );
                 }}
                 onBlur={() =>
                   validateLive(
-                    { ...formData, confirmPassword, currentPassword: formData.currentPassword || '' },
-                    { currentPassword: false, newPassword: true, confirmPassword: true }
+                    {
+                      ...formData,
+                      confirmPassword,
+                      currentPassword: formData.currentPassword || "",
+                    },
+                    {
+                      currentPassword: false,
+                      newPassword: true,
+                      confirmPassword: true,
+                    },
                   )
                 }
                 error={!!errors.newPassword}
-                helperText={errors.newPassword || 'Mínimo de 6 caracteres'}
+                helperText={errors.newPassword || "Mínimo de 6 caracteres"}
                 required
                 slotProps={{
                   input: {
@@ -236,12 +306,12 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
                         </IconButton>
                       </InputAdornment>
                     ),
-                  }
+                  },
                 }}
                 sx={{
-                  '& .MuiOutlinedInput-root': {
-                    '&:hover fieldset': {
-                      borderColor: 'primary.main',
+                  "& .MuiOutlinedInput-root": {
+                    "&:hover fieldset": {
+                      borderColor: "primary.main",
                     },
                   },
                 }}
@@ -251,41 +321,62 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
-                type={showConfirmPassword ? 'text' : 'password'}
+                type={showConfirmPassword ? "text" : "password"}
                 label="Confirmar Nova Senha"
                 value={confirmPassword}
                 onChange={(e) => {
                   const nextConfirm = e.target.value;
                   setConfirmPassword(nextConfirm);
-                  validateLive({ ...formData, confirmPassword: nextConfirm, currentPassword: formData.currentPassword || '' }, { confirmPassword: true });
+                  validateLive(
+                    {
+                      ...formData,
+                      confirmPassword: nextConfirm,
+                      currentPassword: formData.currentPassword || "",
+                    },
+                    { confirmPassword: true },
+                  );
                 }}
                 onBlur={() =>
                   validateLive(
-                    { ...formData, confirmPassword, currentPassword: formData.currentPassword || '' },
-                    { currentPassword: false, newPassword: true, confirmPassword: true }
+                    {
+                      ...formData,
+                      confirmPassword,
+                      currentPassword: formData.currentPassword || "",
+                    },
+                    {
+                      currentPassword: false,
+                      newPassword: true,
+                      confirmPassword: true,
+                    },
                   )
                 }
                 error={!!errors.confirmPassword}
-                helperText={errors.confirmPassword || 'Repita a nova senha'}
+                helperText={errors.confirmPassword || "Repita a nova senha"}
                 required
                 slotProps={{
                   input: {
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton
-                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                          onClick={() =>
+                            setShowConfirmPassword(!showConfirmPassword)
+                          }
                           edge="end"
                         >
-                          {showConfirmPassword ? <VisibilityOff /> : <Visibility />}
+                          {showConfirmPassword ? (
+                            <VisibilityOff />
+                          ) : (
+                            <Visibility />
+                          )}
                         </IconButton>
                       </InputAdornment>
                     ),
-                  }
+                  },
                 }}
                 sx={{
-                  '& .MuiOutlinedInput-root': {
-                    '&:hover fieldset': {
-                      borderColor: 'primary.main',
+                  "& .MuiOutlinedInput-root": {
+                    "&:hover fieldset": {
+                      borderColor: "primary.main",
                     },
                   },
                 }}
@@ -294,29 +385,33 @@ const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onError, isComm
 
             {success && (
               <Grid item xs={12}>
-                <Alert severity="success">
-                  Senha alterada com sucesso!
-                </Alert>
+                <Alert severity="success">Senha alterada com sucesso!</Alert>
               </Grid>
             )}
 
             <Grid item xs={12}>
-              <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
                 <Button
                   type="submit"
                   variant="contained"
                   size="small"
-                  startIcon={isSubmitting ? <CircularProgress size={16} color="inherit" /> : <SaveIcon fontSize="small" />}
+                  startIcon={
+                    isSubmitting ? (
+                      <CircularProgress size={16} color="inherit" />
+                    ) : (
+                      <SaveIcon fontSize="small" />
+                    )
+                  }
                   disabled={isSubmitting || !isFormReady}
                   sx={{
                     px: 3,
                     py: 1,
                     borderRadius: 1.5,
-                    textTransform: 'none',
+                    textTransform: "none",
                     fontWeight: 600,
                   }}
                 >
-                  {isSubmitting ? 'Alterando...' : 'Alterar Senha'}
+                  {isSubmitting ? "Alterando..." : "Alterar Senha"}
                 </Button>
               </Box>
             </Grid>

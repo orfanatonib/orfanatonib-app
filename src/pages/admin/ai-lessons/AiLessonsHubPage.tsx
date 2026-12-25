@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo } from "react";
 import {
   Alert,
   alpha,
@@ -10,7 +10,7 @@ import {
   Stack,
   Typography,
   useTheme,
-} from '@mui/material';
+} from "@mui/material";
 import {
   ArrowForward,
   AutoStories,
@@ -19,35 +19,35 @@ import {
   Palette,
   Settings,
   TaskAlt,
-} from '@mui/icons-material';
-import { Link as RouterLink } from 'react-router-dom';
+} from "@mui/icons-material";
+import { Link as RouterLink } from "react-router-dom";
 
-import { useLessonDashboard } from '@/hooks/api/useAiLessons';
-import { HubMetrics } from '@/features/ai-lessons/components/hub/HubMetrics';
-import { HubQueueItem } from '@/features/ai-lessons/components/hub/HubQueueItem';
-import { StudioActiveGenerations } from '@/features/ai-lessons/components/generation/StudioActiveGenerations';
-import { HubReference } from '@/features/ai-lessons/components/hub/HubReference';
+import { useLessonDashboard } from "@/hooks/api/useAiLessons";
+import { HubMetrics } from "@/features/ai-lessons/components/hub/HubMetrics";
+import { HubQueueItem } from "@/features/ai-lessons/components/hub/HubQueueItem";
+import { StudioActiveGenerations } from "@/features/ai-lessons/components/generation/StudioActiveGenerations";
+import { HubReference } from "@/features/ai-lessons/components/hub/HubReference";
 import {
   STUDIO_HUB_PUBLISHED_LIMIT,
   STUDIO_HUB_QUEUE_LIMIT,
   STUDIO_HUB_ROUTES,
   STUDIO_HUB_TEXTS,
-} from '@/features/ai-lessons/hub.constants';
+} from "@/features/ai-lessons/hub.constants";
 import {
   buildHubQueue,
   hubLessonTag,
   hubMetrics,
   hubRelativeTime,
-} from '@/features/ai-lessons/hub.utils';
-import { LessonStatus } from '@/features/ai-lessons/types';
+} from "@/features/ai-lessons/hub.utils";
+import { LessonStatus } from "@/features/ai-lessons/types";
 
 const panelSx = {
   p: { xs: 1.5, sm: 2 },
   minWidth: 0,
   borderRadius: 4,
-  border: '1px solid',
-  borderColor: 'divider',
-  bgcolor: 'background.paper',
+  border: "1px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
 } as const;
 
 /**
@@ -62,14 +62,17 @@ export const AiLessonsHubPage: React.FC = () => {
   const theme = useTheme();
   const { data, isLoading, isError, refetch } = useLessonDashboard();
 
-  const queue = useMemo(() => buildHubQueue(data?.active ?? []), [data?.active]);
+  const queue = useMemo(
+    () => buildHubQueue(data?.active ?? []),
+    [data?.active],
+  );
   const metrics = useMemo(() => hubMetrics(data), [data]);
   const published = useMemo(
     () =>
       (data?.recent ?? [])
         .filter((lesson) => lesson.status === LessonStatus.PUBLISHED)
         .slice(0, STUDIO_HUB_PUBLISHED_LIMIT),
-    [data?.recent]
+    [data?.recent],
   );
   const visibleQueue = queue.slice(0, STUDIO_HUB_QUEUE_LIMIT);
   const total = data?.total ?? 0;
@@ -77,7 +80,11 @@ export const AiLessonsHubPage: React.FC = () => {
   return (
     <Box
       data-testid="ai-lessons-hub-page"
-      sx={{ width: { xs: '98%', md: '95%' }, mx: 'auto', py: { xs: 1.5, md: 2 } }}
+      sx={{
+        width: { xs: "98%", md: "95%" },
+        mx: "auto",
+        py: { xs: 1.5, md: 2 },
+      }}
     >
       <Paper
         component="header"
@@ -86,29 +93,29 @@ export const AiLessonsHubPage: React.FC = () => {
           p: { xs: 1.75, md: 2.25 },
           mb: 2,
           borderRadius: 4,
-          color: '#fff',
+          color: "#fff",
           background: `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.main} 70%, ${theme.palette.primary.light} 100%)`,
-          position: 'relative',
-          overflow: 'hidden',
+          position: "relative",
+          overflow: "hidden",
         }}
       >
         <Palette
           aria-hidden
           sx={{
-            position: 'absolute',
+            position: "absolute",
             right: -24,
             bottom: -36,
             fontSize: 200,
             opacity: 0.08,
-            pointerEvents: 'none',
+            pointerEvents: "none",
           }}
         />
         <Stack
-          direction={{ xs: 'column', md: 'row' }}
+          direction={{ xs: "column", md: "row" }}
           justifyContent="space-between"
-          alignItems={{ xs: 'stretch', md: 'center' }}
+          alignItems={{ xs: "stretch", md: "center" }}
           gap={1.5}
-          sx={{ position: 'relative' }}
+          sx={{ position: "relative" }}
         >
           <Box sx={{ minWidth: 0 }}>
             <Typography
@@ -117,45 +124,56 @@ export const AiLessonsHubPage: React.FC = () => {
               // A cor é explícita: o estilo global dos títulos os pinta de azul, que
               // some sobre o fundo azul do cabeçalho.
               sx={{
-                color: '#fff',
-                fontSize: { xs: '1.35rem', md: '1.6rem' },
-                letterSpacing: '-0.3px',
+                color: "#fff",
+                fontSize: { xs: "1.35rem", md: "1.6rem" },
+                letterSpacing: "-0.3px",
               }}
             >
               {STUDIO_HUB_TEXTS.title}
             </Typography>
             <Typography
               data-testid="ai-lessons-hub-summary"
-              sx={{ color: 'rgba(255,255,255,.9)', fontSize: { xs: '0.9rem', sm: '0.95rem' } }}
+              sx={{
+                color: "rgba(255,255,255,.9)",
+                fontSize: { xs: "0.9rem", sm: "0.95rem" },
+              }}
             >
               {isLoading || isError
-                ? 'Lições e materiais bíblicos semanais.'
-                : `${total} ${total === 1 ? 'lição' : 'lições'} no estúdio · ${queue.length} em andamento`}
+                ? "Lições e materiais bíblicos semanais."
+                : `${total} ${total === 1 ? "lição" : "lições"} no estúdio · ${queue.length} em andamento`}
             </Typography>
           </Box>
 
-          <Stack direction={{ xs: 'column', sm: 'row' }} gap={1}>
+          <Stack direction={{ xs: "column", sm: "row" }} gap={1}>
             <Button
               component={RouterLink}
               to={STUDIO_HUB_ROUTES.production}
               variant="contained"
               startIcon={<AutoStories />}
               sx={{
-                bgcolor: '#fff',
-                color: 'primary.main',
+                bgcolor: "#fff",
+                color: "primary.main",
                 fontWeight: 700,
                 minHeight: 44,
                 borderRadius: 3,
-                textTransform: 'none',
-                '&:hover': { bgcolor: 'rgba(255,255,255,.92)' },
+                textTransform: "none",
+                "&:hover": { bgcolor: "rgba(255,255,255,.92)" },
               }}
             >
               Produzir lição
             </Button>
             <Stack direction="row" gap={1}>
               {[
-                { label: 'Revisão', to: STUDIO_HUB_ROUTES.review, icon: <FactCheck /> },
-                { label: 'Orientações', to: STUDIO_HUB_ROUTES.guidelines, icon: <Settings /> },
+                {
+                  label: "Revisão",
+                  to: STUDIO_HUB_ROUTES.review,
+                  icon: <FactCheck />,
+                },
+                {
+                  label: "Orientações",
+                  to: STUDIO_HUB_ROUTES.guidelines,
+                  icon: <Settings />,
+                },
               ].map((link) => (
                 <Button
                   key={link.to}
@@ -164,14 +182,17 @@ export const AiLessonsHubPage: React.FC = () => {
                   variant="outlined"
                   startIcon={link.icon}
                   sx={{
-                    flex: { xs: 1, sm: 'none' },
-                    color: '#fff',
-                    borderColor: 'rgba(255,255,255,.55)',
+                    flex: { xs: 1, sm: "none" },
+                    color: "#fff",
+                    borderColor: "rgba(255,255,255,.55)",
                     fontWeight: 600,
                     minHeight: 44,
                     borderRadius: 3,
-                    textTransform: 'none',
-                    '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,.1)' },
+                    textTransform: "none",
+                    "&:hover": {
+                      borderColor: "#fff",
+                      bgcolor: "rgba(255,255,255,.1)",
+                    },
                   }}
                 >
                   {link.label}
@@ -197,25 +218,39 @@ export const AiLessonsHubPage: React.FC = () => {
           {STUDIO_HUB_TEXTS.error}
         </Alert>
       ) : isLoading ? (
-        <Box data-testid="ai-lessons-hub-loading" aria-busy="true" aria-label="Carregando o painel">
+        <Box
+          data-testid="ai-lessons-hub-loading"
+          aria-busy="true"
+          aria-label="Carregando o painel"
+        >
           <Box
             sx={{
-              display: 'grid',
+              display: "grid",
               gridTemplateColumns: {
-                xs: 'repeat(2, minmax(0, 1fr))',
-                md: 'repeat(5, minmax(0, 1fr))',
+                xs: "repeat(2, minmax(0, 1fr))",
+                md: "repeat(5, minmax(0, 1fr))",
               },
               gap: 1.25,
               mb: 2,
             }}
           >
             {Array.from({ length: 5 }, (_, index) => (
-              <Skeleton key={index} variant="rounded" height={64} sx={{ borderRadius: 3 }} />
+              <Skeleton
+                key={index}
+                variant="rounded"
+                height={64}
+                sx={{ borderRadius: 3 }}
+              />
             ))}
           </Box>
           <Stack gap={1.25}>
             {Array.from({ length: 3 }, (_, index) => (
-              <Skeleton key={index} variant="rounded" height={132} sx={{ borderRadius: 3 }} />
+              <Skeleton
+                key={index}
+                variant="rounded"
+                height={132}
+                sx={{ borderRadius: 3 }}
+              />
             ))}
           </Stack>
         </Box>
@@ -225,13 +260,13 @@ export const AiLessonsHubPage: React.FC = () => {
 
           <Box
             sx={{
-              display: 'grid',
+              display: "grid",
               gridTemplateColumns: {
-                xs: 'minmax(0, 1fr)',
-                lg: 'minmax(0, 2fr) minmax(300px, 1fr)',
+                xs: "minmax(0, 1fr)",
+                lg: "minmax(0, 2fr) minmax(300px, 1fr)",
               },
               gap: 2,
-              alignItems: 'start',
+              alignItems: "start",
             }}
           >
             <Paper
@@ -260,7 +295,9 @@ export const AiLessonsHubPage: React.FC = () => {
                     >
                       {STUDIO_HUB_TEXTS.queueTitle}
                     </Typography>
-                    {queue.length > 0 && <Chip size="small" label={queue.length} />}
+                    {queue.length > 0 && (
+                      <Chip size="small" label={queue.length} />
+                    )}
                   </Stack>
                   <Typography variant="caption" color="text.secondary">
                     {STUDIO_HUB_TEXTS.queueSubtitle}
@@ -271,7 +308,12 @@ export const AiLessonsHubPage: React.FC = () => {
                   to={STUDIO_HUB_ROUTES.production}
                   size="small"
                   endIcon={<ArrowForward />}
-                  sx={{ flexShrink: 0, fontWeight: 700, minHeight: 44, textTransform: 'none' }}
+                  sx={{
+                    flexShrink: 0,
+                    fontWeight: 700,
+                    minHeight: 44,
+                    textTransform: "none",
+                  }}
                 >
                   Ver todas
                 </Button>
@@ -282,16 +324,22 @@ export const AiLessonsHubPage: React.FC = () => {
                   data-testid="ai-lessons-hub-queue-empty"
                   sx={{
                     p: 3,
-                    textAlign: 'center',
+                    textAlign: "center",
                     borderRadius: 3,
-                    border: '1px dashed',
-                    borderColor: 'divider',
+                    border: "1px dashed",
+                    borderColor: "divider",
                     bgcolor: alpha(theme.palette.success.main, 0.04),
                   }}
                 >
                   <CheckCircle color="success" sx={{ fontSize: 36, mb: 1 }} />
-                  <Typography fontWeight={700}>{STUDIO_HUB_TEXTS.queueEmptyTitle}</Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  <Typography fontWeight={700}>
+                    {STUDIO_HUB_TEXTS.queueEmptyTitle}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ mb: 2 }}
+                  >
                     {STUDIO_HUB_TEXTS.queueEmptyText}
                   </Typography>
                   <Button
@@ -303,7 +351,7 @@ export const AiLessonsHubPage: React.FC = () => {
                       borderRadius: 2.5,
                       fontWeight: 700,
                       minHeight: 44,
-                      textTransform: 'none',
+                      textTransform: "none",
                     }}
                   >
                     Produzir lição
@@ -321,10 +369,10 @@ export const AiLessonsHubPage: React.FC = () => {
                 <Typography
                   variant="caption"
                   color="text.secondary"
-                  sx={{ display: 'block', mt: 1.5 }}
+                  sx={{ display: "block", mt: 1.5 }}
                 >
-                  Mostrando {visibleQueue.length} de {queue.length}. Abra a lista completa em Ver
-                  todas.
+                  Mostrando {visibleQueue.length} de {queue.length}. Abra a
+                  lista completa em Ver todas.
                 </Typography>
               )}
             </Paper>
@@ -352,7 +400,11 @@ export const AiLessonsHubPage: React.FC = () => {
                     {STUDIO_HUB_TEXTS.publishedEmpty}
                   </Typography>
                 ) : (
-                  <Stack component="ul" gap={0.5} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+                  <Stack
+                    component="ul"
+                    gap={0.5}
+                    sx={{ m: 0, p: 0, listStyle: "none" }}
+                  >
                     {published.map((lesson) => (
                       <Box component="li" key={lesson.id} sx={{ minWidth: 0 }}>
                         <Button
@@ -360,13 +412,13 @@ export const AiLessonsHubPage: React.FC = () => {
                           to={`${STUDIO_HUB_ROUTES.review}/${lesson.id}`}
                           fullWidth
                           sx={{
-                            justifyContent: 'flex-start',
-                            textAlign: 'left',
-                            textTransform: 'none',
+                            justifyContent: "flex-start",
+                            textAlign: "left",
+                            textTransform: "none",
                             minHeight: 44,
                             px: 1,
                             borderRadius: 2,
-                            color: 'text.primary',
+                            color: "text.primary",
                           }}
                         >
                           <Box sx={{ minWidth: 0 }}>
@@ -374,17 +426,21 @@ export const AiLessonsHubPage: React.FC = () => {
                               variant="body2"
                               fontWeight={700}
                               sx={{
-                                overflowWrap: 'anywhere',
-                                display: '-webkit-box',
+                                overflowWrap: "anywhere",
+                                display: "-webkit-box",
                                 WebkitLineClamp: 2,
-                                WebkitBoxOrient: 'vertical',
-                                overflow: 'hidden',
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden",
                               }}
                             >
                               {lesson.theme}
                             </Typography>
-                            <Typography variant="caption" color="text.secondary">
-                              {hubLessonTag(lesson)} · {hubRelativeTime(lesson.updatedAt)}
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                            >
+                              {hubLessonTag(lesson)} ·{" "}
+                              {hubRelativeTime(lesson.updatedAt)}
                             </Typography>
                           </Box>
                         </Button>

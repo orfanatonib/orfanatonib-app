@@ -63,12 +63,21 @@ export default function ListingCard({
   onClick,
 }: Props) {
   const theme = useTheme();
-  const colorKey = accent && theme.palette[accent === "default" ? "grey" : accent] ? (accent === "default" ? "grey" : accent) : "primary";
+  const colorKey =
+    accent && theme.palette[accent === "default" ? "grey" : accent]
+      ? accent === "default"
+        ? "grey"
+        : accent
+      : "primary";
   const accentColor = theme.palette[colorKey];
-  const accentMain = colorKey === "grey" ? theme.palette.grey[500] : (accentColor as { main: string })?.main || theme.palette.primary.main;
+  const accentMain =
+    colorKey === "grey"
+      ? theme.palette.grey[500]
+      : (accentColor as { main: string })?.main || theme.palette.primary.main;
 
   return (
-    <Card data-testid={testId}
+    <Card
+      data-testid={testId}
       variant="outlined"
       onClick={onClick}
       sx={{
@@ -92,7 +101,10 @@ export default function ListingCard({
         "&:hover": onClick
           ? {
               borderColor: accentMain,
-              boxShadow: { xs: "none", sm: `0 8px 24px ${alpha(accentMain, 0.18)}` },
+              boxShadow: {
+                xs: "none",
+                sm: `0 8px 24px ${alpha(accentMain, 0.18)}`,
+              },
               transform: { xs: "none", sm: "translateY(-2px)" },
             }
           : undefined,
@@ -134,7 +146,12 @@ export default function ListingCard({
               {title}
             </Typography>
             {subtitle ? (
-              <Typography variant="body2" color="text.secondary" noWrap title={subtitle}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                noWrap
+                title={subtitle}
+              >
                 {subtitle}
               </Typography>
             ) : null}
@@ -220,7 +237,9 @@ export default function ListingCard({
             <Box
               sx={{
                 minWidth: 0,
-                flex: stackedFooter ? "1 1 100%" : { xs: "1 1 100%", sm: "0 1 auto" },
+                flex: stackedFooter
+                  ? "1 1 100%"
+                  : { xs: "1 1 100%", sm: "0 1 auto" },
               }}
             >
               {footer}

@@ -1,4 +1,8 @@
-import type { ContentPackageStatus, ContentStageResponse, ContentTrackResponse } from "./types";
+import type {
+  ContentPackageStatus,
+  ContentStageResponse,
+  ContentTrackResponse,
+} from "./types";
 
 /** Quantas etapas liberadas já foram decididas, quantas esperam o revisor e quantas voltaram à produção. */
 export interface ReviewSummary {

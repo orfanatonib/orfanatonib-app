@@ -1,17 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
-import { useAiProviderSettings } from '@/features/ai-providers/hooks';
-import { getApiErrorCode, getErrorMessage, getHttpStatus } from '@/utils/apiError';
-import { HTTP_STATUS_CONFLICT, LESSON_ERROR_CODES } from './constants';
-import { isLessonDraftOutdated } from './drafts';
+import { useEffect, useRef, useState } from "react";
+import { useAiProviderSettings } from "@/features/ai-providers/hooks";
+import {
+  getApiErrorCode,
+  getErrorMessage,
+  getHttpStatus,
+} from "@/utils/apiError";
+import { HTTP_STATUS_CONFLICT, LESSON_ERROR_CODES } from "./constants";
+import { isLessonDraftOutdated } from "./drafts";
 import {
   useDeleteLessonDraft,
   useGenerateStage,
   useStageAction,
   useUpdateDraftContent,
-} from './hooks';
-import { MANUAL_SAVE_CHANGE_SUMMARY } from './presentation.constants';
-import { PRODUCTION_NO_ACTIONS, PRODUCTION_TEXTS } from './production.constants';
-import type { ProductionCompletionNotice, UseProductionWorkflowInput } from './production.types';
+} from "./hooks";
+import { MANUAL_SAVE_CHANGE_SUMMARY } from "./presentation.constants";
+import {
+  PRODUCTION_NO_ACTIONS,
+  PRODUCTION_TEXTS,
+} from "./production.constants";
+import type {
+  ProductionCompletionNotice,
+  UseProductionWorkflowInput,
+} from "./production.types";
 import {
   aiProviderCaption,
   canCompleteProductionStage,
@@ -19,7 +29,7 @@ import {
   isProductionCompleted,
   nextStageNeedingProduction,
   productionStagePrimaryAction,
-} from './production.utils';
+} from "./production.utils";
 import {
   LessonStageAction,
   LessonStageStatus,
@@ -29,18 +39,18 @@ import {
   type LessonVisualOrientation,
   type LessonVisualType,
   type ProductionConfirmation,
-} from './types';
-import { useElapsedSeconds } from './useElapsedSeconds';
-import { useProductionInstructions } from './useProductionInstructions';
-import { useSaveShortcut } from './useSaveShortcut';
-import { useVisualConfigForm } from './useVisualConfigForm';
+} from "./types";
+import { useElapsedSeconds } from "./useElapsedSeconds";
+import { useProductionInstructions } from "./useProductionInstructions";
+import { useSaveShortcut } from "./useSaveShortcut";
+import { useVisualConfigForm } from "./useVisualConfigForm";
 import {
   isReviewCycleActive,
   lessonProductionActions,
   regenerationLockReason,
   stagesInvalidatedBy,
   staleOriginStage,
-} from './workflow';
+} from "./workflow";
 
 /**
  * Everything the producer can do to the selected item: generate, save, conclude and
@@ -65,8 +75,10 @@ export function useProductionWorkflow({
   const instructions = useProductionInstructions(id, lesson?.stages);
   const visual = useVisualConfigForm(selectedType, version, lesson?.category);
 
-  const [confirmation, setConfirmation] = useState<ProductionConfirmation | null>(null);
-  const [completionNotice, setCompletionNotice] = useState<ProductionCompletionNotice | null>(null);
+  const [confirmation, setConfirmation] =
+    useState<ProductionConfirmation | null>(null);
+  const [completionNotice, setCompletionNotice] =
+    useState<ProductionCompletionNotice | null>(null);
   const [layoutOverflow, setLayoutOverflow] = useState(false);
   // `isPending` only changes on the next render; this closes the same-frame double click.
   const submitting = useRef(false);
@@ -75,17 +87,33 @@ export function useProductionWorkflow({
     setLayoutOverflow(false);
   }, [selectedType, id]);
 
-  const stageGenerating = generate.isPending || stage?.status === LessonStageStatus.GENERATING;
+  const stageGenerating =
+    generate.isPending || stage?.status === LessonStageStatus.GENERATING;
   const generationLocked =
     generate.isPending ||
-    Boolean(lesson?.stages.some((item) => item.status === LessonStageStatus.GENERATING));
+    Boolean(
+      lesson?.stages.some(
+        (item) => item.status === LessonStageStatus.GENERATING,
+      ),
+    );
   const generation = generationLocked ? (lesson?.generation ?? null) : null;
-  const elapsedSeconds = useElapsedSeconds(generationLocked, generation?.startedAt);
+  const elapsedSeconds = useElapsedSeconds(
+    generationLocked,
+    generation?.startedAt,
+  );
 
   const blocked =
-    lessonGone || complete.isPending || generate.isPending || deleteMutation.isPending;
+    lessonGone ||
+    complete.isPending ||
+    generate.isPending ||
+    deleteMutation.isPending;
   const actions = lesson
-    ? lessonProductionActions(lesson, stage, local.hasDrafts, blocked || save.isPending)
+    ? lessonProductionActions(
+        lesson,
+        stage,
+        local.hasDrafts,
+        blocked || save.isPending,
+      )
     : PRODUCTION_NO_ACTIONS;
   // Typing may continue during save; later edits keep their own draft revision.
   const editorEditable = lesson
@@ -93,11 +121,13 @@ export function useProductionWorkflow({
     : false;
   const draftOutdated = isLessonDraftOutdated(local.draft, stage);
   const saveEnabled = edited && actions.canSave && !draftOutdated;
-  const impactedStages = lesson && stage ? stagesInvalidatedBy(lesson, stage.type) : [];
+  const impactedStages =
+    lesson && stage ? stagesInvalidatedBy(lesson, stage.type) : [];
   const stageInstructions = instructions.textFor(selectedType);
   // Retrying the story visuals without its three choices would only be refused by the API.
   const canRetry =
-    actions.canGenerate && (stage?.type !== LessonStageType.LESSON_VISUALS || visual.complete);
+    actions.canGenerate &&
+    (stage?.type !== LessonStageType.LESSON_VISUALS || visual.complete);
 
   const guarded = (run: (release: () => void) => void) => {
     if (submitting.current) return;
@@ -110,7 +140,12 @@ export function useProductionWorkflow({
   const completeStage = (target: LessonStage, acknowledgeStale = false) =>
     guarded((release) =>
       complete.mutate(
-        { id, stage: target.type, lockVersion: target.lockVersion, acknowledgeStale },
+        {
+          id,
+          stage: target.type,
+          lockVersion: target.lockVersion,
+          acknowledgeStale,
+        },
         {
           onSuccess: (updated) => {
             // Concluding is the end of this item: move on to the one that still needs work.
@@ -122,14 +157,16 @@ export function useProductionWorkflow({
             // The API asks for an explicit decision before concluding an outdated item.
             if (getApiErrorCode(err) === LESSON_ERROR_CODES.staleUpstream) {
               complete.reset();
-              setConfirmation({ kind: ProductionConfirmationKind.COMPLETE_OUTDATED });
+              setConfirmation({
+                kind: ProductionConfirmationKind.COMPLETE_OUTDATED,
+              });
               return;
             }
             if (getHttpStatus(err) === HTTP_STATUS_CONFLICT) void refetch();
           },
           onSettled: release,
-        }
-      )
+        },
+      ),
     );
 
   const runGeneration = () => {
@@ -146,7 +183,8 @@ export function useProductionWorkflow({
             ...(target === LessonStageType.LESSON_VISUALS
               ? {
                   visualType: visual.visualType as LessonVisualType,
-                  visualOrientation: visual.visualOrientation as LessonVisualOrientation,
+                  visualOrientation:
+                    visual.visualOrientation as LessonVisualOrientation,
                   visualQuantity: Number(visual.visualQuantity),
                   visualStyle: visual.visualStyle,
                 }
@@ -161,15 +199,16 @@ export function useProductionWorkflow({
             }),
           onError: () => instructions.cancelSent(target),
           onSettled: release,
-        }
-      )
+        },
+      ),
     );
   };
 
   const requestGeneration = () => {
     if (!stage || !actions.canGenerate) return;
     // Replacing existing content is paid and may outdate what depends on it: always confirm.
-    if (stage.currentVersionId) setConfirmation({ kind: ProductionConfirmationKind.REGENERATE });
+    if (stage.currentVersionId)
+      setConfirmation({ kind: ProductionConfirmationKind.REGENERATE });
     else runGeneration();
   };
 
@@ -190,32 +229,38 @@ export function useProductionWorkflow({
         },
         {
           onSuccess: (saved) => {
-            const savedStage = saved.stages.find((item) => item.type === sent.stage);
+            const savedStage = saved.stages.find(
+              (item) => item.type === sent.stage,
+            );
             if (savedStage) local.acknowledge(sent, savedStage);
           },
           onSettled: release,
-        }
-      )
+        },
+      ),
     );
   };
 
   const requestSave = () => {
     // Same conditions as the button, so the shortcut can never save what the button would not.
     if (!saveEnabled || confirmation) return;
-    if (impactedStages.length) setConfirmation({ kind: ProductionConfirmationKind.SAVE });
+    if (impactedStages.length)
+      setConfirmation({ kind: ProductionConfirmationKind.SAVE });
     else runSave();
   };
   useSaveShortcut(requestSave);
 
   const confirmDelete = () =>
-    guarded((release) => deleteMutation.mutate(id, { onSuccess: onDeleted, onSettled: release }));
+    guarded((release) =>
+      deleteMutation.mutate(id, { onSuccess: onDeleted, onSettled: release }),
+    );
 
   const confirmCurrent = () => {
     const kind = confirmation?.kind;
     setConfirmation(null);
     if (kind === ProductionConfirmationKind.SAVE) runSave();
     if (kind === ProductionConfirmationKind.REGENERATE) runGeneration();
-    if (kind === ProductionConfirmationKind.COMPLETE_OUTDATED && stage) completeStage(stage, true);
+    if (kind === ProductionConfirmationKind.COMPLETE_OUTDATED && stage)
+      completeStage(stage, true);
     if (kind === ProductionConfirmationKind.DISCARD) {
       local.discard();
       save.reset();
@@ -228,7 +273,9 @@ export function useProductionWorkflow({
 
   // A failed save is shown beside the item it belongs to, not on whichever item is open.
   const saveFailed =
-    save.isError && !draftOutdated && save.variables?.payload.stage === selectedType;
+    save.isError &&
+    !draftOutdated &&
+    save.variables?.payload.stage === selectedType;
 
   return {
     actions,
@@ -236,17 +283,29 @@ export function useProductionWorkflow({
     draftOutdated,
     saveEnabled,
     canRetry,
-    canComplete: canCompleteProductionStage(stage, actions.canComplete, layoutOverflow),
+    canComplete: canCompleteProductionStage(
+      stage,
+      actions.canComplete,
+      layoutOverflow,
+    ),
     completed: isProductionCompleted(stage),
-    primaryAction: productionStagePrimaryAction({ stage, edited, generating: stageGenerating }),
+    primaryAction: productionStagePrimaryAction({
+      stage,
+      edited,
+      generating: stageGenerating,
+    }),
     completeBlockedReason: completeBlockedReason({
       stage,
       layoutOverflow,
       hasDrafts: local.hasDrafts,
     }),
-    regenerationLock: actions.regenerationLocked ? regenerationLockReason(stage) : null,
+    regenerationLock: actions.regenerationLocked
+      ? regenerationLockReason(stage)
+      : null,
     staleOrigin:
-      lesson && stage?.status === LessonStageStatus.STALE ? staleOriginStage(lesson, stage) : null,
+      lesson && stage?.status === LessonStageStatus.STALE
+        ? staleOriginStage(lesson, stage)
+        : null,
     reviewCycleActive: lesson ? isReviewCycleActive(lesson) : false,
     impactedStages,
     stageGenerating,
@@ -257,7 +316,11 @@ export function useProductionWorkflow({
     completePending: complete.isPending,
     deletePending: deleteMutation.isPending,
     /** Nothing may be deleted while work of this screen is in flight or unsaved. */
-    deleteDisabled: generationLocked || local.hasDrafts || save.isPending || complete.isPending,
+    deleteDisabled:
+      generationLocked ||
+      local.hasDrafts ||
+      save.isPending ||
+      complete.isPending,
     saveError: saveFailed
       ? getHttpStatus(save.error) === HTTP_STATUS_CONFLICT
         ? PRODUCTION_TEXTS.saveConflict
@@ -272,7 +335,9 @@ export function useProductionWorkflow({
       ? getErrorMessage(deleteMutation.error, PRODUCTION_TEXTS.deleteError)
       : null,
     // A failed settings request must never get in the way of generating.
-    providerCaption: providerSettings.isError ? null : aiProviderCaption(providerSettings.data),
+    providerCaption: providerSettings.isError
+      ? null
+      : aiProviderCaption(providerSettings.data),
     instructions: stageInstructions,
     setInstructions: (text: string) => instructions.change(selectedType, text),
     visual,
@@ -282,8 +347,10 @@ export function useProductionWorkflow({
     setLayoutOverflow,
     closeConfirmation: () => setConfirmation(null),
     confirmCurrent,
-    requestDiscard: () => setConfirmation({ kind: ProductionConfirmationKind.DISCARD }),
-    requestRebase: () => setConfirmation({ kind: ProductionConfirmationKind.REBASE }),
+    requestDiscard: () =>
+      setConfirmation({ kind: ProductionConfirmationKind.DISCARD }),
+    requestRebase: () =>
+      setConfirmation({ kind: ProductionConfirmationKind.REBASE }),
     requestGeneration,
     runGeneration,
     requestSave,

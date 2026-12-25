@@ -1,8 +1,11 @@
-import { showShelterImageFallback, LOCAL_SHELTER_IMAGE } from "@/features/shelters/imageFallback";
-import React from 'react';
-import { Box, Container, IconButton, Typography } from '@mui/material';
-import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
-import { motion } from 'framer-motion';
+import {
+  showShelterImageFallback,
+  LOCAL_SHELTER_IMAGE,
+} from "@/features/shelters/imageFallback";
+import React from "react";
+import { Box, Container, IconButton, Typography } from "@mui/material";
+import { ArrowBack as ArrowBackIcon } from "@mui/icons-material";
+import { motion } from "framer-motion";
 
 type Props = {
   name: string;
@@ -11,14 +14,28 @@ type Props = {
   onBack: () => void;
 };
 
-export default function ShelterHero({ name, description, heroImageSrc, onBack }: Props) {
+export default function ShelterHero({
+  name,
+  description,
+  heroImageSrc,
+  onBack,
+}: Props) {
   return (
     <Box className="shelterPage__hero">
-      <img className="shelterPage__heroImg" src={heroImageSrc || LOCAL_SHELTER_IMAGE} onError={showShelterImageFallback} alt={name} />
+      <img
+        className="shelterPage__heroImg"
+        src={heroImageSrc || LOCAL_SHELTER_IMAGE}
+        onError={showShelterImageFallback}
+        alt={name}
+      />
       <div className="shelterPage__heroOverlay" />
 
       <Container maxWidth="lg" className="shelterPage__heroTop">
-        <IconButton aria-label="Voltar" onClick={onBack} className="shelterPage__backBtn">
+        <IconButton
+          aria-label="Voltar"
+          onClick={onBack}
+          className="shelterPage__backBtn"
+        >
           <ArrowBackIcon className="shelterPage__backIcon" />
         </IconButton>
       </Container>

@@ -1,8 +1,26 @@
 import React from "react";
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, Typography, Grid, Alert, CircularProgress, useMediaQuery, useTheme } from "@mui/material";
-import type { IntegrationResponseDto, CreateIntegrationDto, UpdateIntegrationDto } from "../types";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  TextField,
+  Box,
+  Typography,
+  Grid,
+  Alert,
+  CircularProgress,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
+import type {
+  IntegrationResponseDto,
+  CreateIntegrationDto,
+  UpdateIntegrationDto,
+} from "../types";
 import IntegrationImageUpload from "./IntegrationImageUpload";
-import { logger } from '@/utils/logger';
+import { logger } from "@/utils/logger";
 
 type FormData = {
   name?: string;
@@ -11,7 +29,10 @@ type FormData = {
 interface IntegrationFormDialogProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (data: CreateIntegrationDto | UpdateIntegrationDto, files?: File[]) => Promise<void>;
+  onSubmit: (
+    data: CreateIntegrationDto | UpdateIntegrationDto,
+    files?: File[],
+  ) => Promise<void>;
   editing?: IntegrationResponseDto | null;
   loading?: boolean;
   error?: string;
@@ -26,9 +47,11 @@ export default function IntegrationFormDialog({
   error,
 }: IntegrationFormDialogProps) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [selectedFiles, setSelectedFiles] = React.useState<File[]>([]);
-  const [deletedImages, setDeletedImages] = React.useState<Set<string>>(new Set());
+  const [deletedImages, setDeletedImages] = React.useState<Set<string>>(
+    new Set(),
+  );
 
   const [formData, setFormData] = React.useState<FormData>({
     name: editing?.name || "",
@@ -44,7 +67,7 @@ export default function IntegrationFormDialog({
   }, [open, editing]);
 
   const handleImageDelete = (imageId: string) => {
-    setDeletedImages(prev => new Set(prev).add(imageId));
+    setDeletedImages((prev) => new Set(prev).add(imageId));
   };
 
   const handleFormSubmit = async () => {
@@ -54,8 +77,8 @@ export default function IntegrationFormDialog({
       if (editing) {
         // Modo edição: incluir imagens existentes + novas
         const existingImages = (editing.images || [])
-          .filter(img => !deletedImages.has(img.id))
-          .map(img => ({
+          .filter((img) => !deletedImages.has(img.id))
+          .map((img) => ({
             id: img.id,
             title: img.title,
             description: img.description,
@@ -63,7 +86,9 @@ export default function IntegrationFormDialog({
           }));
 
         const newImages = selectedFiles.map((file, index) => ({
-          title: formData.name ? `Foto ${existingImages.length + index + 1} - ${formData.name}` : `Foto ${existingImages.length + index + 1}`,
+          title: formData.name
+            ? `Foto ${existingImages.length + index + 1} - ${formData.name}`
+            : `Foto ${existingImages.length + index + 1}`,
           description: formData.name
             ? `Foto da integração de ${formData.name} na Feira de Ministério`
             : "Foto da integração na Feira de Ministério",
@@ -73,30 +98,41 @@ export default function IntegrationFormDialog({
         imagesData = [...existingImages, ...newImages];
       } else {
         // Modo criação: apenas novas imagens
-        imagesData = selectedFiles.length > 0 ? selectedFiles.map((file, index) => ({
-          title: formData.name ? `Foto ${index + 1} - ${formData.name}` : `Foto ${index + 1}`,
-          description: formData.name
-            ? `Foto da integração de ${formData.name} na Feira de Ministério`
-            : "Foto da integração na Feira de Ministério",
-          fieldKey: `files[${index}]`,
-        })) : undefined;
+        imagesData =
+          selectedFiles.length > 0
+            ? selectedFiles.map((file, index) => ({
+                title: formData.name
+                  ? `Foto ${index + 1} - ${formData.name}`
+                  : `Foto ${index + 1}`,
+                description: formData.name
+                  ? `Foto da integração de ${formData.name} na Feira de Ministério`
+                  : "Foto da integração na Feira de Ministério",
+                fieldKey: `files[${index}]`,
+              }))
+            : undefined;
       }
 
       const submitData = {
         name: formData.name,
-        integrationYear: editing ? editing.integrationYear : new Date().getFullYear(),
+        integrationYear: editing
+          ? editing.integrationYear
+          : new Date().getFullYear(),
         ...(imagesData && imagesData.length > 0 && { images: imagesData }),
-        ...(deletedImages.size > 0 && { deletedImageIds: Array.from(deletedImages) }),
+        ...(deletedImages.size > 0 && {
+          deletedImageIds: Array.from(deletedImages),
+        }),
       };
 
-      await onSubmit(submitData, selectedFiles.length > 0 ? selectedFiles : undefined);
+      await onSubmit(
+        submitData,
+        selectedFiles.length > 0 ? selectedFiles : undefined,
+      );
       onClose();
     } catch {
       // O componente pai exibe o erro e mantém o formulário aberto.
       return;
     }
   };
-
 
   return (
     <Dialog
@@ -107,15 +143,20 @@ export default function IntegrationFormDialog({
       PaperProps={{
         sx: {
           borderRadius: isMobile ? 3 : 3,
-          width: isMobile ? '90vw' : 'auto',
-          height: 'auto',
-          maxWidth: isMobile ? '98vw' : '900px',
-          maxHeight: isMobile ? '90vh' : '90vh',
-          margin: isMobile ? 'auto' : 'auto',
+          width: isMobile ? "90vw" : "auto",
+          height: "auto",
+          maxWidth: isMobile ? "98vw" : "900px",
+          maxHeight: isMobile ? "90vh" : "90vh",
+          margin: isMobile ? "auto" : "auto",
         },
       }}
     >
-      <form onSubmit={(e) => { e.preventDefault(); handleFormSubmit(); }}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleFormSubmit();
+        }}
+      >
         <DialogTitle
           sx={{
             pb: isMobile ? 2 : 1,
@@ -127,9 +168,9 @@ export default function IntegrationFormDialog({
             component="div"
             fontWeight="bold"
             sx={{
-              fontSize: isMobile ? '1.5rem' : '1.25rem',
-              textAlign: isMobile ? 'center' : 'left',
-              fontFamily: 'inherit',
+              fontSize: isMobile ? "1.5rem" : "1.25rem",
+              textAlign: isMobile ? "center" : "left",
+              fontFamily: "inherit",
             }}
           >
             {editing ? "Editar Integração" : "Nova Integração"}
@@ -142,7 +183,7 @@ export default function IntegrationFormDialog({
             px: isMobile ? 3 : 3,
             pb: isMobile ? 2 : 2,
             flex: 1,
-            overflowY: 'auto',
+            overflowY: "auto",
           }}
         >
           {error && (
@@ -164,13 +205,15 @@ export default function IntegrationFormDialog({
                 label="Nome"
                 placeholder="Nome da pessoa"
                 value={formData.name || ""}
-                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, name: e.target.value }))
+                }
                 sx={{
-                  '& .MuiInputBase-root': {
-                    fontSize: isMobile ? '1rem' : '0.875rem',
+                  "& .MuiInputBase-root": {
+                    fontSize: isMobile ? "1rem" : "0.875rem",
                   },
-                  '& .MuiInputLabel-root': {
-                    fontSize: isMobile ? '1rem' : '0.875rem',
+                  "& .MuiInputLabel-root": {
+                    fontSize: isMobile ? "1rem" : "0.875rem",
                   },
                 }}
               />
@@ -184,25 +227,28 @@ export default function IntegrationFormDialog({
                 sx={{
                   mt: isMobile ? 2 : 1,
                   mb: isMobile ? 2 : 1,
-                  fontSize: isMobile ? '1.1rem' : '1rem',
-                  color: 'primary.main',
+                  fontSize: isMobile ? "1.1rem" : "1rem",
+                  color: "primary.main",
                 }}
               >
                 📸 Fotos para integração
               </Typography>
               <Box sx={{ mt: isMobile ? 1 : 2 }}>
                 <IntegrationImageUpload
-                  onImagesSelect={(files) => setSelectedFiles(prev => [...prev, ...files])}
+                  onImagesSelect={(files) =>
+                    setSelectedFiles((prev) => [...prev, ...files])
+                  }
                   onImageDelete={editing ? handleImageDelete : undefined}
                   onError={(error) => {
-                    logger.error('Erro no upload:', undefined, error);
+                    logger.error("Erro no upload:", undefined, error);
                   }}
-                  currentImages={(editing?.images || []).filter(img => !deletedImages.has(img.id))}
+                  currentImages={(editing?.images || []).filter(
+                    (img) => !deletedImages.has(img.id),
+                  )}
                   personName={formData.name}
                 />
               </Box>
             </Grid>
-
           </Grid>
         </DialogContent>
 
@@ -211,9 +257,9 @@ export default function IntegrationFormDialog({
             px: isMobile ? 3 : 3,
             pb: isMobile ? 3 : 2,
             pt: isMobile ? 2 : 0,
-            flexDirection: isMobile ? 'column' : 'row',
+            flexDirection: isMobile ? "column" : "row",
             gap: isMobile ? 1.5 : 1,
-            '& > :not(:first-of-type)': {
+            "& > :not(:first-of-type)": {
               ml: isMobile ? 0 : 1,
             },
           }}
@@ -225,7 +271,7 @@ export default function IntegrationFormDialog({
             fullWidth={isMobile}
             sx={{
               minHeight: isMobile ? 48 : 36,
-              fontSize: isMobile ? '1rem' : '0.875rem',
+              fontSize: isMobile ? "1rem" : "0.875rem",
               fontWeight: 600,
               borderRadius: isMobile ? 2 : 1,
               order: isMobile ? 2 : 1,
@@ -241,19 +287,19 @@ export default function IntegrationFormDialog({
             startIcon={loading ? <CircularProgress size={16} /> : null}
             sx={{
               minHeight: isMobile ? 48 : 36,
-              fontSize: isMobile ? '1rem' : '0.875rem',
+              fontSize: isMobile ? "1rem" : "0.875rem",
               fontWeight: 600,
               borderRadius: isMobile ? 2 : 1,
-              background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-              boxShadow: '0 4px 12px rgba(25, 118, 210, 0.3)',
-              '&:hover': {
-                background: 'linear-gradient(135deg, #1565c0 0%, #0d47a1 100%)',
-                boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
+              background: "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+              boxShadow: "0 4px 12px rgba(25, 118, 210, 0.3)",
+              "&:hover": {
+                background: "linear-gradient(135deg, #1565c0 0%, #0d47a1 100%)",
+                boxShadow: "0 6px 20px rgba(25, 118, 210, 0.4)",
               },
               order: isMobile ? 1 : 2,
             }}
           >
-            {loading ? "Salvando..." : (editing ? "Atualizar" : "Criar")}
+            {loading ? "Salvando..." : editing ? "Atualizar" : "Criar"}
           </Button>
         </DialogActions>
       </form>

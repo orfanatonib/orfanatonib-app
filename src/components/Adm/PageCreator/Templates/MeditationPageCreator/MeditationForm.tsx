@@ -1,35 +1,64 @@
-import { Box, TextField, Stack, Typography, IconButton, Grid, Dialog, DialogTitle, DialogContent, DialogActions, Tooltip, Alert, Button, MenuItem, FormControl, InputLabel, Select, SelectChangeEvent, Paper, Card, CardContent } from '@mui/material';
-import { useEffect, useState } from 'react';
+import {
+  Box,
+  TextField,
+  Stack,
+  Typography,
+  IconButton,
+  Grid,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Tooltip,
+  Alert,
+  Button,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Select,
+  SelectChangeEvent,
+  Paper,
+  Card,
+  CardContent,
+} from "@mui/material";
+import { useEffect, useState } from "react";
 import {
   DayItem,
   WeekDay,
   WeekDayLabel,
-} from '@/store/slices/meditation/meditationSlice';
-import { Visibility, Edit, Delete } from '@mui/icons-material';
+} from "@/store/slices/meditation/meditationSlice";
+import { Visibility, Edit, Delete } from "@mui/icons-material";
 
 interface Props {
   days: DayItem[];
   onDaysChange: (value: DayItem[]) => void;
 }
 
-const weekDays: WeekDay[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const weekDays: WeekDay[] = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+];
 
 function isValidWeekDay(day: string): day is WeekDay {
   return weekDays.includes(day as WeekDay);
 }
 
 export default function MeditationForm({ days, onDaysChange }: Props) {
-  const [selectedDay, setSelectedDay] = useState<WeekDay>('Monday');
-  const [verse, setVerse] = useState('');
-  const [topic, setTopic] = useState('');
+  const [selectedDay, setSelectedDay] = useState<WeekDay>("Monday");
+  const [verse, setVerse] = useState("");
+  const [topic, setTopic] = useState("");
   const [editIndex, setEditIndex] = useState<number | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [previewDay, setPreviewDay] = useState<DayItem | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<number | null>(null);
   const [touched, setTouched] = useState({ topic: false, verse: false });
 
   const availableWeekDays = weekDays.filter(
-    (day) => !days.some((d) => d.day === day) || days[editIndex || -1]?.day === day
+    (day) =>
+      !days.some((d) => d.day === day) || days[editIndex || -1]?.day === day,
   );
 
   useEffect(() => {
@@ -45,9 +74,9 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
 
   const handleSaveDay = () => {
     setTouched({ topic: true, verse: true });
-    
+
     if (!verse.trim() || !topic.trim()) {
-      setError('Preencha todos os campos do dia.');
+      setError("Preencha todos os campos do dia.");
       return;
     }
 
@@ -64,17 +93,17 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
       onDaysChange(updated);
     } else {
       if (days.find((d) => d.day === selectedDay)) {
-        setError('Esse dia da semana já foi adicionado.');
+        setError("Esse dia da semana já foi adicionado.");
         return;
       }
       onDaysChange([...days, newDay]);
     }
 
-    setSelectedDay('Monday');
-    setVerse('');
-    setTopic('');
+    setSelectedDay("Monday");
+    setVerse("");
+    setTopic("");
     setEditIndex(null);
-    setError('');
+    setError("");
     setTouched({ topic: false, verse: false });
   };
 
@@ -87,11 +116,18 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
             p: { xs: 3, md: 4 },
             mb: 4,
             borderRadius: 3,
-            bgcolor: 'background.paper',
+            bgcolor: "background.paper",
           }}
         >
-          <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: 3 }}>
-            {editIndex !== null ? '✏️ Editar Dia' : '➕ Adicionar Dia da Semana'}
+          <Typography
+            variant="h6"
+            fontWeight="bold"
+            gutterBottom
+            sx={{ mb: 3 }}
+          >
+            {editIndex !== null
+              ? "✏️ Editar Dia"
+              : "➕ Adicionar Dia da Semana"}
           </Typography>
           <Stack spacing={3}>
             <FormControl fullWidth>
@@ -105,10 +141,10 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
                 }
                 sx={{
                   borderRadius: 2,
-                  '&:hover .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                  "&:hover .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
-                  '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 }}
@@ -128,30 +164,33 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
               value={topic}
               onChange={(e) => {
                 setTopic(e.target.value);
-                if (touched.topic) setTouched((prev) => ({ ...prev, topic: false }));
+                if (touched.topic)
+                  setTouched((prev) => ({ ...prev, topic: false }));
               }}
               onBlur={() => setTouched((prev) => ({ ...prev, topic: true }))}
               error={touched.topic && !topic.trim()}
-              helperText={touched.topic && !topic.trim() ? 'Campo obrigatório' : ''}
+              helperText={
+                touched.topic && !topic.trim() ? "Campo obrigatório" : ""
+              }
               sx={{
-                '& .MuiOutlinedInput-root': {
+                "& .MuiOutlinedInput-root": {
                   borderRadius: 2,
-                  transition: 'all 0.2s ease',
-                  '&:hover:not(.Mui-error)': {
-                    '& .MuiOutlinedInput-notchedOutline': {
-                      borderColor: 'primary.main',
+                  transition: "all 0.2s ease",
+                  "&:hover:not(.Mui-error)": {
+                    "& .MuiOutlinedInput-notchedOutline": {
+                      borderColor: "primary.main",
                     },
                   },
-                  '&.Mui-focused': {
-                    '& .MuiOutlinedInput-notchedOutline': {
+                  "&.Mui-focused": {
+                    "& .MuiOutlinedInput-notchedOutline": {
                       borderWidth: 2,
                     },
                   },
                 },
-                '& .MuiFormHelperText-root': {
+                "& .MuiFormHelperText-root": {
                   marginLeft: 0,
                   marginTop: 1,
-                  fontSize: '0.75rem',
+                  fontSize: "0.75rem",
                 },
               }}
             />
@@ -165,30 +204,33 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
               value={verse}
               onChange={(e) => {
                 setVerse(e.target.value);
-                if (touched.verse) setTouched((prev) => ({ ...prev, verse: false }));
+                if (touched.verse)
+                  setTouched((prev) => ({ ...prev, verse: false }));
               }}
               onBlur={() => setTouched((prev) => ({ ...prev, verse: true }))}
               error={touched.verse && !verse.trim()}
-              helperText={touched.verse && !verse.trim() ? 'Campo obrigatório' : ''}
+              helperText={
+                touched.verse && !verse.trim() ? "Campo obrigatório" : ""
+              }
               sx={{
-                '& .MuiOutlinedInput-root': {
+                "& .MuiOutlinedInput-root": {
                   borderRadius: 2,
-                  transition: 'all 0.2s ease',
-                  '&:hover:not(.Mui-error)': {
-                    '& .MuiOutlinedInput-notchedOutline': {
-                      borderColor: 'primary.main',
+                  transition: "all 0.2s ease",
+                  "&:hover:not(.Mui-error)": {
+                    "& .MuiOutlinedInput-notchedOutline": {
+                      borderColor: "primary.main",
                     },
                   },
-                  '&.Mui-focused': {
-                    '& .MuiOutlinedInput-notchedOutline': {
+                  "&.Mui-focused": {
+                    "& .MuiOutlinedInput-notchedOutline": {
                       borderWidth: 2,
                     },
                   },
                 },
-                '& .MuiFormHelperText-root': {
+                "& .MuiFormHelperText-root": {
                   marginLeft: 0,
                   marginTop: 1,
-                  fontSize: '0.75rem',
+                  fontSize: "0.75rem",
                 },
               }}
             />
@@ -199,38 +241,38 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
                 onClick={handleSaveDay}
                 sx={{
                   borderRadius: 2,
-                  textTransform: 'none',
+                  textTransform: "none",
                   fontWeight: 600,
                   px: 4,
                   py: 1.5,
-                  '&:hover': {
-                    transform: 'translateY(-2px)',
+                  "&:hover": {
+                    transform: "translateY(-2px)",
                     boxShadow: 4,
                   },
-                  transition: 'all 0.2s ease',
+                  transition: "all 0.2s ease",
                 }}
               >
-                {editIndex !== null ? 'Atualizar Dia' : 'Adicionar Dia'}
+                {editIndex !== null ? "Atualizar Dia" : "Adicionar Dia"}
               </Button>
               {editIndex !== null && (
                 <Button
                   variant="outlined"
                   onClick={() => {
                     setEditIndex(null);
-                    setVerse('');
-                    setTopic('');
-                    setSelectedDay('Monday');
-                    setError('');
+                    setVerse("");
+                    setTopic("");
+                    setSelectedDay("Monday");
+                    setError("");
                     setTouched({ topic: false, verse: false });
                   }}
                   sx={{
                     borderRadius: 2,
-                    textTransform: 'none',
+                    textTransform: "none",
                     fontWeight: 600,
                     px: 4,
                     py: 1.5,
                     borderWidth: 2,
-                    '&:hover': {
+                    "&:hover": {
                       borderWidth: 2,
                     },
                   }}
@@ -256,10 +298,15 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
             p: { xs: 3, md: 4 },
             mb: 4,
             borderRadius: 3,
-            bgcolor: 'background.paper',
+            bgcolor: "background.paper",
           }}
         >
-          <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: 3 }}>
+          <Typography
+            variant="h6"
+            fontWeight="bold"
+            gutterBottom
+            sx={{ mb: 3 }}
+          >
             📅 Dias da Semana ({days.length}/5)
           </Typography>
           <Grid container spacing={3}>
@@ -267,26 +314,36 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
               <Grid item xs={12} sm={6} md={4} key={index}>
                 <Card
                   sx={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
                     borderRadius: 3,
                     boxShadow: 2,
-                    transition: 'all 0.2s ease',
-                    '&:hover': {
+                    transition: "all 0.2s ease",
+                    "&:hover": {
                       boxShadow: 4,
-                      transform: 'translateY(-4px)',
+                      transform: "translateY(-4px)",
                     },
                   }}
                 >
                   <CardContent sx={{ flex: 1, p: 2.5 }}>
                     <Typography variant="h6" fontWeight="bold" gutterBottom>
-                      {isValidWeekDay(day.day) ? WeekDayLabel[day.day] : day.day}
+                      {isValidWeekDay(day.day)
+                        ? WeekDayLabel[day.day]
+                        : day.day}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mb: 1 }}
+                    >
                       <strong>Tópico:</strong> {day.topic}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.85rem' }}>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ fontSize: "0.85rem" }}
+                    >
                       <strong>Versículo:</strong> {day.verse}
                     </Typography>
                   </CardContent>
@@ -303,8 +360,8 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
                         size="small"
                         onClick={() => setPreviewDay(day)}
                         sx={{
-                          '&:hover': {
-                            bgcolor: 'primary.lighter',
+                          "&:hover": {
+                            bgcolor: "primary.lighter",
                           },
                         }}
                       >
@@ -317,8 +374,8 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
                         color="primary"
                         onClick={() => setEditIndex(index)}
                         sx={{
-                          '&:hover': {
-                            bgcolor: 'primary.lighter',
+                          "&:hover": {
+                            bgcolor: "primary.lighter",
                           },
                         }}
                       >
@@ -331,8 +388,8 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
                         color="error"
                         onClick={() => setDeleteConfirm(index)}
                         sx={{
-                          '&:hover': {
-                            bgcolor: 'error.lighter',
+                          "&:hover": {
+                            bgcolor: "error.lighter",
                           },
                         }}
                       >
@@ -347,13 +404,18 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
         </Paper>
       )}
 
-      <Dialog open={!!previewDay} onClose={() => setPreviewDay(null)} fullWidth maxWidth="sm">
+      <Dialog
+        open={!!previewDay}
+        onClose={() => setPreviewDay(null)}
+        fullWidth
+        maxWidth="sm"
+      >
         <DialogTitle>
           {previewDay
             ? isValidWeekDay(previewDay.day)
               ? WeekDayLabel[previewDay.day]
               : previewDay.day
-            : ''}
+            : ""}
         </DialogTitle>
         <DialogContent dividers>
           <Typography variant="subtitle1" gutterBottom>
@@ -377,13 +439,13 @@ export default function MeditationForm({ days, onDaysChange }: Props) {
         <DialogTitle>Confirmar Remoção</DialogTitle>
         <DialogContent dividers>
           <Typography>
-            Deseja remover o dia{' '}
+            Deseja remover o dia{" "}
             <strong>
               {deleteConfirm !== null
                 ? isValidWeekDay(days[deleteConfirm].day)
                   ? WeekDayLabel[days[deleteConfirm].day as WeekDay]
                   : days[deleteConfirm].day
-                : ''}
+                : ""}
             </strong>
             ?
           </Typography>

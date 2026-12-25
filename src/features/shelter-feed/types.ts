@@ -1,28 +1,33 @@
-import type { MediaItem, MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
+import type {
+  MediaItem,
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "@/store/slices/types";
 
 /** Modos de visualização do feed: Publicações, Momentos e Fotos e vídeos. */
 export enum FeedViewMode {
-  TIMELINE = 'timeline',
-  BENTO = 'bento',
-  GALLERY = 'gallery',
+  TIMELINE = "timeline",
+  BENTO = "bento",
+  GALLERY = "gallery",
 }
 
 /** Arranjos da colagem de fotos conforme a quantidade de itens. */
 export enum CollageLayoutKind {
-  EMPTY = 'empty',
-  SINGLE = 'single',
-  DUAL = 'dual',
-  TRIO = 'trio',
-  QUAD = 'quad',
-  BENTO_FIVE_PLUS = 'bento_five_plus',
+  EMPTY = "empty",
+  SINGLE = "single",
+  DUAL = "dual",
+  TRIO = "trio",
+  QUAD = "quad",
+  BENTO_FIVE_PLUS = "bento_five_plus",
 }
 
 /** Resultado da tentativa de compartilhar uma publicação. */
 export enum ShareResultKind {
-  SHARED_NATIVE = 'shared_native',
-  COPIED_LINK = 'copied_link',
-  ABORTED = 'aborted',
-  FAILED = 'failed',
+  SHARED_NATIVE = "shared_native",
+  COPIED_LINK = "copied_link",
+  ABORTED = "aborted",
+  FAILED = "failed",
 }
 
 /** Query params de `GET /image-pages/:id/sections`. */
@@ -32,7 +37,10 @@ export interface QueryFeedSectionsParams {
 }
 
 /** Mídia de uma publicação como a API devolve. */
-export type FeedMediaItemDto = Omit<MediaItem, 'file' | 'fieldKey' | 'fileField'>;
+export type FeedMediaItemDto = Omit<
+  MediaItem,
+  "file" | "fieldKey" | "fileField"
+>;
 
 /** Autor exibível (só nome público). `null` = "Autor não informado" ou visitante. */
 export interface FeedAuthor {
@@ -88,7 +96,7 @@ export interface ListFeedCommentsParams {
   limit: number;
 }
 
-export type CommentDraftError = 'empty' | 'too-long' | 'sensitive';
+export type CommentDraftError = "empty" | "too-long" | "sensitive";
 
 /** Resposta paginada de `GET /image-pages/:id/sections`. */
 export interface FeedPageDto {
@@ -105,7 +113,7 @@ export interface FeedPageDto {
   total: number;
 }
 
-export type FeedPageMeta = Omit<FeedPageDto, 'sections'>;
+export type FeedPageMeta = Omit<FeedPageDto, "sections">;
 
 /** Resultado da mescla das páginas carregadas (seções deduplicadas por id). */
 export interface MergedFeedPages {

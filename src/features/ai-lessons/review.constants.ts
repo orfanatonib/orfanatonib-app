@@ -1,4 +1,4 @@
-import { LessonStatus, ReviewQueueView } from './types';
+import { LessonStatus, ReviewQueueView } from "./types";
 
 /**
  * Os recortes da fila de revisão e os status de lição que cada um reúne.
@@ -15,29 +15,29 @@ export const REVIEW_QUEUE_VIEWS: readonly {
 }[] = [
   {
     view: ReviewQueueView.TO_REVIEW,
-    label: 'Para revisar',
+    label: "Para revisar",
     statuses: [LessonStatus.PACKAGE_READY, LessonStatus.IN_REVIEW],
     urgent: true,
   },
   {
     view: ReviewQueueView.READY,
-    label: 'Prontas para publicar',
+    label: "Prontas para publicar",
     statuses: [LessonStatus.READY_FOR_PUBLICATION, LessonStatus.PUBLISHING],
     urgent: true,
   },
   {
     view: ReviewQueueView.RETURNED,
-    label: 'Devolvidas à produção',
+    label: "Devolvidas à produção",
     statuses: [LessonStatus.CHANGES_REQUESTED],
   },
   {
     view: ReviewQueueView.PUBLISHED,
-    label: 'Publicadas',
+    label: "Publicadas",
     statuses: [LessonStatus.PUBLISHED],
   },
   {
     view: ReviewQueueView.ALL,
-    label: 'Todas',
+    label: "Todas",
     statuses: [
       LessonStatus.PACKAGE_READY,
       LessonStatus.IN_REVIEW,
@@ -58,43 +58,48 @@ export const REVIEW_DECISION_STATUSES: readonly LessonStatus[] = [
 ];
 
 /** O que dizer quando um recorte da fila está vazio. */
-export const REVIEW_EMPTY_TEXTS: Record<ReviewQueueView, { title: string; subtitle: string }> = {
+export const REVIEW_EMPTY_TEXTS: Record<
+  ReviewQueueView,
+  { title: string; subtitle: string }
+> = {
   [ReviewQueueView.ALL]: {
-    title: 'Nenhuma lição pronta para revisão',
+    title: "Nenhuma lição pronta para revisão",
     subtitle:
-      'As lições aparecem aqui quando a produção conclui todos os itens do pacote.',
+      "As lições aparecem aqui quando a produção conclui todos os itens do pacote.",
   },
   [ReviewQueueView.TO_REVIEW]: {
-    title: 'Nada aguardando revisão',
-    subtitle: 'Nenhum pacote espera a sua decisão agora.',
+    title: "Nada aguardando revisão",
+    subtitle: "Nenhum pacote espera a sua decisão agora.",
   },
   [ReviewQueueView.RETURNED]: {
-    title: 'Nenhuma lição devolvida',
-    subtitle: 'Não há pacote com ajustes pendentes na produção.',
+    title: "Nenhuma lição devolvida",
+    subtitle: "Não há pacote com ajustes pendentes na produção.",
   },
   [ReviewQueueView.READY]: {
-    title: 'Nada pronto para publicar',
-    subtitle: 'Um pacote fica pronto quando todos os itens são aprovados.',
+    title: "Nada pronto para publicar",
+    subtitle: "Um pacote fica pronto quando todos os itens são aprovados.",
   },
   [ReviewQueueView.PUBLISHED]: {
-    title: 'Nenhuma lição publicada',
-    subtitle: 'As lições publicadas pelo Estúdio aparecem aqui.',
+    title: "Nenhuma lição publicada",
+    subtitle: "As lições publicadas pelo Estúdio aparecem aqui.",
   },
 };
 
 export const REVIEW_TEXTS = {
-  listTitle: 'Revisão e aprovação',
+  listTitle: "Revisão e aprovação",
   listSummary:
-    'Revise cada item do pacote, aprove ou devolva com ajustes. Com tudo aprovado, publique o material.',
-  decisionTitle: 'Sua decisão sobre este item',
-  decisionHint: 'Aprove o item ou descreva o ajuste e devolva-o para a produção.',
-  feedbackLabel: 'Ajuste necessário',
-  feedbackPlaceholder: 'Ex.: Deixar o parágrafo inicial mais claro para as crianças.',
-  feedbackNeeded: 'Escreva o ajuste para poder devolver o item.',
-  approve: 'Aprovar este item',
-  approved: 'Item Aprovado',
-  requestChanges: 'Devolver com ajustes',
-  reopen: 'Reabrir este item para ajustes',
-  nextPending: 'Ir para o próximo item pendente',
-  noDecisionTitle: 'Sem decisão pendente',
+    "Revise cada item do pacote, aprove ou devolva com ajustes. Com tudo aprovado, publique o material.",
+  decisionTitle: "Sua decisão sobre este item",
+  decisionHint:
+    "Aprove o item ou descreva o ajuste e devolva-o para a produção.",
+  feedbackLabel: "Ajuste necessário",
+  feedbackPlaceholder:
+    "Ex.: Deixar o parágrafo inicial mais claro para as crianças.",
+  feedbackNeeded: "Escreva o ajuste para poder devolver o item.",
+  approve: "Aprovar este item",
+  approved: "Item Aprovado",
+  requestChanges: "Devolver com ajustes",
+  reopen: "Reabrir este item para ajustes",
+  nextPending: "Ir para o próximo item pendente",
+  noDecisionTitle: "Sem decisão pendente",
 } as const;

@@ -24,7 +24,7 @@ export interface ShelterScheduleShelter {
 
 export interface ShelterScheduleResponseDto {
   id: string;
-  category: 'visit' | 'meeting';
+  category: "visit" | "meeting";
   date: string;
   visitNumber: number;
   visitDate?: string;

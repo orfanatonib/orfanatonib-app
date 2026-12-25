@@ -1,5 +1,16 @@
-import { PRODUCTION_DEFAULT_SORT, PRODUCTION_LIST_PARAMS, PRODUCTION_SORT_OPTIONS, PRODUCTION_STATUS_FILTER_OPTIONS } from "./production-list.constants";
-import { ContentAudience, ContentPackageStatus, ContentStageStatus, type ContentPackageListItemResponse, type QueryContentPackagesParams } from "./types";
+import {
+  PRODUCTION_DEFAULT_SORT,
+  PRODUCTION_LIST_PARAMS,
+  PRODUCTION_SORT_OPTIONS,
+  PRODUCTION_STATUS_FILTER_OPTIONS,
+} from "./production-list.constants";
+import {
+  ContentAudience,
+  ContentPackageStatus,
+  ContentStageStatus,
+  type ContentPackageListItemResponse,
+  type QueryContentPackagesParams,
+} from "./types";
 
 export interface ProductionListState {
   status: ContentPackageStatus | "";
@@ -9,12 +20,17 @@ export interface ProductionListState {
   page: number;
 }
 
-const isStatus = (value: string): value is ContentPackageStatus => PRODUCTION_STATUS_FILTER_OPTIONS.some((option) => option.value === value);
-const isAudience = (value: string): value is ContentAudience => (Object.values(ContentAudience) as string[]).includes(value);
-const isSort = (value: string) => PRODUCTION_SORT_OPTIONS.some((option) => option.value === value);
+const isStatus = (value: string): value is ContentPackageStatus =>
+  PRODUCTION_STATUS_FILTER_OPTIONS.some((option) => option.value === value);
+const isAudience = (value: string): value is ContentAudience =>
+  (Object.values(ContentAudience) as string[]).includes(value);
+const isSort = (value: string) =>
+  PRODUCTION_SORT_OPTIONS.some((option) => option.value === value);
 
 /** Filtros lidos da URL; o que não é válido volta ao padrão. */
-export function readProductionListState(params: URLSearchParams): ProductionListState {
+export function readProductionListState(
+  params: URLSearchParams,
+): ProductionListState {
   const status = params.get(PRODUCTION_LIST_PARAMS.status) ?? "";
   const audience = params.get(PRODUCTION_LIST_PARAMS.audience) ?? "";
   const sort = params.get(PRODUCTION_LIST_PARAMS.sort) ?? "";
@@ -23,12 +39,18 @@ export function readProductionListState(params: URLSearchParams): ProductionList
     audience: isAudience(audience) ? audience : "",
     sort: isSort(sort) ? sort : PRODUCTION_DEFAULT_SORT,
     search: params.get(PRODUCTION_LIST_PARAMS.search) ?? "",
-    page: Math.max(1, Math.floor(Number(params.get(PRODUCTION_LIST_PARAMS.page))) || 1),
+    page: Math.max(
+      1,
+      Math.floor(Number(params.get(PRODUCTION_LIST_PARAMS.page))) || 1,
+    ),
   };
 }
 
 /** Grava na URL só o que difere do padrão (o endereço limpo continua sendo a lista sem filtro). */
-export function writeProductionListState(current: URLSearchParams, state: ProductionListState): URLSearchParams {
+export function writeProductionListState(
+  current: URLSearchParams,
+  state: ProductionListState,
+): URLSearchParams {
   const next = new URLSearchParams(current);
   const set = (key: string, value: string, fallback = "") => {
     if (value && value !== fallback) next.set(key, value);
@@ -43,8 +65,13 @@ export function writeProductionListState(current: URLSearchParams, state: Produc
 }
 
 /** Estado da URL + tamanho da página → parâmetros da API. */
-export function productionQuery(state: ProductionListState, limit: number): QueryContentPackagesParams {
-  const option = PRODUCTION_SORT_OPTIONS.find((item) => item.value === state.sort) ?? PRODUCTION_SORT_OPTIONS[0];
+export function productionQuery(
+  state: ProductionListState,
+  limit: number,
+): QueryContentPackagesParams {
+  const option =
+    PRODUCTION_SORT_OPTIONS.find((item) => item.value === state.sort) ??
+    PRODUCTION_SORT_OPTIONS[0];
   return {
     page: state.page,
     limit,
@@ -56,7 +83,13 @@ export function productionQuery(state: ProductionListState, limit: number): Quer
   };
 }
 
-export type StageTone = "done" | "produced" | "working" | "problem" | "stale" | "todo";
+export type StageTone =
+  | "done"
+  | "produced"
+  | "working"
+  | "problem"
+  | "stale"
+  | "todo";
 
 /** Cor do segmento de cada etapa na barra do cartão. */
 export function stageTone(status: ContentStageStatus): StageTone {
@@ -80,11 +113,19 @@ export function stageTone(status: ContentStageStatus): StageTone {
 }
 
 /** O PDF só existe quando alguma etapa já tem conteúdo salvo. */
-export const canExportPackage = (item: Pick<ContentPackageListItemResponse, "stagesWithContentCount">): boolean => item.stagesWithContentCount > 0;
+export const canExportPackage = (
+  item: Pick<ContentPackageListItemResponse, "stagesWithContentCount">,
+): boolean => item.stagesWithContentCount > 0;
 
 /** Arquivar espera a geração terminar; arquivado não arquiva de novo. */
-export const canArchivePackage = (item: Pick<ContentPackageListItemResponse, "status" | "generatingStagesCount">): boolean =>
-  item.status !== ContentPackageStatus.ARCHIVED && item.generatingStagesCount === 0;
+export const canArchivePackage = (
+  item: Pick<
+    ContentPackageListItemResponse,
+    "status" | "generatingStagesCount"
+  >,
+): boolean =>
+  item.status !== ContentPackageStatus.ARCHIVED &&
+  item.generatingStagesCount === 0;
 
 /** "Mexido há 3 horas" — o tempo relativo em português. */
 export function relativeTimeLabel(iso: string, now: Date = new Date()): string {

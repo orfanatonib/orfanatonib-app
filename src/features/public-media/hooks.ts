@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { useVisibleRoutes } from '@/features/feature-flags';
+import { useVisibleRoutes } from "@/features/feature-flags";
 
-import { selectPublicMediaItems } from './utils';
-import type { PublicMediaItem } from './types';
+import { selectPublicMediaItems } from "./utils";
+import type { PublicMediaItem } from "./types";
 
 /** As coleções públicas de fotos e vídeos que o visitante pode abrir. */
 export function usePublicMediaItems(): PublicMediaItem[] {

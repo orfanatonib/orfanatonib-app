@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { aiLessonsService } from '@/services/aiLessonsService';
-import type { LessonStageType } from './types';
-import { lessonPdfError } from './pdf';
+import { useEffect, useRef, useState } from "react";
+import { aiLessonsService } from "@/services/aiLessonsService";
+import type { LessonStageType } from "./types";
+import { lessonPdfError } from "./pdf";
 
 /**
  * Preview of the item PDF. A version is immutable, so its PDF is converted once per screen
@@ -11,7 +11,7 @@ export function useLessonPdfPreview(
   lessonId: string,
   stage: LessonStageType,
   lockVersion?: number,
-  versionId?: string | null
+  versionId?: string | null,
 ) {
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +54,7 @@ export function useLessonPdfPreview(
           lessonId,
           stage,
           lockVersion,
-          versionId ?? undefined
+          versionId ?? undefined,
         );
         if (current !== requestId.current) return;
         cached.current = URL.createObjectURL(blob);

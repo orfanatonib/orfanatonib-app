@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Box,
   Button,
@@ -9,11 +9,14 @@ import {
   Tooltip,
   Typography,
   type PopoverPosition,
-} from '@mui/material';
-import { FormatColorFill, FormatColorText } from '@mui/icons-material';
-import { LessonEditorColorMode, type LessonEditorColorToolsProps } from '../editor.types';
-import { LESSON_EDITOR_COLORS } from '../editor.constants';
-import { normalizeEditorColor } from '../editor.utils';
+} from "@mui/material";
+import { FormatColorFill, FormatColorText } from "@mui/icons-material";
+import {
+  LessonEditorColorMode,
+  type LessonEditorColorToolsProps,
+} from "../editor.types";
+import { LESSON_EDITOR_COLORS } from "../editor.constants";
+import { normalizeEditorColor } from "../editor.utils";
 
 export function LessonEditorColorTools({
   editor,
@@ -21,7 +24,7 @@ export function LessonEditorColorTools({
   mode = LessonEditorColorMode.TEXT,
 }: LessonEditorColorToolsProps) {
   const highlight = mode === LessonEditorColorMode.HIGHLIGHT;
-  const title = highlight ? 'Destaque / marcador de texto' : 'Cor da fonte';
+  const title = highlight ? "Destaque / marcador de texto" : "Cor da fonte";
   const [anchor, setAnchor] = useState<PopoverPosition | null>(null);
   const [customColor, setCustomColor] = useState(LESSON_EDITOR_COLORS[0]);
   const [error, setError] = useState(false);
@@ -36,7 +39,10 @@ export function LessonEditorColorTools({
     setAnchor(null);
   };
   return (
-    <Box data-testid={`ai-lesson-editor-${mode}-tools`} sx={{ display: 'contents' }}>
+    <Box
+      data-testid={`ai-lesson-editor-${mode}-tools`}
+      sx={{ display: "contents" }}
+    >
       <Tooltip title={title}>
         <IconButton
           data-testid={`ai-lesson-editor-${mode}`}
@@ -45,12 +51,12 @@ export function LessonEditorColorTools({
             const bounds = event.currentTarget.getBoundingClientRect();
             onOpenTool?.();
             const current: unknown = editor.getAttributes(
-              highlight ? 'highlight' : 'textStyle'
+              highlight ? "highlight" : "textStyle",
             ).color;
             setCustomColor(
-              typeof current === 'string'
+              typeof current === "string"
                 ? (normalizeEditorColor(current) ?? LESSON_EDITOR_COLORS[0])
-                : LESSON_EDITOR_COLORS[0]
+                : LESSON_EDITOR_COLORS[0],
             );
             setError(false);
             setAnchor({ top: bounds.bottom, left: bounds.left });
@@ -65,17 +71,26 @@ export function LessonEditorColorTools({
         anchorReference="anchorPosition"
         anchorPosition={anchor ?? undefined}
         onClose={() => setAnchor(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
       >
         <Stack
           role="dialog"
           aria-label={title}
           spacing={1.5}
-          sx={{ p: 1.5, width: 264, maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box' }}
+          sx={{
+            p: 1.5,
+            width: 264,
+            maxWidth: "calc(100vw - 32px)",
+            boxSizing: "border-box",
+          }}
         >
           <Typography fontWeight={700}>{title}</Typography>
           <Box
-            sx={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(44px, 1fr))', gap: 0.5 }}
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(5, minmax(44px, 1fr))",
+              gap: 0.5,
+            }}
           >
             {LESSON_EDITOR_COLORS.map((color) => (
               <Tooltip key={color} title={color}>
@@ -91,8 +106,8 @@ export function LessonEditorColorTools({
                       width: 24,
                       height: 24,
                       bgcolor: color,
-                      border: '1px solid',
-                      borderColor: 'grey.400',
+                      border: "1px solid",
+                      borderColor: "grey.400",
                       borderRadius: 0.5,
                     }}
                   />
@@ -120,7 +135,7 @@ export function LessonEditorColorTools({
               setError(false);
             }}
             error={error}
-            helperText={error ? 'Use uma cor como #7C3AED.' : undefined}
+            helperText={error ? "Use uma cor como #7C3AED." : undefined}
             fullWidth
           />
           <Button
@@ -139,7 +154,7 @@ export function LessonEditorColorTools({
               setAnchor(null);
             }}
           >
-            {highlight ? 'Remover destaque' : 'Cor padrão'}
+            {highlight ? "Remover destaque" : "Cor padrão"}
           </Button>
         </Stack>
       </Popover>

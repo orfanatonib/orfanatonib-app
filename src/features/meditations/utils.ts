@@ -1,14 +1,17 @@
-import type { MeditationData } from '@/store/slices/meditation/meditationSlice';
-import { MeditationPeriod, type MeditationListItem } from './types';
+import type { MeditationData } from "@/store/slices/meditation/meditationSlice";
+import { MeditationPeriod, type MeditationListItem } from "./types";
 
 /** `AAAA-MM-DD` de hoje no horário local. */
 export function todayIso(now: Date = new Date()): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
+  const pad = (n: number) => String(n).padStart(2, "0");
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
 /** Só para exibir o selo do cartão; o filtro de período é sempre decidido pela API. */
-export function periodOf(meditation: Pick<MeditationData, 'startDate' | 'endDate'>, today: string = todayIso()): MeditationPeriod {
+export function periodOf(
+  meditation: Pick<MeditationData, "startDate" | "endDate">,
+  today: string = todayIso(),
+): MeditationPeriod {
   const start = String(meditation.startDate).slice(0, 10);
   const end = String(meditation.endDate).slice(0, 10);
   if (end < today) return MeditationPeriod.PAST;

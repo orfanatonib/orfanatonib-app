@@ -39,16 +39,15 @@ export function roleChipColor(role?: string) {
 
 export const anchorProps = (url?: string) =>
   url
-    ? ({ component: "a" as const, href: url, target: "_blank", rel: "noopener noreferrer" })
-    : ({});
+    ? {
+        component: "a" as const,
+        href: url,
+        target: "_blank",
+        rel: "noopener noreferrer",
+      }
+    : {};
 
-const CORE_KEYS = new Set([
-  "id",
-  "name",
-  "email",
-  "phone",
-  "role",
-]);
+const CORE_KEYS = new Set(["id", "name", "email", "phone", "role"]);
 
 const SENSITIVE_KEYS = new Set([
   "password",
@@ -60,7 +59,8 @@ const SENSITIVE_KEYS = new Set([
   "updatedAt",
 ]);
 
-export const isCoreOrSensitive = (k: string) => CORE_KEYS.has(k) || SENSITIVE_KEYS.has(k);
+export const isCoreOrSensitive = (k: string) =>
+  CORE_KEYS.has(k) || SENSITIVE_KEYS.has(k);
 
 /** Iniciais (até 2 letras) de um nome; "?" quando não há nome. */
 export const initials = (name?: string): string =>

@@ -1,10 +1,16 @@
-import { CalendarMonth, Layers, Lightbulb, PhotoLibrary, Visibility } from '@mui/icons-material';
-import { IdeasPageData } from 'store/slices/ideas/ideasSlice';
-import AdminEntityCard from '@/components/common/admin-shell/AdminEntityCard';
-import AdminMetaChips from '@/components/common/admin-shell/AdminMetaChips';
-import { formatAdminDate } from '@/components/common/admin-shell/formatAdminDate';
-import { IDEAS_PAGES_MESSAGES } from '../constants';
-import { coverImageUrl, countMedias, truncate } from '../utils';
+import {
+  CalendarMonth,
+  Layers,
+  Lightbulb,
+  PhotoLibrary,
+  Visibility,
+} from "@mui/icons-material";
+import { IdeasPageData } from "store/slices/ideas/ideasSlice";
+import AdminEntityCard from "@/components/common/admin-shell/AdminEntityCard";
+import AdminMetaChips from "@/components/common/admin-shell/AdminMetaChips";
+import { formatAdminDate } from "@/components/common/admin-shell/formatAdminDate";
+import { IDEAS_PAGES_MESSAGES } from "../constants";
+import { coverImageUrl, countMedias, truncate } from "../utils";
 
 interface Props {
   page: IdeasPageData;
@@ -38,7 +44,7 @@ export default function IdeasPageCard({ page, onView, onDelete }: Props) {
             src={cover}
             alt={page.title}
             loading="lazy"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
         ) : (
           <Lightbulb fontSize="large" color="disabled" />
@@ -48,24 +54,26 @@ export default function IdeasPageCard({ page, onView, onDelete }: Props) {
         <AdminMetaChips
           chips={[
             {
-              key: 'sections',
-              label: `${sections} ${sections === 1 ? 'seção' : 'seções'}`,
+              key: "sections",
+              label: `${sections} ${sections === 1 ? "seção" : "seções"}`,
               icon: <Layers fontSize="small" />,
               testId: `ideas-page-card-sections-${page.id}`,
             },
             {
-              key: 'medias',
-              label: `${medias} ${medias === 1 ? 'mídia' : 'mídias'}`,
+              key: "medias",
+              label: `${medias} ${medias === 1 ? "mídia" : "mídias"}`,
               icon: <PhotoLibrary fontSize="small" />,
               testId: `ideas-page-card-medias-${page.id}`,
             },
             ...(created
-              ? [{
-                  key: 'created',
-                  label: created,
-                  icon: <CalendarMonth fontSize="small" />,
-                  testId: `ideas-page-card-created-${page.id}`,
-                }]
+              ? [
+                  {
+                    key: "created",
+                    label: created,
+                    icon: <CalendarMonth fontSize="small" />,
+                    testId: `ideas-page-card-created-${page.id}`,
+                  },
+                ]
               : []),
           ]}
         />
@@ -75,8 +83,8 @@ export default function IdeasPageCard({ page, onView, onDelete }: Props) {
       deleteLabel="Excluir página"
       actions={[
         {
-          key: 'view',
-          label: 'Ver detalhes',
+          key: "view",
+          label: "Ver detalhes",
           ariaLabel: `Ver detalhes da página ${page.title}`,
           icon: <Visibility />,
           onClick: onView,

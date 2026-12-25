@@ -139,7 +139,8 @@ apiAxios.interceptors.response.use(
     }
 
     const skipGlobalErrorHandling =
-      originalRequest?._skipGlobalErrorHandling || originalRequest?.skipGlobalError;
+      originalRequest?._skipGlobalErrorHandling ||
+      originalRequest?.skipGlobalError;
     const skipCircuitBreaker = originalRequest?._skipCircuitBreaker;
     const isServerError = Boolean(status && status >= 500);
 
@@ -150,7 +151,8 @@ apiAxios.interceptors.response.use(
       AUTO_RETRY_METHODS.has(method) &&
       !isAuthEndpoint(url) &&
       (isNetworkError(error) ||
-        (isServerError && !NON_RETRYABLE_SERVER_STATUSES.has(status as number)));
+        (isServerError &&
+          !NON_RETRYABLE_SERVER_STATUSES.has(status as number)));
 
     if (shouldRetry) {
       // Guarda a falha mais recente: é ela que chega a quem chamou, mesmo com o circuito aberto.
@@ -169,7 +171,10 @@ apiAxios.interceptors.response.use(
             }
           },
           // `retryOperation` conta o primeiro reenvio como execução, não como repetição.
-          { maxRetries: AUTO_RETRY_MAX - 1, context: `${method} ${url} - Auto retry` },
+          {
+            maxRetries: AUTO_RETRY_MAX - 1,
+            context: `${method} ${url} - Auto retry`,
+          },
         );
 
       try {

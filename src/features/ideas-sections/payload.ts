@@ -1,5 +1,5 @@
-import { MediaItem, MediaType, MediaUploadType } from '@/store/slices/types';
-import { IDEAS_SECTION_MEDIA_TYPES } from './constants';
+import { MediaItem, MediaType, MediaUploadType } from "@/store/slices/types";
+import { IDEAS_SECTION_MEDIA_TYPES } from "./constants";
 
 export interface IdeasSectionPayloadInput {
   title: string;
@@ -79,7 +79,7 @@ export const buildIdeasSectionFormData = (
     });
 
   formData.append(
-    'sectionData',
+    "sectionData",
     JSON.stringify({
       title: input.title,
       description: input.description,

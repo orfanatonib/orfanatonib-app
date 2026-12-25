@@ -2,7 +2,18 @@ import { useState } from "react";
 
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import Inventory2 from "@mui/icons-material/Inventory2";
-import { Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Divider, Stack, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  CircularProgress,
+  Divider,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 
 import {
@@ -15,7 +26,10 @@ import { useContentStudioDashboard } from "../hooks/useContentStudioDashboard";
 import { formatContentStudioDateTime } from "../utils";
 import { GenerationActivityDashboard } from "../components/activity/GenerationActivityDashboard";
 import { DashboardFilters } from "../components/DashboardFilters";
-import { DashboardMetrics, DashboardMetricsSkeleton } from "../components/DashboardMetrics";
+import {
+  DashboardMetrics,
+  DashboardMetricsSkeleton,
+} from "../components/DashboardMetrics";
 import { PACKAGE_STATUS_COLORS } from "../period.utils";
 
 export function ContentStudioHomePage() {
@@ -44,7 +58,6 @@ export function ContentStudioHomePage() {
   return (
     <Box component="section" data-testid="content-studio-home-page">
       <Stack spacing={3}>
-
         {catalogLoading && (
           <Stack
             direction="row"
@@ -53,7 +66,9 @@ export function ContentStudioHomePage() {
             data-testid="content-studio-catalog-loading"
           >
             <CircularProgress size={20} />
-            <Typography color="text.secondary">Verificando capacidades disponíveis…</Typography>
+            <Typography color="text.secondary">
+              Verificando capacidades disponíveis…
+            </Typography>
           </Stack>
         )}
 
@@ -62,7 +77,11 @@ export function ContentStudioHomePage() {
             severity="error"
             data-testid="content-studio-catalog-error"
             action={
-              <Button color="inherit" onClick={() => void reloadCatalog()} sx={{ minHeight: 44 }}>
+              <Button
+                color="inherit"
+                onClick={() => void reloadCatalog()}
+                sx={{ minHeight: 44 }}
+              >
                 Tentar novamente
               </Button>
             }
@@ -112,7 +131,9 @@ export function ContentStudioHomePage() {
           </Stack>
         )}
 
-        {!catalogLoading && catalog && <GenerationActivityDashboard audiences={catalog.audiences} />}
+        {!catalogLoading && catalog && (
+          <GenerationActivityDashboard audiences={catalog.audiences} />
+        )}
 
         <DashboardFilters
           startDate={startDate}
@@ -135,7 +156,11 @@ export function ContentStudioHomePage() {
             severity="error"
             data-testid="content-studio-dashboard-error"
             action={
-              <Button color="inherit" onClick={() => void reloadDashboard()} sx={{ minHeight: 44 }}>
+              <Button
+                color="inherit"
+                onClick={() => void reloadDashboard()}
+                sx={{ minHeight: 44 }}
+              >
                 Tentar novamente
               </Button>
             }
@@ -144,7 +169,9 @@ export function ContentStudioHomePage() {
           </Alert>
         )}
 
-        {!dashboardLoading && dashboard && <DashboardMetrics dashboard={dashboard} />}
+        {!dashboardLoading && dashboard && (
+          <DashboardMetrics dashboard={dashboard} />
+        )}
 
         {!dashboardLoading && dashboard && (
           <Box>
@@ -171,9 +198,17 @@ export function ContentStudioHomePage() {
             </Stack>
 
             {dashboard.recent.length === 0 ? (
-              <Card variant="outlined" data-testid="content-studio-dashboard-empty">
+              <Card
+                variant="outlined"
+                data-testid="content-studio-dashboard-empty"
+              >
                 <CardContent>
-                  <Stack spacing={1.5} alignItems="center" textAlign="center" sx={{ py: 2 }}>
+                  <Stack
+                    spacing={1.5}
+                    alignItems="center"
+                    textAlign="center"
+                    sx={{ py: 2 }}
+                  >
                     <Inventory2 color="disabled" sx={{ fontSize: 48 }} />
                     <Typography fontWeight={600}>
                       {hasFilters
@@ -226,7 +261,11 @@ export function ContentStudioHomePage() {
                           label={CONTENT_PACKAGE_STATUS_LABELS[pkg.status]}
                           size="small"
                           color={PACKAGE_STATUS_COLORS[pkg.status]}
-                          variant={PACKAGE_STATUS_COLORS[pkg.status] === "default" ? "outlined" : "filled"}
+                          variant={
+                            PACKAGE_STATUS_COLORS[pkg.status] === "default"
+                              ? "outlined"
+                              : "filled"
+                          }
                         />
                         <Button
                           component={RouterLink}
@@ -249,7 +288,12 @@ export function ContentStudioHomePage() {
         <Divider />
 
         <Box>
-          <Typography component="h2" variant="h6" fontWeight={700} sx={{ mb: 1.5 }}>
+          <Typography
+            component="h2"
+            variant="h6"
+            fontWeight={700}
+            sx={{ mb: 1.5 }}
+          >
             Como funciona o fluxo
           </Typography>
           <Box
@@ -261,27 +305,49 @@ export function ContentStudioHomePage() {
             }}
           >
             {CONTENT_STUDIO_WORKFLOW.map(
-              ({ title, description, icon: WorkflowIcon, path, action, available }, index) => {
+              (
+                {
+                  title,
+                  description,
+                  icon: WorkflowIcon,
+                  path,
+                  action,
+                  available,
+                },
+                index,
+              ) => {
                 const canNavigate =
                   available &&
                   path !== null &&
-                  (path !== "/adm/estudio/revisao" || catalog?.capabilities.review === true);
+                  (path !== "/adm/estudio/revisao" ||
+                    catalog?.capabilities.review === true);
 
                 return (
                   <Card key={title} variant="outlined" sx={{ height: "100%" }}>
                     <CardContent>
                       <Stack spacing={2} alignItems="flex-start">
-                        <Stack direction="row" spacing={1.5} alignItems="center">
+                        <Stack
+                          direction="row"
+                          spacing={1.5}
+                          alignItems="center"
+                        >
                           <WorkflowIcon color="primary" fontSize="large" />
                           <Typography variant="overline" color="text.secondary">
                             Etapa {index + 1}
                           </Typography>
                         </Stack>
                         <Box>
-                          <Typography component="h3" variant="h6" fontWeight={700} gutterBottom>
+                          <Typography
+                            component="h3"
+                            variant="h6"
+                            fontWeight={700}
+                            gutterBottom
+                          >
                             {title}
                           </Typography>
-                          <Typography color="text.secondary">{description}</Typography>
+                          <Typography color="text.secondary">
+                            {description}
+                          </Typography>
                         </Box>
                         {canNavigate && path ? (
                           <Button
@@ -294,7 +360,11 @@ export function ContentStudioHomePage() {
                           </Button>
                         ) : (
                           <Chip
-                            label={path === "/adm/estudio/revisao" ? "Revisão desabilitada" : action}
+                            label={
+                              path === "/adm/estudio/revisao"
+                                ? "Revisão desabilitada"
+                                : action
+                            }
                             size="small"
                             variant="outlined"
                           />

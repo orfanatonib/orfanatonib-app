@@ -2,7 +2,10 @@ import React from "react";
 import { SearchOff } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/slices";
-import { AdminTableListScreen, useAdminList } from "@/components/common/admin-shell";
+import {
+  AdminTableListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
 import LeaderCard from "./components/LeaderCard";
 import { buildLeaderColumns } from "./components/leaderColumns";
 import LeaderViewDialog from "./components/LeaderViewDialog";
@@ -26,13 +29,21 @@ export default function LeaderProfilesManager() {
     errorMessage: LEADERS_LABELS.LOAD_ERROR,
   });
   const options = useLeaderFilterOptions();
-  const fields = React.useMemo(() => buildLeaderFilterFields(options), [options]);
+  const fields = React.useMemo(
+    () => buildLeaderFilterFields(options),
+    [options],
+  );
 
   const [viewing, setViewing] = React.useState<LeaderProfile | null>(null);
   const [editing, setEditing] = React.useState<LeaderProfile | null>(null);
 
   const columns = React.useMemo(
-    () => buildLeaderColumns({ loggedName, onView: setViewing, onEdit: setEditing }),
+    () =>
+      buildLeaderColumns({
+        loggedName,
+        onView: setViewing,
+        onEdit: setEditing,
+      }),
     [loggedName],
   );
 
@@ -49,11 +60,20 @@ export default function LeaderProfilesManager() {
       columns={columns}
       rowKey={(leader) => leader.id}
       renderCard={(leader) => (
-        <LeaderCard leader={leader} loggedName={loggedName} onView={setViewing} onEdit={setEditing} />
+        <LeaderCard
+          leader={leader}
+          loggedName={loggedName}
+          onView={setViewing}
+          onEdit={setEditing}
+        />
       )}
       overlays={
         <>
-          <LeaderViewDialog open={!!viewing} leader={viewing} onClose={() => setViewing(null)} />
+          <LeaderViewDialog
+            open={!!viewing}
+            leader={viewing}
+            onClose={() => setViewing(null)}
+          />
           <LeaderMultiEditDialog
             open={!!editing}
             leader={editing}

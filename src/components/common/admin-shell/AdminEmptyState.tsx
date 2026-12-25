@@ -1,6 +1,6 @@
-import { Paper, Typography } from '@mui/material';
-import { ADMIN_LABELS } from './constants';
-import type { AdminEmptyStateProps } from './types';
+import { Paper, Typography } from "@mui/material";
+import { ADMIN_LABELS } from "./constants";
+import type { AdminEmptyStateProps } from "./types";
 
 /** Estado vazio padrão das listagens administrativas. */
 export default function AdminEmptyState({
@@ -13,7 +13,12 @@ export default function AdminEmptyState({
     <Paper
       data-testid={testId}
       elevation={1}
-      sx={{ p: { xs: 3, md: 6 }, textAlign: 'center', borderRadius: 3, bgcolor: 'background.paper' }}
+      sx={{
+        p: { xs: 3, md: 6 },
+        textAlign: "center",
+        borderRadius: 3,
+        bgcolor: "background.paper",
+      }}
     >
       {icon}
       <Typography variant="h6" color="text.secondary" gutterBottom>

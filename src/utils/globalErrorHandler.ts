@@ -1,4 +1,4 @@
-import { logger } from './logger';
+import { logger } from "./logger";
 
 interface GlobalErrorConfig {
   enableUnhandledRejection: boolean;
@@ -20,7 +20,8 @@ const defaultConfig: GlobalErrorConfig = {
 
 class GlobalErrorHandler {
   private config: GlobalErrorConfig;
-  private errorReports: Map<string, { count: number; lastReport: number }> = new Map();
+  private errorReports: Map<string, { count: number; lastReport: number }> =
+    new Map();
   private isInitialized = false;
 
   constructor(config: Partial<GlobalErrorConfig> = {}) {
@@ -29,9 +30,9 @@ class GlobalErrorHandler {
 
   initialize(): void {
     if (this.isInitialized) {
-      logger.warn('Global error handler already initialized', {
-        feature: 'global-error-handler',
-        action: 'duplicate-initialization',
+      logger.warn("Global error handler already initialized", {
+        feature: "global-error-handler",
+        action: "duplicate-initialization",
       });
       return;
     }
@@ -70,26 +71,30 @@ class GlobalErrorHandler {
   private setupUnhandledRejection(): void {
     if (!this.config.enableUnhandledRejection) return;
 
-    window.addEventListener('unhandledrejection', (event) => {
-      const errorKey = `unhandled-rejection-${event.reason?.toString() || 'unknown'}`;
+    window.addEventListener("unhandledrejection", (event) => {
+      const errorKey = `unhandled-rejection-${event.reason?.toString() || "unknown"}`;
 
       if (!this.shouldReportError(errorKey)) {
         event.preventDefault();
         return;
       }
 
-      logger.critical('Unhandled promise rejection caught globally', {
-        feature: 'global-error-handler',
-        action: 'unhandled-rejection',
-        correlationId: crypto.randomUUID(),
-        metadata: {
-          reason: event.reason,
-          promise: event.promise,
-          timestamp: new Date().toISOString(),
-          userAgent: navigator.userAgent,
-          url: window.location.href,
+      logger.critical(
+        "Unhandled promise rejection caught globally",
+        {
+          feature: "global-error-handler",
+          action: "unhandled-rejection",
+          correlationId: crypto.randomUUID(),
+          metadata: {
+            reason: event.reason,
+            promise: event.promise,
+            timestamp: new Date().toISOString(),
+            userAgent: navigator.userAgent,
+            url: window.location.href,
+          },
         },
-      }, event.reason);
+        event.reason,
+      );
 
       event.preventDefault();
     });
@@ -98,63 +103,77 @@ class GlobalErrorHandler {
   private setupUncaughtException(): void {
     if (!this.config.enableUncaughtException) return;
 
-    window.addEventListener('error', (event) => {
+    window.addEventListener("error", (event) => {
       const errorKey = `uncaught-exception-${event.message}-${event.filename}:${event.lineno}`;
 
       if (!this.shouldReportError(errorKey)) {
         return;
       }
 
-      logger.critical('Uncaught exception caught globally', {
-        feature: 'global-error-handler',
-        action: 'uncaught-exception',
-        correlationId: crypto.randomUUID(),
-        metadata: {
-          message: event.message,
-          filename: event.filename,
-          lineno: event.lineno,
-          colno: event.colno,
-          error: event.error,
-          timestamp: new Date().toISOString(),
-          userAgent: navigator.userAgent,
-          url: window.location.href,
+      logger.critical(
+        "Uncaught exception caught globally",
+        {
+          feature: "global-error-handler",
+          action: "uncaught-exception",
+          correlationId: crypto.randomUUID(),
+          metadata: {
+            message: event.message,
+            filename: event.filename,
+            lineno: event.lineno,
+            colno: event.colno,
+            error: event.error,
+            timestamp: new Date().toISOString(),
+            userAgent: navigator.userAgent,
+            url: window.location.href,
+          },
         },
-      }, event.error);
+        event.error,
+      );
     });
   }
 
   private setupResourceError(): void {
     if (!this.config.enableResourceError) return;
 
-    window.addEventListener('error', (event) => {
-      const target = event.target as HTMLElement;
+    window.addEventListener(
+      "error",
+      (event) => {
+        const target = event.target as HTMLElement;
 
-      if (!target || !(target instanceof HTMLImageElement ||
-        target instanceof HTMLScriptElement ||
-        target instanceof HTMLLinkElement)) {
-        return;
-      }
+        if (
+          !target ||
+          !(
+            target instanceof HTMLImageElement ||
+            target instanceof HTMLScriptElement ||
+            target instanceof HTMLLinkElement
+          )
+        ) {
+          return;
+        }
 
-      const resourceUrl = target instanceof HTMLLinkElement ? target.href : target.src;
-      const errorKey = `resource-error-${target.tagName}-${resourceUrl}`;
+        const resourceUrl =
+          target instanceof HTMLLinkElement ? target.href : target.src;
+        const errorKey = `resource-error-${target.tagName}-${resourceUrl}`;
 
-      if (!this.shouldReportError(errorKey)) {
-        return;
-      }
+        if (!this.shouldReportError(errorKey)) {
+          return;
+        }
 
-      logger.error('Resource loading error caught globally', {
-        feature: 'global-error-handler',
-        action: 'resource-error',
-        correlationId: crypto.randomUUID(),
-        metadata: {
-          tagName: target.tagName,
-          src: resourceUrl,
-          timestamp: new Date().toISOString(),
-          userAgent: navigator.userAgent,
-          url: window.location.href,
-        },
-      });
-    }, true);
+        logger.error("Resource loading error caught globally", {
+          feature: "global-error-handler",
+          action: "resource-error",
+          correlationId: crypto.randomUUID(),
+          metadata: {
+            tagName: target.tagName,
+            src: resourceUrl,
+            timestamp: new Date().toISOString(),
+            userAgent: navigator.userAgent,
+            url: window.location.href,
+          },
+        });
+      },
+      true,
+    );
   }
 
   private setupNetworkError(): void {
@@ -170,18 +189,22 @@ class GlobalErrorHandler {
         const errorKey = `fetch-error-${url}`;
 
         if (this.shouldReportError(errorKey)) {
-          logger.error('Network fetch error caught globally', {
-            feature: 'global-error-handler',
-            action: 'network-fetch-error',
-            correlationId: crypto.randomUUID(),
-            metadata: {
-              url,
-              method: args[1]?.method || 'GET',
-              timestamp: new Date().toISOString(),
-              userAgent: navigator.userAgent,
-              currentUrl: window.location.href,
+          logger.error(
+            "Network fetch error caught globally",
+            {
+              feature: "global-error-handler",
+              action: "network-fetch-error",
+              correlationId: crypto.randomUUID(),
+              metadata: {
+                url,
+                method: args[1]?.method || "GET",
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                currentUrl: window.location.href,
+              },
             },
-          }, error);
+            error,
+          );
         }
 
         throw error;
@@ -198,13 +221,13 @@ class GlobalErrorHandler {
       password?: string | null,
     ) {
       const xhrUrl = url.toString();
-      this.addEventListener('error', () => {
+      this.addEventListener("error", () => {
         const errorKey = `xhr-error-${xhrUrl}`;
 
         if (globalErrorHandler.shouldReportError(errorKey)) {
-          logger.error('XMLHttpRequest error caught globally', {
-            feature: 'global-error-handler',
-            action: 'xhr-error',
+          logger.error("XMLHttpRequest error caught globally", {
+            feature: "global-error-handler",
+            action: "xhr-error",
             correlationId: crypto.randomUUID(),
             metadata: {
               method,
@@ -217,7 +240,6 @@ class GlobalErrorHandler {
         }
       });
 
-
       return originalOpen.call(this, method, url, async, username, password);
     };
   }
@@ -228,10 +250,10 @@ class GlobalErrorHandler {
     try {
       const observer = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
-          if (entry.entryType === 'measure' && entry.name.includes('error')) {
-            logger.warn('Performance error detected', {
-              feature: 'global-error-handler',
-              action: 'performance-error',
+          if (entry.entryType === "measure" && entry.name.includes("error")) {
+            logger.warn("Performance error detected", {
+              feature: "global-error-handler",
+              action: "performance-error",
               metadata: {
                 name: entry.name,
                 duration: entry.duration,
@@ -243,33 +265,44 @@ class GlobalErrorHandler {
         }
       });
 
-      observer.observe({ entryTypes: ['measure'] });
+      observer.observe({ entryTypes: ["measure"] });
     } catch (error) {
-      logger.warn('Failed to setup performance observer', {
-        feature: 'global-error-handler',
-        action: 'performance-observer-setup-failed',
-      }, error);
+      logger.warn(
+        "Failed to setup performance observer",
+        {
+          feature: "global-error-handler",
+          action: "performance-observer-setup-failed",
+        },
+        error,
+      );
     }
   }
 
-  reportCustomError(error: unknown, context: Record<string, unknown> = {}): void {
-    const errorKey = `custom-error-${error?.toString() || 'unknown'}`;
+  reportCustomError(
+    error: unknown,
+    context: Record<string, unknown> = {},
+  ): void {
+    const errorKey = `custom-error-${error?.toString() || "unknown"}`;
 
     if (!this.shouldReportError(errorKey)) {
       return;
     }
 
-    logger.error('Custom error reported', {
-      feature: 'global-error-handler',
-      action: 'custom-error',
-      correlationId: crypto.randomUUID(),
-      metadata: {
-        ...context,
-        timestamp: new Date().toISOString(),
-        userAgent: navigator.userAgent,
-        url: window.location.href,
+    logger.error(
+      "Custom error reported",
+      {
+        feature: "global-error-handler",
+        action: "custom-error",
+        correlationId: crypto.randomUUID(),
+        metadata: {
+          ...context,
+          timestamp: new Date().toISOString(),
+          userAgent: navigator.userAgent,
+          url: window.location.href,
+        },
       },
-    }, error);
+      error,
+    );
   }
 
   getErrorStats(): Record<string, { count: number; lastReport: number }> {
@@ -278,16 +311,18 @@ class GlobalErrorHandler {
 
   resetErrorStats(): void {
     this.errorReports.clear();
-    logger.info('Error statistics reset', {
-      feature: 'global-error-handler',
-      action: 'reset-stats',
+    logger.info("Error statistics reset", {
+      feature: "global-error-handler",
+      action: "reset-stats",
     });
   }
 }
 
 export const globalErrorHandler = new GlobalErrorHandler();
 
-export function initGlobalErrorHandling(config?: Partial<GlobalErrorConfig>): void {
+export function initGlobalErrorHandling(
+  config?: Partial<GlobalErrorConfig>,
+): void {
   globalErrorHandler.initialize();
 
   if (config) {

@@ -44,11 +44,15 @@ export function AdminNavigationItemIcon({
       );
     case AdminNavigationItemId.CONTACTS:
       return (
-        <PendingCountBadge kind={PendingCountKind.CONTACTS}>{icon}</PendingCountBadge>
+        <PendingCountBadge kind={PendingCountKind.CONTACTS}>
+          {icon}
+        </PendingCountBadge>
       );
     case AdminNavigationItemId.FEEDBACKS:
       return (
-        <PendingCountBadge kind={PendingCountKind.FEEDBACKS}>{icon}</PendingCountBadge>
+        <PendingCountBadge kind={PendingCountKind.FEEDBACKS}>
+          {icon}
+        </PendingCountBadge>
       );
     default:
       return icon;

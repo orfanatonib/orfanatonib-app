@@ -20,7 +20,8 @@ export default function AttendanceHistoryCard({
   onView,
 }: AttendanceHistoryCardProps) {
   const { shelter, team, schedule } = entry;
-  const kindLabel = schedule.category === EventCategory.VISIT ? "Visita" : "Reunião";
+  const kindLabel =
+    schedule.category === EventCategory.VISIT ? "Visita" : "Reunião";
 
   return (
     <Box
@@ -36,13 +37,22 @@ export default function AttendanceHistoryCard({
       }}
     >
       <Box>
-        <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1} sx={{ mb: 0.75 }}>
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          gap={1}
+          sx={{ mb: 0.75 }}
+        >
           <AttendanceCategoryBadge category={schedule.category} />
           <Typography variant="caption" color="text.secondary" fontWeight={600}>
             Encontro #{schedule.visitNumber}
           </Typography>
         </Stack>
-        <Typography variant="caption" sx={{ color: attendanceColors.muted, display: "block" }}>
+        <Typography
+          variant="caption"
+          sx={{ color: attendanceColors.muted, display: "block" }}
+        >
           {shelter.shelterName} · Equipe {team.teamNumber}
         </Typography>
         <Typography fontWeight={800} sx={{ color: attendanceColors.ink }}>
@@ -57,7 +67,13 @@ export default function AttendanceHistoryCard({
             {schedule.lessonContent}
           </Typography>
         ) : null}
-        <Stack direction="row" useFlexGap flexWrap="wrap" gap={0.75} sx={{ mt: 1.25 }}>
+        <Stack
+          direction="row"
+          useFlexGap
+          flexWrap="wrap"
+          gap={0.75}
+          sx={{ mt: 1.25 }}
+        >
           <Chip
             size="small"
             label={`${schedule.presentCount} presentes`}
@@ -98,7 +114,11 @@ export default function AttendanceHistoryCard({
         </Button>
         <Button
           component={Link}
-          to={attendanceTeamPath(team.teamId, schedule.scheduleId, schedule.category)}
+          to={attendanceTeamPath(
+            team.teamId,
+            schedule.scheduleId,
+            schedule.category,
+          )}
           variant="contained"
           endIcon={<OpenInNew fontSize="small" />}
           data-testid={`attendance-history-card-open-${entry.id}`}

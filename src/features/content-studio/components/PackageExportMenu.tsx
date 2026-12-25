@@ -1,7 +1,17 @@
 import Download from "@mui/icons-material/Download";
 import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import Description from "@mui/icons-material/Description";
-import { Alert, Button, Divider, ListItemIcon, ListItemText, Menu, MenuItem, Snackbar, Typography } from "@mui/material";
+import {
+  Alert,
+  Button,
+  Divider,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
+  Snackbar,
+  Typography,
+} from "@mui/material";
 import { useState } from "react";
 
 import { downloadExport, exportPath } from "../api";
@@ -17,7 +27,12 @@ interface PackageExportMenuProps {
 }
 
 /** Menu "Exportar": faixa atual ou material completo, em PDF ou DOCX (sempre a última versão salva). */
-export function PackageExportMenu({ packageId, theme, track, disabled }: PackageExportMenuProps) {
+export function PackageExportMenu({
+  packageId,
+  theme,
+  track,
+  disabled,
+}: PackageExportMenuProps) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,11 +40,18 @@ export function PackageExportMenu({ packageId, theme, track, disabled }: Package
     setAnchor(null);
     setError(null);
     try {
-      await downloadExport(packageId, path, exportFileName([theme, name], format));
+      await downloadExport(
+        packageId,
+        path,
+        exportFileName([theme, name], format),
+      );
     } catch (failure: unknown) {
-      const status = (failure as { response?: { status?: number } })?.response?.status;
+      const status = (failure as { response?: { status?: number } })?.response
+        ?.status;
       setError(
-        status === 422 ? "Ainda não há conteúdo salvo para exportar. Gere ou escreva ao menos uma etapa." : "Não foi possível exportar agora. Tente novamente.",
+        status === 422
+          ? "Ainda não há conteúdo salvo para exportar. Gere ou escreva ao menos uma etapa."
+          : "Não foi possível exportar agora. Tente novamente.",
       );
     }
   };
@@ -54,7 +76,13 @@ export function PackageExportMenu({ packageId, theme, track, disabled }: Package
         {track && [
           <MenuItem
             key="tp"
-            onClick={() => void run(exportPath.track(track.audience, ExportFormat.PDF), track.audienceName, ExportFormat.PDF)}
+            onClick={() =>
+              void run(
+                exportPath.track(track.audience, ExportFormat.PDF),
+                track.audienceName,
+                ExportFormat.PDF,
+              )
+            }
             data-testid="content-studio-export-track-pdf"
           >
             <ListItemIcon>
@@ -64,7 +92,13 @@ export function PackageExportMenu({ packageId, theme, track, disabled }: Package
           </MenuItem>,
           <MenuItem
             key="td"
-            onClick={() => void run(exportPath.track(track.audience, ExportFormat.DOCX), track.audienceName, ExportFormat.DOCX)}
+            onClick={() =>
+              void run(
+                exportPath.track(track.audience, ExportFormat.DOCX),
+                track.audienceName,
+                ExportFormat.DOCX,
+              )
+            }
             data-testid="content-studio-export-track-docx"
           >
             <ListItemIcon>
@@ -77,20 +111,42 @@ export function PackageExportMenu({ packageId, theme, track, disabled }: Package
         <Typography variant="overline" color="text.secondary" sx={{ px: 2 }}>
           Material completo
         </Typography>
-        <MenuItem onClick={() => void run(exportPath.all(ExportFormat.PDF), "completo", ExportFormat.PDF)} data-testid="content-studio-export-all-pdf">
+        <MenuItem
+          onClick={() =>
+            void run(
+              exportPath.all(ExportFormat.PDF),
+              "completo",
+              ExportFormat.PDF,
+            )
+          }
+          data-testid="content-studio-export-all-pdf"
+        >
           <ListItemIcon>
             <PictureAsPdf fontSize="small" />
           </ListItemIcon>
           <ListItemText>PDF com todas as faixas</ListItemText>
         </MenuItem>
-        <MenuItem onClick={() => void run(exportPath.all(ExportFormat.DOCX), "completo", ExportFormat.DOCX)} data-testid="content-studio-export-all-docx">
+        <MenuItem
+          onClick={() =>
+            void run(
+              exportPath.all(ExportFormat.DOCX),
+              "completo",
+              ExportFormat.DOCX,
+            )
+          }
+          data-testid="content-studio-export-all-docx"
+        >
           <ListItemIcon>
             <Description fontSize="small" />
           </ListItemIcon>
           <ListItemText>DOCX com todas as faixas</ListItemText>
         </MenuItem>
       </Menu>
-      <Snackbar open={!!error} autoHideDuration={6000} onClose={() => setError(null)}>
+      <Snackbar
+        open={!!error}
+        autoHideDuration={6000}
+        onClose={() => setError(null)}
+      >
         <Alert severity="error" onClose={() => setError(null)}>
           {error}
         </Alert>

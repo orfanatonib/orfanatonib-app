@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { isSaveShortcut } from './production.utils';
+import { useEffect, useRef } from "react";
+import { isSaveShortcut } from "./production.utils";
 
 /**
  * Ctrl/Cmd+S saves the current edit. The browser's "save page" dialog is always
@@ -15,7 +15,7 @@ export function useSaveShortcut(onSave: () => void): void {
       // A held key repeats; one save per press is enough.
       if (!event.repeat) handler.current();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 }

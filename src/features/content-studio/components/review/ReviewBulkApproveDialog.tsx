@@ -1,4 +1,11 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+} from "@mui/material";
 
 import { REVIEW_WORKSPACE_TEXTS } from "../../review-workspace.constants";
 
@@ -20,7 +27,14 @@ interface ReviewBulkApproveDialogProps {
 }
 
 /** Confirmação das aprovações em lote: aprovar sem ler é o erro a evitar, então o revisor confirma que revisou. */
-export function ReviewBulkApproveDialog({ scope, count, categoryName, busy, onConfirm, onClose }: ReviewBulkApproveDialogProps) {
+export function ReviewBulkApproveDialog({
+  scope,
+  count,
+  categoryName,
+  busy,
+  onConfirm,
+  onClose,
+}: ReviewBulkApproveDialogProps) {
   const isCategory = scope === BulkApproveScope.CATEGORY;
   const testId = isCategory ? "approve-category" : "approve-all";
   return (
@@ -32,18 +46,28 @@ export function ReviewBulkApproveDialog({ scope, count, categoryName, busy, onCo
       data-testid={`content-studio-review-${testId}-dialog`}
     >
       <DialogTitle>
-        {isCategory ? REVIEW_WORKSPACE_TEXTS.approveCategoryTitle(categoryName) : REVIEW_WORKSPACE_TEXTS.approveAllTitle}
+        {isCategory
+          ? REVIEW_WORKSPACE_TEXTS.approveCategoryTitle(categoryName)
+          : REVIEW_WORKSPACE_TEXTS.approveAllTitle}
       </DialogTitle>
       <DialogContent>
         <DialogContentText sx={{ mb: 1 }}>
-          {count} {count === 1 ? "item aguarda" : "itens aguardam"} a sua decisão.
+          {count} {count === 1 ? "item aguarda" : "itens aguardam"} a sua
+          decisão.
         </DialogContentText>
         <DialogContentText>
-          {isCategory ? REVIEW_WORKSPACE_TEXTS.approveCategoryBody : REVIEW_WORKSPACE_TEXTS.approveAllBody}
+          {isCategory
+            ? REVIEW_WORKSPACE_TEXTS.approveCategoryBody
+            : REVIEW_WORKSPACE_TEXTS.approveAllBody}
         </DialogContentText>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose} disabled={busy} data-testid={`content-studio-review-${testId}-cancel`} sx={{ minHeight: 44 }}>
+        <Button
+          onClick={onClose}
+          disabled={busy}
+          data-testid={`content-studio-review-${testId}-cancel`}
+          sx={{ minHeight: 44 }}
+        >
           {REVIEW_WORKSPACE_TEXTS.approveAllCancel}
         </Button>
         <Button
@@ -54,7 +78,9 @@ export function ReviewBulkApproveDialog({ scope, count, categoryName, busy, onCo
           data-testid={`content-studio-review-${testId}-confirm`}
           sx={{ minHeight: 44 }}
         >
-          {isCategory ? REVIEW_WORKSPACE_TEXTS.approveCategoryConfirm : REVIEW_WORKSPACE_TEXTS.approveAllConfirm}
+          {isCategory
+            ? REVIEW_WORKSPACE_TEXTS.approveCategoryConfirm
+            : REVIEW_WORKSPACE_TEXTS.approveAllConfirm}
         </Button>
       </DialogActions>
     </Dialog>

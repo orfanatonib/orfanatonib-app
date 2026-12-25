@@ -18,7 +18,10 @@ import {
 } from "@mui/material";
 import { MemberProfile, ShelterSimple } from "../types";
 import { apiManageMemberTeam } from "../api";
-import { apiFetchSheltersSimple, apiGetShelterTeamsQuantity } from "../../shelters/api";
+import {
+  apiFetchSheltersSimple,
+  apiGetShelterTeamsQuantity,
+} from "../../shelters/api";
 
 type Props = {
   open: boolean;
@@ -37,7 +40,9 @@ export default function MemberEditDialog({
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [shelters, setShelters] = useState<ShelterSimple[]>([]);
-  const [selectedShelter, setSelectedShelter] = useState<ShelterSimple | null>(null);
+  const [selectedShelter, setSelectedShelter] = useState<ShelterSimple | null>(
+    null,
+  );
   const [numberTeam, setNumberTeam] = useState<number>(1);
   const [teamsQuantity, setTeamsQuantity] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
@@ -76,15 +81,21 @@ export default function MemberEditDialog({
     setError("");
     try {
       const data = await apiFetchSheltersSimple();
-      setShelters((data || []).map(s => ({
-        id: s.id,
-        name: s.name,
-        createdAt: s.createdAt,
-        updatedAt: s.updatedAt,
-      })));
+      setShelters(
+        (data || []).map((s) => ({
+          id: s.id,
+          name: s.name,
+          createdAt: s.createdAt,
+          updatedAt: s.updatedAt,
+        })),
+      );
     } catch (err: unknown) {
       if (err instanceof AxiosError) {
-        setError(err.response?.data?.message || err.message || "Erro ao carregar abrigos");
+        setError(
+          err.response?.data?.message ||
+            err.message ||
+            "Erro ao carregar abrigos",
+        );
       } else {
         setError("Erro ao carregar abrigos");
       }
@@ -98,11 +109,18 @@ export default function MemberEditDialog({
     setError("");
     try {
       const data = await apiGetShelterTeamsQuantity(shelterId);
-      if (data.teamsQuantity === 0 || data.teamsQuantity === null || data.teamsQuantity === undefined) {
+      if (
+        data.teamsQuantity === 0 ||
+        data.teamsQuantity === null ||
+        data.teamsQuantity === undefined
+      ) {
         setTeamsQuantity(null);
       } else {
         setTeamsQuantity(data.teamsQuantity);
-        if (member?.shelter?.id === shelterId && member?.shelter?.team?.numberTeam) {
+        if (
+          member?.shelter?.id === shelterId &&
+          member?.shelter?.team?.numberTeam
+        ) {
           setNumberTeam(member.shelter.team.numberTeam);
         } else {
           setNumberTeam(1);
@@ -129,7 +147,7 @@ export default function MemberEditDialog({
     if (!member) return;
 
     setError("");
-    
+
     if (!selectedShelter) {
       setError("Selecione um abrigo");
       return;
@@ -141,7 +159,9 @@ export default function MemberEditDialog({
     }
 
     if (!teamsQuantity || teamsQuantity < 1) {
-      setError("Este abrigo não possui quantidade de equipes definida. Por favor, vá na aba de Abrigos, edite este abrigo e defina a quantidade de equipes antes de vincular membros.");
+      setError(
+        "Este abrigo não possui quantidade de equipes definida. Por favor, vá na aba de Abrigos, edite este abrigo e defina a quantidade de equipes antes de vincular membros.",
+      );
       return;
     }
 
@@ -160,7 +180,11 @@ export default function MemberEditDialog({
       onClose();
     } catch (err: unknown) {
       if (err instanceof AxiosError) {
-        setError(err.response?.data?.message || err.message || "Erro ao vincular membro");
+        setError(
+          err.response?.data?.message ||
+            err.message ||
+            "Erro ao vincular membro",
+        );
       } else {
         setError("Erro ao vincular membro");
       }
@@ -179,20 +203,26 @@ export default function MemberEditDialog({
       onClose={onClose}
       maxWidth="sm"
       fullWidth
-      PaperProps={{
-        "data-testid": "member-edit-dialog",
-        sx: {
-          width: isXs ? "98vw" : undefined,
-          maxWidth: isXs ? "98vw" : undefined,
-          m: isXs ? 0 : undefined,
-        },
-      } as React.HTMLAttributes<HTMLDivElement>}
+      PaperProps={
+        {
+          "data-testid": "member-edit-dialog",
+          sx: {
+            width: isXs ? "98vw" : undefined,
+            maxWidth: isXs ? "98vw" : undefined,
+            m: isXs ? 0 : undefined,
+          },
+        } as React.HTMLAttributes<HTMLDivElement>
+      }
     >
       <DialogTitle>Vincular Membro a Equipe</DialogTitle>
 
       <DialogContent dividers sx={{ p: { xs: 2, md: 3 } }}>
         {error && (
-          <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }} onClose={() => setError("")}>
+          <Alert
+            severity="error"
+            sx={{ mb: 2, borderRadius: 2 }}
+            onClose={() => setError("")}
+          >
             {error}
           </Alert>
         )}
@@ -207,17 +237,23 @@ export default function MemberEditDialog({
               </Typography>
               {member.shelter && (
                 <>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ mt: 1 }}
+                  >
                     Abrigo atual: <strong>{member.shelter.name}</strong>
                   </Typography>
                   {member.shelter.team?.numberTeam && (
                     <Typography variant="body2" color="text.secondary">
-                      Equipe atual: <strong>Equipe {member.shelter.team.numberTeam}</strong>
+                      Equipe atual:{" "}
+                      <strong>Equipe {member.shelter.team.numberTeam}</strong>
                     </Typography>
                   )}
                   {member.shelter.leader?.user?.name && (
                     <Typography variant="body2" color="text.secondary">
-                      Líder da equipe: <strong>{member.shelter.leader.user.name}</strong>
+                      Líder da equipe:{" "}
+                      <strong>{member.shelter.leader.user.name}</strong>
                     </Typography>
                   )}
                 </>
@@ -264,7 +300,9 @@ export default function MemberEditDialog({
                     fullWidth
                     label="Número da Equipe"
                     value={numberTeam}
-                    onChange={(e) => setNumberTeam(parseInt(e.target.value) || 1)}
+                    onChange={(e) =>
+                      setNumberTeam(parseInt(e.target.value) || 1)
+                    }
                     required
                     helperText={`Selecione o número da equipe (1 a ${teamsQuantity})`}
                     SelectProps={{
@@ -286,8 +324,10 @@ export default function MemberEditDialog({
                       Quantidade de equipes não definida
                     </Typography>
                     <Typography variant="body2">
-                      Este abrigo não possui quantidade de equipes definida. Por favor, vá na aba de <strong>Abrigos</strong>, 
-                      edite este abrigo e defina a quantidade de equipes antes de vincular membros.
+                      Este abrigo não possui quantidade de equipes definida. Por
+                      favor, vá na aba de <strong>Abrigos</strong>, edite este
+                      abrigo e defina a quantidade de equipes antes de vincular
+                      membros.
                     </Typography>
                   </Alert>
                 )}
@@ -297,7 +337,8 @@ export default function MemberEditDialog({
             {selectedShelter && teamsQuantity !== null && (
               <Grid item xs={12}>
                 <Alert severity="info">
-                  O abrigo <strong>{selectedShelter.name}</strong> possui <strong>{teamsQuantity}</strong> equipe(s).
+                  O abrigo <strong>{selectedShelter.name}</strong> possui{" "}
+                  <strong>{teamsQuantity}</strong> equipe(s).
                   {member.shelter?.id === selectedShelter.id
                     ? " O membro será movido para a equipe selecionada."
                     : " O membro será vinculado à equipe selecionada."}
@@ -325,14 +366,24 @@ export default function MemberEditDialog({
       </DialogContent>
 
       <DialogActions>
-        <Button data-testid="cancel-member-edit-button" onClick={onClose} disabled={loading}>
+        <Button
+          data-testid="cancel-member-edit-button"
+          onClick={onClose}
+          disabled={loading}
+        >
           Cancelar
         </Button>
         <Button
           data-testid="save-member-edit-button"
           onClick={handleSubmit}
           variant="contained"
-          disabled={loading || !selectedShelter || !numberTeam || numberTeam < 1 || teamsQuantity === null}
+          disabled={
+            loading ||
+            !selectedShelter ||
+            !numberTeam ||
+            numberTeam < 1 ||
+            teamsQuantity === null
+          }
         >
           {loading ? "Salvando..." : "Vincular"}
         </Button>

@@ -1,5 +1,10 @@
 import { Chip, Stack, Typography } from "@mui/material";
-import { Edit, Group as GroupIcon, LocationOnOutlined, Visibility } from "@mui/icons-material";
+import {
+  Edit,
+  Group as GroupIcon,
+  LocationOnOutlined,
+  Visibility,
+} from "@mui/icons-material";
 import { AdminEntityCard } from "@/components/common/admin-shell";
 import { fmtDate } from "@/utils/dateUtils";
 import ChipsListWithExpand from "../components/ChipsListWithExpand";
@@ -16,13 +21,22 @@ type Props = {
 };
 
 /** Cartão do mobile: só dados do abrigo (endereço, líderes, membros, datas) e suas ações. */
-export default function ShelterCard({ shelter, isAdmin, addressEnabled, onView, onEdit, onDelete }: Props) {
+export default function ShelterCard({
+  shelter,
+  isAdmin,
+  addressEnabled,
+  onView,
+  onEdit,
+  onDelete,
+}: Props) {
   const p = SHELTERS_TESTID;
   const id = shelter.id;
   const leaders = shelter.leaders ?? [];
   const members = shelter.members ?? [];
   const place =
-    addressEnabled && shelter.address ? `${shelter.address.city} / ${shelter.address.state}` : undefined;
+    addressEnabled && shelter.address
+      ? `${shelter.address.city} / ${shelter.address.state}`
+      : undefined;
 
   return (
     <AdminEntityCard
@@ -35,9 +49,27 @@ export default function ShelterCard({ shelter, isAdmin, addressEnabled, onView, 
       deleteLabel="Excluir"
       meta={
         <Stack spacing={1}>
-          <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
-            {place && <Chip size="small" variant="outlined" icon={<LocationOnOutlined />} label={place} />}
-            <Chip size="small" color="info" icon={<GroupIcon />} label={`${members.length} membros`} />
+          <Stack
+            direction="row"
+            spacing={0.75}
+            alignItems="center"
+            flexWrap="wrap"
+            useFlexGap
+          >
+            {place && (
+              <Chip
+                size="small"
+                variant="outlined"
+                icon={<LocationOnOutlined />}
+                label={place}
+              />
+            )}
+            <Chip
+              size="small"
+              color="info"
+              icon={<GroupIcon />}
+              label={`${members.length} membros`}
+            />
           </Stack>
           <Typography variant="caption" color="text.secondary" fontWeight={600}>
             Líderes ({leaders.length})
@@ -65,8 +97,13 @@ export default function ShelterCard({ shelter, isAdmin, addressEnabled, onView, 
             maxVisible={2}
             emptyMessage="Nenhum membro vinculado."
           />
-          <Typography variant="caption" color="text.secondary" data-testid={`${p}-card-dates-${id}`}>
-            Criado: {fmtDate(shelter.createdAt)} · Atualizado: {fmtDate(shelter.updatedAt)}
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            data-testid={`${p}-card-dates-${id}`}
+          >
+            Criado: {fmtDate(shelter.createdAt)} · Atualizado:{" "}
+            {fmtDate(shelter.updatedAt)}
           </Typography>
         </Stack>
       }

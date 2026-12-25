@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { apiDeleteIdeasPage, apiGetIdeasPage } from "@/features/ideas-pages/api";
+import {
+  apiDeleteIdeasPage,
+  apiGetIdeasPage,
+} from "@/features/ideas-pages/api";
 import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 import { fetchRoutes } from "store/slices/route/routeSlice";
 import { setIdeasData, IdeasPageData } from "store/slices/ideas/ideasSlice";
@@ -23,7 +26,9 @@ interface UseIdeasPageReturn {
   handleBack: () => void;
 }
 
-export function useIdeasPage({ idToFetch }: UseIdeasPageOptions): UseIdeasPageReturn {
+export function useIdeasPage({
+  idToFetch,
+}: UseIdeasPageOptions): UseIdeasPageReturn {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [ideasPage, setIdeasPage] = useState<IdeasPageData | null>(null);
@@ -42,7 +47,12 @@ export function useIdeasPage({ idToFetch }: UseIdeasPageOptions): UseIdeasPageRe
         setIdeasPage(data);
         dispatch(setIdeasData(data));
       } catch (err) {
-        setError(getApiErrorMessage(err, "Erro ao carregar a página de ideias. Tente novamente mais tarde."));
+        setError(
+          getApiErrorMessage(
+            err,
+            "Erro ao carregar a página de ideias. Tente novamente mais tarde.",
+          ),
+        );
       } finally {
         setLoading(false);
       }
@@ -59,7 +69,12 @@ export function useIdeasPage({ idToFetch }: UseIdeasPageOptions): UseIdeasPageRe
       await dispatch(fetchRoutes());
       navigate("/");
     } catch (err) {
-      setError(getApiErrorMessage(err, "Erro ao excluir a página. Tente novamente mais tarde."));
+      setError(
+        getApiErrorMessage(
+          err,
+          "Erro ao excluir a página. Tente novamente mais tarde.",
+        ),
+      );
     } finally {
       setIsDeleting(false);
       setDeleteConfirmOpen(false);
@@ -67,7 +82,9 @@ export function useIdeasPage({ idToFetch }: UseIdeasPageOptions): UseIdeasPageRe
   };
 
   const handleEdit = () => {
-    navigate("/adm/editar-pagina-ideias", { state: { fromTemplatePage: false } });
+    navigate("/adm/editar-pagina-ideias", {
+      state: { fromTemplatePage: false },
+    });
   };
 
   const handleBack = () => {

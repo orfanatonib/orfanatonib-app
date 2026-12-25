@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import CloseIcon from '@mui/icons-material/Close';
-import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
+import { useEffect, useRef, useState } from "react";
+import CloseIcon from "@mui/icons-material/Close";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
 import {
   Alert,
   Box,
@@ -20,14 +20,14 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from '@mui/material';
+} from "@mui/material";
 
-import { FEATURE_FLAG_AUDIENCE_OPTIONS } from '../constants';
+import { FEATURE_FLAG_AUDIENCE_OPTIONS } from "../constants";
 import type {
   FeatureFlagFormErrors,
   FeatureFlagFormValues,
   FeatureFlagResponse,
-} from '../types';
+} from "../types";
 import {
   audienceInfo,
   audienceWarning,
@@ -35,7 +35,7 @@ import {
   isFeatureFlagKeyUsedByApp,
   toFeatureFlagFormValues,
   validateFeatureFlagForm,
-} from '../utils/featureFlagUtils';
+} from "../utils/featureFlagUtils";
 
 interface FeatureFlagFormDialogProps {
   open: boolean;
@@ -63,7 +63,7 @@ export function FeatureFlagFormDialog({
   onSubmit,
 }: FeatureFlagFormDialogProps) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [values, setValues] = useState(() => toFeatureFlagFormValues(flag));
   const [errors, setErrors] = useState<FeatureFlagFormErrors>(NO_ERRORS);
   const dismissError = useRef(onDismissError);
@@ -94,9 +94,7 @@ export function FeatureFlagFormDialog({
   const selectedAudience = audienceInfo(values.audience);
   const audienceNotice = audienceWarning(values.key, values.audience);
   const renamingUsedKey = Boolean(
-    flag &&
-      flag.key !== values.key &&
-      isFeatureFlagKeyUsedByApp(flag.key),
+    flag && flag.key !== values.key && isFeatureFlagKeyUsedByApp(flag.key),
   );
 
   return (
@@ -110,14 +108,14 @@ export function FeatureFlagFormDialog({
     >
       <DialogTitle
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
           gap: 1,
           fontWeight: 700,
         }}
       >
-        {flag ? 'Editar feature flag' : 'Nova feature flag'}
+        {flag ? "Editar feature flag" : "Nova feature flag"}
         <IconButton
           type="button"
           onClick={onClose}
@@ -149,7 +147,7 @@ export function FeatureFlagFormDialog({
               label="Chave"
               value={values.key}
               onChange={(event) =>
-                setValue('key', event.target.value.toLowerCase())
+                setValue("key", event.target.value.toLowerCase())
               }
               disabled={saving || Boolean(flag?.protected)}
               error={errors.key}
@@ -157,10 +155,10 @@ export function FeatureFlagFormDialog({
                 errors.key
                   ? 'Use letras minúsculas, números, "_" ou "-".'
                   : flag?.protected
-                    ? 'Flag de fábrica: a chave não pode ser alterada.'
-                    : 'É por esta chave que a aplicação consulta a flag.'
+                    ? "Flag de fábrica: a chave não pode ser alterada."
+                    : "É por esta chave que a aplicação consulta a flag."
               }
-              inputProps={{ 'data-testid': 'feature-flags-form-key' }}
+              inputProps={{ "data-testid": "feature-flags-form-key" }}
             />
           </Grid2>
 
@@ -169,11 +167,11 @@ export function FeatureFlagFormDialog({
               fullWidth
               label="Nome"
               value={values.name}
-              onChange={(event) => setValue('name', event.target.value)}
+              onChange={(event) => setValue("name", event.target.value)}
               disabled={saving}
               error={errors.name}
-              helperText={errors.name ? 'Informe um nome.' : ' '}
-              inputProps={{ 'data-testid': 'feature-flags-form-name' }}
+              helperText={errors.name ? "Informe um nome." : " "}
+              inputProps={{ "data-testid": "feature-flags-form-name" }}
             />
           </Grid2>
 
@@ -184,9 +182,9 @@ export function FeatureFlagFormDialog({
               multiline
               rows={2}
               value={values.description}
-              onChange={(event) => setValue('description', event.target.value)}
+              onChange={(event) => setValue("description", event.target.value)}
               disabled={saving}
-              inputProps={{ 'data-testid': 'feature-flags-form-description' }}
+              inputProps={{ "data-testid": "feature-flags-form-description" }}
             />
           </Grid2>
 
@@ -195,21 +193,23 @@ export function FeatureFlagFormDialog({
               control={
                 <Switch
                   checked={values.enabled}
-                  onChange={(event) => setValue('enabled', event.target.checked)}
+                  onChange={(event) =>
+                    setValue("enabled", event.target.checked)
+                  }
                   disabled={saving}
-                  inputProps={{ 'aria-label': 'Situação da feature flag' }}
+                  inputProps={{ "aria-label": "Situação da feature flag" }}
                   data-testid="feature-flags-form-enabled"
                 />
               }
-              label={values.enabled ? 'Ligada' : 'Desligada'}
+              label={values.enabled ? "Ligada" : "Desligada"}
             />
           </Grid2>
         </Grid2>
 
         {renamingUsedKey ? (
           <Alert severity="warning" sx={{ mt: 1 }}>
-            Esta chave é consultada pela aplicação. Renomeá-la desliga o
-            recurso até o código passar a usar a nova chave.
+            Esta chave é consultada pela aplicação. Renomeá-la desliga o recurso
+            até o código passar a usar a nova chave.
           </Alert>
         ) : null}
 
@@ -230,17 +230,23 @@ export function FeatureFlagFormDialog({
           <Typography variant="caption" color="text.secondary">
             {selectedAudience.description}
           </Typography>
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mt: 1.5 }}>
+          <Stack
+            direction="row"
+            spacing={1}
+            flexWrap="wrap"
+            useFlexGap
+            sx={{ mt: 1.5 }}
+          >
             {FEATURE_FLAG_AUDIENCE_OPTIONS.map((option) => {
               const selected = option.value === values.audience;
               return (
                 <Chip
                   key={option.value}
                   label={option.label}
-                  color={selected ? option.color : 'default'}
-                  variant={selected ? 'filled' : 'outlined'}
+                  color={selected ? option.color : "default"}
+                  variant={selected ? "filled" : "outlined"}
                   disabled={saving}
-                  onClick={() => setValue('audience', option.value)}
+                  onClick={() => setValue("audience", option.value)}
                   data-testid={`feature-flags-form-audience-${option.value.toLowerCase()}`}
                   sx={{ height: 44 }}
                 />
@@ -255,20 +261,20 @@ export function FeatureFlagFormDialog({
           multiline
           rows={3}
           value={values.metadataJson}
-          onChange={(event) => setValue('metadataJson', event.target.value)}
+          onChange={(event) => setValue("metadataJson", event.target.value)}
           error={errors.metadataJson}
           helperText={
             errors.metadataJson
-              ? 'Informe um objeto JSON válido, ou deixe vazio.'
+              ? "Informe um objeto JSON válido, ou deixe vazio."
               : 'Opcional. Ex.: {"rollout": 50}'
           }
           disabled={saving}
-          inputProps={{ 'data-testid': 'feature-flags-form-metadata' }}
+          inputProps={{ "data-testid": "feature-flags-form-metadata" }}
           sx={{ mt: 3 }}
         />
       </DialogContent>
 
-      <DialogActions sx={{ p: 2, gap: 1, flexWrap: 'wrap' }}>
+      <DialogActions sx={{ p: 2, gap: 1, flexWrap: "wrap" }}>
         <Button
           type="button"
           onClick={onClose}
@@ -285,13 +291,17 @@ export function FeatureFlagFormDialog({
           onClick={() => void handleSubmit()}
           disabled={saving}
           startIcon={
-            saving ? <CircularProgress size={18} color="inherit" /> : <SaveOutlinedIcon />
+            saving ? (
+              <CircularProgress size={18} color="inherit" />
+            ) : (
+              <SaveOutlinedIcon />
+            )
           }
           fullWidth={isMobile}
           data-testid="feature-flags-form-submit"
           sx={{ minHeight: 44 }}
         >
-          {flag ? 'Salvar alterações' : 'Criar flag'}
+          {flag ? "Salvar alterações" : "Criar flag"}
         </Button>
       </DialogActions>
     </Dialog>

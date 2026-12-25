@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Box,
   TextField,
@@ -6,15 +6,15 @@ import {
   Grid,
   CircularProgress,
   Alert,
-} from '@mui/material';
-import { motion } from 'framer-motion';
-import SaveIcon from '@mui/icons-material/Save';
-import { Profile, UpdateProfileDto } from '../types';
-import { apiUpdateProfile } from '../api';
-import { digitsOnly, maskPhoneBR } from '@/utils/masks';
-import { isValidEmail, normalizeEmail } from '@/utils/validators';
-import { normalizeName } from '@/utils/textUtils';
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+} from "@mui/material";
+import { motion } from "framer-motion";
+import SaveIcon from "@mui/icons-material/Save";
+import { Profile, UpdateProfileDto } from "../types";
+import { apiUpdateProfile } from "../api";
+import { digitsOnly, maskPhoneBR } from "@/utils/masks";
+import { isValidEmail, normalizeEmail } from "@/utils/validators";
+import { normalizeName } from "@/utils/textUtils";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 interface ProfileEditFormProps {
   profile: Profile | null;
@@ -28,20 +28,22 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
   onError,
 }) => {
   const [formData, setFormData] = useState<UpdateProfileDto>({
-    name: '',
-    email: '',
-    phone: '',
+    name: "",
+    email: "",
+    phone: "",
   });
-  const [errors, setErrors] = useState<Partial<Record<keyof UpdateProfileDto, string>>>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof UpdateProfileDto, string>>
+  >({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
     if (profile) {
       setFormData({
-        name: profile.name || '',
-        email: profile.email || '',
-        phone: maskPhoneBR(profile.phone || ''),
+        name: profile.name || "",
+        email: profile.email || "",
+        phone: maskPhoneBR(profile.phone || ""),
       });
     }
   }, [profile]);
@@ -50,26 +52,26 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
     const newErrors: Partial<Record<keyof UpdateProfileDto, string>> = {};
 
     if (!formData.name || !formData.name.trim()) {
-      newErrors.name = 'Nome é obrigatório';
+      newErrors.name = "Nome é obrigatório";
     } else if (formData.name.trim().length < 2) {
-      newErrors.name = 'O nome deve ter pelo menos 2 caracteres';
+      newErrors.name = "O nome deve ter pelo menos 2 caracteres";
     }
 
     if (!formData.email || !formData.email.trim()) {
-      newErrors.email = 'Email é obrigatório';
+      newErrors.email = "Email é obrigatório";
     } else if (!isValidEmail(formData.email)) {
-      newErrors.email = 'Email inválido';
+      newErrors.email = "Email inválido";
     }
 
     const phoneDigits = digitsOnly(formData.phone);
     if (!phoneDigits) {
-      newErrors.phone = 'Telefone é obrigatório';
+      newErrors.phone = "Telefone é obrigatório";
     } else {
-      const isWithCC = phoneDigits.startsWith('55') && phoneDigits.length > 11;
+      const isWithCC = phoneDigits.startsWith("55") && phoneDigits.length > 11;
       const lenOk = isWithCC
         ? phoneDigits.length === 12 || phoneDigits.length === 13
         : phoneDigits.length === 10 || phoneDigits.length === 11;
-      if (!lenOk) newErrors.phone = 'Telefone inválido';
+      if (!lenOk) newErrors.phone = "Telefone inválido";
     }
 
     setErrors(newErrors);
@@ -79,7 +81,7 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSuccess(false);
-    onError('');
+    onError("");
 
     if (!validate()) {
       return;
@@ -97,11 +99,11 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
       const nextPhoneDigits = digitsOnly(formData.phone);
       const prevPhoneDigits = digitsOnly(profile?.phone);
       if (nextPhoneDigits && nextPhoneDigits !== prevPhoneDigits) {
-        payload.phone = nextPhoneDigits; 
+        payload.phone = nextPhoneDigits;
       }
 
       if (Object.keys(payload).length === 0) {
-        onError('Nenhuma alteração foi feita');
+        onError("Nenhuma alteração foi feita");
         setIsSubmitting(false);
         return;
       }
@@ -111,11 +113,11 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
       onUpdate();
       setTimeout(() => setSuccess(false), 3000);
     } catch (err: unknown) {
-      const errorMessage = getApiErrorMessage(err, 'Erro ao atualizar perfil');
+      const errorMessage = getApiErrorMessage(err, "Erro ao atualizar perfil");
       onError(errorMessage);
-      
-      if (errorMessage.includes('já está em uso')) {
-        setErrors({ email: 'Este email já está em uso por outro usuário' });
+
+      if (errorMessage.includes("já está em uso")) {
+        setErrors({ email: "Este email já está em uso por outro usuário" });
       }
     } finally {
       setIsSubmitting(false);
@@ -124,7 +126,10 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
 
   if (!profile) {
     return (
-      <Box data-testid="profile-edit-loading" sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+      <Box
+        data-testid="profile-edit-loading"
+        sx={{ display: "flex", justifyContent: "center", py: 4 }}
+      >
         <CircularProgress />
       </Box>
     );
@@ -136,7 +141,7 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <Box data-testid="profile-edit-form" sx={{ width: '100%' }}>
+      <Box data-testid="profile-edit-form" sx={{ width: "100%" }}>
         <form onSubmit={handleSubmit}>
           <Grid container spacing={2}>
             <Grid item xs={12} md={6}>
@@ -147,23 +152,38 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                 onChange={(e) => {
                   setFormData({ ...formData, name: e.target.value });
                   const v = e.target.value;
-                  if (!v.trim()) setErrors({ ...errors, name: 'Nome é obrigatório' });
-                  else if (v.trim().length < 2) setErrors({ ...errors, name: 'O nome deve ter pelo menos 2 caracteres' });
-                  else if (errors.name) setErrors({ ...errors, name: undefined });
+                  if (!v.trim())
+                    setErrors({ ...errors, name: "Nome é obrigatório" });
+                  else if (v.trim().length < 2)
+                    setErrors({
+                      ...errors,
+                      name: "O nome deve ter pelo menos 2 caracteres",
+                    });
+                  else if (errors.name)
+                    setErrors({ ...errors, name: undefined });
                 }}
                 onBlur={() => {
-                  const v = formData.name || '';
-                  if (!v.trim()) setErrors({ ...errors, name: 'Nome é obrigatório' });
-                  else if (v.trim().length < 2) setErrors({ ...errors, name: 'O nome deve ter pelo menos 2 caracteres' });
-                  else setFormData((prev) => ({ ...prev, name: normalizeName(prev.name || '') }));
+                  const v = formData.name || "";
+                  if (!v.trim())
+                    setErrors({ ...errors, name: "Nome é obrigatório" });
+                  else if (v.trim().length < 2)
+                    setErrors({
+                      ...errors,
+                      name: "O nome deve ter pelo menos 2 caracteres",
+                    });
+                  else
+                    setFormData((prev) => ({
+                      ...prev,
+                      name: normalizeName(prev.name || ""),
+                    }));
                 }}
                 error={!!errors.name}
                 helperText={errors.name}
                 required
                 sx={{
-                  '& .MuiOutlinedInput-root': {
-                    '&:hover fieldset': {
-                      borderColor: 'primary.main',
+                  "& .MuiOutlinedInput-root": {
+                    "&:hover fieldset": {
+                      borderColor: "primary.main",
                     },
                   },
                 }}
@@ -179,22 +199,27 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                 onChange={(e) => {
                   setFormData({ ...formData, email: e.target.value });
                   const v = e.target.value;
-                  if (!v.trim()) setErrors({ ...errors, email: 'Email é obrigatório' });
-                  else if (!isValidEmail(v)) setErrors({ ...errors, email: 'Email inválido' });
-                  else if (errors.email) setErrors({ ...errors, email: undefined });
+                  if (!v.trim())
+                    setErrors({ ...errors, email: "Email é obrigatório" });
+                  else if (!isValidEmail(v))
+                    setErrors({ ...errors, email: "Email inválido" });
+                  else if (errors.email)
+                    setErrors({ ...errors, email: undefined });
                 }}
                 onBlur={() => {
-                  const v = formData.email || '';
-                  if (!v.trim()) setErrors({ ...errors, email: 'Email é obrigatório' });
-                  else if (!isValidEmail(v)) setErrors({ ...errors, email: 'Email inválido' });
+                  const v = formData.email || "";
+                  if (!v.trim())
+                    setErrors({ ...errors, email: "Email é obrigatório" });
+                  else if (!isValidEmail(v))
+                    setErrors({ ...errors, email: "Email inválido" });
                 }}
                 error={!!errors.email}
                 helperText={errors.email}
                 required
                 sx={{
-                  '& .MuiOutlinedInput-root': {
-                    '&:hover fieldset': {
-                      borderColor: 'primary.main',
+                  "& .MuiOutlinedInput-root": {
+                    "&:hover fieldset": {
+                      borderColor: "primary.main",
                     },
                   },
                 }}
@@ -207,29 +232,39 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                 type="tel"
                 label="Telefone"
                 inputMode="numeric"
-                value={maskPhoneBR(formData.phone || '')}
+                value={maskPhoneBR(formData.phone || "")}
                 onChange={(e) => {
-                  setFormData({ ...formData, phone: maskPhoneBR(e.target.value) });
+                  setFormData({
+                    ...formData,
+                    phone: maskPhoneBR(e.target.value),
+                  });
                   const digits = digitsOnly(e.target.value);
-                  if (!digits) setErrors({ ...errors, phone: 'Telefone é obrigatório' });
+                  if (!digits)
+                    setErrors({ ...errors, phone: "Telefone é obrigatório" });
                   else {
-                    const isWithCC = digits.startsWith('55') && digits.length > 11;
+                    const isWithCC =
+                      digits.startsWith("55") && digits.length > 11;
                     const lenOk = isWithCC
                       ? digits.length === 12 || digits.length === 13
                       : digits.length === 10 || digits.length === 11;
-                    if (!lenOk) setErrors({ ...errors, phone: 'Telefone inválido' });
-                    else if (errors.phone) setErrors({ ...errors, phone: undefined });
+                    if (!lenOk)
+                      setErrors({ ...errors, phone: "Telefone inválido" });
+                    else if (errors.phone)
+                      setErrors({ ...errors, phone: undefined });
                   }
                 }}
                 onBlur={() => {
                   const digits = digitsOnly(formData.phone);
-                  if (!digits) setErrors({ ...errors, phone: 'Telefone é obrigatório' });
+                  if (!digits)
+                    setErrors({ ...errors, phone: "Telefone é obrigatório" });
                   else {
-                    const isWithCC = digits.startsWith('55') && digits.length > 11;
+                    const isWithCC =
+                      digits.startsWith("55") && digits.length > 11;
                     const lenOk = isWithCC
                       ? digits.length === 12 || digits.length === 13
                       : digits.length === 10 || digits.length === 11;
-                    if (!lenOk) setErrors({ ...errors, phone: 'Telefone inválido' });
+                    if (!lenOk)
+                      setErrors({ ...errors, phone: "Telefone inválido" });
                   }
                 }}
                 error={!!errors.phone}
@@ -237,9 +272,9 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
                 placeholder="(DD) 9XXXX-XXXX"
                 required
                 sx={{
-                  '& .MuiOutlinedInput-root': {
-                    '&:hover fieldset': {
-                      borderColor: 'primary.main',
+                  "& .MuiOutlinedInput-root": {
+                    "&:hover fieldset": {
+                      borderColor: "primary.main",
                     },
                   },
                 }}
@@ -248,30 +283,35 @@ const ProfileEditForm: React.FC<ProfileEditFormProps> = ({
 
             {success && (
               <Grid item xs={12}>
-                <Alert severity="success">
-                  Perfil atualizado com sucesso!
-                </Alert>
+                <Alert severity="success">Perfil atualizado com sucesso!</Alert>
               </Grid>
             )}
 
             <Grid item xs={12}>
-              <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
                 <Button
                   type="submit"
                   variant="contained"
                   size="small"
-                  startIcon={isSubmitting ? <CircularProgress size={16} color="inherit" /> : <SaveIcon fontSize="small" />}
+                  startIcon={
+                    isSubmitting ? (
+                      <CircularProgress size={16} color="inherit" />
+                    ) : (
+                      <SaveIcon fontSize="small" />
+                    )
+                  }
                   disabled={isSubmitting}
                   sx={{
                     px: 3,
                     py: 1,
                     borderRadius: 1.5,
-                    textTransform: 'none',
+                    textTransform: "none",
                     fontWeight: 600,
-                    background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
+                    background:
+                      "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
                   }}
                 >
-                  {isSubmitting ? 'Salvando...' : 'Salvar'}
+                  {isSubmitting ? "Salvando..." : "Salvar"}
                 </Button>
               </Box>
             </Grid>

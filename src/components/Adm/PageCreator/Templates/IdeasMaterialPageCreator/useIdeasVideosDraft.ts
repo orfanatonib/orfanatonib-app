@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { MediaItem, MediaType, MediaUploadType } from 'store/slices/types';
-import { buildGeneratedVideoInfo, hasVideoDraftError } from './utils';
+import { useEffect, useRef, useState } from "react";
+import { MediaItem, MediaType, MediaUploadType } from "store/slices/types";
+import { buildGeneratedVideoInfo, hasVideoDraftError } from "./utils";
 
 const emptyDraft = (): MediaItem => ({
-  title: '',
-  description: '',
+  title: "",
+  description: "",
   mediaType: MediaType.VIDEO,
   uploadType: MediaUploadType.UPLOAD,
-  url: '',
+  url: "",
 });
 
 interface Options {
@@ -19,10 +19,16 @@ interface Options {
 }
 
 /** Estado e ações do formulário de vídeo da ideia (rascunho, edição, exclusão com confirmação). */
-export function useIdeasVideosDraft({ videos, setVideos, ideaTitle, onPendingChange, shakeButton }: Options) {
+export function useIdeasVideosDraft({
+  videos,
+  setVideos,
+  ideaTitle,
+  onPendingChange,
+  shakeButton,
+}: Options) {
   const addButtonRef = useRef<HTMLButtonElement>(null);
   const [tempVideo, setTempVideo] = useState<MediaItem>(emptyDraft);
-  const [fileName, setFileName] = useState('');
+  const [fileName, setFileName] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [errors, setErrors] = useState({ url: false });
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
@@ -30,7 +36,10 @@ export function useIdeasVideosDraft({ videos, setVideos, ideaTitle, onPendingCha
 
   useEffect(() => {
     if (shakeButton && addButtonRef.current) {
-      addButtonRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      addButtonRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
     }
   }, [shakeButton]);
 
@@ -44,7 +53,7 @@ export function useIdeasVideosDraft({ videos, setVideos, ideaTitle, onPendingCha
 
   const resetForm = () => {
     setTempVideo(emptyDraft());
-    setFileName('');
+    setFileName("");
     setEditingIndex(null);
     setErrors({ url: false });
   };
@@ -55,16 +64,21 @@ export function useIdeasVideosDraft({ videos, setVideos, ideaTitle, onPendingCha
     if (hasError) return;
 
     const number = editingIndex !== null ? editingIndex + 1 : videos.length + 1;
-    const item = { ...tempVideo, ...buildGeneratedVideoInfo(ideaTitle, number) };
+    const item = {
+      ...tempVideo,
+      ...buildGeneratedVideoInfo(ideaTitle, number),
+    };
     setVideos(
-      editingIndex !== null ? videos.map((vid, i) => (i === editingIndex ? item : vid)) : [...videos, item],
+      editingIndex !== null
+        ? videos.map((vid, i) => (i === editingIndex ? item : vid))
+        : [...videos, item],
     );
     resetForm();
   };
 
   const handleEdit = (index: number) => {
     setTempVideo(videos[index]);
-    setFileName(videos[index].file?.name || '');
+    setFileName(videos[index].file?.name || "");
     setEditingIndex(index);
   };
 

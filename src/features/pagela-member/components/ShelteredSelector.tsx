@@ -1,7 +1,15 @@
 import * as React from "react";
 import {
-  Autocomplete, Avatar, Box, CircularProgress, ListItem, ListItemAvatar,
-  ListItemText, TextField, Typography, Chip
+  Autocomplete,
+  Avatar,
+  Box,
+  CircularProgress,
+  ListItem,
+  ListItemAvatar,
+  ListItemText,
+  TextField,
+  Typography,
+  Chip,
 } from "@mui/material";
 import { ShelteredSimpleResponseDto } from "@/features/sheltered/types";
 
@@ -13,7 +21,13 @@ type Props = {
   onSearch: (q: string) => void;
 };
 
-export default function ShelteredSelector({ loading, items, value, onChange, onSearch }: Props) {
+export default function ShelteredSelector({
+  loading,
+  items,
+  value,
+  onChange,
+  onSearch,
+}: Props) {
   return (
     <Autocomplete
       fullWidth
@@ -34,7 +48,9 @@ export default function ShelteredSelector({ loading, items, value, onChange, onS
             ...params.InputProps,
             endAdornment: (
               <>
-                {loading ? <CircularProgress color="inherit" size={18} /> : null}
+                {loading ? (
+                  <CircularProgress color="inherit" size={18} />
+                ) : null}
                 {params.InputProps.endAdornment}
               </>
             ),
@@ -42,19 +58,34 @@ export default function ShelteredSelector({ loading, items, value, onChange, onS
         />
       )}
       renderOption={(props, option) => (
-        <ListItem {...props} key={option.id} secondaryAction={
-          option.guardianPhone ? <Chip size="small" label={option.guardianPhone} /> : null
-        }>
+        <ListItem
+          {...props}
+          key={option.id}
+          secondaryAction={
+            option.guardianPhone ? (
+              <Chip size="small" label={option.guardianPhone} />
+            ) : null
+          }
+        >
           <ListItemAvatar>
             <Avatar sx={{ bgcolor: "success.main", color: "#fff" }}>
               {option.name?.charAt(0)?.toUpperCase() || "C"}
             </Avatar>
           </ListItemAvatar>
           <ListItemText
-            primary={<Typography fontWeight={700} noWrap>{option.name}</Typography>}
+            primary={
+              <Typography fontWeight={700} noWrap>
+                {option.name}
+              </Typography>
+            }
             secondary={
               <Box component="span">
-                <Typography component="span" variant="body2" color="text.secondary" noWrap>
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.secondary"
+                  noWrap
+                >
                   Resp.: {option.guardianName || "—"}
                 </Typography>
               </Box>

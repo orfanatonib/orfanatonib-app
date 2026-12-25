@@ -4,7 +4,7 @@ import {
   PROMPT_MAX_LENGTH,
   PROMPT_MIN_LENGTH,
   PROMPT_OFFICIAL_QUALITY_MARKER,
-} from './constants';
+} from "./constants";
 import type {
   AdminPromptPreference,
   LessonCategory,
@@ -20,9 +20,12 @@ import type {
   PromptLocalDraft,
   PromptLocalDrafts,
   TiptapDocument,
-} from './types';
+} from "./types";
 
-export function lessonDraftKey(lessonId: string, stage: LessonStage['type']): string {
+export function lessonDraftKey(
+  lessonId: string,
+  stage: LessonStage["type"],
+): string {
   return `${lessonId}:${stage}`;
 }
 
@@ -31,14 +34,16 @@ export function editLessonDraft(
   lessonId: string,
   stage: LessonStage,
   version: LessonVersion,
-  document: TiptapDocument
+  document: TiptapDocument,
 ): LessonLocalDraft {
   return {
     ...current,
     lessonId,
     stage: stage.type,
     lockVersion: current?.lockVersion ?? stage.lockVersion,
-    structuredData: current ? current.structuredData : version.structuredDataJson,
+    structuredData: current
+      ? current.structuredData
+      : version.structuredDataJson,
     document,
   };
 }
@@ -46,7 +51,7 @@ export function editLessonDraft(
 export function acknowledgeLessonDraft(
   drafts: LessonLocalDrafts,
   sent: LessonLocalDraft,
-  saved: LessonStage
+  saved: LessonStage,
 ): LessonLocalDrafts {
   const key = lessonDraftKey(sent.lessonId, sent.stage);
   const current = drafts[key];
@@ -65,7 +70,7 @@ export function acknowledgeLessonDraft(
 export function rebaseLessonDraft(
   draft: LessonLocalDraft,
   stage: LessonStage,
-  version: LessonVersion | undefined
+  version: LessonVersion | undefined,
 ): LessonLocalDraft {
   return {
     ...draft,
@@ -76,47 +81,55 @@ export function rebaseLessonDraft(
 
 export function isLessonDraftOutdated(
   draft: LessonLocalDraft | undefined,
-  stage: LessonStage | undefined
+  stage: LessonStage | undefined,
 ): boolean {
   return Boolean(draft && stage && draft.lockVersion !== stage.lockVersion);
 }
 
-export function isLessonLocalDrafts(value: unknown): value is LessonLocalDrafts {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+export function isLessonLocalDrafts(
+  value: unknown,
+): value is LessonLocalDrafts {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   return Object.values(value).every((item) => {
-    if (!item || typeof item !== 'object') return false;
+    if (!item || typeof item !== "object") return false;
     const draft = item as Partial<LessonLocalDraft>;
     return (
-      typeof draft.lessonId === 'string' &&
-      typeof draft.stage === 'string' &&
-      typeof draft.lockVersion === 'number' &&
+      typeof draft.lessonId === "string" &&
+      typeof draft.stage === "string" &&
+      typeof draft.lockVersion === "number" &&
       Boolean(draft.document) &&
-      draft.document?.type === 'doc'
+      draft.document?.type === "doc"
     );
   });
 }
 
-export function isReviewFeedbackMap(value: unknown): value is ReviewFeedbackMap {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
-  return Object.values(value).every((item) => typeof item === 'string');
+export function isReviewFeedbackMap(
+  value: unknown,
+): value is ReviewFeedbackMap {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  return Object.values(value).every((item) => typeof item === "string");
 }
 
-export function isPersistedPromptDrafts(value: unknown): value is PersistedPromptDrafts {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+export function isPersistedPromptDrafts(
+  value: unknown,
+): value is PersistedPromptDrafts {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   return Object.values(value).every(
     (category) =>
       Boolean(category) &&
-      typeof category === 'object' &&
+      typeof category === "object" &&
       Object.values(category as object).every(
         (item) =>
           Boolean(item) &&
-          typeof item === 'object' &&
-          typeof (item as PersistedPromptDraft).value === 'string'
-      )
+          typeof item === "object" &&
+          typeof (item as PersistedPromptDraft).value === "string",
+      ),
   );
 }
 
-export function toPersistedPromptDrafts(drafts: PromptCategoryDrafts): PersistedPromptDrafts {
+export function toPersistedPromptDrafts(
+  drafts: PromptCategoryDrafts,
+): PersistedPromptDrafts {
   const result: PersistedPromptDrafts = {};
   for (const [category, stages] of Object.entries(drafts) as Array<
     [LessonCategory, PromptLocalDrafts | undefined]
@@ -137,12 +150,12 @@ export function toPersistedPromptDrafts(drafts: PromptCategoryDrafts): Persisted
 /** Rebuilds prompt drafts once the preferences they were based on are loaded again. */
 export function restorePromptDrafts(
   persisted: Partial<Record<LessonStageType, PersistedPromptDraft>> | undefined,
-  preferences: AdminPromptPreference[]
+  preferences: AdminPromptPreference[],
 ): PromptLocalDrafts {
   const result: PromptLocalDrafts = {};
   for (const preference of preferences) {
     const saved = persisted?.[preference.stage];
-    if (!saved || saved.value === (preference.customPrompt ?? '')) continue;
+    if (!saved || saved.value === (preference.customPrompt ?? "")) continue;
     result[preference.stage] = {
       value: saved.value,
       base: { ...preference, lockVersion: saved.lockVersion },
@@ -154,22 +167,24 @@ export function restorePromptDrafts(
 /** Keeps the typed text and adopts the current remote version as the new base. */
 export function rebasePromptDraft(
   draft: PromptLocalDraft,
-  current: AdminPromptPreference
+  current: AdminPromptPreference,
 ): PromptLocalDraft {
   return { value: draft.value, base: current };
 }
 
 export function isPromptDraftOutdated(
   draft: PromptLocalDraft | undefined,
-  current: AdminPromptPreference | undefined
+  current: AdminPromptPreference | undefined,
 ): boolean {
-  return Boolean(draft && current && draft.base.lockVersion !== current.lockVersion);
+  return Boolean(
+    draft && current && draft.base.lockVersion !== current.lockVersion,
+  );
 }
 
 export function editPromptDraft(
   current: PromptLocalDraft | undefined,
   base: AdminPromptPreference,
-  value: string
+  value: string,
 ): PromptLocalDraft {
   return { base: current?.base ?? base, value };
 }
@@ -177,7 +192,7 @@ export function editPromptDraft(
 export function acknowledgePromptDraft(
   drafts: PromptLocalDrafts,
   sent: PromptLocalDraft | undefined,
-  saved: AdminPromptPreference
+  saved: AdminPromptPreference,
 ): PromptLocalDrafts {
   const current = drafts[saved.stage];
   if (current === sent) {
@@ -191,12 +206,15 @@ export function acknowledgePromptDraft(
 
 export function resolvePromptDraftValue(
   draft: PromptLocalDraft | undefined,
-  preference: AdminPromptPreference | undefined
+  preference: AdminPromptPreference | undefined,
 ): string {
-  return draft?.value ?? preference?.customPrompt ?? '';
+  return draft?.value ?? preference?.customPrompt ?? "";
 }
 
-export function composeEffectivePromptPreview(basePrompt: string, customValue: string): string {
+export function composeEffectivePromptPreview(
+  basePrompt: string,
+  customValue: string,
+): string {
   const trimmed = customValue.trim();
   if (!trimmed) return basePrompt;
   return `${basePrompt}\n\n${PROMPT_COMPLEMENTARY_HEADER}\n${trimmed}\n\n${PROMPT_COMPLEMENTARY_FOOTER}`;
@@ -208,9 +226,12 @@ export function composeEffectivePromptPreview(basePrompt: string, customValue: s
  */
 export function resolveEffectivePromptPreview(
   preference: AdminPromptPreference,
-  value: string
+  value: string,
 ): string {
-  if (value.trim() === (preference.customPrompt ?? '').trim() && preference.effectivePrompt)
+  if (
+    value.trim() === (preference.customPrompt ?? "").trim() &&
+    preference.effectivePrompt
+  )
     return preference.effectivePrompt;
   return composeEffectivePromptPreview(preference.basePrompt, value);
 }
@@ -224,26 +245,33 @@ export function isValidComplementaryPrompt(value: string): boolean {
   );
 }
 
-export function hasDuplicatedBasePrompt(value: string, basePrompt: string): boolean {
+export function hasDuplicatedBasePrompt(
+  value: string,
+  basePrompt: string,
+): boolean {
   const normalizedBase = basePrompt.trim();
   if (!value.trim()) return false;
-  if (normalizedBase.length >= 20 && value.includes(normalizedBase)) return true;
+  if (normalizedBase.length >= 20 && value.includes(normalizedBase))
+    return true;
   if (value.includes(PROMPT_OFFICIAL_QUALITY_MARKER)) return true;
   if (value.includes(PROMPT_COMPLEMENTARY_HEADER)) return true;
   return false;
 }
 
-export function stripDuplicatedBasePrompt(value: string, basePrompt: string): string {
+export function stripDuplicatedBasePrompt(
+  value: string,
+  basePrompt: string,
+): string {
   let cleaned = value;
   const normalizedBase = basePrompt.trim();
   if (normalizedBase) {
-    cleaned = cleaned.split(normalizedBase).join('');
+    cleaned = cleaned.split(normalizedBase).join("");
   }
   if (cleaned.includes(PROMPT_OFFICIAL_QUALITY_MARKER)) {
-    cleaned = cleaned.split(PROMPT_OFFICIAL_QUALITY_MARKER).join('');
+    cleaned = cleaned.split(PROMPT_OFFICIAL_QUALITY_MARKER).join("");
   }
   if (cleaned.includes(PROMPT_COMPLEMENTARY_HEADER)) {
-    cleaned = cleaned.split(PROMPT_COMPLEMENTARY_HEADER).join('');
+    cleaned = cleaned.split(PROMPT_COMPLEMENTARY_HEADER).join("");
   }
   return cleaned.trim();
 }

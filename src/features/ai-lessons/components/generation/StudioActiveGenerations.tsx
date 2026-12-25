@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
-import { Button, Paper, Stack, Typography } from '@mui/material';
-import { AutoAwesome } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
-import { STUDIO_ELAPSED_TICK_MS } from '../../constants';
-import { GENERATION_TEXTS } from '../../generation.constants';
-import { generationElapsedSeconds } from '../../generation.utils';
-import { useActiveLessonGenerations } from '../../hooks';
-import { STUDIO_ROUTES } from '../../presentation.constants';
-import { lessonStageLabel } from '../../presentation.utils';
-import { formatElapsedTime } from '../../utils';
-import { GenerationProgress } from './GenerationProgress';
+import { useEffect, useState } from "react";
+import { Button, Paper, Stack, Typography } from "@mui/material";
+import { AutoAwesome } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
+import { STUDIO_ELAPSED_TICK_MS } from "../../constants";
+import { GENERATION_TEXTS } from "../../generation.constants";
+import { generationElapsedSeconds } from "../../generation.utils";
+import { useActiveLessonGenerations } from "../../hooks";
+import { STUDIO_ROUTES } from "../../presentation.constants";
+import { lessonStageLabel } from "../../presentation.utils";
+import { formatElapsedTime } from "../../utils";
+import { GenerationProgress } from "./GenerationProgress";
 
 /**
  * Generations running right now, on every studio list. After a reload — or for
@@ -35,7 +35,12 @@ export function StudioActiveGenerations() {
       data-testid="studio-active-generations"
       role="status"
       variant="outlined"
-      sx={{ p: { xs: 1.5, md: 2 }, mb: 2, borderRadius: 3, borderColor: 'info.main' }}
+      sx={{
+        p: { xs: 1.5, md: 2 },
+        mb: 2,
+        borderRadius: 3,
+        borderColor: "info.main",
+      }}
     >
       <Stack direction="row" alignItems="center" gap={1} sx={{ mb: 1 }}>
         <AutoAwesome color="info" fontSize="small" />
@@ -50,22 +55,31 @@ export function StudioActiveGenerations() {
           <Stack
             key={item.lessonId}
             data-testid={`studio-active-generation-${item.lessonId}`}
-            direction={{ xs: 'column', sm: 'row' }}
-            alignItems={{ sm: 'center' }}
+            direction={{ xs: "column", sm: "row" }}
+            alignItems={{ sm: "center" }}
             gap={{ xs: 1, sm: 2 }}
           >
             <Stack sx={{ flex: 1, minWidth: 0 }}>
               <GenerationProgress
                 progress={item}
-                elapsed={formatElapsedTime(generationElapsedSeconds(item.startedAt, now) ?? 0)}
-                title={`${item.theme || 'Lição'} — ${lessonStageLabel(item.stage)}`}
+                elapsed={formatElapsedTime(
+                  generationElapsedSeconds(item.startedAt, now) ?? 0,
+                )}
+                title={`${item.theme || "Lição"} — ${lessonStageLabel(item.stage)}`}
               />
             </Stack>
             <Button
               variant="outlined"
               color="info"
-              onClick={() => navigate(`${STUDIO_ROUTES.production}/${item.lessonId}`)}
-              sx={{ minHeight: 44, borderRadius: 2, fontWeight: 700, textTransform: 'none' }}
+              onClick={() =>
+                navigate(`${STUDIO_ROUTES.production}/${item.lessonId}`)
+              }
+              sx={{
+                minHeight: 44,
+                borderRadius: 2,
+                fontWeight: 700,
+                textTransform: "none",
+              }}
             >
               {GENERATION_TEXTS.follow}
             </Button>

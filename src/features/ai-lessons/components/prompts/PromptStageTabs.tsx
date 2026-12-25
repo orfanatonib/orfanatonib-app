@@ -1,15 +1,15 @@
-import React from 'react';
-import { Box, Paper, Stack, Tab, Tabs, Tooltip } from '@mui/material';
+import React from "react";
+import { Box, Paper, Stack, Tab, Tabs, Tooltip } from "@mui/material";
 
-import { getStudioStageOrder } from '../../constants';
-import { lessonStageLabel } from '../../presentation.utils';
-import { PROMPT_TEXTS } from '../../promptConstants';
+import { getStudioStageOrder } from "../../constants";
+import { lessonStageLabel } from "../../presentation.utils";
+import { PROMPT_TEXTS } from "../../promptConstants";
 import type {
   AdminPromptPreference,
   LessonCategory,
   LessonStageType,
   PromptLocalDrafts,
-} from '../../types';
+} from "../../types";
 
 interface Props {
   category: LessonCategory;
@@ -23,10 +23,21 @@ interface Props {
  * As etapas do material, com a situação de cada uma num ponto colorido:
  * laranja para texto ainda não salvo, azul para etapa personalizada.
  */
-export const PromptStageTabs: React.FC<Props> = ({ category, stage, preferences, drafts, onChange }) => (
+export const PromptStageTabs: React.FC<Props> = ({
+  category,
+  stage,
+  preferences,
+  drafts,
+  onChange,
+}) => (
   <Paper
     elevation={0}
-    sx={{ borderRadius: 3, border: '1px solid', borderColor: 'divider', overflow: 'hidden' }}
+    sx={{
+      borderRadius: 3,
+      border: "1px solid",
+      borderColor: "divider",
+      overflow: "hidden",
+    }}
   >
     <Tabs
       data-testid="admin-prompts-stage-tabs"
@@ -38,18 +49,28 @@ export const PromptStageTabs: React.FC<Props> = ({ category, stage, preferences,
       aria-label="Etapas da lição"
       sx={{
         px: 0.5,
-        '& .MuiTab-root': { minHeight: 48, textTransform: 'none', fontWeight: 700 },
+        "& .MuiTab-root": {
+          minHeight: 48,
+          textTransform: "none",
+          fontWeight: 700,
+        },
       }}
     >
       {getStudioStageOrder(category).map((item) => {
         const pending = Boolean(drafts[item]);
-        const custom = Boolean(preferences.find((pref) => pref.stage === item)?.customPrompt);
-        const state = pending ? PROMPT_TEXTS.pending : custom ? PROMPT_TEXTS.custom : '';
+        const custom = Boolean(
+          preferences.find((pref) => pref.stage === item)?.customPrompt,
+        );
+        const state = pending
+          ? PROMPT_TEXTS.pending
+          : custom
+            ? PROMPT_TEXTS.custom
+            : "";
         return (
           <Tab
             key={item}
-            data-testid={`admin-prompts-tab-${item.toLowerCase().replaceAll('_', '-')}`}
-            data-state={pending ? 'pending' : custom ? 'custom' : 'official'}
+            data-testid={`admin-prompts-tab-${item.toLowerCase().replaceAll("_", "-")}`}
+            data-state={pending ? "pending" : custom ? "custom" : "official"}
             value={item}
             label={
               <Stack direction="row" spacing={0.75} alignItems="center">
@@ -62,8 +83,8 @@ export const PromptStageTabs: React.FC<Props> = ({ category, stage, preferences,
                       sx={{
                         width: 8,
                         height: 8,
-                        borderRadius: '50%',
-                        bgcolor: pending ? 'warning.main' : 'primary.main',
+                        borderRadius: "50%",
+                        bgcolor: pending ? "warning.main" : "primary.main",
                       }}
                     />
                   </Tooltip>

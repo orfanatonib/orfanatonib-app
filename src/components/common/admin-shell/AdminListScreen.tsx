@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
-import AdminPageShell from './AdminPageShell';
-import AdminListToolbar from './AdminListToolbar';
-import AdminListContent from './AdminListContent';
-import AdminPagination from './AdminPagination';
-import type { AdminFilterField, UseAdminListResult } from './types';
+import type { ReactNode } from "react";
+import AdminPageShell from "./AdminPageShell";
+import AdminListToolbar from "./AdminListToolbar";
+import AdminListContent from "./AdminListContent";
+import AdminPagination from "./AdminPagination";
+import type { AdminFilterField, UseAdminListResult } from "./types";
 
 interface Props<TItem> {
   /** Prefixo único da tela (`documents`, `image-pages`...): deriva todos os `data-testid`. */
@@ -52,7 +52,11 @@ export default function AdminListScreen<TItem>({
   overlays,
 }: Props<TItem>) {
   return (
-    <AdminPageShell testId={`${testIdPrefix}-manager`} title={title} actions={headerActions}>
+    <AdminPageShell
+      testId={`${testIdPrefix}-manager`}
+      title={title}
+      actions={headerActions}
+    >
       {beforeToolbar}
 
       <AdminListToolbar

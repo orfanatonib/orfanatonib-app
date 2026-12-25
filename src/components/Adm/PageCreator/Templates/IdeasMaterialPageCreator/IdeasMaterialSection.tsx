@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
-import { Box, TextField, Typography, Tabs, Tab, Grid } from '@mui/material';
-import { IdeasSection } from 'store/slices/ideas/ideasSlice';
-import { IdeasMaterialDocuments } from './IdeasMaterialDocuments';
-import { IdeasMaterialImages } from './IdeasMaterialImages';
-import { IdeasMaterialVideos } from './IdeasMaterialVideos';
-import { MediaItem, MediaType } from 'store/slices/types';
+import { useState, useEffect } from "react";
+import { Box, TextField, Typography, Tabs, Tab, Grid } from "@mui/material";
+import { IdeasSection } from "store/slices/ideas/ideasSlice";
+import { IdeasMaterialDocuments } from "./IdeasMaterialDocuments";
+import { IdeasMaterialImages } from "./IdeasMaterialImages";
+import { IdeasMaterialVideos } from "./IdeasMaterialVideos";
+import { MediaItem, MediaType } from "store/slices/types";
 
 interface IdeasMaterialSectionProps {
   section: IdeasSection;
@@ -12,15 +12,19 @@ interface IdeasMaterialSectionProps {
   isCreationMode?: boolean;
 }
 
-export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false }: IdeasMaterialSectionProps) {
-  const [title, setTitle] = useState(section.title || '');
-  const [description, setDescription] = useState(section.description || '');
+export function IdeasMaterialSection({
+  section,
+  onUpdate,
+  isCreationMode = false,
+}: IdeasMaterialSectionProps) {
+  const [title, setTitle] = useState(section.title || "");
+  const [description, setDescription] = useState(section.description || "");
   const [medias, setMedias] = useState<MediaItem[]>(section.medias || []);
   const [tabIndex, setTabIndex] = useState(0);
 
   useEffect(() => {
-    setTitle(section.title || '');
-    setDescription(section.description || '');
+    setTitle(section.title || "");
+    setDescription(section.description || "");
     setMedias(section.medias || []);
   }, [section]);
 
@@ -54,22 +58,26 @@ export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false
       <Grid container spacing={3} sx={{ mb: 4 }}>
         <Grid item xs={12} md={5}>
           <TextField
-            label={isCreationMode ? "Título da sua ideia brilhante" : "Título da Seção"}
+            label={
+              isCreationMode
+                ? "Título da sua ideia brilhante"
+                : "Título da Seção"
+            }
             fullWidth
             value={title}
             onChange={handleTitleChange}
-            inputProps={{ 'data-testid': 'ideas-material-title' }}
+            inputProps={{ "data-testid": "ideas-material-title" }}
             sx={{
-              '& .MuiOutlinedInput-root': {
+              "& .MuiOutlinedInput-root": {
                 borderRadius: 2,
-                transition: 'all 0.2s ease',
-                '&:hover:not(.Mui-error)': {
-                  '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                transition: "all 0.2s ease",
+                "&:hover:not(.Mui-error)": {
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
                 },
-                '&.Mui-focused': {
-                  '& .MuiOutlinedInput-notchedOutline': {
+                "&.Mui-focused": {
+                  "& .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 },
@@ -79,24 +87,28 @@ export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false
         </Grid>
         <Grid item xs={12} md={7}>
           <TextField
-            label={isCreationMode ? "Descreva sua ideia (brincadeira, versículo, história, etc.)" : "Descrição da Seção"}
+            label={
+              isCreationMode
+                ? "Descreva sua ideia (brincadeira, versículo, história, etc.)"
+                : "Descrição da Seção"
+            }
             fullWidth
             multiline
             rows={4}
             value={description}
             onChange={handleDescriptionChange}
-            inputProps={{ 'data-testid': 'ideas-material-description' }}
+            inputProps={{ "data-testid": "ideas-material-description" }}
             sx={{
-              '& .MuiOutlinedInput-root': {
+              "& .MuiOutlinedInput-root": {
                 borderRadius: 2,
-                transition: 'all 0.2s ease',
-                '&:hover:not(.Mui-error)': {
-                  '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                transition: "all 0.2s ease",
+                "&:hover:not(.Mui-error)": {
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
                 },
-                '&.Mui-focused': {
-                  '& .MuiOutlinedInput-notchedOutline': {
+                "&.Mui-focused": {
+                  "& .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 },
@@ -110,9 +122,9 @@ export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false
         variant="h6"
         sx={{
           mb: 3,
-          fontWeight: 'bold',
-          display: 'flex',
-          alignItems: 'center',
+          fontWeight: "bold",
+          display: "flex",
+          alignItems: "center",
           gap: 1,
         }}
       >
@@ -127,19 +139,19 @@ export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false
         sx={{
           mb: 3,
           borderBottom: 1,
-          borderColor: 'divider',
-          '& .MuiTabs-indicator': {
+          borderColor: "divider",
+          "& .MuiTabs-indicator": {
             height: 3,
-            borderRadius: '3px 3px 0 0',
+            borderRadius: "3px 3px 0 0",
           },
-          '& .MuiTab-root': {
-            fontSize: { xs: '0.875rem', md: '1rem' },
+          "& .MuiTab-root": {
+            fontSize: { xs: "0.875rem", md: "1rem" },
             fontWeight: 600,
-            textTransform: 'none',
+            textTransform: "none",
             minHeight: 56,
             px: { xs: 2, md: 3 },
-            '&.Mui-selected': {
-              color: 'primary.main',
+            "&.Mui-selected": {
+              color: "primary.main",
             },
           },
         }}
@@ -153,7 +165,9 @@ export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false
         <IdeasMaterialDocuments
           documents={documents}
           setDocuments={(docs) => {
-            const otherMedias = medias.filter((i) => i.mediaType !== MediaType.DOCUMENT);
+            const otherMedias = medias.filter(
+              (i) => i.mediaType !== MediaType.DOCUMENT,
+            );
             handleMediasChange([...otherMedias, ...docs]);
           }}
         />
@@ -162,7 +176,9 @@ export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false
         <IdeasMaterialImages
           images={images}
           setImages={(imgs) => {
-            const otherMedias = medias.filter((i) => i.mediaType !== MediaType.IMAGE);
+            const otherMedias = medias.filter(
+              (i) => i.mediaType !== MediaType.IMAGE,
+            );
             handleMediasChange([...otherMedias, ...imgs]);
           }}
         />
@@ -171,7 +187,9 @@ export function IdeasMaterialSection({ section, onUpdate, isCreationMode = false
         <IdeasMaterialVideos
           videos={videos}
           setVideos={(vids) => {
-            const otherMedias = medias.filter((i) => i.mediaType !== MediaType.VIDEO);
+            const otherMedias = medias.filter(
+              (i) => i.mediaType !== MediaType.VIDEO,
+            );
             handleMediasChange([...otherMedias, ...vids]);
           }}
         />

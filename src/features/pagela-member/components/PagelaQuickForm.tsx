@@ -22,9 +22,13 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import { useSelector, useDispatch } from "react-redux";
 import type { AppDispatch } from "@/store/slices";
 import { UserRole, fetchCurrentUser } from "@/store/slices/auth/authSlice";
-import type { CreatePagelaPayload, Pagela, UpdatePagelaPayload } from "../types";
+import type {
+  CreatePagelaPayload,
+  Pagela,
+  UpdatePagelaPayload,
+} from "../types";
 import { todayISO } from "../utils";
-import { logger } from '@/utils/logger';
+import { logger } from "@/utils/logger";
 import { MIN_TOUCH_TARGET_PX, PAGELA_TESTID_PREFIX as TID } from "../constants";
 
 type Props = {
@@ -65,18 +69,30 @@ export default function PagelaQuickForm({
 
   React.useEffect(() => {
     const refreshUserData = async () => {
-
-      if ((isMember && !user?.memberProfile?.id) || (isLeader && !user?.leaderProfile?.id)) {
+      if (
+        (isMember && !user?.memberProfile?.id) ||
+        (isLeader && !user?.leaderProfile?.id)
+      ) {
         try {
           await dispatch(fetchCurrentUser()).unwrap();
         } catch (err: unknown) {
-          logger.warn('PagelaQuickForm: Failed to refresh user data', undefined, err);
+          logger.warn(
+            "PagelaQuickForm: Failed to refresh user data",
+            undefined,
+            err,
+          );
         }
       }
     };
 
     refreshUserData();
-  }, [dispatch, isMember, isLeader, user?.memberProfile?.id, user?.leaderProfile?.id]);
+  }, [
+    dispatch,
+    isMember,
+    isLeader,
+    user?.memberProfile?.id,
+    user?.leaderProfile?.id,
+  ]);
 
   const memberProfileIdFromRedux = isMember
     ? (user?.memberProfile?.id ?? null)
@@ -96,9 +112,13 @@ export default function PagelaQuickForm({
   const [visitText, setVisitText] = React.useState<string>("");
 
   const [editing, setEditing] = React.useState<boolean>(!!initial?.id);
-  const [currentId, setCurrentId] = React.useState<string | null>(initial?.id ?? null);
+  const [currentId, setCurrentId] = React.useState<string | null>(
+    initial?.id ?? null,
+  );
 
-  const [present, setPresent] = React.useState<boolean>(initial?.present ?? false);
+  const [present, setPresent] = React.useState<boolean>(
+    initial?.present ?? false,
+  );
   const [notes, setNotes] = React.useState<string>(initial?.notes ?? "");
 
   React.useEffect(() => {
@@ -153,7 +173,8 @@ export default function PagelaQuickForm({
     }
   }, [parsedYear, parsedVisit, findPagela]);
 
-  const canSave = !!shelteredId && parsedYear !== undefined && parsedVisit !== undefined;
+  const canSave =
+    !!shelteredId && parsedYear !== undefined && parsedVisit !== undefined;
 
   const handleSave = async () => {
     if (!canSave) return;
@@ -166,14 +187,22 @@ export default function PagelaQuickForm({
         const updatedUser = await dispatch(fetchCurrentUser()).unwrap();
         finalMemberProfileId = updatedUser?.memberProfile?.id ?? null;
       } catch (err: unknown) {
-        logger.warn('PagelaQuickForm: Failed to fetch member profile for save', undefined, err);
+        logger.warn(
+          "PagelaQuickForm: Failed to fetch member profile for save",
+          undefined,
+          err,
+        );
       }
     } else if (isLeader && !finalLeaderProfileId) {
       try {
         const updatedUser = await dispatch(fetchCurrentUser()).unwrap();
         finalLeaderProfileId = updatedUser?.leaderProfile?.id ?? null;
       } catch (err: unknown) {
-        logger.warn('PagelaQuickForm: Failed to fetch leader profile for save', undefined, err);
+        logger.warn(
+          "PagelaQuickForm: Failed to fetch leader profile for save",
+          undefined,
+          err,
+        );
       }
     }
 
@@ -271,13 +300,21 @@ export default function PagelaQuickForm({
           sx={{ height: "100%", px: { xs: 1.25, sm: 2 } }}
         >
           <Stack spacing={0}>
-            <Typography variant="subtitle2" sx={{ color: "text.primary", opacity: 0.9, fontWeight: 800 }}>
-              <span data-testid={`${TID}-form-title`}>{headerTitle}</span> para {article} <strong>{shelteredName || "—"}</strong>
+            <Typography
+              variant="subtitle2"
+              sx={{ color: "text.primary", opacity: 0.9, fontWeight: 800 }}
+            >
+              <span data-testid={`${TID}-form-title`}>{headerTitle}</span> para{" "}
+              {article} <strong>{shelteredName || "—"}</strong>
             </Typography>
 
             <Stack direction="row" spacing={0.75} alignItems="center">
               <CalendarMonthIcon fontSize="small" sx={{ opacity: 0.9 }} />
-              <Typography variant="caption" sx={{ fontWeight: 700 }} data-testid={`${TID}-form-label`}>
+              <Typography
+                variant="caption"
+                sx={{ fontWeight: 700 }}
+                data-testid={`${TID}-form-label`}
+              >
                 {yearWeekLabel}
               </Typography>
             </Stack>
@@ -289,7 +326,12 @@ export default function PagelaQuickForm({
               onClick={onClose}
               aria-label="Fechar"
               data-testid={`${TID}-form-close`}
-              sx={{ width: MIN_TOUCH_TARGET_PX, height: MIN_TOUCH_TARGET_PX, bgcolor: "rgba(255,255,255,.85)", "&:hover": { bgcolor: "rgba(255,255,255,.95)" } }}
+              sx={{
+                width: MIN_TOUCH_TARGET_PX,
+                height: MIN_TOUCH_TARGET_PX,
+                bgcolor: "rgba(255,255,255,.85)",
+                "&:hover": { bgcolor: "rgba(255,255,255,.95)" },
+              }}
             >
               <Close fontSize="small" />
             </IconButton>
@@ -305,22 +347,42 @@ export default function PagelaQuickForm({
               size="small"
               type="text"
               value={yearText}
-              onChange={(e) => setYearText(e.target.value.replace(/\D+/g, "").slice(0, 4))}
+              onChange={(e) =>
+                setYearText(e.target.value.replace(/\D+/g, "").slice(0, 4))
+              }
               sx={{ width: 120 }}
-              inputProps={{ inputMode: "numeric", pattern: "[0-9]*", maxLength: 4, "data-testid": `${TID}-form-year` }}
+              inputProps={{
+                inputMode: "numeric",
+                pattern: "[0-9]*",
+                maxLength: 4,
+                "data-testid": `${TID}-form-year`,
+              }}
             />
             <TextField
               label="Semana"
               size="small"
               type="text"
               value={visitText}
-              onChange={(e) => setVisitText(e.target.value.replace(/\D+/g, "").slice(0, 2))}
+              onChange={(e) =>
+                setVisitText(e.target.value.replace(/\D+/g, "").slice(0, 2))
+              }
               sx={{ width: 140 }}
-              inputProps={{ inputMode: "numeric", pattern: "[0-9]*", maxLength: 2, "data-testid": `${TID}-form-week` }}
+              inputProps={{
+                inputMode: "numeric",
+                pattern: "[0-9]*",
+                maxLength: 2,
+                "data-testid": `${TID}-form-week`,
+              }}
             />
           </Stack>
 
-          <RowSwitch icon={<CheckCircleIcon />} label="Presença" checked={present} onChange={setPresent} testId={`${TID}-form-present`} />
+          <RowSwitch
+            icon={<CheckCircleIcon />}
+            label="Presença"
+            checked={present}
+            onChange={setPresent}
+            testId={`${TID}-form-present`}
+          />
 
           <Divider sx={{ my: 0.5 }} />
 
@@ -335,14 +397,27 @@ export default function PagelaQuickForm({
             fullWidth
           />
 
-          <Box sx={{ display: "flex", justifyContent: { xs: "stretch", sm: "flex-end" }, mt: 0.5 }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: { xs: "stretch", sm: "flex-end" },
+              mt: 0.5,
+            }}
+          >
             <Button
               onClick={handleSave}
               disabled={!canSave}
               variant="contained"
               startIcon={<Save />}
               data-testid={`${TID}-form-save`}
-              sx={{ minHeight: MIN_TOUCH_TARGET_PX, borderRadius: 999, px: 2.25, py: 0.75, fontWeight: 800, width: { xs: "100%", sm: "auto" } }}
+              sx={{
+                minHeight: MIN_TOUCH_TARGET_PX,
+                borderRadius: 999,
+                px: 2.25,
+                py: 0.75,
+                fontWeight: 800,
+                width: { xs: "100%", sm: "auto" },
+              }}
             >
               Salvar
             </Button>
@@ -355,7 +430,11 @@ export default function PagelaQuickForm({
             justifyContent="center"
             sx={{ color: "text.secondary", mt: 0.25 }}
           >
-            <Typography variant="caption" sx={{ fontWeight: 700 }} data-testid={`${TID}-form-hint`}>
+            <Typography
+              variant="caption"
+              sx={{ fontWeight: 700 }}
+              data-testid={`${TID}-form-hint`}
+            >
               {footerMsg}
             </Typography>
             <FavoriteIcon fontSize="inherit" sx={{ opacity: 0.6 }} />
@@ -381,7 +460,17 @@ function RowSwitch({
 }) {
   return (
     <FormControlLabel
-      control={<Switch checked={checked} onChange={(_, v) => onChange(v)} inputProps={{ "data-testid": testId } as React.InputHTMLAttributes<HTMLInputElement>} />}
+      control={
+        <Switch
+          checked={checked}
+          onChange={(_, v) => onChange(v)}
+          inputProps={
+            {
+              "data-testid": testId,
+            } as React.InputHTMLAttributes<HTMLInputElement>
+          }
+        />
+      }
       label={
         <Stack direction="row" spacing={0.75} alignItems="center">
           <Box sx={{ "& svg": { fontSize: 18, opacity: 0.75 } }}>{icon}</Box>

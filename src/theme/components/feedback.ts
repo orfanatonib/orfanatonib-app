@@ -1,6 +1,6 @@
-import type { Components, Theme } from '@mui/material/styles';
+import type { Components, Theme } from "@mui/material/styles";
 
-import { colors } from '../colors';
+import { colors } from "../colors";
 
 export const feedbackComponents: Components<Theme> = {
   MuiChip: {
@@ -18,11 +18,11 @@ export const feedbackComponents: Components<Theme> = {
       },
       colorSuccess: {
         backgroundColor: colors.success,
-        color: '#FFFFFF',
+        color: "#FFFFFF",
       },
       colorError: {
         backgroundColor: colors.error,
-        color: '#FFFFFF',
+        color: "#FFFFFF",
       },
       colorWarning: {
         backgroundColor: colors.warning,
@@ -30,29 +30,29 @@ export const feedbackComponents: Components<Theme> = {
       },
       colorInfo: {
         backgroundColor: colors.info,
-        color: '#FFFFFF',
+        color: "#FFFFFF",
       },
     },
   },
   MuiAlert: {
     styleOverrides: {
       standardSuccess: {
-        backgroundColor: 'rgba(0, 153, 51, 0.1)',
+        backgroundColor: "rgba(0, 153, 51, 0.1)",
         color: colors.success,
         border: `1px solid ${colors.success}`,
       },
       standardError: {
-        backgroundColor: 'rgba(255, 0, 0, 0.1)',
+        backgroundColor: "rgba(255, 0, 0, 0.1)",
         color: colors.error,
         border: `1px solid ${colors.error}`,
       },
       standardWarning: {
-        backgroundColor: 'rgba(255, 255, 0, 0.1)',
+        backgroundColor: "rgba(255, 255, 0, 0.1)",
         color: colors.secondary,
         border: `1px solid ${colors.warning}`,
       },
       standardInfo: {
-        backgroundColor: 'rgba(0, 153, 51, 0.1)',
+        backgroundColor: "rgba(0, 153, 51, 0.1)",
         color: colors.info,
         border: `1px solid ${colors.info}`,
       },
@@ -61,7 +61,7 @@ export const feedbackComponents: Components<Theme> = {
   MuiSnackbar: {
     styleOverrides: {
       root: {
-        '& .MuiSnackbarContent-root': {
+        "& .MuiSnackbarContent-root": {
           backgroundColor: colors.secondary,
           color: colors.primary,
         },
@@ -71,7 +71,7 @@ export const feedbackComponents: Components<Theme> = {
   MuiLinearProgress: {
     styleOverrides: {
       root: {
-        backgroundColor: 'rgba(255, 255, 0, 0.2)',
+        backgroundColor: "rgba(255, 255, 0, 0.2)",
       },
       bar: {
         backgroundColor: colors.primary,

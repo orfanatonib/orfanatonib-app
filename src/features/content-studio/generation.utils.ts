@@ -1,6 +1,11 @@
 import { getApiErrorCode, getErrorMessage } from "@/utils/apiError";
 
-import { AiGenerationCapability, ContentStageStatus, type ContentGenerationJobResponse, type ImageJobProgress } from "./types";
+import {
+  AiGenerationCapability,
+  ContentStageStatus,
+  type ContentGenerationJobResponse,
+  type ImageJobProgress,
+} from "./types";
 
 /** Código do 409 quando a geração não cabe nos limites do Estúdio (1 por categoria, 2 materiais ao mesmo tempo). */
 export const GENERATION_CAPACITY_ERROR_CODE = "GENERATION_CAPACITY";
@@ -91,7 +96,9 @@ export function generationErrorMessage(
 }
 
 /** Andamento de imagens de um job (`null` se o job é de texto ou ainda não tem andamento). */
-export function imageProgressOf(job: Pick<ContentGenerationJobResponse, "progress"> | null | undefined): ImageJobProgress | null {
+export function imageProgressOf(
+  job: Pick<ContentGenerationJobResponse, "progress"> | null | undefined,
+): ImageJobProgress | null {
   return job?.progress?.phase === "IMAGES" ? job.progress : null;
 }
 
@@ -102,11 +109,15 @@ export function imageProgressOf(job: Pick<ContentGenerationJobResponse, "progres
 export function isCategoryBusy(
   stages: ReadonlyArray<{ id: string; status: ContentStageStatus }>,
   currentStageId: string,
-  jobs: Readonly<Record<string, Pick<ContentGenerationJobResponse, "status"> | undefined>>,
+  jobs: Readonly<
+    Record<string, Pick<ContentGenerationJobResponse, "status"> | undefined>
+  >,
 ): boolean {
   return stages.some(
     (other) =>
-      other.id !== currentStageId && (other.status === ContentStageStatus.GENERATING || isGenerationActive(jobs[other.id] ?? null)),
+      other.id !== currentStageId &&
+      (other.status === ContentStageStatus.GENERATING ||
+        isGenerationActive(jobs[other.id] ?? null)),
   );
 }
 
@@ -119,17 +130,35 @@ export function isStageWorking(
   job: Pick<ContentGenerationJobResponse, "status"> | null | undefined,
   awaitingImages: boolean,
 ): boolean {
-  return stage.status === ContentStageStatus.GENERATING || isGenerationActive(job ?? null) || awaitingImages;
+  return (
+    stage.status === ContentStageStatus.GENERATING ||
+    isGenerationActive(job ?? null) ||
+    awaitingImages
+  );
 }
 
 /** Job que o painel de progresso desenha: na ponte (texto pronto, imagens ainda na fila) vira um job de imagens "na fila". */
-export function progressJobFor(job: ContentGenerationJobResponse | null | undefined, awaitingImages: boolean): ContentGenerationJobResponse | null {
+export function progressJobFor(
+  job: ContentGenerationJobResponse | null | undefined,
+  awaitingImages: boolean,
+): ContentGenerationJobResponse | null {
   if (!job) return null;
   if (!awaitingImages || isGenerationActive(job)) return job;
-  return { ...job, status: GenerationJobStatus.PENDING, capability: AiGenerationCapability.IMAGE_GENERATION, progress: null, attempts: 0 };
+  return {
+    ...job,
+    status: GenerationJobStatus.PENDING,
+    capability: AiGenerationCapability.IMAGE_GENERATION,
+    progress: null,
+    attempts: 0,
+  };
 }
 
 /** Texto do erro ao pedir uma geração: o aviso de capacidade vem pronto da API; o resto cai no texto padrão. */
-export function generationRequestErrorMessage(error: unknown, fallback: string): string {
-  return getApiErrorCode(error) === GENERATION_CAPACITY_ERROR_CODE ? getErrorMessage(error, fallback) : fallback;
+export function generationRequestErrorMessage(
+  error: unknown,
+  fallback: string,
+): string {
+  return getApiErrorCode(error) === GENERATION_CAPACITY_ERROR_CODE
+    ? getErrorMessage(error, fallback)
+    : fallback;
 }

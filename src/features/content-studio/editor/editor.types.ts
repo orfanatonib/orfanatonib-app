@@ -1,5 +1,5 @@
-import type { Editor } from '@tiptap/core';
-import type { TiptapDocument } from '../types';
+import type { Editor } from "@tiptap/core";
+import type { TiptapDocument } from "../types";
 
 export interface StudioDocEditorProps {
   initialJson: TiptapDocument;
@@ -17,9 +17,9 @@ export interface StudioEditorAdvancedToolsProps {
 }
 
 export enum StudioEditorDialog {
-  FORMAT = 'format',
-  LINK = 'link',
-  FIND = 'find',
+  FORMAT = "format",
+  LINK = "link",
+  FIND = "find",
 }
 
 export interface EditorTextMatch {
@@ -28,8 +28,8 @@ export interface EditorTextMatch {
 }
 
 export enum StudioEditorColorMode {
-  TEXT = 'color',
-  HIGHLIGHT = 'highlight',
+  TEXT = "color",
+  HIGHLIGHT = "highlight",
 }
 
 export interface StudioEditorColorToolsProps {

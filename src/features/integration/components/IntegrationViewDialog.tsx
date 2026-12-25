@@ -1,5 +1,16 @@
 import React from "react";
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Box, Typography, Grid, Paper, Avatar } from "@mui/material";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Box,
+  Typography,
+  Grid,
+  Paper,
+  Avatar,
+} from "@mui/material";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { IntegrationResponseDto } from "../types";
@@ -8,7 +19,10 @@ interface IntegrationViewDialogProps {
   open: boolean;
   onClose: () => void;
   integration: IntegrationResponseDto | null;
-  onImageClick?: (integration: IntegrationResponseDto, startIndex: number) => void;
+  onImageClick?: (
+    integration: IntegrationResponseDto,
+    startIndex: number,
+  ) => void;
 }
 
 export default function IntegrationViewDialog({
@@ -21,7 +35,9 @@ export default function IntegrationViewDialog({
 
   const formatDate = (dateString: string) => {
     try {
-      return format(new Date(dateString), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR });
+      return format(new Date(dateString), "dd/MM/yyyy 'às' HH:mm", {
+        locale: ptBR,
+      });
     } catch {
       return dateString;
     }
@@ -55,7 +71,8 @@ export default function IntegrationViewDialog({
               {integration.name || "Nome não informado"}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Integração Feira de Ministérios • {integration.integrationYear || "Ano não informado"}
+              Integração Feira de Ministérios •{" "}
+              {integration.integrationYear || "Ano não informado"}
             </Typography>
           </Box>
         </Box>
@@ -76,10 +93,12 @@ export default function IntegrationViewDialog({
                       position: "relative",
                       cursor: onImageClick ? "pointer" : "default",
                       transition: "transform 0.2s",
-                      "&:hover": onImageClick ? {
-                        transform: "scale(1.05)",
-                        boxShadow: 2,
-                      } : {},
+                      "&:hover": onImageClick
+                        ? {
+                            transform: "scale(1.05)",
+                            boxShadow: 2,
+                          }
+                        : {},
                     }}
                     onClick={() => onImageClick?.(integration, index)}
                   >

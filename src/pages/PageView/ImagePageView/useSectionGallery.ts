@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
-import { useMediaQuery, useTheme } from '@mui/material';
-import type { MediaItem } from 'store/slices/types';
-import { getMediaPreviewUrl } from 'utils/getMediaPreviewUrl';
-import { selectThumbnails } from '@/features/image-pages/utils';
+import { useMemo, useState } from "react";
+import { useMediaQuery, useTheme } from "@mui/material";
+import type { MediaItem } from "store/slices/types";
+import { getMediaPreviewUrl } from "utils/getMediaPreviewUrl";
+import { selectThumbnails } from "@/features/image-pages/utils";
 
 export function useSectionGallery(mediaItems: MediaItem[] | undefined) {
   const [openModal, setOpenModal] = useState(false);
@@ -10,7 +10,7 @@ export function useSectionGallery(mediaItems: MediaItem[] | undefined) {
   const [showAll, setShowAll] = useState(false);
   const [hoveredImage, setHoveredImage] = useState<number | null>(null);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const items = useMemo(() => mediaItems ?? [], [mediaItems]);
   const thumbnails = useMemo(

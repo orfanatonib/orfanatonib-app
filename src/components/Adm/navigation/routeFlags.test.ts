@@ -17,7 +17,9 @@ function readRouteFlags(source: string): Map<string, Set<string>> {
     const constant = /path=\{(\w+)\}/.exec(match[1]);
     const segment =
       literal?.[1] ??
-      (constant?.[1] === "FEED_COMMENTS_ADMIN_PATH" ? FEED_COMMENTS_ADMIN_PATH : null);
+      (constant?.[1] === "FEED_COMMENTS_ADMIN_PATH"
+        ? FEED_COMMENTS_ADMIN_PATH
+        : null);
     if (!segment) continue;
     const start = match.index ?? 0;
     const next = source.indexOf("<Route", start + match[0].length);
@@ -32,7 +34,10 @@ function readRouteFlags(source: string): Map<string, Set<string>> {
 }
 
 const enumValueByName = new Map<string, string>(
-  Object.entries(FeatureFlagKeys).map(([name, value]) => [name, value as string]),
+  Object.entries(FeatureFlagKeys).map(([name, value]) => [
+    name,
+    value as string,
+  ]),
 );
 
 describe("menu do /adm × flags das rotas", () => {
@@ -49,7 +54,10 @@ describe("menu do /adm × flags das rotas", () => {
         ]);
         for (const name of required) {
           const value = enumValueByName.get(name);
-          expect(menuFlags.has(value ?? name), `${item.id}: falta ${name}`).toBe(true);
+          expect(
+            menuFlags.has(value ?? name),
+            `${item.id}: falta ${name}`,
+          ).toBe(true);
         }
       }
     }

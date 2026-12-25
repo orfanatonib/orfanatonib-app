@@ -1,35 +1,48 @@
-import { invalidateAttendancePendings } from '@/features/attendance/pendingKeys';
-import { useMemo, useState } from 'react';
-import { registerAttendance } from '@/features/attendance/api';
-import { AttendanceType } from '@/features/attendance/types';
-import type { EventCategory, PendingForMemberDto, RegisterAttendanceDto } from '@/features/attendance/types';
-import { ATTENDANCE_ERROR_MESSAGES, ATTENDANCE_SUCCESS_MESSAGES } from '@/constants/errors';
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
-import { FEEDBACK_CLOSE_DELAY_MS } from './constants';
+import { invalidateAttendancePendings } from "@/features/attendance/pendingKeys";
+import { useMemo, useState } from "react";
+import { registerAttendance } from "@/features/attendance/api";
+import { AttendanceType } from "@/features/attendance/types";
+import type {
+  EventCategory,
+  PendingForMemberDto,
+  RegisterAttendanceDto,
+} from "@/features/attendance/types";
+import {
+  ATTENDANCE_ERROR_MESSAGES,
+  ATTENDANCE_SUCCESS_MESSAGES,
+} from "@/constants/errors";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
+import { FEEDBACK_CLOSE_DELAY_MS } from "./constants";
 
-import { isSamePending } from './utils';
+import { isSamePending } from "./utils";
 
 /** Estado e envio do registro de presença/falta pelo membro (diálogo de pendências). */
-export function useAttendancePendingForm(memberPendings: PendingForMemberDto[]) {
+export function useAttendancePendingForm(
+  memberPendings: PendingForMemberDto[],
+) {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedId, setSelectedId] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<EventCategory | null>(null);
+  const [selectedId, setSelectedId] = useState("");
+  const [selectedCategory, setSelectedCategory] =
+    useState<EventCategory | null>(null);
   const [type, setTypeState] = useState<AttendanceType>(AttendanceType.PRESENT);
-  const [comment, setComment] = useState('');
+  const [comment, setComment] = useState("");
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const selectedPending = useMemo(
-    () => memberPendings.find((p) => isSamePending(p, selectedId, selectedCategory)),
+    () =>
+      memberPendings.find((p) =>
+        isSamePending(p, selectedId, selectedCategory),
+      ),
     [memberPendings, selectedId, selectedCategory],
   );
 
   const reset = () => {
-    setSelectedId('');
+    setSelectedId("");
     setSelectedCategory(null);
     setTypeState(AttendanceType.PRESENT);
-    setComment('');
+    setComment("");
   };
 
   const open = () => {
@@ -55,7 +68,7 @@ export function useAttendancePendingForm(memberPendings: PendingForMemberDto[]) 
 
   const setType = (value: AttendanceType) => {
     setTypeState(value);
-    if (value === AttendanceType.PRESENT) setComment('');
+    if (value === AttendanceType.PRESENT) setComment("");
   };
 
   const submit = async () => {
@@ -77,7 +90,7 @@ export function useAttendancePendingForm(memberPendings: PendingForMemberDto[]) 
           ? ATTENDANCE_SUCCESS_MESSAGES.ABSENCE_REGISTERED
           : ATTENDANCE_SUCCESS_MESSAGES.PRESENCE_REGISTERED,
       );
-      setComment('');
+      setComment("");
 
       setTimeout(() => {
         setDialogOpen(false);
@@ -85,7 +98,9 @@ export function useAttendancePendingForm(memberPendings: PendingForMemberDto[]) 
         setFeedback(null);
       }, FEEDBACK_CLOSE_DELAY_MS);
     } catch (err: unknown) {
-      setError(getApiErrorMessage(err, ATTENDANCE_ERROR_MESSAGES.REGISTER_GENERIC));
+      setError(
+        getApiErrorMessage(err, ATTENDANCE_ERROR_MESSAGES.REGISTER_GENERIC),
+      );
     } finally {
       setSaving(false);
     }

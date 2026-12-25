@@ -32,7 +32,8 @@ export const SHELTERED_SORT_OPTIONS: ReadonlyArray<{
   { id: ShelteredOrderBy.CREATED_AT, label: "Criado em" },
 ];
 
-export const GOOGLE_MAPS_SEARCH_URL = "https://www.google.com/maps/search/?api=1&query=";
+export const GOOGLE_MAPS_SEARCH_URL =
+  "https://www.google.com/maps/search/?api=1&query=";
 
 export const SHELTERED_MESSAGES = {
   LIST_ERROR: "Erro ao listar acolhidos",
@@ -41,7 +42,8 @@ export const SHELTERED_MESSAGES = {
   DELETE_ERROR: "Erro ao remover acolhido",
   SHELTERS_ERROR: "Falha ao carregar abrigos",
   INVALID_BIRTH_DATE: "Data de nascimento inválida. Use o formato DD/MM/AAAA.",
-  INVALID_JOINED_AT: 'Data "No abrigo desde" inválida. Use o formato DD/MM/AAAA.',
+  INVALID_JOINED_AT:
+    'Data "No abrigo desde" inválida. Use o formato DD/MM/AAAA.',
   EMPTY_TITLE: "Nenhum acolhido encontrado",
   EMPTY_HINT: "Nenhum acolhido cadastrado ainda. Use o botão Criar acolhido.",
   NO_SHELTER: "Sem abrigo",
@@ -63,8 +65,16 @@ export const SHELTERED_TESTID = {
 } as const;
 
 /** Opções do select de ordenação: `campo:ORDEM` (o servidor recebe `orderBy` + `order`). */
-export const SHELTERED_SORT_FIELD_OPTIONS: ReadonlyArray<{ value: string; label: string }> =
-  SHELTERED_SORT_OPTIONS.flatMap((option) => [
-    { value: `${option.id}:${SortOrder.ASC}`, label: `${option.label} (crescente)` },
-    { value: `${option.id}:${SortOrder.DESC}`, label: `${option.label} (decrescente)` },
-  ]);
+export const SHELTERED_SORT_FIELD_OPTIONS: ReadonlyArray<{
+  value: string;
+  label: string;
+}> = SHELTERED_SORT_OPTIONS.flatMap((option) => [
+  {
+    value: `${option.id}:${SortOrder.ASC}`,
+    label: `${option.label} (crescente)`,
+  },
+  {
+    value: `${option.id}:${SortOrder.DESC}`,
+    label: `${option.label} (decrescente)`,
+  },
+]);

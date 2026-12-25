@@ -2,13 +2,22 @@ import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "./constants";
 import type { PromptPreference } from "./types";
 
 /** Quantas etapas o administrador personalizou, e de quantas. */
-export function promptCustomisationSummary(preferences: readonly PromptPreference[] | undefined): { customised: number; total: number } {
+export function promptCustomisationSummary(
+  preferences: readonly PromptPreference[] | undefined,
+): { customised: number; total: number } {
   const list = preferences ?? [];
-  return { customised: list.filter((item) => Boolean(item.customPrompt?.trim())).length, total: list.length };
+  return {
+    customised: list.filter((item) => Boolean(item.customPrompt?.trim()))
+      .length,
+    total: list.length,
+  };
 }
 
 /** "2 etapas personalizadas de 6", ou o aviso de que tudo está no padrão. */
-export function promptSummaryLabel(summary: { customised: number; total: number }): string {
+export function promptSummaryLabel(summary: {
+  customised: number;
+  total: number;
+}): string {
   if (summary.total === 0) return "";
   if (summary.customised === 0) return "Todas as etapas no padrão oficial";
   return `${summary.customised} ${summary.customised === 1 ? "etapa personalizada" : "etapas personalizadas"} de ${summary.total}`;
@@ -18,7 +27,10 @@ export function promptSummaryLabel(summary: { customised: number; total: number 
  * O usuário apagou a orientação que estava salva? Campo vazio não é uma orientação válida,
  * mas é o que alguém faz para deixar de personalizar: a tela trata como "voltar ao padrão".
  */
-export function isClearingSavedPrompt(value: string, preference: Pick<PromptPreference, "customPrompt"> | undefined): boolean {
+export function isClearingSavedPrompt(
+  value: string,
+  preference: Pick<PromptPreference, "customPrompt"> | undefined,
+): boolean {
   return value.trim() === "" && Boolean(preference?.customPrompt?.trim());
 }
 
@@ -26,8 +38,10 @@ export function isClearingSavedPrompt(value: string, preference: Pick<PromptPref
 export function promptValidationMessage(value: string): string | null {
   const length = value.trim().length;
   if (length === 0) return null;
-  if (value.length > PROMPT_MAX_LENGTH) return `O texto passou do limite de ${PROMPT_MAX_LENGTH} caracteres.`;
-  if (length < PROMPT_MIN_LENGTH) return `Escreva pelo menos ${PROMPT_MIN_LENGTH} caracteres.`;
+  if (value.length > PROMPT_MAX_LENGTH)
+    return `O texto passou do limite de ${PROMPT_MAX_LENGTH} caracteres.`;
+  if (length < PROMPT_MIN_LENGTH)
+    return `Escreva pelo menos ${PROMPT_MIN_LENGTH} caracteres.`;
   return null;
 }
 

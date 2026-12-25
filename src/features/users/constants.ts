@@ -70,7 +70,11 @@ export const USERS_FILTER_FIELDS: AdminFilterField[] = [
       { value: "incomplete", label: "Incompletos" },
     ],
   },
-  { kind: "date", key: USERS_FILTER_KEYS.CREATED_FROM, label: "Criado a partir de" },
+  {
+    kind: "date",
+    key: USERS_FILTER_KEYS.CREATED_FROM,
+    label: "Criado a partir de",
+  },
   { kind: "date", key: USERS_FILTER_KEYS.CREATED_TO, label: "Criado até" },
   {
     kind: "select",

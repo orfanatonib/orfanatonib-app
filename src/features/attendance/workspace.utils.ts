@@ -185,7 +185,10 @@ export const flattenAndFilterHistoryEntries = (
 ): AttendanceHistoryEntry[] => {
   const needle = normalizeAttendanceSearch(search);
   return shelters
-    .filter((shelter) => !filters.shelterId || shelter.shelterId === filters.shelterId)
+    .filter(
+      (shelter) =>
+        !filters.shelterId || shelter.shelterId === filters.shelterId,
+    )
     .flatMap((shelter) =>
       shelter.teams.flatMap((team) =>
         team.schedules.map((schedule) => ({
@@ -197,7 +200,8 @@ export const flattenAndFilterHistoryEntries = (
       ),
     )
     .filter(({ shelter, team, schedule }) => {
-      if (filters.category && schedule.category !== filters.category) return false;
+      if (filters.category && schedule.category !== filters.category)
+        return false;
       if (!matchesSheetStatus(schedule, filters.status)) return false;
       if (!needle) return true;
       const membersText = schedule.attendanceRecords
@@ -218,7 +222,8 @@ export const summarizeHistoryEntries = (
     (acc, { schedule }) => ({
       total: acc.total + 1,
       visits: acc.visits + (schedule.category === EventCategory.VISIT ? 1 : 0),
-      meetings: acc.meetings + (schedule.category === EventCategory.MEETING ? 1 : 0),
+      meetings:
+        acc.meetings + (schedule.category === EventCategory.MEETING ? 1 : 0),
       present: acc.present + schedule.presentCount,
       absent: acc.absent + schedule.absentCount,
       pending: acc.pending + schedule.pendingCount,
@@ -269,7 +274,10 @@ export const flattenAndFilterPendingEntries = (
 ): AttendancePendingEntry[] => {
   const needle = normalizeAttendanceSearch(search);
   return teams
-    .filter((team) => !filters.shelterName || team.shelterName === filters.shelterName)
+    .filter(
+      (team) =>
+        !filters.shelterName || team.shelterName === filters.shelterName,
+    )
     .flatMap((team) =>
       team.pendings.map((pending) => ({
         id: `${pending.scheduleId}-${pending.category}`,
@@ -278,9 +286,12 @@ export const flattenAndFilterPendingEntries = (
       })),
     )
     .filter(({ team, pending }) => {
-      if (filters.category && pending.category !== filters.category) return false;
+      if (filters.category && pending.category !== filters.category)
+        return false;
       if (!needle) return true;
-      const pendingNames = pending.pendingMembers.map((m) => m.memberName).join(" ");
+      const pendingNames = pending.pendingMembers
+        .map((m) => m.memberName)
+        .join(" ");
       const haystack = normalizeAttendanceSearch(
         `${team.shelterName} ${team.teamName} ${pending.lessonContent ?? ""} ${pending.location ?? ""} ${pendingNames}`,
       );
@@ -313,9 +324,13 @@ export const getMemberInitials = (name: string): string => {
     .filter(Boolean);
   if (tokens.length === 0) return "?";
   if (tokens.length === 1) {
-    return tokens[0].slice(0, ATTENDANCE_INITIALS_MAX_CHARS).toLocaleUpperCase("pt-BR");
+    return tokens[0]
+      .slice(0, ATTENDANCE_INITIALS_MAX_CHARS)
+      .toLocaleUpperCase("pt-BR");
   }
-  return (tokens[0][0] + tokens[tokens.length - 1][0]).toLocaleUpperCase("pt-BR");
+  return (tokens[0][0] + tokens[tokens.length - 1][0]).toLocaleUpperCase(
+    "pt-BR",
+  );
 };
 
 export const calculateAttendanceProgress = (

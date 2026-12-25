@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Button } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import DescriptionIcon from '@mui/icons-material/Description';
-import DownloadButton from './DownloadButton';
-import { VISIT_MATERIAL_MEDIA_CONFIG } from '@/features/visit-materials/constants';
-import { VisitMaterialMediaSection } from '@/features/visit-materials/types';
-import VisitMediaCard from './VisitMediaCard';
-import { formatMediaSizeMb } from './utils';
-import { MediaItem } from 'store/slices/types';
-import { getMediaPreviewUrl } from 'utils/getMediaPreviewUrl';
-import MediaDocumentPreviewModal from 'utils/MediaDocumentPreviewModal';
+import { useState } from "react";
+import { Button } from "@mui/material";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import DescriptionIcon from "@mui/icons-material/Description";
+import DownloadButton from "./DownloadButton";
+import { VISIT_MATERIAL_MEDIA_CONFIG } from "@/features/visit-materials/constants";
+import { VisitMaterialMediaSection } from "@/features/visit-materials/types";
+import VisitMediaCard from "./VisitMediaCard";
+import { formatMediaSizeMb } from "./utils";
+import { MediaItem } from "store/slices/types";
+import { getMediaPreviewUrl } from "utils/getMediaPreviewUrl";
+import MediaDocumentPreviewModal from "utils/MediaDocumentPreviewModal";
 
 interface Props {
   document: MediaItem;
@@ -25,7 +25,9 @@ export default function VisitDocumentViewer({ document }: Props) {
     <VisitMediaCard
       testId="visit-media-document"
       icon={DescriptionIcon}
-      accentColor={VISIT_MATERIAL_MEDIA_CONFIG[VisitMaterialMediaSection.DOCUMENTS].color}
+      accentColor={
+        VISIT_MATERIAL_MEDIA_CONFIG[VisitMaterialMediaSection.DOCUMENTS].color
+      }
       title={document.title}
       fileSize={fileSize}
       description={document.description}
@@ -38,13 +40,15 @@ export default function VisitDocumentViewer({ document }: Props) {
             startIcon={<VisibilityIcon />}
             onClick={() => setOpen(true)}
             disabled={!previewUrl}
-            sx={{ minHeight: 44, textTransform: 'none', fontWeight: 600 }}
+            sx={{ minHeight: 44, textTransform: "none", fontWeight: 600 }}
           >
-            {previewUrl ? 'Visualizar documento' : 'Visualização não disponível'}
+            {previewUrl
+              ? "Visualizar documento"
+              : "Visualização não disponível"}
           </Button>
           <DownloadButton
             url={document.url}
-            filename={document.originalName || document.title || 'documento'}
+            filename={document.originalName || document.title || "documento"}
             size="medium"
             fullWidth
           />

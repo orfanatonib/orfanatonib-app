@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { aiLessonsService } from './api';
-import { downloadLessonPdf, lessonPdfError } from './pdf';
+import { useEffect, useRef, useState } from "react";
+import { aiLessonsService } from "./api";
+import { downloadLessonPdf, lessonPdfError } from "./pdf";
 
 /** Downloads the consolidated PDF of a fully approved package. */
 export function useLessonPackageDownload(lessonId: string, fileName: string) {

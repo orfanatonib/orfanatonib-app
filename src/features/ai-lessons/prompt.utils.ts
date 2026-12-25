@@ -1,5 +1,5 @@
-import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from './constants';
-import type { AdminPromptPreference, PromptLocalDrafts } from './types';
+import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "./constants";
+import type { AdminPromptPreference, PromptLocalDrafts } from "./types";
 
 /**
  * Regras puras da tela de orientações de criação.
@@ -10,25 +10,32 @@ import type { AdminPromptPreference, PromptLocalDrafts } from './types';
 
 /** Quantas etapas o administrador personalizou, e de quantas. */
 export function promptCustomisationSummary(
-  preferences: readonly AdminPromptPreference[] | undefined
+  preferences: readonly AdminPromptPreference[] | undefined,
 ): { customised: number; total: number } {
   const list = preferences ?? [];
   return {
-    customised: list.filter((item) => Boolean(item.customPrompt?.trim())).length,
+    customised: list.filter((item) => Boolean(item.customPrompt?.trim()))
+      .length,
     total: list.length,
   };
 }
 
 /** "2 etapas personalizadas de 8", ou o aviso de que tudo está no padrão. */
-export function promptSummaryLabel(summary: { customised: number; total: number }): string {
-  if (summary.total === 0) return '';
-  if (summary.customised === 0) return 'Todas as etapas no padrão oficial';
-  const what = summary.customised === 1 ? 'etapa personalizada' : 'etapas personalizadas';
+export function promptSummaryLabel(summary: {
+  customised: number;
+  total: number;
+}): string {
+  if (summary.total === 0) return "";
+  if (summary.customised === 0) return "Todas as etapas no padrão oficial";
+  const what =
+    summary.customised === 1 ? "etapa personalizada" : "etapas personalizadas";
   return `${summary.customised} ${what} de ${summary.total}`;
 }
 
 /** Quantas etapas têm texto digitado e ainda não salvo. */
-export function promptPendingCount(drafts: PromptLocalDrafts | undefined): number {
+export function promptPendingCount(
+  drafts: PromptLocalDrafts | undefined,
+): number {
   return Object.keys(drafts ?? {}).length;
 }
 
@@ -41,9 +48,9 @@ export function promptPendingCount(drafts: PromptLocalDrafts | undefined): numbe
  */
 export function isClearingSavedPrompt(
   value: string,
-  preference: Pick<AdminPromptPreference, 'customPrompt'> | undefined
+  preference: Pick<AdminPromptPreference, "customPrompt"> | undefined,
 ): boolean {
-  return value.trim() === '' && Boolean(preference?.customPrompt?.trim());
+  return value.trim() === "" && Boolean(preference?.customPrompt?.trim());
 }
 
 /** Por que o texto não pode ser salvo, ou `null` quando pode. */
@@ -61,15 +68,18 @@ export function promptValidationMessage(value: string): string | null {
 
 /** "salva em 11/11/2026 às 12:30", no fuso de quem está olhando. */
 export function promptSavedLabel(iso: string | null | undefined): string {
-  if (!iso) return '';
+  if (!iso) return "";
   const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  const day = date.toLocaleDateString('pt-BR');
-  const time = date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (Number.isNaN(date.getTime())) return "";
+  const day = date.toLocaleDateString("pt-BR");
+  const time = date.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
   return `salva em ${day} às ${time}`;
 }
 
 /** Primeiro nome, para o aviso de que as orientações são pessoais. */
 export function firstName(name: string | null | undefined): string {
-  return (name ?? '').trim().split(/\s+/)[0] ?? '';
+  return (name ?? "").trim().split(/\s+/)[0] ?? "";
 }

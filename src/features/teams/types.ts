@@ -49,4 +49,3 @@ export type TeamSimpleDto = {
   createdAt: string;
   updatedAt: string;
 };
-

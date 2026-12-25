@@ -1,13 +1,13 @@
-import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-import apiAxios from '@/config/axiosConfig';
-import { MediaItem } from '@/store/slices/types';
-import { API_ERROR_MESSAGES } from '@/constants/errors';
-import { logger } from '@/utils/logger';
+import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
+import apiAxios from "@/config/axiosConfig";
+import { MediaItem } from "@/store/slices/types";
+import { API_ERROR_MESSAGES } from "@/constants/errors";
+import { logger } from "@/utils/logger";
 
 export enum UserRole {
-  ADMIN = 'admin',
-  LEADER = 'leader',
-  MEMBER = 'member',
+  ADMIN = "admin",
+  LEADER = "leader",
+  MEMBER = "member",
 }
 
 interface AddressLite {
@@ -119,7 +119,10 @@ interface AuthState {
   initialized: boolean;
   error: string | null;
   googleUser: GoogleUser | null;
-  emailVerificationAlert?: { verificationEmailSent: boolean; message?: string } | null;
+  emailVerificationAlert?: {
+    verificationEmailSent: boolean;
+    message?: string;
+  } | null;
 }
 
 const initialState: AuthState = {
@@ -135,59 +138,62 @@ const initialState: AuthState = {
 };
 
 const IS_DEV = import.meta.env.DEV === true;
-const DEBUG_AUTH = import.meta.env.VITE_DEBUG_AUTH === 'true';
+const DEBUG_AUTH = import.meta.env.VITE_DEBUG_AUTH === "true";
 
 const log = (message: string, ...args: unknown[]) => {
-  if (IS_DEV || DEBUG_AUTH) logger.debug(message, { feature: 'auth', metadata: { args } });
+  if (IS_DEV || DEBUG_AUTH)
+    logger.debug(message, { feature: "auth", metadata: { args } });
 };
 
-const clean = (s: string) => s.replace(/^"|"$/g, '');
+const clean = (s: string) => s.replace(/^"|"$/g, "");
 
-export const fetchCurrentUser = createAsyncThunk<User, void, { rejectValue: string }>(
-  'auth/fetchCurrentUser',
-  async (_, { getState, rejectWithValue }) => {
-    const state = getState() as { auth: AuthState };
-    const token = state.auth.accessToken;
+export const fetchCurrentUser = createAsyncThunk<
+  User,
+  void,
+  { rejectValue: string }
+>("auth/fetchCurrentUser", async (_, { getState, rejectWithValue }) => {
+  const state = getState() as { auth: AuthState };
+  const token = state.auth.accessToken;
 
-    if (!token || typeof token !== 'string' || token.trim() === '') {
-      log('[Auth] No valid token found.');
-      return rejectWithValue('No valid access token found');
-    }
-
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-      const response = await apiAxios.get<User>('/auth/me', {
-        headers: { Authorization: `Bearer ${token}` },
-        signal: controller.signal,
-      });
-
-      clearTimeout(timeoutId);
-      return response.data;
-    } catch (error: unknown) {
-      const failure = error as {
-        name?: string;
-        code?: string;
-        response?: { data?: { message?: string } };
-      } | null;
-      if (failure?.name === 'AbortError' || failure?.code === 'ECONNABORTED') {
-        log('[Auth] Request timeout');
-        return rejectWithValue('Timeout ao verificar autenticação');
-      }
-      const errorMessage = failure?.response?.data?.message || API_ERROR_MESSAGES.FETCH_USER;
-      log('[Auth] Error fetching user:', errorMessage);
-      return rejectWithValue(errorMessage);
-    }
+  if (!token || typeof token !== "string" || token.trim() === "") {
+    log("[Auth] No valid token found.");
+    return rejectWithValue("No valid access token found");
   }
-);
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    const response = await apiAxios.get<User>("/auth/me", {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+    return response.data;
+  } catch (error: unknown) {
+    const failure = error as {
+      name?: string;
+      code?: string;
+      response?: { data?: { message?: string } };
+    } | null;
+    if (failure?.name === "AbortError" || failure?.code === "ECONNABORTED") {
+      log("[Auth] Request timeout");
+      return rejectWithValue("Timeout ao verificar autenticação");
+    }
+    const errorMessage =
+      failure?.response?.data?.message || API_ERROR_MESSAGES.FETCH_USER;
+    log("[Auth] Error fetching user:", errorMessage);
+    return rejectWithValue(errorMessage);
+  }
+});
 
 export const initAuth = createAsyncThunk<void, void, { rejectValue: string }>(
-  'auth/initAuth',
+  "auth/initAuth",
   async (_, { dispatch, rejectWithValue }) => {
     try {
-      const rawAccess = localStorage.getItem('accessToken');
-      const rawRefresh = localStorage.getItem('refreshToken');
+      const rawAccess = localStorage.getItem("accessToken");
+      const rawRefresh = localStorage.getItem("refreshToken");
 
       if (rawAccess && rawRefresh) {
         const accessToken = clean(rawAccess);
@@ -197,31 +203,40 @@ export const initAuth = createAsyncThunk<void, void, { rejectValue: string }>(
         try {
           const fetchPromise = dispatch(fetchCurrentUser()).unwrap();
           const timeoutPromise = new Promise((_, reject) =>
-            setTimeout(() => reject(new Error('Init timeout')), 12000)
+            setTimeout(() => reject(new Error("Init timeout")), 12000),
           );
 
           await Promise.race([fetchPromise, timeoutPromise]);
         } catch (e) {
-          log('[Auth] Init failed, logging out:', e);
+          log("[Auth] Init failed, logging out:", e);
           dispatch(logout());
         }
       }
     } catch (e: unknown) {
-      log('[Auth] Init error:', e);
-      return rejectWithValue('Falha ao inicializar auth');
+      log("[Auth] Init error:", e);
+      return rejectWithValue("Falha ao inicializar auth");
     }
-  }
+  },
 );
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     login: (
       state,
-      action: PayloadAction<{ accessToken: string; refreshToken: string; user?: User; emailVerificationAlert?: { verificationEmailSent: boolean; message?: string } | null }>
+      action: PayloadAction<{
+        accessToken: string;
+        refreshToken: string;
+        user?: User;
+        emailVerificationAlert?: {
+          verificationEmailSent: boolean;
+          message?: string;
+        } | null;
+      }>,
     ) => {
-      const { accessToken, refreshToken, user, emailVerificationAlert } = action.payload;
+      const { accessToken, refreshToken, user, emailVerificationAlert } =
+        action.payload;
       state.accessToken = clean(accessToken);
       state.refreshToken = clean(refreshToken);
       state.isAuthenticated = true;
@@ -233,10 +248,10 @@ const authSlice = createSlice({
         state.emailVerificationAlert = null;
       }
       try {
-        localStorage.setItem('accessToken', state.accessToken!);
-        localStorage.setItem('refreshToken', state.refreshToken!);
+        localStorage.setItem("accessToken", state.accessToken!);
+        localStorage.setItem("refreshToken", state.refreshToken!);
       } catch (e) {
-        logger.warn('Failed to save auth to localStorage', undefined, e);
+        logger.warn("Failed to save auth to localStorage", undefined, e);
       }
     },
     logout: (state) => {
@@ -249,13 +264,19 @@ const authSlice = createSlice({
       state.initialized = true;
       state.emailVerificationAlert = null;
       try {
-        localStorage.removeItem('accessToken');
-        localStorage.removeItem('refreshToken');
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
       } catch (e) {
-        logger.warn('Failed to remove auth from localStorage', undefined, e);
+        logger.warn("Failed to remove auth from localStorage", undefined, e);
       }
     },
-    setEmailVerificationAlert: (state, action: PayloadAction<{ verificationEmailSent: boolean; message?: string } | null>) => {
+    setEmailVerificationAlert: (
+      state,
+      action: PayloadAction<{
+        verificationEmailSent: boolean;
+        message?: string;
+      } | null>,
+    ) => {
       state.emailVerificationAlert = action.payload;
     },
     setError: (state, action: PayloadAction<string>) => {
@@ -281,7 +302,7 @@ const authSlice = createSlice({
       .addCase(initAuth.rejected, (state, action) => {
         state.loadingUser = false;
         state.initialized = true;
-        state.error = (action.payload as string) || 'Falha ao inicializar auth';
+        state.error = (action.payload as string) || "Falha ao inicializar auth";
       })
 
       .addCase(fetchCurrentUser.pending, (state) => {
@@ -300,16 +321,23 @@ const authSlice = createSlice({
         state.isAuthenticated = false;
         state.accessToken = null;
         state.refreshToken = null;
-        state.error = (action.payload as string) || 'Erro desconhecido';
+        state.error = (action.payload as string) || "Erro desconhecido";
         try {
-          localStorage.removeItem('accessToken');
-          localStorage.removeItem('refreshToken');
+          localStorage.removeItem("accessToken");
+          localStorage.removeItem("refreshToken");
         } catch (e) {
-          logger.warn('Failed to clear auth from localStorage', undefined, e);
+          logger.warn("Failed to clear auth from localStorage", undefined, e);
         }
       });
   },
 });
 
-export const { login, logout, setError, setGoogleUser, clearGoogleUser, setEmailVerificationAlert } = authSlice.actions;
+export const {
+  login,
+  logout,
+  setError,
+  setGoogleUser,
+  clearGoogleUser,
+  setEmailVerificationAlert,
+} = authSlice.actions;
 export default authSlice.reducer;

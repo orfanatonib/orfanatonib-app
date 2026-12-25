@@ -1,8 +1,8 @@
-import type { AxiosRequestConfig } from 'axios';
+import type { AxiosRequestConfig } from "axios";
 
-import apiAxios from '@/config/axiosConfig';
+import apiAxios from "@/config/axiosConfig";
 
-import { FEATURE_FLAGS_ENDPOINT } from './constants';
+import { FEATURE_FLAGS_ENDPOINT } from "./constants";
 import type {
   CreateFeatureFlagRequest,
   FeatureFlagQuery,
@@ -12,7 +12,7 @@ import type {
   PaginatedFeatureFlags,
   SetFeatureFlagEnabledRequest,
   UpdateFeatureFlagRequest,
-} from './types';
+} from "./types";
 
 function flagPath(key: string): string {
   return `${FEATURE_FLAGS_ENDPOINT}/${encodeURIComponent(key)}`;

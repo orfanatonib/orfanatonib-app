@@ -29,6 +29,7 @@ export function roleAvatarColor(role?: string): string {
   return "grey.500";
 }
 
-export const roleLabel = (role?: string): string => ROLE_LABELS[role as UserRole] || DEFAULT_ROLE_LABEL;
+export const roleLabel = (role?: string): string =>
+  ROLE_LABELS[role as UserRole] || DEFAULT_ROLE_LABEL;
 
 export const yesNo = (value: boolean): string => (value ? "Sim" : "Não");

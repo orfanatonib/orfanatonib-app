@@ -67,22 +67,43 @@ const toEditForm = (sheltered: ShelteredResponseDto): EditShelteredForm => ({
     : null,
 });
 
-
 /** Campos da toolbar padrão: um por filtro que a API de `/sheltered` aceita (a busca geral é o campo de busca). */
 const FILTER_FIELDS: AdminFilterField[] = [
-  { kind: "select", key: "sort", label: "Ordenar por", allLabel: null, options: [...SHELTERED_SORT_FIELD_OPTIONS] },
+  {
+    kind: "select",
+    key: "sort",
+    label: "Ordenar por",
+    allLabel: null,
+    options: [...SHELTERED_SORT_FIELD_OPTIONS],
+  },
   {
     kind: "select",
     key: "gender",
     label: "Gênero",
     allLabel: "Todos",
     options: [
-      { value: ShelteredGender.MALE, label: GENDER_LABELS[ShelteredGender.MALE] },
-      { value: ShelteredGender.FEMALE, label: GENDER_LABELS[ShelteredGender.FEMALE] },
+      {
+        value: ShelteredGender.MALE,
+        label: GENDER_LABELS[ShelteredGender.MALE],
+      },
+      {
+        value: ShelteredGender.FEMALE,
+        label: GENDER_LABELS[ShelteredGender.FEMALE],
+      },
     ],
   },
-  { kind: "text", key: "shelterSearchingString", label: "Abrigo", placeholder: "Nome, cidade ou estado" },
-  { kind: "text", key: "addressFilter", label: "Endereço", placeholder: "Rua, bairro, cidade" },
+  {
+    kind: "text",
+    key: "shelterSearchingString",
+    label: "Abrigo",
+    placeholder: "Nome, cidade ou estado",
+  },
+  {
+    kind: "text",
+    key: "addressFilter",
+    label: "Endereço",
+    placeholder: "Rua, bairro, cidade",
+  },
   { kind: "date", key: "birthDateFrom", label: "Nascimento a partir de" },
   { kind: "date", key: "birthDateTo", label: "Nascimento até" },
   { kind: "date", key: "joinedFrom", label: "No abrigo desde" },
@@ -92,13 +113,18 @@ const FILTER_FIELDS: AdminFilterField[] = [
 const DEFAULT_FILTERS = { sort: SHELTERED_SORT_DEFAULT_VALUE };
 
 /** Traduz o estado da lista (busca, filtros, página 1-indexada) para `GET /sheltered`. */
-const fetchSheltered: AdminListFetcher<ShelteredResponseDto> = async (params, signal) => {
+const fetchSheltered: AdminListFetcher<ShelteredResponseDto> = async (
+  params,
+  signal,
+) => {
   const { filters } = params;
   const { sortBy, order } = splitSort(filters.sort);
   const { data, meta } = await apiFetchShelteredList({
     page: params.page,
     limit: params.limit,
-    sort: sortBy ? { id: sortBy as ShelteredOrderBy, desc: order === "DESC" } : null,
+    sort: sortBy
+      ? { id: sortBy as ShelteredOrderBy, desc: order === "DESC" }
+      : null,
     filters: {
       searchString: params.search,
       shelterSearchingString: filters.shelterSearchingString,
@@ -124,8 +150,12 @@ export default function ShelteredManager() {
 
   const refetch = useCallback(async () => list.reload(), [list.reload]);
 
-  const { viewing, setViewing, loading: viewingLoading, fetchSheltered: loadSheltered } =
-    useShelteredDetails();
+  const {
+    viewing,
+    setViewing,
+    loading: viewingLoading,
+    fetchSheltered: loadSheltered,
+  } = useShelteredDetails();
 
   const {
     dialogLoading,
@@ -138,7 +168,8 @@ export default function ShelteredManager() {
 
   const [creating, setCreating] = useState<CreateShelteredForm | null>(null);
   const [editing, setEditing] = useState<EditShelteredForm | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState<ShelteredResponseDto | null>(null);
+  const [confirmDelete, setConfirmDelete] =
+    useState<ShelteredResponseDto | null>(null);
 
   const handleOpenView = (row: ShelteredResponseDto) => {
     setViewing(row);
@@ -182,7 +213,9 @@ export default function ShelteredManager() {
       fields={FILTER_FIELDS}
       list={list}
       emptyMessage={SHELTERED_MESSAGES.EMPTY_HINT}
-      emptyIcon={<ChildCare aria-hidden sx={{ fontSize: 56, color: "text.secondary" }} />}
+      emptyIcon={
+        <ChildCare aria-hidden sx={{ fontSize: 56, color: "text.secondary" }} />
+      }
       columns={buildShelteredColumns(rowActions)}
       rowKey={(row) => row.id}
       renderCard={(row) => <ShelteredCard sheltered={row} {...rowActions} />}
@@ -197,7 +230,12 @@ export default function ShelteredManager() {
             setCreating(emptyCreateForm());
           }}
           data-testid="sheltered-create"
-          sx={{ minHeight: MIN_TOUCH_TARGET_PX, textTransform: "none", fontWeight: 600, whiteSpace: "nowrap" }}
+          sx={{
+            minHeight: MIN_TOUCH_TARGET_PX,
+            textTransform: "none",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+          }}
         >
           Criar acolhido
         </Button>

@@ -1,7 +1,10 @@
-import api from '@/config/axiosConfig';
-import type { AdminListFetcher } from '@/components/common/admin-shell/types';
-import { FEED_COMMENT_ITEMS_ENDPOINT, FEED_SECTIONS_ENDPOINT } from './constants';
-import { toModerationQuery } from './utils';
+import api from "@/config/axiosConfig";
+import type { AdminListFetcher } from "@/components/common/admin-shell/types";
+import {
+  FEED_COMMENT_ITEMS_ENDPOINT,
+  FEED_SECTIONS_ENDPOINT,
+} from "./constants";
+import { toModerationQuery } from "./utils";
 import type {
   CreateFeedCommentPayload,
   FeedCommentCounts,
@@ -12,7 +15,7 @@ import type {
   OwnFeedComment,
   OwnFeedCommentsPage,
   RejectFeedCommentPayload,
-} from './types';
+} from "./types";
 
 /** Cada tela mostra o próprio erro: o toast global não duplica a mensagem. */
 const OWN_ERRORS = { skipGlobalError: true } as const;
@@ -57,9 +60,14 @@ export async function apiListModerationComments(
  * a contagem por status (as abas); ela segue para `onCounts` sem alterar o contrato da lista.
  */
 export const createModerationFetcher =
-  (onCounts: (counts: FeedCommentCounts) => void): AdminListFetcher<ModerationFeedComment> =>
+  (
+    onCounts: (counts: FeedCommentCounts) => void,
+  ): AdminListFetcher<ModerationFeedComment> =>
   async (params, signal) => {
-    const data = await apiListModerationComments(toModerationQuery(params), signal);
+    const data = await apiListModerationComments(
+      toModerationQuery(params),
+      signal,
+    );
     if (!signal.aborted) onCounts(data.counts);
     return {
       items: data.items,
@@ -78,7 +86,9 @@ export async function apiGetPendingFeedCommentsCount(
   return data;
 }
 
-export async function apiApproveFeedComment(id: string): Promise<OwnFeedComment> {
+export async function apiApproveFeedComment(
+  id: string,
+): Promise<OwnFeedComment> {
   const { data } = await api.patch<OwnFeedComment>(
     `${FEED_COMMENT_ITEMS_ENDPOINT}/${id}/approve`,
     {},

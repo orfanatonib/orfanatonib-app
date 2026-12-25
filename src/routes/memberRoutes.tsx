@@ -93,7 +93,9 @@ export function renderMemberRoutes() {
             path={`${MEMBER_SUBPAGE_PATHS.ideas}/:id`}
             element={flaggedElement(
               FeatureFlagKeys.IDEAS_SHARING,
-              <Pages.MemberContentPage entityType={MediaTargetType.IdeasPage} />,
+              <Pages.MemberContentPage
+                entityType={MediaTargetType.IdeasPage}
+              />,
             )}
           />
           <Route
@@ -107,7 +109,9 @@ export function renderMemberRoutes() {
             path={`${MEMBER_SUBPAGE_PATHS.videos}/:id`}
             element={flaggedElement(
               FeatureFlagKeys.TRAINING_VIDEOS,
-              <Pages.MemberContentPage entityType={MediaTargetType.VideosPage} />,
+              <Pages.MemberContentPage
+                entityType={MediaTargetType.VideosPage}
+              />,
             )}
           />
           <Route element={<ProtectedRoute requiredRole={ADMIN_OR_LEADER} />}>
@@ -150,11 +154,7 @@ export function renderMemberRoutes() {
 
       {/* Endereços antigos da Área do Membro (e Integrações FM, que saiu do /adm) redirecionam. */}
       {Object.entries(MEMBER_LEGACY_PATH_REDIRECTS).map(([from, to]) => (
-        <Route
-          key={from}
-          path={from}
-          element={<Navigate to={to} replace />}
-        />
+        <Route key={from} path={from} element={<Navigate to={to} replace />} />
       ))}
     </>
   );

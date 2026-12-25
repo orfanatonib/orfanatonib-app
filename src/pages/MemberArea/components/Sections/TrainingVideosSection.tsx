@@ -1,17 +1,19 @@
-import React, { useMemo } from 'react';
-import { Box } from '@mui/material';
-import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { MediaTargetType } from '@/store/slices/types';
-import { selectVideoRoutes } from '@/store/selectors/routeSelectors';
-import { MemberGalleryGrid } from '../Gallery';
-import { MEMBER_VIDEOS_COPY } from '../../constants/sections';
-import { MEMBER_NAV_ITEMS } from '../../constants/navigation';
-import { MemberNavItemId } from '../../types/navigation';
-import type { MemberGalleryItem } from '../../types/gallery';
-import { buildMemberContentPath } from '../../utils/navigation';
+import React, { useMemo } from "react";
+import { Box } from "@mui/material";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { MediaTargetType } from "@/store/slices/types";
+import { selectVideoRoutes } from "@/store/selectors/routeSelectors";
+import { MemberGalleryGrid } from "../Gallery";
+import { MEMBER_VIDEOS_COPY } from "../../constants/sections";
+import { MEMBER_NAV_ITEMS } from "../../constants/navigation";
+import { MemberNavItemId } from "../../types/navigation";
+import type { MemberGalleryItem } from "../../types/gallery";
+import { buildMemberContentPath } from "../../utils/navigation";
 
-const ACCENT = MEMBER_NAV_ITEMS.find((item) => item.id === MemberNavItemId.Videos)?.accentColor ?? '#4f46e5';
+const ACCENT =
+  MEMBER_NAV_ITEMS.find((item) => item.id === MemberNavItemId.Videos)
+    ?.accentColor ?? "#4f46e5";
 
 const TrainingVideosSection: React.FC = () => {
   const navigate = useNavigate();
@@ -30,7 +32,9 @@ const TrainingVideosSection: React.FC = () => {
 
   const handleSelect = (id: string) => {
     const route = videoRoutes.find((candidate) => candidate.id === id);
-    const target = route ? buildMemberContentPath(MediaTargetType.VideosPage, route.idToFetch) : null;
+    const target = route
+      ? buildMemberContentPath(MediaTargetType.VideosPage, route.idToFetch)
+      : null;
     if (target) navigate(target);
   };
 

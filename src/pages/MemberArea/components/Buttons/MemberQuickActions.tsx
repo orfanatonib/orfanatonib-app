@@ -13,7 +13,10 @@ import type { MemberQuickActionsProps } from "../../types";
 const MemberQuickActions = ({ references }: MemberQuickActionsProps) => {
   const featureFlags = useSelector(selectAllFeatureFlags);
   const dynamicRoutes = useVisibleRoutes();
-  const visibleDynamicPaths = useMemo(() => dynamicRoutes.map((route) => route.path), [dynamicRoutes]);
+  const visibleDynamicPaths = useMemo(
+    () => dynamicRoutes.map((route) => route.path),
+    [dynamicRoutes],
+  );
   const actions = references.filter(
     (key) =>
       memberActionMap[key] &&

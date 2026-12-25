@@ -1,10 +1,10 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-import apiAxios from '@/config/axiosConfig';
-import { API_ERROR_MESSAGES } from '@/constants/errors';
-import { DEFAULT_FEATURE_FLAGS_MAP } from '@/features/feature-flags/constants';
-import type { FeatureFlagsMap } from '@/features/feature-flags/types';
-import { extractErrorMessage } from '@/utils/errors/analyze';
+import apiAxios from "@/config/axiosConfig";
+import { API_ERROR_MESSAGES } from "@/constants/errors";
+import { DEFAULT_FEATURE_FLAGS_MAP } from "@/features/feature-flags/constants";
+import type { FeatureFlagsMap } from "@/features/feature-flags/types";
+import { extractErrorMessage } from "@/utils/errors/analyze";
 
 interface FeatureFlagsState {
   flags: FeatureFlagsMap;
@@ -35,9 +35,9 @@ export const fetchFeatureFlags = createAsyncThunk<
   FeatureFlagsMap,
   FetchFeatureFlagsArg | void,
   { rejectValue: string }
->('featureFlags/fetchFeatureFlags', async (arg, { rejectWithValue }) => {
+>("featureFlags/fetchFeatureFlags", async (arg, { rejectWithValue }) => {
   try {
-    const response = await apiAxios.get<FeatureFlagsMap>('/feature-flags/map', {
+    const response = await apiAxios.get<FeatureFlagsMap>("/feature-flags/map", {
       skipGlobalError: arg?.silent,
     });
     return { ...DEFAULT_FEATURE_FLAGS_MAP, ...response.data };
@@ -49,7 +49,7 @@ export const fetchFeatureFlags = createAsyncThunk<
 });
 
 const featureFlagsSlice = createSlice({
-  name: 'featureFlags',
+  name: "featureFlags",
   initialState,
   reducers: {
     clearError: (state) => {
@@ -69,26 +69,23 @@ const featureFlagsSlice = createSlice({
         if (!action.meta.arg?.silent) state.loading = true;
         state.error = null;
       })
-      .addCase(
-        fetchFeatureFlags.fulfilled,
-        (state, action) => {
-          // Sessão trocada no meio da chamada: a resposta antiga (de outro
-          // perfil) não pode sobrescrever a nova.
-          if (action.meta.requestId !== state.activeRequestId) return;
-          state.loading = false;
-          const next = action.payload;
-          const keys = Object.keys(next);
-          if (
-            keys.length !== Object.keys(state.flags).length ||
-            keys.some((key) => state.flags[key] !== next[key])
-          ) {
-            state.flags = next;
-          }
-          state.error = null;
-          state.lastFetched = Date.now();
-          state.loadedFromServer = true;
-        },
-      )
+      .addCase(fetchFeatureFlags.fulfilled, (state, action) => {
+        // Sessão trocada no meio da chamada: a resposta antiga (de outro
+        // perfil) não pode sobrescrever a nova.
+        if (action.meta.requestId !== state.activeRequestId) return;
+        state.loading = false;
+        const next = action.payload;
+        const keys = Object.keys(next);
+        if (
+          keys.length !== Object.keys(state.flags).length ||
+          keys.some((key) => state.flags[key] !== next[key])
+        ) {
+          state.flags = next;
+        }
+        state.error = null;
+        state.lastFetched = Date.now();
+        state.loadedFromServer = true;
+      })
       .addCase(fetchFeatureFlags.rejected, (state, action) => {
         if (action.meta.requestId !== state.activeRequestId) return;
         state.loading = false;

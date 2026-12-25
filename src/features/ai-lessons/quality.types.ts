@@ -1,12 +1,12 @@
-import type { TiptapDocument } from './types';
+import type { TiptapDocument } from "./types";
 
 /** Kinds of gross problems the lesson check looks for; it never blocks an action. */
 export enum LessonQualityIssueKind {
-  SHORT_STORY = 'short-story',
-  SOURCE_COMMENTARY = 'source-commentary',
-  PROMPT_LEAK = 'prompt-leak',
-  REPEATED_DISCLAIMER = 'repeated-disclaimer',
-  MARKDOWN = 'markdown',
+  SHORT_STORY = "short-story",
+  SOURCE_COMMENTARY = "source-commentary",
+  PROMPT_LEAK = "prompt-leak",
+  REPEATED_DISCLAIMER = "repeated-disclaimer",
+  MARKDOWN = "markdown",
 }
 
 export interface LessonQualityIssue {

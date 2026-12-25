@@ -25,11 +25,17 @@ export default function WeekBar({ year, week, onChange, goCurrent }: Props) {
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
   const dec = () =>
-    onChange(week > 1 ? { year, week: week - 1 } : { year: year - 1, week: 53 });
+    onChange(
+      week > 1 ? { year, week: week - 1 } : { year: year - 1, week: 53 },
+    );
   const inc = () =>
-    onChange(week < 53 ? { year, week: week + 1 } : { year: year + 1, week: 1 });
+    onChange(
+      week < 53 ? { year, week: week + 1 } : { year: year + 1, week: 1 },
+    );
 
-  const label = toLabelWeek ? toLabelWeek(year, week) : `Ano ${year} • Semana ${week}`;
+  const label = toLabelWeek
+    ? toLabelWeek(year, week)
+    : `Ano ${year} • Semana ${week}`;
 
   if (isXs) {
     return (
@@ -64,7 +70,11 @@ export default function WeekBar({ year, week, onChange, goCurrent }: Props) {
             size="small"
             color="default"
             label={label}
-            sx={{ fontWeight: 700, maxWidth: "60%", "& .MuiChip-label": { px: 1 } }}
+            sx={{
+              fontWeight: 700,
+              maxWidth: "60%",
+              "& .MuiChip-label": { px: 1 },
+            }}
           />
         </Box>
       </Stack>
@@ -81,7 +91,11 @@ export default function WeekBar({ year, week, onChange, goCurrent }: Props) {
         justifyContent: "flex-start",
       }}
     >
-      <ButtonGroup variant="outlined" size="small" sx={{ borderRadius: 999, overflow: "hidden" }}>
+      <ButtonGroup
+        variant="outlined"
+        size="small"
+        sx={{ borderRadius: 999, overflow: "hidden" }}
+      >
         <Button onClick={dec} startIcon={<ChevronLeft />}>
           Anterior
         </Button>

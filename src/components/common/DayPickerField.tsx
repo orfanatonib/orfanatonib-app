@@ -8,7 +8,8 @@ import "dayjs/locale/pt-br";
 
 const VALUE_FORMAT = "YYYY-MM-DD";
 const DISPLAY_FORMAT = "DD/MM/YYYY";
-const PT_BR_TEXT = ptBR.components.MuiLocalizationProvider.defaultProps.localeText;
+const PT_BR_TEXT =
+  ptBR.components.MuiLocalizationProvider.defaultProps.localeText;
 
 export interface DayPickerFieldProps {
   label: string;
@@ -51,13 +52,19 @@ export default function DayPickerField({
   // Valor trocado por fora (atalho, limpar filtros) substitui o rascunho.
   useEffect(() => {
     setDraft((current) => {
-      const currentValue = current?.isValid() ? current.format(VALUE_FORMAT) : "";
+      const currentValue = current?.isValid()
+        ? current.format(VALUE_FORMAT)
+        : "";
       return currentValue === value ? current : parse(value);
     });
   }, [value]);
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br" localeText={PT_BR_TEXT}>
+    <LocalizationProvider
+      dateAdapter={AdapterDayjs}
+      adapterLocale="pt-br"
+      localeText={PT_BR_TEXT}
+    >
       <DatePicker
         label={label}
         value={draft}

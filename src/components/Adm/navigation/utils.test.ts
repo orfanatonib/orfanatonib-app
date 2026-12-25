@@ -35,8 +35,9 @@ describe("admin navigation", () => {
     ]);
 
     const idsOf = (sectionId: AdminNavigationSectionId) =>
-      ADMIN_NAVIGATION_SECTIONS.find((section) => section.id === sectionId)!
-        .items.map((item) => item.id);
+      ADMIN_NAVIGATION_SECTIONS.find(
+        (section) => section.id === sectionId,
+      )!.items.map((item) => item.id);
 
     expect(idsOf(AdminNavigationSectionId.PEOPLE)).toEqual([
       AdminNavigationItemId.SHELTERED,

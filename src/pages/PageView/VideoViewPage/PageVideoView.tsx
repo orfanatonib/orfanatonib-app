@@ -15,7 +15,7 @@ import { VIDEO_PAGE_VIEW_COPY, VIDEO_PAGE_VIEW_TEST_IDS } from "./constants";
 import { useVideoPage } from "./hooks";
 
 interface VideoPageViewProps {
-  idToFetch: string
+  idToFetch: string;
 }
 
 export default function PageVideoView({ idToFetch }: VideoPageViewProps) {
@@ -26,8 +26,18 @@ export default function PageVideoView({ idToFetch }: VideoPageViewProps) {
     navigate(-1);
   };
 
-  if (loading) return <PageViewLoading type={PageViewType.VIDEOS} testId={VIDEO_PAGE_VIEW_TEST_IDS.LOADING} cardCount={3} />;
-  if (error) return <PageViewError testId={VIDEO_PAGE_VIEW_TEST_IDS.ERROR} message={error} />;
+  if (loading)
+    return (
+      <PageViewLoading
+        type={PageViewType.VIDEOS}
+        testId={VIDEO_PAGE_VIEW_TEST_IDS.LOADING}
+        cardCount={3}
+      />
+    );
+  if (error)
+    return (
+      <PageViewError testId={VIDEO_PAGE_VIEW_TEST_IDS.ERROR} message={error} />
+    );
   if (!videoData) {
     return (
       <Container maxWidth="xl" sx={{ py: { xs: 2, md: 4 } }}>
@@ -43,7 +53,11 @@ export default function PageVideoView({ idToFetch }: VideoPageViewProps) {
   const totalVideos = videoData.videos?.length || 0;
 
   return (
-    <Container maxWidth="xl" data-testid={VIDEO_PAGE_VIEW_TEST_IDS.VIEW} sx={{ py: { xs: 2, md: 4 } }}>
+    <Container
+      maxWidth="xl"
+      data-testid={VIDEO_PAGE_VIEW_TEST_IDS.VIEW}
+      sx={{ py: { xs: 2, md: 4 } }}
+    >
       <PageViewHero
         type={PageViewType.VIDEOS}
         icon={VideocamIcon}
@@ -51,8 +65,12 @@ export default function PageVideoView({ idToFetch }: VideoPageViewProps) {
         description={videoData.description}
         chips={[
           {
-            key: 'videos',
-            label: formatCountLabel(totalVideos, VIDEO_PAGE_VIEW_COPY.VIDEO, VIDEO_PAGE_VIEW_COPY.VIDEOS),
+            key: "videos",
+            label: formatCountLabel(
+              totalVideos,
+              VIDEO_PAGE_VIEW_COPY.VIDEO,
+              VIDEO_PAGE_VIEW_COPY.VIDEOS,
+            ),
           },
         ]}
         onBack={handleBack}
@@ -71,7 +89,11 @@ export default function PageVideoView({ idToFetch }: VideoPageViewProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Grid container spacing={{ xs: 2, md: 3 }} data-testid={VIDEO_PAGE_VIEW_TEST_IDS.LIST}>
+            <Grid
+              container
+              spacing={{ xs: 2, md: 3 }}
+              data-testid={VIDEO_PAGE_VIEW_TEST_IDS.LIST}
+            >
               {videoData.videos.map((video, index: number) => (
                 <Grid item xs={12} sm={6} md={4} key={video.id}>
                   <motion.div
@@ -86,7 +108,11 @@ export default function PageVideoView({ idToFetch }: VideoPageViewProps) {
             </Grid>
           </motion.div>
         ) : (
-          <motion.div style={{ marginTop: 24 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <motion.div
+            style={{ marginTop: 24 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
             <PageViewEmpty
               testId={VIDEO_PAGE_VIEW_TEST_IDS.EMPTY}
               heading={VIDEO_PAGE_VIEW_COPY.EMPTY_TITLE}

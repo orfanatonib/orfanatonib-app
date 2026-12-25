@@ -1,19 +1,33 @@
-import React, { ReactElement } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Box, Typography, Paper, Grid, Button, Container, Alert, Tooltip, Divider } from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
+import React, { ReactElement } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Box,
+  Typography,
+  Paper,
+  Grid,
+  Button,
+  Container,
+  Alert,
+  Tooltip,
+  Divider,
+} from "@mui/material";
+import { ArrowBack } from "@mui/icons-material";
 
-import VideoPageCreator from '@/components/Adm/PageCreator/Templates/VideoPageCreator/VideoPageCreator';
-import PhotoPageCreator from '@/components/Adm/PageCreator/Templates/ImagePageCreator/ImagePageCreator';
-import MeditationPageCreator from '@/components/Adm/PageCreator/Templates/MeditationPageCreator/MeditationPageCreator';
-import VisitMaterialPageCreator from '@/components/Adm/PageCreator/Templates/VisitMaterialPageCreator/VisitMaterialPageCreator';
-import { IdeasMaterialPageCreator } from '@/components/Adm/PageCreator/Templates/IdeasMaterialPageCreator/IdeasMaterialPageCreator';
-import BackHeader from '@/components/common/header/BackHeader';
+import VideoPageCreator from "@/components/Adm/PageCreator/Templates/VideoPageCreator/VideoPageCreator";
+import PhotoPageCreator from "@/components/Adm/PageCreator/Templates/ImagePageCreator/ImagePageCreator";
+import MeditationPageCreator from "@/components/Adm/PageCreator/Templates/MeditationPageCreator/MeditationPageCreator";
+import VisitMaterialPageCreator from "@/components/Adm/PageCreator/Templates/VisitMaterialPageCreator/VisitMaterialPageCreator";
+import { IdeasMaterialPageCreator } from "@/components/Adm/PageCreator/Templates/IdeasMaterialPageCreator/IdeasMaterialPageCreator";
+import BackHeader from "@/components/common/header/BackHeader";
 
-import { PageTemplateType, PageTemplateOption } from './types';
-import { PAGE_TEMPLATE_OPTIONS, PAGE_CREATOR_TEST_IDS, PAGE_CREATOR_BASE_PATH } from './constants';
-import { PageTemplateCard } from './PageTemplateCard';
-import { getTemplateOptionByKey, getTemplateRoute } from './utils';
+import { PageTemplateType, PageTemplateOption } from "./types";
+import {
+  PAGE_TEMPLATE_OPTIONS,
+  PAGE_CREATOR_TEST_IDS,
+  PAGE_CREATOR_BASE_PATH,
+} from "./constants";
+import { PageTemplateCard } from "./PageTemplateCard";
+import { getTemplateOptionByKey, getTemplateRoute } from "./utils";
 
 const componentMap: Record<PageTemplateType, () => ReactElement> = {
   GALLERY: () => <PhotoPageCreator fromTemplatePage={true} />,
@@ -28,8 +42,10 @@ interface SelectPageTemplateProps {
   templateKey?: PageTemplateType;
 }
 
-export default function SelectPageTemplate({ templateKey }: SelectPageTemplateProps = {}) {
-  const selectedOption: PageTemplateType | '' = templateKey ?? '';
+export default function SelectPageTemplate({
+  templateKey,
+}: SelectPageTemplateProps = {}) {
+  const selectedOption: PageTemplateType | "" = templateKey ?? "";
   const navigate = useNavigate();
 
   const handleSelectOption = (option: PageTemplateOption) => {
@@ -46,10 +62,10 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
     <Box
       data-testid={PAGE_CREATOR_TEST_IDS.CONTAINER}
       sx={{
-        minHeight: '100vh',
+        minHeight: "100vh",
         pb: 6,
         px: selectedOption ? { xs: 0, md: 3 } : { xs: 2, md: 3 },
-        bgcolor: '#f8fafc',
+        bgcolor: "#f8fafc",
       }}
     >
       {/* Show Card Selection Mode view when no card is selected */}
@@ -60,22 +76,22 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
           <Container
             maxWidth={false}
             sx={{
-              width: { xs: '98%', md: '95%' },
-              mx: 'auto',
+              width: { xs: "98%", md: "95%" },
+              mx: "auto",
               mt: 2,
               px: { xs: 1, sm: 2 },
             }}
           >
-            <Box sx={{ textAlign: 'center', mb: 4 }}>
+            <Box sx={{ textAlign: "center", mb: 4 }}>
               <Typography
                 data-testid={PAGE_CREATOR_TEST_IDS.HEADER}
                 variant="h4"
                 component="h1"
                 sx={{
                   fontWeight: 700,
-                  color: 'text.primary',
+                  color: "text.primary",
                   mb: 1,
-                  fontSize: { xs: '1.5rem', md: '2rem' },
+                  fontSize: { xs: "1.5rem", md: "2rem" },
                 }}
               >
                 Modelos de Página
@@ -84,9 +100,10 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
                 data-testid={PAGE_CREATOR_TEST_IDS.SUBTITLE}
                 variant="body1"
                 color="text.secondary"
-                sx={{ maxWidth: 640, mx: 'auto' }}
+                sx={{ maxWidth: 640, mx: "auto" }}
               >
-                Selecione no modo card abaixo qual tipo de conteúdo deseja criar para disponibilizar na plataforma.
+                Selecione no modo card abaixo qual tipo de conteúdo deseja criar
+                para disponibilizar na plataforma.
               </Typography>
             </Box>
 
@@ -114,7 +131,7 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
               sx={{
                 borderRadius: 3,
                 py: 2,
-                '& .MuiAlert-icon': { fontSize: 28 },
+                "& .MuiAlert-icon": { fontSize: 28 },
               }}
             >
               Clique em um dos cartões acima para abrir a página de criação.
@@ -126,8 +143,8 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
         <Container
           maxWidth={false}
           sx={{
-            width: { xs: '100%', md: '95%' },
-            mx: 'auto',
+            width: { xs: "100%", md: "95%" },
+            mx: "auto",
             pt: 3,
             px: { xs: 0, sm: 2 },
           }}
@@ -136,18 +153,18 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
           <Box
             data-testid={PAGE_CREATOR_TEST_IDS.ACTIVE_BANNER}
             sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
               gap: 2,
               mb: 3,
               pb: 2,
               px: { xs: 2, md: 0 },
-              borderBottom: '1px solid',
-              borderColor: 'divider',
+              borderBottom: "1px solid",
+              borderColor: "divider",
             }}
           >
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
               <Tooltip title="Voltar para a seleção de modelos em modo card">
                 <Button
                   data-testid={PAGE_CREATOR_TEST_IDS.BACK_BUTTON}
@@ -161,20 +178,31 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
                     px: 2,
                     fontWeight: 600,
                     borderRadius: 2,
-                    textTransform: 'none',
+                    textTransform: "none",
                   }}
                 >
                   Voltar para modelos
                 </Button>
               </Tooltip>
 
-              <Divider orientation="vertical" flexItem sx={{ mx: 1, display: { xs: 'none', sm: 'block' } }} />
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{ mx: 1, display: { xs: "none", sm: "block" } }}
+              />
 
-              <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-                <Typography variant="caption" color="primary.main" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
+              <Box sx={{ display: { xs: "none", sm: "block" } }}>
+                <Typography
+                  variant="caption"
+                  color="primary.main"
+                  sx={{ fontWeight: 700, textTransform: "uppercase" }}
+                >
                   Criando nova página
                 </Typography>
-                <Typography variant="h6" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
+                <Typography
+                  variant="h6"
+                  sx={{ fontWeight: 700, lineHeight: 1.2 }}
+                >
                   {currentOptionInfo?.title}
                 </Typography>
               </Box>
@@ -187,7 +215,7 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
               startIcon={<ArrowBack />}
               onClick={handleBackToCards}
               sx={{
-                display: { xs: 'flex', sm: 'none' },
+                display: { xs: "flex", sm: "none" },
                 minHeight: 44,
                 minWidth: 44,
                 fontWeight: 600,
@@ -204,9 +232,9 @@ export default function SelectPageTemplate({ templateKey }: SelectPageTemplatePr
             sx={{
               p: { xs: 0, md: 4 },
               borderRadius: { xs: 0, md: 3 },
-              boxShadow: { xs: 'none', md: 3 },
-              bgcolor: { xs: 'transparent', md: '#ffffff' },
-              transition: 'all 0.3s ease-in-out',
+              boxShadow: { xs: "none", md: 3 },
+              bgcolor: { xs: "transparent", md: "#ffffff" },
+              transition: "all 0.3s ease-in-out",
             }}
           >
             {componentMap[selectedOption]()}

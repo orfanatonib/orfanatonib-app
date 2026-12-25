@@ -1,5 +1,12 @@
 import React from "react";
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+} from "@mui/material";
 
 interface Props {
   open: boolean;
@@ -12,7 +19,14 @@ interface Props {
 }
 
 /** Confirma a volta de uma etapa ao padrão oficial — só para quem está logado. */
-export const PromptResetDialog: React.FC<Props> = ({ open, stageLabel, hasUnsavedText, pending, onCancel, onConfirm }) => (
+export const PromptResetDialog: React.FC<Props> = ({
+  open,
+  stageLabel,
+  hasUnsavedText,
+  pending,
+  onCancel,
+  onConfirm,
+}) => (
   <Dialog
     data-testid="admin-prompt-page-reset-dialog"
     aria-labelledby="admin-prompts-reset-title"
@@ -37,12 +51,18 @@ export const PromptResetDialog: React.FC<Props> = ({ open, stageLabel, hasUnsave
     </DialogTitle>
     <DialogContent>
       <DialogContentText color="text.secondary">
-        A sua orientação para <strong>{stageLabel}</strong> será removida, e as suas próximas gerações desta etapa usarão só as regras oficiais. Isso não afeta
-        os outros administradores.
+        A sua orientação para <strong>{stageLabel}</strong> será removida, e as
+        suas próximas gerações desta etapa usarão só as regras oficiais. Isso
+        não afeta os outros administradores.
       </DialogContentText>
       {hasUnsavedText && (
-        <DialogContentText data-testid="admin-prompts-reset-unsaved-warning" color="warning.main" sx={{ mt: 1.5, fontWeight: 600 }}>
-          O texto que você digitou e ainda não salvou nesta etapa também será descartado.
+        <DialogContentText
+          data-testid="admin-prompts-reset-unsaved-warning"
+          color="warning.main"
+          sx={{ mt: 1.5, fontWeight: 600 }}
+        >
+          O texto que você digitou e ainda não salvou nesta etapa também será
+          descartado.
         </DialogContentText>
       )}
     </DialogContent>
@@ -51,11 +71,21 @@ export const PromptResetDialog: React.FC<Props> = ({ open, stageLabel, hasUnsave
         px: { xs: 2, sm: 3 },
         pb: 2,
         flexDirection: { xs: "column-reverse", sm: "row" },
-        "& > :not(style) ~ :not(style)": { ml: { xs: 0, sm: 1 }, mt: { xs: 1, sm: 0 } },
-        "& .MuiButton-root": { width: { xs: "100%", sm: "auto" }, minHeight: 44 },
+        "& > :not(style) ~ :not(style)": {
+          ml: { xs: 0, sm: 1 },
+          mt: { xs: 1, sm: 0 },
+        },
+        "& .MuiButton-root": {
+          width: { xs: "100%", sm: "auto" },
+          minHeight: 44,
+        },
       }}
     >
-      <Button disabled={pending} onClick={onCancel} sx={{ borderRadius: 2, fontWeight: 600, textTransform: "none" }}>
+      <Button
+        disabled={pending}
+        onClick={onCancel}
+        sx={{ borderRadius: 2, fontWeight: 600, textTransform: "none" }}
+      >
         Cancelar
       </Button>
       <Button

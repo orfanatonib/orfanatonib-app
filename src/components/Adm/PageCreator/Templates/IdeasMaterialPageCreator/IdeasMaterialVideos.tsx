@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useState } from "react";
 import {
   Box,
   TextField,
@@ -16,10 +16,15 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-} from '@mui/material';
-import { Delete, Edit } from '@mui/icons-material';
-import { validateMediaURL } from 'utils/validateMediaURL';
-import { MediaItem, MediaPlatform, MediaType, MediaUploadType } from 'store/slices/types';
+} from "@mui/material";
+import { Delete, Edit } from "@mui/icons-material";
+import { validateMediaURL } from "utils/validateMediaURL";
+import {
+  MediaItem,
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "store/slices/types";
 
 interface VideosProps {
   videos: MediaItem[];
@@ -28,16 +33,20 @@ interface VideosProps {
 
 export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
   const [tempVideo, setTempVideo] = useState<MediaItem>({
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     mediaType: MediaType.VIDEO,
     uploadType: MediaUploadType.LINK,
-    url: '',
+    url: "",
     platformType: MediaPlatform.YOUTUBE,
   });
-  const [fileName, setFileName] = useState('');
+  const [fileName, setFileName] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const [errors, setErrors] = useState({ title: false, description: false, url: false });
+  const [errors, setErrors] = useState({
+    title: false,
+    description: false,
+    url: false,
+  });
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<number | null>(null);
 
@@ -51,14 +60,14 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
 
   const resetForm = () => {
     setTempVideo({
-      title: '',
-      description: '',
+      title: "",
+      description: "",
       mediaType: MediaType.VIDEO,
       uploadType: MediaUploadType.LINK,
-      url: '',
+      url: "",
       platformType: MediaPlatform.YOUTUBE,
     });
-    setFileName('');
+    setFileName("");
     setEditingIndex(null);
     setErrors({ title: false, description: false, url: false });
   };
@@ -76,7 +85,9 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
     setErrors({
       title: !tempVideo.title,
       description: !tempVideo.description,
-      url: !tempVideo.url || (tempVideo.uploadType === MediaUploadType.LINK && !isValid),
+      url:
+        !tempVideo.url ||
+        (tempVideo.uploadType === MediaUploadType.LINK && !isValid),
     });
 
     if (hasError) return;
@@ -92,7 +103,7 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
 
   const handleEdit = (index: number) => {
     setTempVideo(videos[index]);
-    setFileName(videos[index].file?.name || '');
+    setFileName(videos[index].file?.name || "");
     setEditingIndex(index);
   };
 
@@ -117,9 +128,11 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
             label="Título do Vídeo"
             fullWidth
             value={tempVideo.title}
-            onChange={(e) => setTempVideo({ ...tempVideo, title: e.target.value })}
+            onChange={(e) =>
+              setTempVideo({ ...tempVideo, title: e.target.value })
+            }
             error={errors.title}
-            helperText={errors.title ? 'Campo obrigatório' : ''}
+            helperText={errors.title ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -127,9 +140,11 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
             label="Descrição do Vídeo"
             fullWidth
             value={tempVideo.description}
-            onChange={(e) => setTempVideo({ ...tempVideo, description: e.target.value })}
+            onChange={(e) =>
+              setTempVideo({ ...tempVideo, description: e.target.value })
+            }
             error={errors.description}
-            helperText={errors.description ? 'Campo obrigatório' : ''}
+            helperText={errors.description ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -141,10 +156,14 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
               onChange={(e) =>
                 setTempVideo({
                   ...tempVideo,
-                  uploadType: e.target.value as MediaUploadType.LINK | MediaUploadType.UPLOAD,
+                  uploadType: e.target.value as
+                    | MediaUploadType.LINK
+                    | MediaUploadType.UPLOAD,
                   platformType:
-                    e.target.value === MediaUploadType.LINK ? MediaPlatform.YOUTUBE : undefined,
-                  url: '',
+                    e.target.value === MediaUploadType.LINK
+                      ? MediaPlatform.YOUTUBE
+                      : undefined,
+                  url: "",
                   file: undefined,
                 })
               }
@@ -160,12 +179,12 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
               <FormControl fullWidth>
                 <InputLabel>Plataforma</InputLabel>
                 <Select
-                  value={tempVideo.platformType || ''}
+                  value={tempVideo.platformType || ""}
                   label="Plataforma"
                   onChange={(e) =>
                     setTempVideo({
                       ...tempVideo,
-                      platformType: e.target.value as MediaItem['platformType'],
+                      platformType: e.target.value as MediaItem["platformType"],
                     })
                   }
                 >
@@ -181,9 +200,11 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
                 label="URL do Vídeo"
                 fullWidth
                 value={tempVideo.url}
-                onChange={(e) => setTempVideo({ ...tempVideo, url: e.target.value })}
+                onChange={(e) =>
+                  setTempVideo({ ...tempVideo, url: e.target.value })
+                }
                 error={errors.url}
-                helperText={errors.url ? 'URL inválida ou obrigatória' : ''}
+                helperText={errors.url ? "URL inválida ou obrigatória" : ""}
               />
             </Grid>
           </Fragment>
@@ -192,7 +213,13 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
           <Grid item xs={12}>
             <Button variant="outlined" component="label">
               Upload de Vídeo
-              <input data-testid="ideas-material-video-file" type="file" hidden accept="video/*" onChange={handleUpload} />
+              <input
+                data-testid="ideas-material-video-file"
+                type="file"
+                hidden
+                accept="video/*"
+                onChange={handleUpload}
+              />
             </Button>
             {fileName && (
               <Typography variant="body2" mt={1}>
@@ -202,8 +229,14 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
           </Grid>
         )}
         <Grid item xs={12}>
-          <Button data-testid="ideas-material-video-add" variant="contained" fullWidth onClick={handleAddOrUpdate} sx={{ mt: 2 }}>
-            {editingIndex !== null ? 'Salvar Alterações' : 'Adicionar Vídeo'}
+          <Button
+            data-testid="ideas-material-video-add"
+            variant="contained"
+            fullWidth
+            onClick={handleAddOrUpdate}
+            sx={{ mt: 2 }}
+          >
+            {editingIndex !== null ? "Salvar Alterações" : "Adicionar Vídeo"}
           </Button>
         </Grid>
       </Grid>
@@ -211,36 +244,45 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
       <Grid container spacing={2} sx={{ mt: 3 }}>
         {videos.map((video, index) => (
           <Grid item xs={12} sm={6} md={4} lg={3} key={index}>
-            <Box sx={{ p: 2, border: '1px solid #ddd', borderRadius: 2 }}>
+            <Box sx={{ p: 2, border: "1px solid #ddd", borderRadius: 2 }}>
               <Typography fontWeight="bold">{video.title}</Typography>
               <Typography variant="body2">{video.description}</Typography>
               {video.uploadType === MediaUploadType.LINK ? (
-                <Box sx={{ aspectRatio: '16/9', mt: 1 }}>
+                <Box sx={{ aspectRatio: "16/9", mt: 1 }}>
                   <iframe
-                    src={video.platformType === MediaPlatform.YOUTUBE ? 
-                      video.url.includes('embed') ? 
-                        `${video.url}&autoplay=0&mute=0` : 
-                        video.url.replace(/watch\?v=/, 'embed/') + '?autoplay=0&mute=0' :
-                      video.url
+                    src={
+                      video.platformType === MediaPlatform.YOUTUBE
+                        ? video.url.includes("embed")
+                          ? `${video.url}&autoplay=0&mute=0`
+                          : video.url.replace(/watch\?v=/, "embed/") +
+                            "?autoplay=0&mute=0"
+                        : video.url
                     }
                     title={video.title}
                     allowFullScreen
-                    style={{ width: '100%', height: '100%', border: 0 }}
+                    style={{ width: "100%", height: "100%", border: 0 }}
                   />
                 </Box>
               ) : (
-                <video controls style={{ width: '100%', marginTop: 8 }}>
+                <video controls style={{ width: "100%", marginTop: 8 }}>
                   <source src={video.url} />
                 </video>
               )}
-              <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
+              <Box sx={{ display: "flex", gap: 1, mt: 1 }}>
                 <Tooltip title="Editar">
-                  <IconButton data-testid="ideas-material-video-edit" onClick={() => handleEdit(index)}>
+                  <IconButton
+                    data-testid="ideas-material-video-edit"
+                    onClick={() => handleEdit(index)}
+                  >
                     <Edit />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title="Remover">
-                  <IconButton data-testid="ideas-material-video-remove" color="error" onClick={() => handleRemoveClick(index)}>
+                  <IconButton
+                    data-testid="ideas-material-video-remove"
+                    color="error"
+                    onClick={() => handleRemoveClick(index)}
+                  >
                     <Delete />
                   </IconButton>
                 </Tooltip>
@@ -250,16 +292,30 @@ export function IdeasMaterialVideos({ videos, setVideos }: VideosProps) {
         ))}
       </Grid>
 
-      <Dialog data-testid="ideas-material-video-delete-dialog" open={openDeleteDialog} onClose={() => setOpenDeleteDialog(false)}>
+      <Dialog
+        data-testid="ideas-material-video-delete-dialog"
+        open={openDeleteDialog}
+        onClose={() => setOpenDeleteDialog(false)}
+      >
         <DialogTitle>Confirmar Exclusão</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Tem certeza que deseja excluir este vídeo? Esta ação não pode ser desfeita.
+            Tem certeza que deseja excluir este vídeo? Esta ação não pode ser
+            desfeita.
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button data-testid="ideas-material-video-delete-cancel" onClick={() => setOpenDeleteDialog(false)}>Cancelar</Button>
-          <Button data-testid="ideas-material-video-delete-confirm" onClick={confirmRemove} color="error">
+          <Button
+            data-testid="ideas-material-video-delete-cancel"
+            onClick={() => setOpenDeleteDialog(false)}
+          >
+            Cancelar
+          </Button>
+          <Button
+            data-testid="ideas-material-video-delete-confirm"
+            onClick={confirmRemove}
+            color="error"
+          >
             Excluir
           </Button>
         </DialogActions>

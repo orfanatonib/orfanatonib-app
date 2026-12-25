@@ -87,7 +87,9 @@ export function useShelteredMutations(
         await refetch();
         return true;
       } catch (caught) {
-        setDialogError(extractApiErrorMessage(caught, SHELTERED_MESSAGES.CREATE_ERROR));
+        setDialogError(
+          extractApiErrorMessage(caught, SHELTERED_MESSAGES.CREATE_ERROR),
+        );
         return false;
       } finally {
         setDialogLoading(false);
@@ -97,7 +99,10 @@ export function useShelteredMutations(
   );
 
   const updateSheltered = useCallback(
-    async (id: string, payload: Omit<EditShelteredForm, "id">): Promise<boolean> => {
+    async (
+      id: string,
+      payload: Omit<EditShelteredForm, "id">,
+    ): Promise<boolean> => {
       const validation = validateUpdateDates(payload);
       if (!validation.valid) {
         setDialogError(validation.message);
@@ -111,7 +116,9 @@ export function useShelteredMutations(
         await refetch();
         return true;
       } catch (caught) {
-        setDialogError(extractApiErrorMessage(caught, SHELTERED_MESSAGES.UPDATE_ERROR));
+        setDialogError(
+          extractApiErrorMessage(caught, SHELTERED_MESSAGES.UPDATE_ERROR),
+        );
         return false;
       } finally {
         setDialogLoading(false);
@@ -129,7 +136,9 @@ export function useShelteredMutations(
         await refetch();
         return true;
       } catch (caught) {
-        setDialogError(extractApiErrorMessage(caught, SHELTERED_MESSAGES.DELETE_ERROR));
+        setDialogError(
+          extractApiErrorMessage(caught, SHELTERED_MESSAGES.DELETE_ERROR),
+        );
         return false;
       } finally {
         setDialogLoading(false);
@@ -205,7 +214,9 @@ export function useShelterOptions(
         setOptions(resolved ? [resolved] : []);
       } catch (caught) {
         if (!cancelled) {
-          setError(extractApiErrorMessage(caught, SHELTERED_MESSAGES.SHELTERS_ERROR));
+          setError(
+            extractApiErrorMessage(caught, SHELTERED_MESSAGES.SHELTERS_ERROR),
+          );
         }
       } finally {
         if (!cancelled) setLoading(false);

@@ -1,6 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { Alert, Button, Fab, useMediaQuery, useTheme } from "@mui/material";
-import { Add as AddIcon, EventNote as EventNoteIcon } from "@mui/icons-material";
+import {
+  Add as AddIcon,
+  EventNote as EventNoteIcon,
+} from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/slices";
 import { UserRole } from "@/store/slices/auth/authSlice";
@@ -18,7 +21,11 @@ import {
   apiListShelterSchedulesPage,
   apiUpdateShelterSchedule,
 } from "./api";
-import { CreateShelterScheduleDto, ShelterScheduleResponseDto, UpdateShelterScheduleDto } from "./types";
+import {
+  CreateShelterScheduleDto,
+  ShelterScheduleResponseDto,
+  UpdateShelterScheduleDto,
+} from "./types";
 import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 import ShelterScheduleFormModal from "./components/ShelterScheduleFormModal";
 import ShelterScheduleDeleteDialog from "./components/ShelterScheduleDeleteDialog";
@@ -64,11 +71,14 @@ export default function ShelterScheduleManager() {
   const { teams, loading: teamsLoading, error: teamsError } = useMyTeams();
 
   const [formOpen, setFormOpen] = useState(false);
-  const [editingSchedule, setEditingSchedule] = useState<ShelterScheduleResponseDto | null>(null);
+  const [editingSchedule, setEditingSchedule] =
+    useState<ShelterScheduleResponseDto | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [deletingSchedule, setDeletingSchedule] = useState<ShelterScheduleResponseDto | null>(null);
+  const [deletingSchedule, setDeletingSchedule] =
+    useState<ShelterScheduleResponseDto | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [selectedSchedule, setSelectedSchedule] = useState<ShelterScheduleResponseDto | null>(null);
+  const [selectedSchedule, setSelectedSchedule] =
+    useState<ShelterScheduleResponseDto | null>(null);
   const [detailsModalOpen, setDetailsModalOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -82,11 +92,29 @@ export default function ShelterScheduleManager() {
 
   const fields: AdminFilterField[] = useMemo(
     () => [
-      { kind: "select", key: "shelterId", label: "Abrigo", options: shelterOptions, allLabel: "Todos os abrigos" },
-      { kind: "select", key: "kind", label: "Tipo de evento", options: KIND_OPTIONS, allLabel: "Visitas e reuniões" },
+      {
+        kind: "select",
+        key: "shelterId",
+        label: "Abrigo",
+        options: shelterOptions,
+        allLabel: "Todos os abrigos",
+      },
+      {
+        kind: "select",
+        key: "kind",
+        label: "Tipo de evento",
+        options: KIND_OPTIONS,
+        allLabel: "Visitas e reuniões",
+      },
       { kind: "date", key: "eventFrom", label: "Evento a partir de" },
       { kind: "date", key: "eventTo", label: "Evento até" },
-      { kind: "select", key: "sort", label: "Ordenar por", options: SORT_OPTIONS, allLabel: null },
+      {
+        kind: "select",
+        key: "sort",
+        label: "Ordenar por",
+        options: SORT_OPTIONS,
+        allLabel: null,
+      },
     ],
     [shelterOptions],
   );
@@ -136,11 +164,16 @@ export default function ShelterScheduleManager() {
     setDetailsModalOpen(true);
   };
 
-  const handleSubmit = async (data: CreateShelterScheduleDto | UpdateShelterScheduleDto) => {
+  const handleSubmit = async (
+    data: CreateShelterScheduleDto | UpdateShelterScheduleDto,
+  ) => {
     setSubmitting(true);
     try {
       if (editingSchedule) {
-        await apiUpdateShelterSchedule(editingSchedule.id, data as UpdateShelterScheduleDto);
+        await apiUpdateShelterSchedule(
+          editingSchedule.id,
+          data as UpdateShelterScheduleDto,
+        );
       } else {
         await apiCreateShelterSchedule(data as CreateShelterScheduleDto);
       }
@@ -157,11 +190,14 @@ export default function ShelterScheduleManager() {
     try {
       await apiDeleteShelterSchedule(deletingSchedule.id);
       handleCloseDelete();
-      if (selectedSchedule?.id === deletingSchedule.id) setSelectedSchedule(null);
+      if (selectedSchedule?.id === deletingSchedule.id)
+        setSelectedSchedule(null);
       reload();
     } catch (err: unknown) {
       handleCloseDelete();
-      setActionError(getApiErrorMessage(err, "Não foi possível excluir o agendamento."));
+      setActionError(
+        getApiErrorMessage(err, "Não foi possível excluir o agendamento."),
+      );
     } finally {
       setSubmitting(false);
     }

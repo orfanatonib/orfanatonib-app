@@ -1,27 +1,27 @@
-import type { ReactNode } from 'react';
-import type { SvgIconComponent } from '@mui/icons-material';
+import type { ReactNode } from "react";
+import type { SvgIconComponent } from "@mui/icons-material";
 
 export enum MemberNavGroup {
-  Area = 'area',
-  More = 'more',
+  Area = "area",
+  More = "more",
 }
 
 export enum MemberNavItemId {
-  Overview = 'overview',
-  Materials = 'materials',
-  Documents = 'documents',
-  Ideas = 'ideas',
-  Videos = 'videos',
-  ShareIdea = 'share-idea',
-  Photos = 'photos',
-  Manual = 'manual',
-  Rate = 'rate',
-  Integrations = 'integrations',
+  Overview = "overview",
+  Materials = "materials",
+  Documents = "documents",
+  Ideas = "ideas",
+  Videos = "videos",
+  ShareIdea = "share-idea",
+  Photos = "photos",
+  Manual = "manual",
+  Rate = "rate",
+  Integrations = "integrations",
 }
 
 /** Condição de acesso que o item exige para aparecer no menu (a API continua sendo a autoridade). */
 export enum MemberNavRequirement {
-  AdminOrLeader = 'admin-or-leader',
+  AdminOrLeader = "admin-or-leader",
 }
 
 export interface MemberNavItemDefinition {

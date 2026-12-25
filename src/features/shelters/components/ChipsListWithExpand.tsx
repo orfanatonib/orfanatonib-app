@@ -1,12 +1,22 @@
 import React, { useState } from "react";
 import { Box, Chip, Button, Typography } from "@mui/material";
-import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon } from "@mui/icons-material";
+import {
+  ExpandMore as ExpandMoreIcon,
+  ExpandLess as ExpandLessIcon,
+} from "@mui/icons-material";
 
 type Item = {
   id: string;
   label: string;
   onDelete?: () => void;
-  color?: "primary" | "secondary" | "default" | "error" | "info" | "success" | "warning";
+  color?:
+    | "primary"
+    | "secondary"
+    | "default"
+    | "error"
+    | "info"
+    | "success"
+    | "warning";
   variant?: "filled" | "outlined";
 };
 
@@ -89,7 +99,11 @@ export default function ChipsListWithExpand({
         </Button>
       )}
       {showCount && items.length > 0 && !hasMore && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: "block", mt: 0.5 }}
+        >
           Total: {items.length}
         </Typography>
       )}

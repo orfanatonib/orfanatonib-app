@@ -5,7 +5,6 @@ import {
   Tooltip,
 } from "@mui/material";
 
-
 import {
   ADMIN_NAVIGATION_TEST_IDS,
   isAdminNavigationItemActive,

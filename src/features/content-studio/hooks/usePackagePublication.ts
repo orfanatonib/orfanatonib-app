@@ -3,7 +3,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 import { getContentPackagePublication, publishContentPackage } from "../api";
-import { INITIAL_PUBLICATION_STATE, PUBLICATION_TEXTS } from "../publication.constants";
+import {
+  INITIAL_PUBLICATION_STATE,
+  PUBLICATION_TEXTS,
+} from "../publication.constants";
 import { newPublicationKey, publicationStateFrom } from "../publication.utils";
 import {
   ContentPackageStatus,
@@ -23,7 +26,9 @@ export function usePackagePublication(
   /** Chamado quando a publicação termina bem (a tela de revisão leva o revisor a Materiais de Visita). */
   onPublished?: () => void,
 ) {
-  const [state, setState] = useState<PublicationState>(INITIAL_PUBLICATION_STATE);
+  const [state, setState] = useState<PublicationState>(
+    INITIAL_PUBLICATION_STATE,
+  );
   const key = useRef<string | null>(null);
 
   // Material já publicado: busca a publicação para mostrar o link da página.
@@ -32,7 +37,8 @@ export function usePackagePublication(
     const controller = new AbortController();
     getContentPackagePublication(packageId, controller.signal)
       .then((publication) => {
-        if (publication && !controller.signal.aborted) setState(publicationStateFrom(publication));
+        if (publication && !controller.signal.aborted)
+          setState(publicationStateFrom(publication));
       })
       .catch(() => undefined);
     return () => controller.abort();
@@ -41,9 +47,16 @@ export function usePackagePublication(
   const publish = useCallback(
     async (testament: PublicationTestament): Promise<void> => {
       key.current ??= newPublicationKey();
-      setState({ phase: PublicationPhase.PUBLISHING, publication: null, message: null });
+      setState({
+        phase: PublicationPhase.PUBLISHING,
+        publication: null,
+        message: null,
+      });
       try {
-        const publication = await publishContentPackage(packageId, { idempotencyKey: key.current, testament });
+        const publication = await publishContentPackage(packageId, {
+          idempotencyKey: key.current,
+          testament,
+        });
         const next = publicationStateFrom(publication);
         // Resposta decidida (publicado/falhou): a próxima tentativa começa com chave nova.
         if (next.phase !== PublicationPhase.PUBLISHING) key.current = null;

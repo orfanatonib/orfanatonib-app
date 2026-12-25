@@ -8,7 +8,10 @@ export const TRACK_REVIEW_STATE_LABELS: Record<TrackReviewState, string> = {
   [TrackReviewState.APPROVED]: "Aprovada",
 };
 
-export const TRACK_REVIEW_STATE_COLORS: Record<TrackReviewState, "default" | "info" | "warning" | "success"> = {
+export const TRACK_REVIEW_STATE_COLORS: Record<
+  TrackReviewState,
+  "default" | "info" | "warning" | "success"
+> = {
   [TrackReviewState.IN_PRODUCTION]: "default",
   [TrackReviewState.READY_TO_SUBMIT]: "info",
   [TrackReviewState.IN_REVIEW]: "warning",
@@ -24,7 +27,8 @@ export const SEND_REVIEW_TEXTS = {
   titleAll: "Enviar tudo para revisão?",
   intro: "Vai para a revisão:",
   allIntro: "Vão para a revisão todas as categorias prontas:",
-  effect: "Enquanto estiver em revisão, o conteúdo não pode ser editado aqui. As outras categorias não mudam.",
+  effect:
+    "Enquanto estiver em revisão, o conteúdo não pode ser editado aqui. As outras categorias não mudam.",
   cancel: "Cancelar",
   confirm: "Enviar para revisão",
   categoryReadyNotice: (name: string): string =>

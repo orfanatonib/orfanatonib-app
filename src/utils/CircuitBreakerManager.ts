@@ -1,5 +1,9 @@
-import { CircuitBreaker, CircuitBreakerConfig, CircuitBreakerStats } from './CircuitBreaker';
-import { logger } from './logger';
+import {
+  CircuitBreaker,
+  CircuitBreakerConfig,
+  CircuitBreakerStats,
+} from "./CircuitBreaker";
+import { logger } from "./logger";
 
 export class CircuitBreakerManager {
   private breakers = new Map<string, CircuitBreaker>();
@@ -10,12 +14,18 @@ export class CircuitBreakerManager {
     successThreshold: 3,
   };
 
-  createBreaker(name: string, config?: Partial<CircuitBreakerConfig>): CircuitBreaker {
+  createBreaker(
+    name: string,
+    config?: Partial<CircuitBreakerConfig>,
+  ): CircuitBreaker {
     if (this.breakers.has(name)) {
-      logger.warn(`Circuit breaker ${name} already exists, returning existing instance`, {
-        feature: 'circuit-breaker-manager',
-        action: 'create-duplicate',
-      });
+      logger.warn(
+        `Circuit breaker ${name} already exists, returning existing instance`,
+        {
+          feature: "circuit-breaker-manager",
+          action: "create-duplicate",
+        },
+      );
       return this.breakers.get(name)!;
     }
 
@@ -29,8 +39,8 @@ export class CircuitBreakerManager {
     this.breakers.set(name, breaker);
 
     logger.info(`Created circuit breaker: ${name}`, {
-      feature: 'circuit-breaker-manager',
-      action: 'create',
+      feature: "circuit-breaker-manager",
+      action: "create",
       metadata: {
         config: fullConfig,
       },
@@ -47,8 +57,8 @@ export class CircuitBreakerManager {
     const removed = this.breakers.delete(name);
     if (removed) {
       logger.info(`Removed circuit breaker: ${name}`, {
-        feature: 'circuit-breaker-manager',
-        action: 'remove',
+        feature: "circuit-breaker-manager",
+        action: "remove",
       });
     }
     return removed;
@@ -70,8 +80,8 @@ export class CircuitBreakerManager {
     const count = this.breakers.size;
     this.breakers.clear();
     logger.info(`Cleared all circuit breakers (${count} removed)`, {
-      feature: 'circuit-breaker-manager',
-      action: 'clear-all',
+      feature: "circuit-breaker-manager",
+      action: "clear-all",
     });
   }
 
@@ -80,7 +90,7 @@ export class CircuitBreakerManager {
     openBreakers: string[];
     halfOpenBreakers: string[];
     closedBreakers: string[];
-    overallHealth: 'healthy' | 'degraded' | 'unhealthy';
+    overallHealth: "healthy" | "degraded" | "unhealthy";
   } {
     const stats = this.getAllStats();
     const openBreakers: string[] = [];
@@ -89,21 +99,24 @@ export class CircuitBreakerManager {
 
     for (const [name, stat] of Object.entries(stats)) {
       switch (stat.state) {
-        case 'OPEN':
+        case "OPEN":
           openBreakers.push(name);
           break;
-        case 'HALF_OPEN':
+        case "HALF_OPEN":
           halfOpenBreakers.push(name);
           break;
-        case 'CLOSED':
+        case "CLOSED":
           closedBreakers.push(name);
           break;
       }
     }
 
-    let overallHealth: 'healthy' | 'degraded' | 'unhealthy' = 'healthy';
+    let overallHealth: "healthy" | "degraded" | "unhealthy" = "healthy";
     if (openBreakers.length > 0) {
-      overallHealth = openBreakers.length === Object.keys(stats).length ? 'unhealthy' : 'degraded';
+      overallHealth =
+        openBreakers.length === Object.keys(stats).length
+          ? "unhealthy"
+          : "degraded";
     }
 
     return {
@@ -118,7 +131,10 @@ export class CircuitBreakerManager {
 
 export const circuitBreakerManager = new CircuitBreakerManager();
 
-export function createApiCircuitBreaker(endpoint: string, config?: Partial<CircuitBreakerConfig>): CircuitBreaker {
+export function createApiCircuitBreaker(
+  endpoint: string,
+  config?: Partial<CircuitBreakerConfig>,
+): CircuitBreaker {
   return circuitBreakerManager.createBreaker(`api-${endpoint}`, {
     failureThreshold: 3,
     recoveryTimeout: 30000,
@@ -128,6 +144,8 @@ export function createApiCircuitBreaker(endpoint: string, config?: Partial<Circu
   });
 }
 
-export function getApiCircuitBreaker(endpoint: string): CircuitBreaker | undefined {
+export function getApiCircuitBreaker(
+  endpoint: string,
+): CircuitBreaker | undefined {
   return circuitBreakerManager.getBreaker(`api-${endpoint}`);
 }

@@ -168,10 +168,7 @@ export function renderAdminRoutes() {
             </RequireAdmin>
           }
         >
-          <Route
-            index
-            element={lazyElement(<Pages.ContentStudioHomePage />)}
-          />
+          <Route index element={lazyElement(<Pages.ContentStudioHomePage />)} />
           <Route
             path="producao"
             element={lazyElement(<Pages.ContentStudioProductionPage />)}
@@ -310,7 +307,9 @@ export function renderAdminRoutes() {
         <Route
           path="feature-flags"
           element={
-            <RequireAdmin>{lazyElement(<Pages.FeatureFlagsPage />)}</RequireAdmin>
+            <RequireAdmin>
+              {lazyElement(<Pages.FeatureFlagsPage />)}
+            </RequireAdmin>
           }
         />
 

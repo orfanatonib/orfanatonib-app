@@ -77,7 +77,12 @@ export default function AttendanceMemberRow({
         justifyContent="space-between"
         alignItems={{ xs: "stretch", sm: "center" }}
       >
-        <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0, flex: 1 }}>
+        <Stack
+          direction="row"
+          spacing={1.5}
+          alignItems="center"
+          sx={{ minWidth: 0, flex: 1 }}
+        >
           <Avatar
             aria-hidden="true"
             sx={{
@@ -109,7 +114,12 @@ export default function AttendanceMemberRow({
             >
               {row.member.name}
             </Typography>
-            <Stack direction="row" spacing={0.75} alignItems="center" sx={{ mt: 0.25 }}>
+            <Stack
+              direction="row"
+              spacing={0.75}
+              alignItems="center"
+              sx={{ mt: 0.25 }}
+            >
               <Box
                 component="span"
                 aria-hidden="true"
@@ -229,7 +239,12 @@ export default function AttendanceMemberRow({
           size="small"
           disabled={disabled}
           data-testid={`team-attendance-comment-toggle-${row.member.id}`}
-          startIcon={<ChatBubbleOutline sx={{ fontSize: "16px !important" }} aria-hidden="true" />}
+          startIcon={
+            <ChatBubbleOutline
+              sx={{ fontSize: "16px !important" }}
+              aria-hidden="true"
+            />
+          }
           onClick={() => setShowComment((value) => !value)}
           aria-expanded={showComment}
           sx={{
@@ -240,7 +255,9 @@ export default function AttendanceMemberRow({
             textTransform: "none",
             fontWeight: 600,
             fontSize: "0.8125rem",
-            color: row.comment ? attendanceColors.accent : attendanceColors.muted,
+            color: row.comment
+              ? attendanceColors.accent
+              : attendanceColors.muted,
           }}
         >
           {showComment
@@ -275,7 +292,12 @@ export default function AttendanceMemberRow({
             onChange={(event) => onCommentChange(event.target.value)}
             inputProps={{ maxLength: ATTENDANCE_COMMENT_LIMIT }}
             helperText={`${row.comment.length}/${ATTENDANCE_COMMENT_LIMIT} · Opcional`}
-            sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2, bgcolor: attendanceColors.subtleSurface } }}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                borderRadius: 2,
+                bgcolor: attendanceColors.subtleSurface,
+              },
+            }}
           />
         </Box>
       </Collapse>

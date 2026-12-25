@@ -1,28 +1,41 @@
-import { useVisibleRoutes } from '@/features/feature-flags';
-import React, { useMemo, useState } from 'react';
-import { Alert, Box } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
-import { getDocument } from '@/features/documents/api';
-import { RootState } from '@/store/slices';
-import { clearDocumentData, setDocumentData } from 'store/slices/documents/documentSlice';
-import MediaDocumentPreviewModal from 'utils/MediaDocumentPreviewModal';
-import { MemberGalleryGrid } from '../Gallery';
-import { MEMBER_DOCUMENTS_COPY, MEMBER_DOCUMENT_ENTITY_TYPE } from '../../constants/sections';
-import { MemberNavItemId } from '../../types/navigation';
-import { MEMBER_NAV_ITEMS } from '../../constants/navigation';
-import type { MemberGalleryItem } from '../../types/gallery';
+import { useVisibleRoutes } from "@/features/feature-flags";
+import React, { useMemo, useState } from "react";
+import { Alert, Box } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { getDocument } from "@/features/documents/api";
+import { RootState } from "@/store/slices";
+import {
+  clearDocumentData,
+  setDocumentData,
+} from "store/slices/documents/documentSlice";
+import MediaDocumentPreviewModal from "utils/MediaDocumentPreviewModal";
+import { MemberGalleryGrid } from "../Gallery";
+import {
+  MEMBER_DOCUMENTS_COPY,
+  MEMBER_DOCUMENT_ENTITY_TYPE,
+} from "../../constants/sections";
+import { MemberNavItemId } from "../../types/navigation";
+import { MEMBER_NAV_ITEMS } from "../../constants/navigation";
+import type { MemberGalleryItem } from "../../types/gallery";
 
-const ACCENT = MEMBER_NAV_ITEMS.find((item) => item.id === MemberNavItemId.Documents)?.accentColor ?? '#0284c7';
+const ACCENT =
+  MEMBER_NAV_ITEMS.find((item) => item.id === MemberNavItemId.Documents)
+    ?.accentColor ?? "#0284c7";
 
 const DocumentsSection: React.FC = () => {
   const dispatch = useDispatch();
-  const documentData = useSelector((state: RootState) => state.document.documentData);
+  const documentData = useSelector(
+    (state: RootState) => state.document.documentData,
+  );
   const routes = useVisibleRoutes();
   const [openModal, setOpenModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const documentRoutes = useMemo(
-    () => routes.filter((route) => route.entityType === MEMBER_DOCUMENT_ENTITY_TYPE),
+    () =>
+      routes.filter(
+        (route) => route.entityType === MEMBER_DOCUMENT_ENTITY_TYPE,
+      ),
     [routes],
   );
   const items = useMemo<MemberGalleryItem[]>(
@@ -57,7 +70,11 @@ const DocumentsSection: React.FC = () => {
   return (
     <Box data-testid="member-documents-section">
       {error && (
-        <Alert data-testid="member-documents-error" severity="error" sx={{ mb: 2 }}>
+        <Alert
+          data-testid="member-documents-error"
+          severity="error"
+          sx={{ mb: 2 }}
+        >
           {error}
         </Alert>
       )}

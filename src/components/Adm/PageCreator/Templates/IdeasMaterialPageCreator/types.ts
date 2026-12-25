@@ -1,4 +1,4 @@
-import { MediaPlatform, MediaType, MediaUploadType } from 'store/slices/types';
+import { MediaPlatform, MediaType, MediaUploadType } from "store/slices/types";
 
 export interface IdeasMediaPayload {
   id?: string;

@@ -1,5 +1,5 @@
-import type { Editor } from '@tiptap/core';
-import type { TiptapDocument } from '@/services/aiLessonsService';
+import type { Editor } from "@tiptap/core";
+import type { TiptapDocument } from "@/services/aiLessonsService";
 
 export interface LessonDocumentEditorProps {
   initialJson: TiptapDocument;
@@ -15,9 +15,9 @@ export interface LessonEditorAdvancedToolsProps {
 }
 
 export enum LessonEditorDialog {
-  FORMAT = 'format',
-  LINK = 'link',
-  FIND = 'find',
+  FORMAT = "format",
+  LINK = "link",
+  FIND = "find",
 }
 
 export interface EditorTextMatch {
@@ -26,8 +26,8 @@ export interface EditorTextMatch {
 }
 
 export enum LessonEditorColorMode {
-  TEXT = 'color',
-  HIGHLIGHT = 'highlight',
+  TEXT = "color",
+  HIGHLIGHT = "highlight",
 }
 
 export interface LessonEditorColorToolsProps {

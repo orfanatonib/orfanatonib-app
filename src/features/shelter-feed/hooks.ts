@@ -1,19 +1,24 @@
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   apiDeleteFeedComment,
   apiListFeedComments,
   apiToggleCelebration,
-} from './api';
-import { FEED_COMMENT_PAGE_SIZE, SHELTER_FEED_QUERY_ROOT } from './constants';
-import type { CelebrationState, PaginatedFeedComments } from './types';
-import { applyOptimisticToggle } from './utils';
+} from "./api";
+import { FEED_COMMENT_PAGE_SIZE, SHELTER_FEED_QUERY_ROOT } from "./constants";
+import type { CelebrationState, PaginatedFeedComments } from "./types";
+import { applyOptimisticToggle } from "./utils";
 
 /** Chaves de cache: sempre com o usuário (o estado "celebrado" é por pessoa) e a publicação. */
 export const shelterFeedKeys = {
   celebration: (viewerId: string, sectionId: string) =>
-    [SHELTER_FEED_QUERY_ROOT, 'celebration', viewerId, sectionId] as const,
+    [SHELTER_FEED_QUERY_ROOT, "celebration", viewerId, sectionId] as const,
   comments: (viewerId: string, sectionId: string) =>
-    [SHELTER_FEED_QUERY_ROOT, 'comments', viewerId, sectionId] as const,
+    [SHELTER_FEED_QUERY_ROOT, "comments", viewerId, sectionId] as const,
 };
 
 /**
@@ -37,12 +42,17 @@ export function useCelebration(initial: CelebrationState, viewerId: string) {
     mutationFn: () => apiToggleCelebration(initial.sectionId),
     onMutate: async () => {
       await queryClient.cancelQueries({ queryKey: key });
-      const previous = queryClient.getQueryData<CelebrationState>(key) ?? initial;
-      queryClient.setQueryData<CelebrationState>(key, applyOptimisticToggle(previous));
+      const previous =
+        queryClient.getQueryData<CelebrationState>(key) ?? initial;
+      queryClient.setQueryData<CelebrationState>(
+        key,
+        applyOptimisticToggle(previous),
+      );
       return { previous };
     },
     onError: (_error, _variables, context) => {
-      if (context) queryClient.setQueryData<CelebrationState>(key, context.previous);
+      if (context)
+        queryClient.setQueryData<CelebrationState>(key, context.previous);
     },
     onSuccess: (serverState) => {
       queryClient.setQueryData<CelebrationState>(key, serverState);
@@ -57,13 +67,22 @@ export function useCelebration(initial: CelebrationState, viewerId: string) {
   };
 }
 
-export function useFeedComments(sectionId: string, viewerId: string, enabled: boolean) {
+export function useFeedComments(
+  sectionId: string,
+  viewerId: string,
+  enabled: boolean,
+) {
   return useInfiniteQuery<PaginatedFeedComments>({
     queryKey: shelterFeedKeys.comments(viewerId, sectionId),
     queryFn: ({ pageParam, signal }) =>
-      apiListFeedComments(sectionId, { page: Number(pageParam), limit: FEED_COMMENT_PAGE_SIZE }, signal),
+      apiListFeedComments(
+        sectionId,
+        { page: Number(pageParam), limit: FEED_COMMENT_PAGE_SIZE },
+        signal,
+      ),
     initialPageParam: 1,
-    getNextPageParam: (last) => (last.page * last.limit < last.total ? last.page + 1 : undefined),
+    getNextPageParam: (last) =>
+      last.page * last.limit < last.total ? last.page + 1 : undefined,
     enabled,
   });
 }
@@ -73,6 +92,8 @@ export function useDeleteFeedComment(sectionId: string, viewerId: string) {
   return useMutation<void, Error, string>({
     mutationFn: (commentId) => apiDeleteFeedComment(commentId),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: shelterFeedKeys.comments(viewerId, sectionId) }),
+      queryClient.invalidateQueries({
+        queryKey: shelterFeedKeys.comments(viewerId, sectionId),
+      }),
   });
 }

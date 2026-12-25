@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface ContactData {
   id?: string;
@@ -20,7 +20,7 @@ const initialState: ContactState = {
 };
 
 const contactSlice = createSlice({
-  name: 'contact',
+  name: "contact",
   initialState,
   reducers: {
     setContact: (state, action: PayloadAction<ContactData>) => {

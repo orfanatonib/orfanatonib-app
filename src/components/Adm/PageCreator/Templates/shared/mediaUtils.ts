@@ -5,22 +5,25 @@ import {
   MEDIA_ACCEPT_BY_KIND,
   MEDIA_ERROR_MESSAGES,
   VIDEO_MIME_PREFIX,
-} from './constants';
+} from "./constants";
 import {
   MediaFileErrorCode,
   MediaFileKind,
   MediaFileValidationOptions,
   MediaFileValidationResult,
-} from './types';
+} from "./types";
 
 export function getAcceptAttribute(kind: MediaFileKind): string {
   return MEDIA_ACCEPT_BY_KIND[kind];
 }
 
 /** Diz se o arquivo combina com o tipo esperado (mesmo critério do `accept`). */
-export function matchesMediaKind(file: Pick<File, 'name' | 'type'>, kind: MediaFileKind): boolean {
-  const type = (file.type || '').toLowerCase();
-  const name = (file.name || '').toLowerCase();
+export function matchesMediaKind(
+  file: Pick<File, "name" | "type">,
+  kind: MediaFileKind,
+): boolean {
+  const type = (file.type || "").toLowerCase();
+  const name = (file.name || "").toLowerCase();
   switch (kind) {
     case MediaFileKind.IMAGE:
       return type.startsWith(IMAGE_MIME_PREFIX);
@@ -36,7 +39,7 @@ export function matchesMediaKind(file: Pick<File, 'name' | 'type'>, kind: MediaF
 }
 
 export function validateMediaFile(
-  file: Pick<File, 'name' | 'type' | 'size'>,
+  file: Pick<File, "name" | "type" | "size">,
   options: MediaFileValidationOptions,
 ): MediaFileValidationResult {
   if (options.strictType && !matchesMediaKind(file, options.kind)) {
@@ -46,7 +49,10 @@ export function validateMediaFile(
       message: MEDIA_ERROR_MESSAGES.INVALID_TYPE,
     };
   }
-  if (options.maxFileSizeBytes !== undefined && file.size > options.maxFileSizeBytes) {
+  if (
+    options.maxFileSizeBytes !== undefined &&
+    file.size > options.maxFileSizeBytes
+  ) {
     return {
       valid: false,
       code: MediaFileErrorCode.TOO_LARGE,
@@ -58,5 +64,5 @@ export function validateMediaFile(
 
 /** Separa uma lista de URLs digitadas (vírgula) em itens limpos, na ordem. */
 export function splitCommaSeparatedUrls(input: string): string[] {
-  return input.split(',').map((url) => url.trim());
+  return input.split(",").map((url) => url.trim());
 }

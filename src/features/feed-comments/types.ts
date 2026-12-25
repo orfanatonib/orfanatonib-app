@@ -1,15 +1,19 @@
-import type { ReactNode } from 'react';
-import type { FeedAuthor, FeedComment } from '@/features/shelter-feed/types';
-import type { MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
+import type { ReactNode } from "react";
+import type { FeedAuthor, FeedComment } from "@/features/shelter-feed/types";
+import type {
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "@/store/slices/types";
 
 export enum FeedCommentStatus {
-  PENDING = 'pending',
-  APPROVED = 'approved',
-  REJECTED = 'rejected',
+  PENDING = "pending",
+  APPROVED = "approved",
+  REJECTED = "rejected",
 }
 
 /** Valor do filtro de status: um status ou todos (string vazia). */
-export type FeedCommentStatusFilter = FeedCommentStatus | '';
+export type FeedCommentStatusFilter = FeedCommentStatus | "";
 
 /** Comentário do próprio usuário: qualquer status, com o motivo quando reprovado. */
 export interface OwnFeedComment extends FeedComment {
@@ -74,7 +78,7 @@ export interface ModerationFeedCommentsQuery {
   createdFrom?: string;
   createdTo?: string;
   sortBy?: string;
-  order?: 'ASC' | 'DESC';
+  order?: "ASC" | "DESC";
 }
 
 export interface RejectFeedCommentPayload {
@@ -99,13 +103,16 @@ export interface FeedCommentReviewDialogProps {
   pending: boolean;
   error: string | null;
   onClose: () => void;
-  onDecide: (comment: ModerationFeedComment, decision: FeedCommentDecision) => Promise<boolean>;
+  onDecide: (
+    comment: ModerationFeedComment,
+    decision: FeedCommentDecision,
+  ) => Promise<boolean>;
   onDelete: (comment: ModerationFeedComment) => void;
 }
 
 export interface FeedCommentStatusChipProps {
   status: FeedCommentStatus;
-  'data-testid'?: string;
+  "data-testid"?: string;
 }
 
 export interface FeedCommentsPendingBadgeProps {

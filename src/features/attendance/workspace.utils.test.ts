@@ -111,7 +111,12 @@ const SAMPLE_PENDINGS: TeamPendingsDto[] = [
         shelterName: "Abrigo Beta",
         totalMembers: 4,
         pendingMembers: [
-          { memberId: "m-1", memberName: "Maria Souza", memberEmail: "m1@test", role: "member" },
+          {
+            memberId: "m-1",
+            memberName: "Maria Souza",
+            memberEmail: "m1@test",
+            role: "member",
+          },
         ],
       },
     ],
@@ -132,8 +137,18 @@ const SAMPLE_PENDINGS: TeamPendingsDto[] = [
         shelterName: "Abrigo Alfa",
         totalMembers: 4,
         pendingMembers: [
-          { memberId: "m-2", memberName: "Carlos Lima", memberEmail: "m2@test", role: "member" },
-          { memberId: "m-3", memberName: "Ana Paula", memberEmail: "m3@test", role: "member" },
+          {
+            memberId: "m-2",
+            memberName: "Carlos Lima",
+            memberEmail: "m2@test",
+            role: "member",
+          },
+          {
+            memberId: "m-3",
+            memberName: "Ana Paula",
+            memberEmail: "m3@test",
+            role: "member",
+          },
         ],
       },
     ],
@@ -159,10 +174,18 @@ describe("attendance navigation and filters", () => {
   it("classifies sheet status filters accurately", () => {
     const complete = SAMPLE_SHEETS[0].teams[0].schedules[0];
     const emptyPending = SAMPLE_SHEETS[0].teams[0].schedules[1];
-    expect(matchesSheetStatus(complete, AttendanceSheetStatusFilter.COMPLETE)).toBe(true);
-    expect(matchesSheetStatus(complete, AttendanceSheetStatusFilter.PENDING)).toBe(false);
-    expect(matchesSheetStatus(emptyPending, AttendanceSheetStatusFilter.EMPTY)).toBe(true);
-    expect(matchesSheetStatus(emptyPending, AttendanceSheetStatusFilter.PENDING)).toBe(true);
+    expect(
+      matchesSheetStatus(complete, AttendanceSheetStatusFilter.COMPLETE),
+    ).toBe(true);
+    expect(
+      matchesSheetStatus(complete, AttendanceSheetStatusFilter.PENDING),
+    ).toBe(false);
+    expect(
+      matchesSheetStatus(emptyPending, AttendanceSheetStatusFilter.EMPTY),
+    ).toBe(true);
+    expect(
+      matchesSheetStatus(emptyPending, AttendanceSheetStatusFilter.PENDING),
+    ).toBe(true);
   });
 
   it("flattens, filters, sorts, and summarizes history entries", () => {
@@ -186,12 +209,16 @@ describe("attendance navigation and filters", () => {
       pending: 4,
     });
 
-    const byMemberAccent = flattenAndFilterHistoryEntries(SAMPLE_SHEETS, "joao silva", {
-      shelterId: "",
-      category: "",
-      status: AttendanceSheetStatusFilter.COMPLETE,
-      sort: "shelter:ASC",
-    });
+    const byMemberAccent = flattenAndFilterHistoryEntries(
+      SAMPLE_SHEETS,
+      "joao silva",
+      {
+        shelterId: "",
+        category: "",
+        status: AttendanceSheetStatusFilter.COMPLETE,
+        sort: "shelter:ASC",
+      },
+    );
     expect(byMemberAccent.map((e) => e.id)).toEqual(["sch-1-visit"]);
   });
 
@@ -208,11 +235,15 @@ describe("attendance navigation and filters", () => {
       totalShelters: 2,
     });
 
-    const byPendingMember = flattenAndFilterPendingEntries(SAMPLE_PENDINGS, "maria", {
-      shelterName: "Abrigo Beta",
-      category: EventCategory.VISIT,
-      sort: "pending:DESC",
-    });
+    const byPendingMember = flattenAndFilterPendingEntries(
+      SAMPLE_PENDINGS,
+      "maria",
+      {
+        shelterName: "Abrigo Beta",
+        category: EventCategory.VISIT,
+        sort: "pending:DESC",
+      },
+    );
     expect(byPendingMember.map((e) => e.id)).toEqual(["p-2-visit"]);
   });
 
@@ -225,7 +256,12 @@ describe("attendance navigation and filters", () => {
 
   it("computes completion and segment percentages safely", () => {
     expect(
-      calculateAttendanceProgress({ total: 0, present: 0, absent: 0, pending: 0 }),
+      calculateAttendanceProgress({
+        total: 0,
+        present: 0,
+        absent: 0,
+        pending: 0,
+      }),
     ).toEqual({
       completed: 0,
       completionPercent: 0,
@@ -233,7 +269,12 @@ describe("attendance navigation and filters", () => {
       absentPercent: 0,
     });
     expect(
-      calculateAttendanceProgress({ total: 4, present: 2, absent: 1, pending: 1 }),
+      calculateAttendanceProgress({
+        total: 4,
+        present: 2,
+        absent: 1,
+        pending: 1,
+      }),
     ).toEqual({
       completed: 3,
       completionPercent: 75,
@@ -253,12 +294,20 @@ describe("attendance navigation and filters", () => {
       teamNumber: 1,
       shelterName: "Abrigo",
     };
-    expect(resolveScheduleVenue({ ...base, meetingRoom: "Sala 2", location: "Sede" })).toBe(
-      "Sala 2 · Sede",
-    );
-    expect(resolveScheduleVenue({ ...base, meetingRoom: "Sala 2", location: "Sala 2" })).toBe(
-      "Sala 2",
-    );
+    expect(
+      resolveScheduleVenue({
+        ...base,
+        meetingRoom: "Sala 2",
+        location: "Sede",
+      }),
+    ).toBe("Sala 2 · Sede");
+    expect(
+      resolveScheduleVenue({
+        ...base,
+        meetingRoom: "Sala 2",
+        location: "Sala 2",
+      }),
+    ).toBe("Sala 2");
     expect(resolveScheduleVenue(base)).toBe("");
   });
 });

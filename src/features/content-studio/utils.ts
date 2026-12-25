@@ -1,4 +1,4 @@
-import type { ContentAudienceDefinitionResponse } from './types';
+import type { ContentAudienceDefinitionResponse } from "./types";
 
 export function formatAudienceAgeRange(
   audience: ContentAudienceDefinitionResponse,
@@ -11,8 +11,8 @@ export function formatAudienceAgeRange(
 }
 
 export function formatContentStudioDateTime(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
+  return new Intl.DateTimeFormat("pt-BR", {
+    dateStyle: "short",
+    timeStyle: "short",
   }).format(new Date(value));
 }

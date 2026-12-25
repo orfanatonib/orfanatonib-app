@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   Box,
   TextField,
@@ -17,20 +17,25 @@ import {
   IconButton,
   Tooltip,
   Alert,
-} from '@mui/material';
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import InsertLinkIcon from '@mui/icons-material/InsertLink';
-import DescriptionIcon from '@mui/icons-material/Description';
-import DeleteIcon from '@mui/icons-material/Delete';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import SaveIcon from '@mui/icons-material/Save';
-import CloseIcon from '@mui/icons-material/Close';
+} from "@mui/material";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import InsertLinkIcon from "@mui/icons-material/InsertLink";
+import DescriptionIcon from "@mui/icons-material/Description";
+import DeleteIcon from "@mui/icons-material/Delete";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import SaveIcon from "@mui/icons-material/Save";
+import CloseIcon from "@mui/icons-material/Close";
 
-import { useDispatch, useSelector } from 'react-redux';
-import { setDocumentData, setMedia, clearDocumentData, clearMedia } from 'store/slices/documents/documentSlice';
-import { RootState } from 'store/slices';
-import { MediaItem, MediaType, MediaUploadType, MediaPlatform } from '../types';
-import { createDocument, updateDocument } from '../api';
+import { useDispatch, useSelector } from "react-redux";
+import {
+  setDocumentData,
+  setMedia,
+  clearDocumentData,
+  clearMedia,
+} from "store/slices/documents/documentSlice";
+import { RootState } from "store/slices";
+import { MediaItem, MediaType, MediaUploadType, MediaPlatform } from "../types";
+import { createDocument, updateDocument } from "../api";
 
 interface Props {
   isEditing: boolean;
@@ -43,26 +48,30 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
   const documentData = useSelector((s: RootState) => s.document.documentData);
   const mediaData = useSelector((s: RootState) => s.document.media);
 
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [mediaTitle, setMediaTitle] = useState('');
-  const [mediaDescription, setMediaDescription] = useState('');
-  const [uploadType, setUploadType] = useState<MediaUploadType>(MediaUploadType.UPLOAD);
-  const [url, setUrl] = useState('');
-  const [platformType, setPlatformType] = useState<MediaPlatform>(MediaPlatform.ANY);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [mediaTitle, setMediaTitle] = useState("");
+  const [mediaDescription, setMediaDescription] = useState("");
+  const [uploadType, setUploadType] = useState<MediaUploadType>(
+    MediaUploadType.UPLOAD,
+  );
+  const [url, setUrl] = useState("");
+  const [platformType, setPlatformType] = useState<MediaPlatform>(
+    MediaPlatform.ANY,
+  );
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (isEditing && documentData) {
-      setName(documentData.name || '');
-      setDescription(documentData.description || '');
+      setName(documentData.name || "");
+      setDescription(documentData.description || "");
       if (mediaData) {
-        setMediaTitle(mediaData.title || documentData.name || '');
-        setMediaDescription(mediaData.description || '');
+        setMediaTitle(mediaData.title || documentData.name || "");
+        setMediaDescription(mediaData.description || "");
         setUploadType(mediaData.uploadType || MediaUploadType.UPLOAD);
-        setUrl(mediaData.url || '');
+        setUrl(mediaData.url || "");
         setPlatformType(mediaData.platformType ?? MediaPlatform.ANY);
       }
     } else {
@@ -73,12 +82,12 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
   }, [isEditing, documentData, mediaData, dispatch]);
 
   const resetForm = () => {
-    setName('');
-    setDescription('');
-    setMediaTitle('');
-    setMediaDescription('');
+    setName("");
+    setDescription("");
+    setMediaTitle("");
+    setMediaDescription("");
     setUploadType(MediaUploadType.UPLOAD);
-    setUrl('');
+    setUrl("");
     setPlatformType(MediaPlatform.ANY);
     setFile(null);
     setErrorMsg(null);
@@ -96,17 +105,21 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
     setErrorMsg(null);
 
     if (!name.trim()) {
-      setErrorMsg('O nome do documento é obrigatório.');
+      setErrorMsg("O nome do documento é obrigatório.");
       return;
     }
 
     if (uploadType === MediaUploadType.LINK && !url.trim()) {
-      setErrorMsg('A URL do documento é obrigatória para links externos.');
+      setErrorMsg("A URL do documento é obrigatória para links externos.");
       return;
     }
 
-    if (uploadType === MediaUploadType.UPLOAD && !file && (!isEditing || !mediaData?.isLocalFile)) {
-      setErrorMsg('Por favor, selecione um arquivo (PDF, DOCX ou DOC).');
+    if (
+      uploadType === MediaUploadType.UPLOAD &&
+      !file &&
+      (!isEditing || !mediaData?.isLocalFile)
+    ) {
+      setErrorMsg("Por favor, selecione um arquivo (PDF, DOCX ou DOC).");
       return;
     }
 
@@ -118,15 +131,18 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
       const mediaDto: MediaItem = {
         id: isEditing && mediaData?.id ? mediaData.id : undefined,
         title: finalMediaTitle,
-        description: mediaDescription || description || '',
+        description: mediaDescription || description || "",
         uploadType,
         mediaType: MediaType.DOCUMENT,
         isLocalFile: uploadType === MediaUploadType.UPLOAD,
-        url: uploadType === MediaUploadType.LINK ? url.trim() : '',
-        platformType: uploadType === MediaUploadType.LINK ? platformType : undefined,
-        originalName: uploadType === MediaUploadType.UPLOAD && file ? file.name : undefined,
-        size: uploadType === MediaUploadType.UPLOAD && file ? file.size : undefined,
-        fileField: uploadType === MediaUploadType.UPLOAD ? 'file' : undefined,
+        url: uploadType === MediaUploadType.LINK ? url.trim() : "",
+        platformType:
+          uploadType === MediaUploadType.LINK ? platformType : undefined,
+        originalName:
+          uploadType === MediaUploadType.UPLOAD && file ? file.name : undefined,
+        size:
+          uploadType === MediaUploadType.UPLOAD && file ? file.size : undefined,
+        fileField: uploadType === MediaUploadType.UPLOAD ? "file" : undefined,
       };
 
       const documentDto = {
@@ -137,9 +153,9 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
       };
 
       if (uploadType === MediaUploadType.UPLOAD && file) {
-        formData.append('file', file);
+        formData.append("file", file);
       }
-      formData.append('documentData', JSON.stringify(documentDto));
+      formData.append("documentData", JSON.stringify(documentDto));
 
       if (isEditing && documentData?.id) {
         await updateDocument(documentData.id, formData);
@@ -152,22 +168,34 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
       onSuccess();
       if (!isEditing) resetForm();
     } catch {
-      setErrorMsg('Erro ao salvar documento. Verifique os dados e tente novamente.');
+      setErrorMsg(
+        "Erro ao salvar documento. Verifique os dados e tente novamente.",
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const formatFileSize = (bytes?: number) => {
-    if (!bytes) return '';
+    if (!bytes) return "";
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
   return (
-    <Box component="form" data-testid="documents-form" onSubmit={handleSubmit} sx={{ pt: 1 }}>
+    <Box
+      component="form"
+      data-testid="documents-form"
+      onSubmit={handleSubmit}
+      sx={{ pt: 1 }}
+    >
       {errorMsg && (
-        <Alert data-testid="documents-form-error" severity="error" sx={{ mb: 3, borderRadius: 2 }} onClose={() => setErrorMsg(null)}>
+        <Alert
+          data-testid="documents-form-error"
+          severity="error"
+          sx={{ mb: 3, borderRadius: 2 }}
+          onClose={() => setErrorMsg(null)}
+        >
           {errorMsg}
         </Alert>
       )}
@@ -175,7 +203,14 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
       <Grid container spacing={3}>
         {/* Seção 1: Informações do Documento */}
         <Grid item xs={12}>
-          <Typography variant="subtitle2" fontWeight={700} color="primary.main" textTransform="uppercase" letterSpacing={0.5} mb={1}>
+          <Typography
+            variant="subtitle2"
+            fontWeight={700}
+            color="primary.main"
+            textTransform="uppercase"
+            letterSpacing={0.5}
+            mb={1}
+          >
             1. Informações Básicas
           </Typography>
         </Grid>
@@ -183,7 +218,7 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
         <Grid item xs={12} sm={6}>
           <TextField
             fullWidth
-            inputProps={{ 'data-testid': 'documents-form-name' }}
+            inputProps={{ "data-testid": "documents-form-name" }}
             label="Nome do Documento *"
             placeholder="Ex: Regulamento Interno 2026"
             value={name}
@@ -196,7 +231,7 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
         <Grid item xs={12} sm={6}>
           <TextField
             fullWidth
-            inputProps={{ 'data-testid': 'documents-form-description' }}
+            inputProps={{ "data-testid": "documents-form-description" }}
             label="Descrição do Documento"
             placeholder="Breve resumo sobre o conteúdo do documento..."
             value={description}
@@ -208,7 +243,15 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
 
         {/* Seção 2: Tipo de Anexo / Mídia */}
         <Grid item xs={12}>
-          <Typography variant="subtitle2" fontWeight={700} color="primary.main" textTransform="uppercase" letterSpacing={0.5} mt={1} mb={1}>
+          <Typography
+            variant="subtitle2"
+            fontWeight={700}
+            color="primary.main"
+            textTransform="uppercase"
+            letterSpacing={0.5}
+            mt={1}
+            mb={1}
+          >
             2. Anexo do Documento
           </Typography>
 
@@ -217,13 +260,21 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
             sx={{
               p: 2.5,
               borderRadius: 3,
-              bgcolor: 'background.neutral',
-              borderColor: 'divider',
+              bgcolor: "background.neutral",
+              borderColor: "divider",
             }}
           >
             <Stack spacing={2.5}>
-              <Box display="flex" alignItems="center" justifyContent="space-between">
-                <Typography variant="body2" fontWeight={600} color="text.secondary">
+              <Box
+                display="flex"
+                alignItems="center"
+                justifyContent="space-between"
+              >
+                <Typography
+                  variant="body2"
+                  fontWeight={600}
+                  color="text.secondary"
+                >
                   Forma de Disponibilização:
                 </Typography>
 
@@ -233,20 +284,26 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
                   onChange={(_, val) => val && setUploadType(val)}
                   size="small"
                   sx={{
-                    bgcolor: 'background.paper',
-                    '& .MuiToggleButton-root': {
+                    bgcolor: "background.paper",
+                    "& .MuiToggleButton-root": {
                       px: 2,
                       py: 0.75,
                       fontWeight: 600,
-                      textTransform: 'none',
+                      textTransform: "none",
                     },
                   }}
                 >
-                  <ToggleButton data-testid="documents-form-type-upload" value={MediaUploadType.UPLOAD}>
+                  <ToggleButton
+                    data-testid="documents-form-type-upload"
+                    value={MediaUploadType.UPLOAD}
+                  >
                     <CloudUploadIcon fontSize="small" sx={{ mr: 1 }} />
                     Upload de Arquivo
                   </ToggleButton>
-                  <ToggleButton data-testid="documents-form-type-link" value={MediaUploadType.LINK}>
+                  <ToggleButton
+                    data-testid="documents-form-type-link"
+                    value={MediaUploadType.LINK}
+                  >
                     <InsertLinkIcon fontSize="small" sx={{ mr: 1 }} />
                     Link Externo
                   </ToggleButton>
@@ -259,18 +316,26 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
                     variant="outlined"
                     sx={{
                       p: 3,
-                      borderStyle: 'dashed',
+                      borderStyle: "dashed",
                       borderWidth: 2,
-                      borderColor: file ? 'primary.main' : 'divider',
-                      bgcolor: file ? 'primary.50' : 'background.paper',
-                      textAlign: 'center',
+                      borderColor: file ? "primary.main" : "divider",
+                      bgcolor: file ? "primary.50" : "background.paper",
+                      textAlign: "center",
                       borderRadius: 3,
-                      transition: 'all 0.2s',
+                      transition: "all 0.2s",
                     }}
                   >
                     {file ? (
-                      <Stack direction="row" spacing={2} alignItems="center" justifyContent="center">
-                        <CheckCircleIcon color="primary" sx={{ fontSize: 32 }} />
+                      <Stack
+                        direction="row"
+                        spacing={2}
+                        alignItems="center"
+                        justifyContent="center"
+                      >
+                        <CheckCircleIcon
+                          color="primary"
+                          sx={{ fontSize: 32 }}
+                        />
                         <Box textAlign="left">
                           <Typography variant="subtitle2" fontWeight={700}>
                             {file.name}
@@ -280,30 +345,59 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
                           </Typography>
                         </Box>
                         <Tooltip title="Remover arquivo selecionado">
-                          <IconButton size="small" color="error" onClick={() => setFile(null)}>
+                          <IconButton
+                            size="small"
+                            color="error"
+                            onClick={() => setFile(null)}
+                          >
                             <DeleteIcon fontSize="small" />
                           </IconButton>
                         </Tooltip>
                       </Stack>
                     ) : isEditing && mediaData?.isLocalFile ? (
-                      <Stack direction="row" spacing={2} alignItems="center" justifyContent="center">
-                        <DescriptionIcon color="primary" sx={{ fontSize: 32 }} />
+                      <Stack
+                        direction="row"
+                        spacing={2}
+                        alignItems="center"
+                        justifyContent="center"
+                      >
+                        <DescriptionIcon
+                          color="primary"
+                          sx={{ fontSize: 32 }}
+                        />
                         <Box textAlign="left">
                           <Typography variant="subtitle2" fontWeight={700}>
-                            {mediaData.originalName || mediaData.title || 'Arquivo atual anexado'}
+                            {mediaData.originalName ||
+                              mediaData.title ||
+                              "Arquivo atual anexado"}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
                             Arquivo já salvo no servidor
                           </Typography>
                         </Box>
-                        <Button component="label" size="small" variant="outlined" startIcon={<CloudUploadIcon />}>
+                        <Button
+                          component="label"
+                          size="small"
+                          variant="outlined"
+                          startIcon={<CloudUploadIcon />}
+                        >
                           Substituir
-                          <input data-testid="documents-form-file" type="file" hidden accept=".pdf,.doc,.docx" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+                          <input
+                            data-testid="documents-form-file"
+                            type="file"
+                            hidden
+                            accept=".pdf,.doc,.docx"
+                            onChange={(e) =>
+                              setFile(e.target.files?.[0] || null)
+                            }
+                          />
                         </Button>
                       </Stack>
                     ) : (
                       <Stack spacing={1} alignItems="center">
-                        <CloudUploadIcon sx={{ fontSize: 44, color: 'text.secondary' }} />
+                        <CloudUploadIcon
+                          sx={{ fontSize: 44, color: "text.secondary" }}
+                        />
                         <Typography variant="body2" fontWeight={600}>
                           Clique para selecionar um arquivo do computador
                         </Typography>
@@ -323,7 +417,9 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
                             type="file"
                             hidden
                             accept=".pdf,.doc,.docx"
-                            onChange={(e) => setFile(e.target.files?.[0] || null)}
+                            onChange={(e) =>
+                              setFile(e.target.files?.[0] || null)
+                            }
                           />
                         </Button>
                       </Stack>
@@ -335,7 +431,7 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
                   <Grid item xs={12} sm={8}>
                     <TextField
                       fullWidth
-                      inputProps={{ 'data-testid': 'documents-form-url' }}
+                      inputProps={{ "data-testid": "documents-form-url" }}
                       label="URL do Documento (Link) *"
                       placeholder="https://drive.google.com/file/d/..."
                       value={url}
@@ -349,12 +445,22 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
                       <Select
                         value={platformType}
                         label="Plataforma"
-                        onChange={(e) => setPlatformType(e.target.value as MediaPlatform)}
+                        onChange={(e) =>
+                          setPlatformType(e.target.value as MediaPlatform)
+                        }
                       >
-                        <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>Google Drive</MenuItem>
-                        <MenuItem value={MediaPlatform.ONEDRIVE}>OneDrive</MenuItem>
-                        <MenuItem value={MediaPlatform.DROPBOX}>Dropbox</MenuItem>
-                        <MenuItem value={MediaPlatform.ANY}>Outro Link</MenuItem>
+                        <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>
+                          Google Drive
+                        </MenuItem>
+                        <MenuItem value={MediaPlatform.ONEDRIVE}>
+                          OneDrive
+                        </MenuItem>
+                        <MenuItem value={MediaPlatform.DROPBOX}>
+                          Dropbox
+                        </MenuItem>
+                        <MenuItem value={MediaPlatform.ANY}>
+                          Outro Link
+                        </MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>
@@ -365,7 +471,14 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
         </Grid>
 
         {/* Botões de Ação */}
-        <Grid item xs={12} display="flex" justifyContent="flex-end" gap={1.5} pt={2}>
+        <Grid
+          item
+          xs={12}
+          display="flex"
+          justifyContent="flex-end"
+          gap={1.5}
+          pt={2}
+        >
           {onCancel && (
             <Button
               data-testid="documents-form-cancel"
@@ -384,10 +497,20 @@ const DocumentForm: React.FC<Props> = ({ isEditing, onSuccess, onCancel }) => {
             type="submit"
             variant="contained"
             disabled={loading}
-            startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <SaveIcon />}
+            startIcon={
+              loading ? (
+                <CircularProgress size={20} color="inherit" />
+              ) : (
+                <SaveIcon />
+              )
+            }
             sx={{ borderRadius: 2, px: 4, fontWeight: 700 }}
           >
-            {loading ? 'Salvando...' : isEditing ? 'Atualizar Documento' : 'Salvar Documento'}
+            {loading
+              ? "Salvando..."
+              : isEditing
+                ? "Atualizar Documento"
+                : "Salvar Documento"}
           </Button>
         </Grid>
       </Grid>

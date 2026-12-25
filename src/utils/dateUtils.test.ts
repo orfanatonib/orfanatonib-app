@@ -46,8 +46,10 @@ describe("formatDate / fmtDateOnly / fmtDT", () => {
 
 describe("gLabel", () => {
   it.each([
-    ["M", "Masculino"], ["masculino", "Masculino"],
-    ["F", "Feminino"], ["feminino", "Feminino"],
+    ["M", "Masculino"],
+    ["masculino", "Masculino"],
+    ["F", "Feminino"],
+    ["feminino", "Feminino"],
     [undefined, "—"],
   ])("%s → %s", (input, expected) => {
     expect(gLabel(input as never)).toBe(expected);
@@ -106,11 +108,15 @@ describe("idade e tempo (relógio fixo)", () => {
     expect(timeDifference("2026-06-15T12:00:00-04:00")).toBe("3 meses");
     expect(timeDifference("2025-09-15T12:00:00-04:00")).toBe("1 ano");
     expect(timeDifference("2024-09-15T12:00:00-04:00")).toBe("2 anos");
-    expect(timeDifference("2024-06-15T12:00:00-04:00")).toBe("2 anos e 3 meses");
+    expect(timeDifference("2024-06-15T12:00:00-04:00")).toBe(
+      "2 anos e 3 meses",
+    );
     expect(timeDifference("2025-08-15T12:00:00-04:00")).toBe("1 ano e 1 mês");
     // mês de nascimento "à frente" do mês atual: empresta 12 meses do ano
     expect(timeDifference("2025-11-15T12:00:00-04:00")).toBe("10 meses");
-    expect(timeDifference("2024-11-15T12:00:00-04:00")).toBe("1 ano e 10 meses");
+    expect(timeDifference("2024-11-15T12:00:00-04:00")).toBe(
+      "1 ano e 10 meses",
+    );
     // data futura não tem diferença
     expect(timeDifference("2030-01-01T12:00:00-04:00")).toBeNull();
     expect(timeDifference(null)).toBeNull();
@@ -126,10 +132,22 @@ describe("idade e tempo (relógio fixo)", () => {
 
 describe("datas brasileiras", () => {
   it.each([
-    ["01/09/2026", true], ["29/02/2024", true],
-    ["29/02/2023", false], ["31/04/2020", false], ["32/01/2020", false],
-    ["00/01/2020", false], ["01/13/2020", false], ["1/9/2020", false],
-    ["01-09-2020", false], ["", false], ["01/09/2/26", false], ["ab/09/2020", false], ["01/ab/2020", false], ["01/09/abcd", false], ["01/01/1899", false], ["01/01/2999", false],
+    ["01/09/2026", true],
+    ["29/02/2024", true],
+    ["29/02/2023", false],
+    ["31/04/2020", false],
+    ["32/01/2020", false],
+    ["00/01/2020", false],
+    ["01/13/2020", false],
+    ["1/9/2020", false],
+    ["01-09-2020", false],
+    ["", false],
+    ["01/09/2/26", false],
+    ["ab/09/2020", false],
+    ["01/ab/2020", false],
+    ["01/09/abcd", false],
+    ["01/01/1899", false],
+    ["01/01/2999", false],
   ])("isValidBRDate(%s) = %s", (value, expected) => {
     expect(isValidBRDate(value)).toBe(expected);
   });
@@ -152,7 +170,9 @@ describe("fmtDate (instante com fuso)", () => {
     const { fmtDate } = await import("./dateUtils");
     expect(fmtDate(undefined)).toBe("—");
     expect(fmtDate("2026-09-01T03:30:00Z")).toContain("31/08/2026");
-    expect(fmtDate(new Date("2026-09-01T03:30:00Z"), "UTC")).toContain("01/09/2026");
+    expect(fmtDate(new Date("2026-09-01T03:30:00Z"), "UTC")).toContain(
+      "01/09/2026",
+    );
   });
 });
 

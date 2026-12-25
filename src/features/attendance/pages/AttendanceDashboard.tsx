@@ -1,4 +1,4 @@
-import DrillDownAttendance from '../components/DrillDownAttendance';
+import DrillDownAttendance from "../components/DrillDownAttendance";
 
 const AttendanceDashboard = () => {
   return <DrillDownAttendance />;

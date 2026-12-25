@@ -16,7 +16,9 @@ export interface SiteFeedbackFormValues {
 }
 
 /** Só os campos do contrato; e-mail em branco vira ausente (a API o valida como e-mail quando existe). */
-export function buildSiteFeedbackPayload(values: SiteFeedbackFormValues): SiteFeedbackPayload {
+export function buildSiteFeedbackPayload(
+  values: SiteFeedbackFormValues,
+): SiteFeedbackPayload {
   const email = values.email.trim();
   return {
     name: values.name.trim(),

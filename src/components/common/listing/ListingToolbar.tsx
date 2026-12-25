@@ -103,7 +103,8 @@ export default function ListingToolbar({
   ));
 
   return (
-    <Paper data-testid="listing-listing-toolbar"
+    <Paper
+      data-testid="listing-listing-toolbar"
       elevation={0}
       sx={{
         p: { xs: 1.5, md: 2 },
@@ -118,7 +119,12 @@ export default function ListingToolbar({
         spacing={{ xs: 1.5, md: 2 }}
         alignItems={{ xs: "stretch", md: "center" }}
       >
-        <Stack direction="row" spacing={1} alignItems="center" sx={{ flex: 1, minWidth: 0 }}>
+        <Stack
+          direction="row"
+          spacing={1}
+          alignItems="center"
+          sx={{ flex: 1, minWidth: 0 }}
+        >
           <TextField
             size="small"
             fullWidth
