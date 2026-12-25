@@ -1,6 +1,13 @@
+import { UserRole } from '@/store/slices/auth/authSlice';
 import { EventCategory } from '@/features/attendance/types';
 import { describe, expect, it, vi } from 'vitest';
-import { formatScheduleLabel, isMemberRole, isSamePending, pendingEventsLabel, resolvePendingCounts, totalPendingCount } from './utils';
+import {
+  formatScheduleLabel,
+  isSamePending,
+  pendingEventsLabel,
+  resolvePendingCounts,
+  totalPendingCount,
+} from './utils';
 import type { AttendancePendingsProps } from './types';
 
 vi.mock('@/store/slices/auth/authSlice', () => ({
@@ -13,20 +20,19 @@ describe('utils do alerta de notificações', () => {
   });
 
   it('contagens vêm das pendências', () => {
-    const counts = resolvePendingCounts({ memberPendingsCount: 2, leaderPendingsCount: 3, visitReportPendingsCount: 4 } as AttendancePendingsProps);
+    const counts = resolvePendingCounts({
+      memberPendingsCount: 2,
+      leaderPendingsCount: 3,
+      visitReportPendingsCount: 4,
+    } as AttendancePendingsProps);
     expect(counts).toEqual({ member: 2, leader: 3, visitReport: 4 });
   });
 
   it('total: membro vê as próprias; líder/admin somam equipe + relatórios', () => {
     const counts = { member: 2, leader: 3, visitReport: 4 };
-    expect(totalPendingCount(counts, true)).toBe(2);
-    expect(totalPendingCount(counts, false)).toBe(7);
-  });
-
-  it('só autenticado com papel membro é membro', () => {
-    expect(isMemberRole(true, 'member' as never)).toBe(true);
-    expect(isMemberRole(false, 'member' as never)).toBe(false);
-    expect(isMemberRole(true, 'leader' as never)).toBe(false);
+    expect(totalPendingCount(counts, UserRole.MEMBER)).toBe(2);
+    expect(totalPendingCount(counts, UserRole.LEADER)).toBe(9);
+    expect(totalPendingCount(counts, UserRole.ADMIN)).toBe(7);
   });
 
   it('plural do rótulo', () => {
@@ -42,6 +48,8 @@ describe('utils do alerta de notificações', () => {
   });
 });
 
-it("preserva o dia civil da reunião no fuso de Manaus", () => {
-  expect(formatScheduleLabel({ date: "2026-12-13", category: EventCategory.MEETING, visitNumber: 7 })).toBe("Reunião #7 • 13/12/2026");
+it('preserva o dia civil da reunião no fuso de Manaus', () => {
+  expect(formatScheduleLabel({ date: '2026-12-13', category: EventCategory.MEETING, visitNumber: 7 })).toBe(
+    'Reunião #7 • 13/12/2026',
+  );
 });

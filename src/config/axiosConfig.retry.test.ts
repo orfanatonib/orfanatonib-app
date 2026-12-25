@@ -56,6 +56,13 @@ describe("axiosConfig: repetição automática", () => {
     api.defaults.adapter = originalAdapter;
   });
 
+  it("deixa o retry da caixa de entrada a cargo do TanStack Query", async () => {
+    network(500);
+    const { error } = await settle(api.get("/notifications/me", { skipAutoRetry: true, skipGlobalError: true }));
+    expect(error).toBeDefined();
+    expect(sent).toHaveLength(1);
+  });
+
   for (const method of ["post", "put", "patch", "delete"] as const) {
     it(`${method.toUpperCase()} nunca é reenviado sozinho (rede fora)`, async () => {
       network(undefined);

@@ -11,6 +11,7 @@ export enum ShellUserMenuEntryId {
   MEMBER_AREA = 'member-area',
   SHELTERED_AREA = 'sheltered-area',
   ADMIN_AREA = 'admin-area',
+  NOTIFICATIONS = 'notifications',
   PROFILE = 'profile',
 }
 
@@ -36,6 +37,13 @@ export const SHELL_USER_MENU_ENTRIES: readonly ShellUserMenuEntry[] = [
     flag: FeatureFlagKeys.SHELTERED_AREA,
   },
   { id: ShellUserMenuEntryId.ADMIN_AREA, label: 'Administração', path: '/adm', roles: [UserRole.ADMIN, UserRole.LEADER] },
+  {
+    id: ShellUserMenuEntryId.NOTIFICATIONS,
+    roles: [UserRole.MEMBER, UserRole.LEADER, UserRole.ADMIN],
+    label: 'Notificações',
+    path: '/notificacoes',
+    flag: FeatureFlagKeys.NOTIFICATION_CENTER,
+  },
   { id: ShellUserMenuEntryId.PROFILE, label: 'Meu Perfil', path: '/perfil' },
 ];
 

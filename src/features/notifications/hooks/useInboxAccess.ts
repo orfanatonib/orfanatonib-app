@@ -9,14 +9,16 @@ export interface InboxAccess {
   enabled: boolean;
 }
 
-/**
- * A caixa de entrada só consulta com sessão resolvida, a flag ligada e perfil admin (os avisos dos Estúdios
- * vão aos administradores). Sem isso, nenhuma consulta e nenhum polling.
- */
 export function useInboxAccess(): InboxAccess {
   const { user, isAuthenticated, initialized } = useSelector((state: RootState) => state.auth);
   const flagOn = useIsFeatureEnabled(FeatureFlagKeys.NOTIFICATION_CENTER);
   const userId = isAuthenticated && user ? user.id : null;
-  const enabled = initialized && Boolean(userId) && flagOn && user?.role === UserRole.ADMIN && user.active !== false;
+  const enabled =
+    initialized &&
+    Boolean(userId) &&
+    flagOn &&
+    !!user &&
+    [UserRole.ADMIN, UserRole.LEADER, UserRole.MEMBER].includes(user.role) &&
+    user.active !== false;
   return { userId, enabled };
 }

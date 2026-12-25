@@ -1,3 +1,4 @@
+import { invalidateAttendancePendings } from '@/features/attendance/pendingKeys';
 import { useEffect, useMemo, useState, memo, useCallback } from 'react';
 import {
   Alert,
@@ -49,6 +50,7 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
 
   const submitAttendance = useCallback(async (data: RegisterAttendanceDto) => {
     await registerAttendance(data);
+    void invalidateAttendancePendings();
   }, []);
 
   const { submit, isSubmitting, error, clearError } = useFormSubmit(

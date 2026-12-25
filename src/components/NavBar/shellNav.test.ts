@@ -27,6 +27,7 @@ describe('shellNav — menu do usuário por papel × flag', () => {
     expect(ids(UserRole.MEMBER, allOn)).toEqual([
       ShellUserMenuEntryId.MEMBER_AREA,
       ShellUserMenuEntryId.SHELTERED_AREA,
+      ShellUserMenuEntryId.NOTIFICATIONS,
       ShellUserMenuEntryId.PROFILE,
     ]);
   });
@@ -37,6 +38,7 @@ describe('shellNav — menu do usuário por papel × flag', () => {
       ShellUserMenuEntryId.MEMBER_AREA,
       ShellUserMenuEntryId.SHELTERED_AREA,
       ShellUserMenuEntryId.ADMIN_AREA,
+      ShellUserMenuEntryId.NOTIFICATIONS,
       ShellUserMenuEntryId.PROFILE,
     ]);
   });

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Chip, Divider, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
+import { Button, Box, Chip, Divider, ListItemText, Menu, MenuItem, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import AssignmentIcon from '@mui/icons-material/Assignment';
@@ -22,7 +22,9 @@ interface Props {
   alerts: ProfileAlert[];
   counts: PendingCounts;
   pendingCount: number;
-  isMember: boolean;
+  markAll?: () => void;
+  busy: boolean;
+  onViewAll: () => void;
   onAlert: (to?: string) => void;
   onOpenMemberPendings: () => void;
   onOpenLeaderPendings: () => void;
@@ -42,20 +44,53 @@ interface PendingItemProps {
   sx?: SxProps<Theme>;
 }
 
-const PendingItem: React.FC<PendingItemProps> = ({ testId, icon, title, count, chipSx, secondary, onClick, sx }) => (
+const PendingItem: React.FC<PendingItemProps> = ({
+  testId,
+  icon,
+  title,
+  count,
+  chipSx,
+  secondary,
+  onClick,
+  sx,
+}) => (
   <MenuItem onClick={onClick} data-testid={testId} sx={{ ...NOTIFICATION_ITEM_SX, ...sx } as SxProps<Theme>}>
     <Box sx={{ mr: 1.5, color: NOTIFICATION_COLOR }}>{icon}</Box>
     <ListItemText
       primary={
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', width: '100%' }}>
-          <Typography variant="body2" sx={{ color: NOTIFICATION_COLOR, fontWeight: 600, fontSize: '0.875rem', flex: '1 1 auto', minWidth: 0 }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: NOTIFICATION_COLOR,
+              fontWeight: 600,
+              fontSize: '0.875rem',
+              flex: '1 1 auto',
+              minWidth: 0,
+            }}
+          >
             {title}
           </Typography>
-          <Chip label={count} size="small" sx={{ height: 20, fontSize: '0.7rem', fontWeight: 'bold', flexShrink: 0, ...(chipSx as object) }} />
+          <Chip
+            label={count}
+            size="small"
+            sx={{ height: 20, fontSize: '0.7rem', fontWeight: 'bold', flexShrink: 0, ...(chipSx as object) }}
+          />
         </Box>
       }
       secondary={
-        <Typography variant="caption" sx={{ color: NOTIFICATION_MUTED_COLOR, fontSize: '0.75rem', mt: 0.5, display: 'block', wordBreak: 'break-word', whiteSpace: 'normal', width: '100%' }}>
+        <Typography
+          variant="caption"
+          sx={{
+            color: NOTIFICATION_MUTED_COLOR,
+            fontSize: '0.75rem',
+            mt: 0.5,
+            display: 'block',
+            wordBreak: 'break-word',
+            whiteSpace: 'normal',
+            width: '100%',
+          }}
+        >
           {secondary}
         </Typography>
       }
@@ -69,7 +104,9 @@ const NotificationsMenu: React.FC<Props> = ({
   alerts,
   counts,
   pendingCount,
-  isMember,
+  markAll,
+  busy,
+  onViewAll,
   onAlert,
   onOpenMemberPendings,
   onOpenLeaderPendings,
@@ -86,25 +123,71 @@ const NotificationsMenu: React.FC<Props> = ({
     MenuListProps={{ sx: { py: 1, overflowX: 'hidden', width: '100%' } }}
     data-testid="notifications-menu"
   >
-    <Box sx={{ px: 2, py: 1.5, borderBottom: '1px solid rgba(255, 255, 0, 0.2)', bgcolor: 'rgba(255, 255, 0, 0.05)' }}>
-      <Typography variant="subtitle2" sx={{ color: NOTIFICATION_COLOR, fontWeight: 'bold', fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        minHeight: 48,
+        px: 2,
+        borderBottom: '1px solid rgba(255, 255, 0, 0.2)',
+        bgcolor: 'rgba(255, 255, 0, 0.05)',
+      }}
+    >
+      <Typography
+        variant="subtitle2"
+        sx={{
+          color: NOTIFICATION_COLOR,
+          fontWeight: 'bold',
+          fontSize: '0.875rem',
+          textTransform: 'uppercase',
+          letterSpacing: '0.5px',
+        }}
+      >
         {ALERT_TEXTS.menuTitle}
       </Typography>
+      {markAll && (
+        <Button
+          data-testid="notifications-inbox-read-all"
+          sx={{ minHeight: 44, color: NOTIFICATION_COLOR }}
+          disabled={busy}
+          onClick={markAll}
+        >
+          Marcar lidas
+        </Button>
+      )}
     </Box>
 
-    <Box sx={{ maxHeight: 'calc(75vh - 60px)', overflowY: 'auto', overflowX: 'hidden', ...NOTIFICATION_SCROLLBAR_SX }}>
-      {inbox}
-
-      {inbox && (alerts.length > 0 || pendingCount > 0) && (
-        <Divider sx={{ borderColor: 'rgba(255, 255, 0, 0.2)', my: 0.5 }} />
-      )}
-
+    <Box
+      sx={{
+        maxHeight: 'calc(75vh - 116px)',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        ...NOTIFICATION_SCROLLBAR_SX,
+      }}
+    >
       {alerts.map((alert) => (
-        <MenuItem key={alert.id} onClick={() => onAlert(alert.to)} data-testid="notifications-alert-item" sx={{ ...NOTIFICATION_ITEM_SX, width: '100%', overflow: 'hidden' } as SxProps<Theme>}>
+        <MenuItem
+          key={alert.id}
+          onClick={() => onAlert(alert.to)}
+          data-testid="notifications-alert-item"
+          sx={{ ...NOTIFICATION_ITEM_SX, width: '100%', overflow: 'hidden' } as SxProps<Theme>}
+        >
           <ListItemText
             sx={{ width: '100%', minWidth: 0, margin: 0 }}
             primary={
-              <Typography variant="body2" sx={{ color: NOTIFICATION_COLOR, fontWeight: 500, fontSize: '0.875rem', wordBreak: 'break-word', whiteSpace: 'normal', maxWidth: '100%', width: '100%' }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: NOTIFICATION_COLOR,
+                  fontWeight: 500,
+                  fontSize: '0.875rem',
+                  wordBreak: 'break-word',
+                  whiteSpace: 'normal',
+                  maxWidth: '100%',
+                  width: '100%',
+                }}
+              >
                 {alert.message}
               </Typography>
             }
@@ -112,16 +195,18 @@ const NotificationsMenu: React.FC<Props> = ({
         </MenuItem>
       ))}
 
-      {alerts.length > 0 && pendingCount > 0 && <Divider sx={{ borderColor: 'rgba(255, 255, 0, 0.2)', my: 0.5 }} />}
+      {alerts.length > 0 && pendingCount > 0 && (
+        <Divider sx={{ borderColor: 'rgba(255, 255, 0, 0.2)', my: 0.5 }} />
+      )}
 
-      {isMember && pendingCount > 0 && (
+      {counts.member > 0 && (
         <PendingItem
           testId="notifications-member-pendings"
           icon={<EventAvailableIcon fontSize="small" />}
-          title={ALERT_TEXTS.pendingsTitle}
-          count={pendingCount}
+          title="Sua presença pendente"
+          count={counts.member}
           chipSx={{ bgcolor: 'error.main', color: 'white' }}
-          secondary={pendingEventsLabel(pendingCount)}
+          secondary={pendingEventsLabel(counts.member)}
           onClick={onOpenMemberPendings}
         />
       )}
@@ -158,7 +243,26 @@ const NotificationsMenu: React.FC<Props> = ({
           </Typography>
         </Box>
       )}
+      {inbox && (alerts.length > 0 || pendingCount > 0) && (
+        <Divider sx={{ borderColor: 'rgba(255, 255, 0, 0.2)', my: 0.5 }} />
+      )}
+
+      {inbox}
     </Box>
+    {inbox && (
+      <MenuItem
+        data-testid="notifications-view-all"
+        onClick={onViewAll}
+        sx={{
+          minHeight: 48,
+          justifyContent: 'center',
+          color: NOTIFICATION_COLOR,
+          borderTop: '1px solid currentColor',
+        }}
+      >
+        Ver todas as notificações
+      </MenuItem>
+    )}
   </Menu>
 );
 

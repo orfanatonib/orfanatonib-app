@@ -134,6 +134,13 @@ export function renderMemberRoutes() {
             <Pages.ShelteredPagelasPage />,
           )}
         />
+        <Route
+          path="/notificacoes"
+          element={flaggedElement(
+            FeatureFlagKeys.NOTIFICATION_CENTER,
+            <Pages.NotificationsCenterPage />,
+          )}
+        />
         <Route path="/perfil" element={lazyElement(<Pages.ProfilePage />)} />
         <Route
           path="/presenca"

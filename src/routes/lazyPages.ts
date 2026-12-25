@@ -261,3 +261,8 @@ export const VisitReportsManager = lazy(
 export const PendingVisitReportsPage = lazy(
   () => import("@/features/visit-reports/pages/PendingVisitReportsPage"),
 );
+
+export const NotificationsCenterPage = lazyNamed(
+  () => import("@/features/notifications/pages/NotificationsCenterPage"),
+  "NotificationsCenterPage",
+);

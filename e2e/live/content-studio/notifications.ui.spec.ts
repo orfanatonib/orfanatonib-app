@@ -1,3 +1,5 @@
+import {createAccount,loginAccount,removeAccounts,type Account} from "../auth/support";
+let author:Account;
 import type { APIRequestContext } from "@playwright/test";
 
 import { closeDb, queryOne } from "../support/db";
@@ -16,7 +18,7 @@ import {
 } from "./publication.fixtures";
 
 /**
- * Sininho com caixa de entrada: o envio de uma categoria para a revisão avisa TODOS os administradores
+ * Sininho com caixa de entrada: o envio de uma categoria para a revisão avisa os outros administradores
  * (aviso persistido, lido/não lido), o aviso abre a tela certa e "marcar todos como lidos" zera o contador.
  */
 type Notice = {
@@ -67,11 +69,15 @@ test.describe.serial("Sininho — caixa de entrada dos Estúdios", () => {
       await setFlag(request, admin, flag, true);
     }
     pkg = await createPackage(request, admin, "sininho", created);
-    await produceAndSend(request, pkg.id);
+    author=await createAccount(request,admin,"admin");
+    const observer=admin;
+    admin=(await loginAccount(request,author)).accessToken;
+    try{await produceAndSend(request,pkg.id);expect((await listNotices(request,admin)).items.filter(n=>n.target.id===pkg.id)).toHaveLength(0);}finally{admin=observer;}
   });
 
   test.afterAll(async ({ request }) => {
     await cleanupPackages(request, admin, created);
+    if(author) await removeAccounts(request,admin,[author.id]);
     for (const flag of Object.keys(before)) await setFlag(request, admin, flag, before[flag] === 1);
     await closeDb();
   });
@@ -129,8 +135,8 @@ test.describe.serial("Sininho — caixa de entrada dos Estúdios", () => {
 
     await page.getByTestId("notifications-button").click();
     const readAll = page.getByTestId("notifications-inbox-read-all");
-    if (await readAll.isEnabled()) await readAll.click();
-    await expect(readAll).toBeDisabled({ timeout: 20_000 });
+    if (await readAll.isVisible()) await readAll.click();
+    await expect(readAll).toHaveCount(0,{ timeout: 20_000 });
     const summary = await (await request.get(`${API_URL}/notifications/me/summary`, { headers: authHeaders(admin) })).json();
     expect(summary.unreadCount).toBe(0);
   });

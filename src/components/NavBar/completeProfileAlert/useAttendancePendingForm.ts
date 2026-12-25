@@ -1,3 +1,4 @@
+import { invalidateAttendancePendings } from '@/features/attendance/pendingKeys';
 import { useMemo, useState } from 'react';
 import { registerAttendance } from '@/features/attendance/api';
 import { AttendanceType } from '@/features/attendance/types';
@@ -5,11 +6,11 @@ import type { EventCategory, PendingForMemberDto, RegisterAttendanceDto } from '
 import { ATTENDANCE_ERROR_MESSAGES, ATTENDANCE_SUCCESS_MESSAGES } from '@/constants/errors';
 import { getApiErrorMessage } from '@/utils/apiErrorMessage';
 import { FEEDBACK_CLOSE_DELAY_MS } from './constants';
-import type { AttendancePendingsProps } from './types';
+
 import { isSamePending } from './utils';
 
 /** Estado e envio do registro de presença/falta pelo membro (diálogo de pendências). */
-export function useAttendancePendingForm(memberPendings: PendingForMemberDto[], attendancePendings?: AttendancePendingsProps) {
+export function useAttendancePendingForm(memberPendings: PendingForMemberDto[]) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedId, setSelectedId] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<EventCategory | null>(null);
@@ -41,8 +42,6 @@ export function useAttendancePendingForm(memberPendings: PendingForMemberDto[], 
     }
   };
 
-  const close = () => setDialogOpen(false);
-
   /** Fecha e limpa a seleção (fechar o diálogo de desktop descarta o rascunho). */
   const closeAndReset = () => {
     setDialogOpen(false);
@@ -72,13 +71,14 @@ export function useAttendancePendingForm(memberPendings: PendingForMemberDto[], 
         comment: comment.trim() || undefined,
       };
       await registerAttendance(dto);
+      void invalidateAttendancePendings();
       setFeedback(
         type === AttendanceType.ABSENT
           ? ATTENDANCE_SUCCESS_MESSAGES.ABSENCE_REGISTERED
           : ATTENDANCE_SUCCESS_MESSAGES.PRESENCE_REGISTERED,
       );
       setComment('');
-      if (attendancePendings?.refetch) await attendancePendings.refetch();
+
       setTimeout(() => {
         setDialogOpen(false);
         reset();
@@ -105,7 +105,7 @@ export function useAttendancePendingForm(memberPendings: PendingForMemberDto[], 
     setType,
     select,
     open,
-    close,
+
     closeAndReset,
     submit,
   };

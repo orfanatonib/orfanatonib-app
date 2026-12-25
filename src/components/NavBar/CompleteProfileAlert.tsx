@@ -1,3 +1,4 @@
+import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Badge, IconButton, Tooltip, useMediaQuery, useTheme } from '@mui/material';
@@ -6,22 +7,27 @@ import { useNavigate } from 'react-router-dom';
 import type { RootState as RootStateType } from '@/store/slices';
 import NotificationsMenu from './completeProfileAlert/NotificationsMenu';
 import PendingAttendanceDialog from './completeProfileAlert/PendingAttendanceDialog';
-import { ALERT_TEXTS, LEADER_PENDINGS_ROUTE, NOTIFICATION_COLOR, VISIT_REPORT_PENDINGS_ROUTE } from './completeProfileAlert/constants';
+import {
+  ALERT_TEXTS,
+  LEADER_PENDINGS_ROUTE,
+  NOTIFICATION_COLOR,
+  VISIT_REPORT_PENDINGS_ROUTE,
+} from './completeProfileAlert/constants';
 import type { CompleteProfileAlertProps } from './completeProfileAlert/types';
 import { useAttendancePendingForm } from './completeProfileAlert/useAttendancePendingForm';
-import { isMemberRole, resolvePendingCounts, totalPendingCount } from './completeProfileAlert/utils';
+import { compactAlerts, resolvePendingCounts, totalPendingCount } from './completeProfileAlert/utils';
 import {
-  InboxSection,
+  BellPreviewSection,
   NOTIFICATIONS_BADGE_MAX,
   bellCount,
   notificationRoute,
   useInboxAccess,
-  useInboxList,
+  useInboxPreview,
   useInboxMutations,
   useInboxSummary,
   type InboxNotificationDto,
 } from '@/features/notifications';
-import { NOTIFICATION_FAINT_COLOR, NOTIFICATION_MUTED_COLOR } from './completeProfileAlert/constants';
+import { NOTIFICATION_FAINT_COLOR } from './completeProfileAlert/constants';
 
 export type {
   AttendancePendingsProps,
@@ -29,25 +35,28 @@ export type {
   ProfileAlert,
 } from './completeProfileAlert/types';
 
-const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({ alerts, attendancePendings, onAlertClick }) => {
+const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({
+  alerts,
+  attendancePendings,
+  onAlertClick,
+}) => {
   const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { isAuthenticated, user } = useSelector((state: RootStateType) => state.auth);
 
-  const isMember = isMemberRole(isAuthenticated, user?.role);
   const memberPendings = attendancePendings?.memberPendings || [];
   const counts = resolvePendingCounts(attendancePendings);
-  const pendingCount = totalPendingCount(counts, isMember);
+  const pendingCount = totalPendingCount(counts, user?.role);
   const inboxAccess = useInboxAccess();
   const summary = useInboxSummary(inboxAccess.userId, inboxAccess.enabled);
-  const inboxList = useInboxList(inboxAccess.userId, inboxAccess.enabled, Boolean(anchorEl), summary.data);
+  const inboxList = useInboxPreview(inboxAccess.userId, inboxAccess.enabled, Boolean(anchorEl), summary.data);
   const { markRead, markAllRead } = useInboxMutations(inboxAccess.userId);
   const unreadCount = summary.data?.unreadCount ?? 0;
-  const inboxTotal = summary.data?.total ?? 0;
+
   const badgeCount = bellCount(unreadCount, alerts.length + pendingCount);
-  const form = useAttendancePendingForm(memberPendings, attendancePendings);
+  const form = useAttendancePendingForm(memberPendings);
 
   const closeMenu = () => setAnchorEl(null);
   const goTo = (route: string) => {
@@ -55,7 +64,7 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({ alerts, att
     navigate(route);
   };
 
-  const hasInbox = inboxAccess.enabled && inboxTotal > 0;
+  const hasInbox = inboxAccess.enabled;
   const openNotice = (notice: InboxNotificationDto) => {
     if (notice.readAt === null) markRead.mutate(notice.id);
     const route = notificationRoute(notice.type, notice.target);
@@ -65,7 +74,7 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({ alerts, att
     }
   };
 
-  if ((!alerts || alerts.length === 0) && pendingCount === 0 && !hasInbox) return null;
+  if (!isAuthenticated || ((!alerts || alerts.length === 0) && pendingCount === 0 && !hasInbox)) return null;
 
   return (
     <>
@@ -77,8 +86,18 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({ alerts, att
           data-testid="notifications-button"
           aria-label={ALERT_TEXTS.menuTitle}
         >
-          <Badge color="error" overlap="circular" badgeContent={badgeCount} max={NOTIFICATIONS_BADGE_MAX} data-testid="notifications-count">
-            <NotificationsActiveIcon sx={{ fontSize: 26, color: NOTIFICATION_COLOR }} />
+          <Badge
+            color="error"
+            overlap="circular"
+            badgeContent={badgeCount}
+            max={NOTIFICATIONS_BADGE_MAX}
+            data-testid="notifications-count"
+          >
+            {badgeCount > 0 ? (
+              <NotificationsActiveIcon sx={{ fontSize: 26, color: NOTIFICATION_COLOR }} />
+            ) : (
+              <NotificationsNoneOutlinedIcon sx={{ fontSize: 26, color: NOTIFICATION_COLOR }} />
+            )}
           </Badge>
         </IconButton>
       </Tooltip>
@@ -86,10 +105,12 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({ alerts, att
       <NotificationsMenu
         anchorEl={anchorEl}
         onClose={closeMenu}
-        alerts={alerts ?? []}
+        alerts={compactAlerts(alerts)}
         counts={counts}
         pendingCount={pendingCount}
-        isMember={isMember}
+        markAll={hasInbox && unreadCount > 0 ? () => markAllRead.mutate() : undefined}
+        busy={markAllRead.isPending}
+        onViewAll={() => goTo('/notificacoes')}
         onAlert={(to) => {
           closeMenu();
           onAlertClick?.();
@@ -103,26 +124,26 @@ const CompleteProfileAlert: React.FC<CompleteProfileAlertProps> = ({ alerts, att
         onOpenVisitReports={() => goTo(VISIT_REPORT_PENDINGS_ROUTE)}
         inbox={
           hasInbox ? (
-            <InboxSection
+            <BellPreviewSection
               data={inboxList.data}
-              unreadCount={unreadCount}
+              showEmpty={!pendingCount && !alerts.length}
               loading={inboxList.isPending}
               failed={inboxList.isError}
-              hasMore={Boolean(inboxList.hasNextPage)}
-              loadingMore={inboxList.isFetchingNextPage}
-              busy={markAllRead.isPending}
-              colors={{ text: NOTIFICATION_COLOR, muted: NOTIFICATION_MUTED_COLOR, faint: NOTIFICATION_FAINT_COLOR }}
+              colors={{ text: NOTIFICATION_COLOR, faint: NOTIFICATION_FAINT_COLOR }}
               onOpen={openNotice}
-              onMarkAll={() => markAllRead.mutate()}
-              onLoadMore={() => void inboxList.fetchNextPage()}
               onRetry={() => void inboxList.refetch()}
             />
           ) : null
         }
       />
 
-      {isMember && (
-        <PendingAttendanceDialog form={form} pendings={memberPendings} loading={attendancePendings?.loading || false} isMobile={isMobile} />
+      {counts.member > 0 && (
+        <PendingAttendanceDialog
+          form={form}
+          pendings={memberPendings}
+          loading={attendancePendings?.loading || false}
+          isMobile={isMobile}
+        />
       )}
     </>
   );

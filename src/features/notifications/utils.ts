@@ -1,5 +1,6 @@
 import {
   NOTIFICATIONS_BADGE_MAX,
+  NOTIFICATIONS_CENTER_PAGE_SIZE,
   NOTIFICATIONS_MAX_RETRIES,
   NOTIFICATIONS_RETRY_BASE_MS,
   NOTIFICATIONS_RETRY_MAX_MS,
@@ -9,6 +10,8 @@ import {
   NOTIFICATIONS_TERMINAL_STATUSES,
 } from './constants';
 import {
+  InboxStatusFilter,
+  type InboxNotificationSource,
   InboxNotificationTargetKind,
   InboxNotificationType,
   type InboxNotificationTargetDto,
@@ -56,7 +59,48 @@ const REVIEW_TYPES: readonly InboxNotificationType[] = [
  *  - Estúdio Clubinho: as telas de lição ainda não têm rota neste app, então não navega.
  */
 export function notificationRoute(type: InboxNotificationType, target: InboxNotificationTargetDto): string | null {
-  if (target.kind !== InboxNotificationTargetKind.STUDIO_PACKAGE) return null;
+  switch (target.kind) {
+    case InboxNotificationTargetKind.ADMIN_CONTACTS:
+      return `/adm/contatos`;
+    case InboxNotificationTargetKind.ADMIN_USERS:
+      return `/adm/usuarios`;
+    case InboxNotificationTargetKind.ADMIN_SHELTER_PHOTOS:
+      return `/adm/fotos-abrigos`;
+    case InboxNotificationTargetKind.ADMIN_FEED_COMMENTS:
+      return `/adm/comentarios-feed`;
+    case InboxNotificationTargetKind.ADMIN_IDEAS_SECTIONS:
+      return `/adm/ideias-compartilhadas`;
+    case InboxNotificationTargetKind.ADMIN_COMMENTS:
+      return `/adm/comentarios`;
+    case InboxNotificationTargetKind.ADMIN_FEEDBACKS:
+      return `/adm/feedbacks`;
+    case InboxNotificationTargetKind.ADMIN_VISIT_REPORTS:
+      return `/adm/relatorios-visita`;
+    case InboxNotificationTargetKind.ADMIN_SHELTERED:
+      return `/adm/acolhidos`;
+    case InboxNotificationTargetKind.ADMIN_CRIMINAL_RECORDS:
+      return `/adm/antecedentes`;
+    case InboxNotificationTargetKind.INTEGRATIONS_MANAGER:
+      return `/area-do-membro/integracoes`;
+    case InboxNotificationTargetKind.FEED_POST:
+      return `/feed-ministerio-orfanatos-nib#publicacao-feed-${target.id}`;
+    case InboxNotificationTargetKind.MEMBER_PHOTOS:
+      return `/area-do-membro/imagens-abrigo`;
+    case InboxNotificationTargetKind.IDEAS_PAGE:
+      return `/area-do-membro/ideias/${target.id}`;
+    case InboxNotificationTargetKind.MEMBER_AREA:
+      return `/area-do-membro`;
+    case InboxNotificationTargetKind.EVENTS_PAGE:
+      return `/eventos`;
+    case InboxNotificationTargetKind.SHELTERED_AREA:
+      return `/area-dos-acolhidos`;
+    case InboxNotificationTargetKind.VISIT_REPORT_PENDINGS:
+      return `/adm/relatorios/pendencias`;
+    case InboxNotificationTargetKind.STUDIO_PACKAGE:
+      break;
+    default:
+      return null;
+  }
   const base = REVIEW_TYPES.includes(type)
     ? `${NOTIFICATIONS_ROUTES.studioReview}/${target.id}`
     : `${NOTIFICATIONS_ROUTES.studioPackage}/${target.id}`;
@@ -80,4 +124,22 @@ export function relativeTime(iso: string, now: number): string {
   const days = Math.floor(hours / 24);
   if (days < 7) return `há ${days} d`;
   return new Date(time).toLocaleDateString('pt-BR');
+}
+
+export function centerQuery(params: URLSearchParams, sources: InboxNotificationSource[]) {
+  const status =
+    Object.values(InboxStatusFilter).find((v) => v.toUpperCase() === params.get('status')?.toUpperCase()) ??
+    InboxStatusFilter.ALL;
+  const source = sources.find((v) => v === params.get('source'));
+  const page = Number(params.get('page'));
+  return {
+    status,
+    source,
+    page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+    limit: NOTIFICATIONS_CENTER_PAGE_SIZE,
+    search: params.get('q')?.trim().slice(0, 100) || undefined,
+  };
+}
+export function noticeDate(value: string) {
+  return new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 }

@@ -83,3 +83,13 @@ describe('notifications/utils', () => {
     expect(relativeTime('lixo', now)).toBe('');
   });
 });
+
+it('resolve todos os destinos montados e preserva âncoras do feed', () => {
+  for (const kind of Object.values(InboxNotificationTargetKind)) {
+    const route = notificationRoute(InboxNotificationType.FEED_COMMENT_APPROVED, { ...studio(null, null), kind });
+    if (kind === InboxNotificationTargetKind.CLUBINHO_LESSON) expect(route).toBeNull();
+    else expect(route).toMatch(/^\//);
+    if (kind === InboxNotificationTargetKind.FEED_POST)
+      expect(route).toBe('/feed-ministerio-orfanatos-nib#publicacao-feed-p1');
+  }
+});

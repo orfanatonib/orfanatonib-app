@@ -1,4 +1,4 @@
-import { InboxNotificationSource, InboxNotificationType } from './types';
+import { InboxStatusFilter, InboxNotificationSource as Source, InboxNotificationType } from './types';
 
 export const NOTIFICATIONS_ENDPOINT = '/notifications/me';
 
@@ -6,7 +6,9 @@ export const NOTIFICATIONS_ENDPOINT = '/notifications/me';
 export const NOTIFICATIONS_SUMMARY_POLL_MS = 30_000;
 export const NOTIFICATIONS_SUMMARY_HIDDEN_POLL_MS = 120_000;
 export const NOTIFICATIONS_SUMMARY_STALE_MS = 15_000;
-export const NOTIFICATIONS_PAGE_SIZE = 10;
+export const NOTIFICATIONS_PREVIEW_LIMIT = 4;
+export const NOTIFICATIONS_CENTER_PAGE_SIZE = 15;
+export const SEARCH_DELAY_MS = 300;
 
 /** Backoff exponencial limitado das consultas que falham. */
 export const NOTIFICATIONS_MAX_RETRIES = 3;
@@ -24,26 +26,30 @@ export const NOTIFICATIONS_ROUTES = {
 } as const;
 
 export const NOTIFICATIONS_TEXTS = {
-  section: 'Avisos',
-  empty: 'Nenhum aviso por aqui.',
+  empty: 'Tudo em dia por aqui.',
   loading: 'Carregando avisos…',
   error: 'Não foi possível carregar os avisos.',
   retry: 'Tentar novamente',
-  markAllRead: 'Marcar todos como lidos',
-  loadMore: 'Ver mais avisos',
+
   unreadLabel: 'Não lido',
   openLabel: (title: string) => `Abrir aviso: ${title}`,
 } as const;
 
-export const NOTIFICATION_SOURCE_LABELS: Record<InboxNotificationSource, string> = {
-  [InboxNotificationSource.ORFANATO_STUDIO]: 'Estúdio Orfanato',
-  [InboxNotificationSource.CLUBINHO_LESSONS]: 'Estúdio Clubinho',
+export const NOTIFICATION_SOURCE_LABELS: Record<Source, string> = {
+  [Source.CONTENT_MODERATION]: 'Moderação de conteúdo',
+  [Source.COMMUNICATION]: 'Comunicação',
+  [Source.SHELTER_OPERATION]: 'Operações dos abrigos',
+  [Source.EVENTS]: 'Agenda',
+  [Source.REMINDERS]: 'Lembretes',
+  [Source.ORFANATO_STUDIO]: 'Estúdio Orfanato',
+  [Source.CLUBINHO_LESSONS]: 'Estúdio Clubinho',
+  [Source.PUBLIC_INTERACTION]: 'Interações públicas',
+  [Source.FEED_MODERATION]: 'Feed',
 };
 
 /** Cor da etiqueta de cada tipo (MUI Chip). */
-export const NOTIFICATION_TYPE_COLORS: Record<
-  InboxNotificationType,
-  'default' | 'info' | 'success' | 'warning' | 'error'
+export const NOTIFICATION_TYPE_COLORS: Partial<
+  Record<InboxNotificationType, 'default' | 'info' | 'success' | 'warning' | 'error'>
 > = {
   [InboxNotificationType.PRODUCTION_COMPLETED]: 'info',
   [InboxNotificationType.SUBMITTED_FOR_REVIEW]: 'info',
@@ -53,4 +59,52 @@ export const NOTIFICATION_TYPE_COLORS: Record<
   [InboxNotificationType.PUBLISHED]: 'success',
   [InboxNotificationType.GENERATION_COMPLETED]: 'default',
   [InboxNotificationType.GENERATION_FAILED]: 'error',
+};
+export const STATUS_LABELS = {
+  [InboxStatusFilter.ALL]: 'Todas',
+  [InboxStatusFilter.UNREAD]: 'Não lidas',
+  [InboxStatusFilter.READ]: 'Lidas',
+};
+export const PERSONAL_SOURCES = [
+  Source.SHELTER_OPERATION,
+  Source.FEED_MODERATION,
+  Source.CONTENT_MODERATION,
+  Source.EVENTS,
+];
+export const ROLE_SOURCES = {
+  admin: [
+    Source.PUBLIC_INTERACTION,
+    ...PERSONAL_SOURCES,
+    Source.COMMUNICATION,
+    Source.ORFANATO_STUDIO,
+    Source.CLUBINHO_LESSONS,
+  ],
+  leader: [...PERSONAL_SOURCES, Source.REMINDERS, Source.PUBLIC_INTERACTION],
+  member: [...PERSONAL_SOURCES, Source.PUBLIC_INTERACTION],
+};
+
+export const SOURCE_LABELS_BY_ROLE = {
+  admin: {
+    ...NOTIFICATION_SOURCE_LABELS,
+    [Source.PUBLIC_INTERACTION]: 'Visitantes e cadastros',
+    [Source.FEED_MODERATION]: 'Moderação do Feed',
+    [Source.CONTENT_MODERATION]: 'Ideias & Comentários',
+    [Source.COMMUNICATION]: 'Avaliações',
+    [Source.SHELTER_OPERATION]: 'Operação dos Abrigos',
+    [Source.EVENTS]: 'Eventos',
+  },
+  leader: {
+    ...NOTIFICATION_SOURCE_LABELS,
+    [Source.SHELTER_OPERATION]: 'Abrigos & Equipes',
+    [Source.CONTENT_MODERATION]: 'Minhas ideias',
+    [Source.PUBLIC_INTERACTION]: 'Minha conta',
+    [Source.EVENTS]: 'Eventos',
+  },
+  member: {
+    ...NOTIFICATION_SOURCE_LABELS,
+    [Source.SHELTER_OPERATION]: 'Minha Equipe',
+    [Source.CONTENT_MODERATION]: 'Minhas ideias',
+    [Source.PUBLIC_INTERACTION]: 'Minha conta',
+    [Source.EVENTS]: 'Eventos',
+  },
 };

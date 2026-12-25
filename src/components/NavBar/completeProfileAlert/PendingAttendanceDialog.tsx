@@ -25,7 +25,7 @@ const PendingAttendanceDialog: React.FC<Props> = ({ form, pendings, loading, isM
       <Drawer
         anchor="bottom"
         open={form.dialogOpen}
-        onClose={form.close}
+        onClose={form.closeAndReset}
         PaperProps={{ sx: { borderTopLeftRadius: 16, borderTopRightRadius: 16, maxHeight: '85vh', p: 0 } }}
         data-testid="attendance-pending-drawer"
       >
@@ -33,7 +33,7 @@ const PendingAttendanceDialog: React.FC<Props> = ({ form, pendings, loading, isM
           <Typography variant="h6" fontWeight="bold">
             {ALERT_TEXTS.pendingsDialogTitleMobile}
           </Typography>
-          <IconButton onClick={form.close} size="small" sx={{ bgcolor: 'grey.100', minWidth: 44, minHeight: 44 }} aria-label="Fechar">
+          <IconButton onClick={form.closeAndReset} size="small" sx={{ bgcolor: 'grey.100', minWidth: 44, minHeight: 44 }} aria-label="Fechar">
             <CloseIcon />
           </IconButton>
         </Box>
@@ -67,13 +67,13 @@ const PendingAttendanceDialog: React.FC<Props> = ({ form, pendings, loading, isM
     >
       <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pb: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
         {ALERT_TEXTS.pendingsTitle}
-        <IconButton sx={{ minHeight: 44, minWidth: 44 }} onClick={form.close} aria-label="Fechar">
+        <IconButton sx={{ minHeight: 44, minWidth: 44 }} onClick={form.closeAndReset} aria-label="Fechar">
           <CloseIcon />
         </IconButton>
       </DialogTitle>
       <DialogContent dividers>{content}</DialogContent>
       <DialogActions sx={{ px: 3, py: 2, "& button": { minHeight: 44 } }}>
-        <Button onClick={form.close} color="inherit">
+        <Button onClick={form.closeAndReset} color="inherit">
           {ALERT_TEXTS.cancel}
         </Button>
         <Button

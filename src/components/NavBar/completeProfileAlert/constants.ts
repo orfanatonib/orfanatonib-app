@@ -33,7 +33,8 @@ export const ALERT_TEXTS = {
 
 export const NOTIFICATION_ITEM_SX: SxProps<Theme> = {
   px: 2,
-  py: 1.5,
+  py: 0.75,
+  minHeight: 44,
   color: NOTIFICATION_COLOR,
   borderLeft: '3px solid transparent',
   whiteSpace: 'normal',
@@ -58,7 +59,7 @@ export const NOTIFICATION_SCROLLBAR_SX = {
 
 export const MENU_PAPER_SX = {
   mt: 1.5,
-  minWidth: 320,
+  width: 'min(380px, calc(100vw - 32px))',
   maxWidth: 380,
   maxHeight: '75vh',
   bgcolor: '#1a1a1a',

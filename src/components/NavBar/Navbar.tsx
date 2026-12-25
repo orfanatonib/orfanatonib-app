@@ -98,7 +98,7 @@ const NavBar: React.FC = () => {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 } }}>
           {isMobile ? (
             <>
-              <CompleteProfileAlert alerts={profileAlerts} attendancePendings={attendancePendings} />
+              {isAuthenticated && <CompleteProfileAlert alerts={profileAlerts} attendancePendings={attendancePendings} />}
               <MobileNavigation />
             </>
           ) : (

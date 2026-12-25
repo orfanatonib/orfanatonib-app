@@ -31,6 +31,7 @@ const apiAxios = axios.create({
  */
 declare module "axios" {
   export interface AxiosRequestConfig {
+    skipAutoRetry?: boolean;
     skipGlobalError?: boolean;
   }
 }
@@ -144,6 +145,7 @@ apiAxios.interceptors.response.use(
 
     // POST/PUT/PATCH/DELETE nunca são reenviados: o servidor pode já ter gravado antes de a resposta se perder.
     const shouldRetry =
+      !originalRequest?.skipAutoRetry &&
       !originalRequest?._retry &&
       AUTO_RETRY_METHODS.has(method) &&
       !isAuthEndpoint(url) &&

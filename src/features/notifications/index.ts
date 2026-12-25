@@ -3,6 +3,6 @@ export * from './types';
 export * from './utils';
 export { useInboxAccess } from './hooks/useInboxAccess';
 export { useInboxSummary } from './hooks/useInboxSummary';
-export { useInboxList } from './hooks/useInboxList';
+export { useInboxPreview } from './hooks/useInboxPreview';
 export { useInboxMutations } from './hooks/useInboxMutations';
-export { InboxSection } from './components/InboxSection';
+export { BellPreviewSection } from './components/BellPreviewSection';

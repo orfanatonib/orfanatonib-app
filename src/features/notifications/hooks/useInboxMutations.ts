@@ -1,5 +1,6 @@
+import * as api from '../api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { markAllInboxNotificationsRead, markInboxNotificationRead } from '../api';
+
 import { notificationKeys } from '../queryKeys';
 
 /**
@@ -15,12 +16,20 @@ export function useInboxMutations(userId: string | null) {
   };
 
   const markRead = useMutation({
-    mutationFn: (id: string) => markInboxNotificationRead(id),
+    mutationFn: (id: string) => api.markInboxNotificationRead(id),
     onSettled: refresh,
   });
   const markAllRead = useMutation({
-    mutationFn: () => markAllInboxNotificationsRead(),
+    mutationFn: () => api.markAllInboxNotificationsRead(),
     onSettled: refresh,
   });
-  return { markRead, markAllRead };
+  return {
+    markRead,
+    markAllRead,
+    markUnread: useMutation({ mutationFn: api.markUnread, onSettled: refresh }),
+    bulkStatus: useMutation({ mutationFn: api.bulkStatus, onSettled: refresh }),
+    bulkDelete: useMutation({ mutationFn: api.bulkDelete, onSettled: refresh }),
+    remove: useMutation({ mutationFn: api.removeNotice, onSettled: refresh }),
+    clearRead: useMutation({ mutationFn: api.clearRead, onSettled: refresh }),
+  };
 }

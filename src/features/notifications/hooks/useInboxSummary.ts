@@ -4,7 +4,12 @@ import { getHttpStatus } from '@/utils/apiError';
 import { fetchInboxSummary } from '../api';
 import { NOTIFICATIONS_SUMMARY_STALE_MS } from '../constants';
 import { notificationKeys } from '../queryKeys';
-import { isTerminalStatus, notificationsRetryDelay, shouldRetryNotifications, summaryPollInterval } from '../utils';
+import {
+  isTerminalStatus,
+  notificationsRetryDelay,
+  shouldRetryNotifications,
+  summaryPollInterval,
+} from '../utils';
 
 /**
  * Resumo da caixa de entrada: contador e `revision`. Polling com política própria (não depende dos defaults

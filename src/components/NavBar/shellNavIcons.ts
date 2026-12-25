@@ -1,3 +1,4 @@
+import NotificationsIcon from '@mui/icons-material/NotificationsOutlined';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import HomeIcon from '@mui/icons-material/Home';
 import PersonIcon from '@mui/icons-material/Person';
@@ -10,5 +11,6 @@ export const SHELL_USER_MENU_ICONS: Record<ShellUserMenuEntryId, SvgIconComponen
   [ShellUserMenuEntryId.MEMBER_AREA]: SchoolIcon,
   [ShellUserMenuEntryId.SHELTERED_AREA]: HomeIcon,
   [ShellUserMenuEntryId.ADMIN_AREA]: AdminPanelSettingsIcon,
+  [ShellUserMenuEntryId.NOTIFICATIONS]: NotificationsIcon,
   [ShellUserMenuEntryId.PROFILE]: PersonIcon,
 };

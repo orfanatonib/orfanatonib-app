@@ -1,3 +1,4 @@
+import { invalidateAttendancePendings } from '@/features/attendance/pendingKeys';
 import { useState } from "react";
 import { Alert, Button } from "@mui/material";
 import { Add as AddIcon, Assignment as ReportIcon } from "@mui/icons-material";
@@ -67,6 +68,7 @@ export default function VisitReportsManager() {
         setActionError(null);
         try {
             await createVisitReport(data as CreateVisitReportDto);
+            void invalidateAttendancePendings();
             setFormOpen(false);
             list.reload();
         } catch (e) {
@@ -99,6 +101,7 @@ export default function VisitReportsManager() {
         setDeleting(true);
         try {
             await deleteVisitReport(deleteId);
+            void invalidateAttendancePendings();
             setDeleteId(null);
             list.reload();
         } catch (e) {

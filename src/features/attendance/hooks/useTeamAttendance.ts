@@ -1,3 +1,4 @@
+import { invalidateAttendancePendings } from '@/features/attendance/pendingKeys';
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getOccurrenceAttendance, registerTeamAttendance } from "../api";
@@ -167,6 +168,7 @@ export function useTeamAttendance({
         category: eventTypeFilter,
         attendances,
       });
+      void invalidateAttendancePendings();
       for (const record of saved) persisted.set(record.memberId, record);
       const merged = Array.from(persisted.values());
       const rows = buildAttendanceRows(membersOnly, merged);

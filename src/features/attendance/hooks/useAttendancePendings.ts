@@ -1,10 +1,10 @@
-import { useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
 import { getAllPendings } from '../api';
-import type { AllPendingsResponseDto, PendingForMemberDto, TeamPendingsDto, TeamVisitReportPendingsDto } from '../types';
+import type { PendingForMemberDto, TeamPendingsDto, TeamVisitReportPendingsDto } from '../types';
 import type { RootState } from '@/store/slices';
 import { UserRole } from '@/store/slices/auth/authSlice';
-import { useDataFetcher } from '@/hooks/error-handling';
+import { attendancePendingsKeys } from '../pendingKeys';
 import { FeatureFlagKeys, useIsFeatureEnabled } from '@/features/feature-flags';
 
 export interface UseAttendancePendingsResult {
@@ -29,48 +29,19 @@ export function useAttendancePendings(): UseAttendancePendingsResult {
   const isMember = isAuthenticated && user?.role === UserRole.MEMBER;
   const isLeaderOrAdmin = isAuthenticated && (user?.role === UserRole.LEADER || user?.role === UserRole.ADMIN);
 
-  const fetchFunction = useCallback(async (): Promise<{
-    memberPendings: PendingForMemberDto[];
-    leaderPendings: TeamPendingsDto[];
-    visitReportPendings: TeamVisitReportPendingsDto[];
-  }> => {
-    if (!isAuthenticated || !attendanceEnabled) {
-      return { memberPendings: [], leaderPendings: [], visitReportPendings: [] };
-    }
-
-    const res: AllPendingsResponseDto = await getAllPendings();
-
-    if (isMember) {
-      return {
-        memberPendings: res.memberPendings,
-        leaderPendings: [],
-        visitReportPendings: [],
-      };
-    } else if (isLeaderOrAdmin) {
-      return {
-        leaderPendings: res.leaderPendings,
-        memberPendings: res.memberPendings,
-        visitReportPendings: visitReportsEnabled ? res.visitReportPendings || [] : [],
-      };
-    }
-
-    return { memberPendings: [], leaderPendings: [], visitReportPendings: [] };
-  }, [isAuthenticated, attendanceEnabled, visitReportsEnabled, isMember, isLeaderOrAdmin]);
-
-  const { data, isLoading, error, refetch } = useDataFetcher(
-    fetchFunction,
-    {
-      enabled: isAuthenticated && attendanceEnabled,
-      staleTime: 2 * 60 * 1000, // 2 minutes
-      retry: true,
-      context: 'attendance-pendings',
-    }
-  );
-
-  const memberPendings = data?.memberPendings || [];
-  const leaderPendings = data?.leaderPendings || [];
-  const visitReportPendings = data?.visitReportPendings || [];
-
+  const enabled = isAuthenticated && Boolean(user?.id) && attendanceEnabled;
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: attendancePendingsKeys.user(user?.id ?? ''),
+    queryFn: getAllPendings,
+    enabled,
+    staleTime: 60_000,
+    refetchOnWindowFocus: true,
+  });
+  const memberPendings =
+    enabled && (isMember || user?.role === UserRole.LEADER) ? (data?.memberPendings ?? []) : [];
+  const leaderPendings = enabled && isLeaderOrAdmin ? (data?.leaderPendings ?? []) : [];
+  const visitReportPendings =
+    enabled && isLeaderOrAdmin && visitReportsEnabled ? (data?.visitReportPendings ?? []) : [];
   const leaderPendingsCount = leaderPendings.reduce((acc, tp) => acc + tp.pendings.length, 0);
   const memberPendingsCount = memberPendings.length;
   const visitReportPendingsCount = visitReportPendings.reduce((acc, tp) => acc + tp.pendings.length, 0);
