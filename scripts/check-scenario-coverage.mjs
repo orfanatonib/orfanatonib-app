@@ -30,15 +30,18 @@ for (const file of readdirSync(scenarioDir).filter((f) => f.endsWith(".json"))) 
 // No CI do app o repositório irmão não existe: ali esses IDs não são exigidos (só quando a API está ao lado,
 // como no desenvolvimento local, onde a conta fecha em 100%).
 const API_INTEGRATION_CASE = /#(falha-do-colaborador-sem-efeito-parcial|rollback-de-transacao)$/;
+// IDs dispensados só da exigência de cobertura (acima): continuam existindo nas matrizes, então um
+// teste do app que os cita NÃO é "ID desconhecido". Sem isto, o CI (sem o repo irmão) apagava os IDs
+// da matriz e depois reprovava os próprios testes que os citam (87 falsos desconhecidos).
+const skippedIds = new Set();
 if (!existsSync(join(root, "../orfanatonib-api/src"))) {
-  let skipped = 0;
   for (const id of [...scenarios.keys()]) {
     if (API_INTEGRATION_CASE.test(id)) {
       scenarios.delete(id);
-      skipped += 1;
+      skippedIds.add(id);
     }
   }
-  if (skipped) console.log(`(repositório da API ausente: ${skipped} cenários de integração da API não são exigidos aqui)\n`);
+  if (skippedIds.size) console.log(`(repositório da API ausente: ${skippedIds.size} cenários de integração da API não são exigidos aqui)\n`);
 }
 
 function walk(dir, acc = []) {
@@ -68,7 +71,7 @@ for (const r of roots) {
     for (const m of text.matchAll(TITLE)) {
       const id = m[1];
       if (scenarios.has(id)) covered.add(id);
-      else if (matrixPrefixes.has(id.split(".")[0]) && (/^[a-z-]+\.(get|post|put|patch|delete|s3)\./.test(id) || id.includes("#"))) unknown.add(`${id}  (${f.replace(root, ".")})`);
+      else if (!skippedIds.has(id) && matrixPrefixes.has(id.split(".")[0]) && (/^[a-z-]+\.(get|post|put|patch|delete|s3)\./.test(id) || id.includes("#"))) unknown.add(`${id}  (${f.replace(root, ".")})`);
     }
   }
 }
