@@ -1,11 +1,11 @@
 import type { APIRequestContext, APIResponse } from "@playwright/test";
 
 import { API_URL } from "../../../playwright.live.config";
-import { queryOne } from "../support/db";
+import { queryAll, queryOne } from "../support/db";
 import { tagged } from "../support/factory";
 import { authHeaders, expect } from "../support/live";
 import { PNG_1X1, type TestFile } from "../support/media-scenarios";
-import { BROADCAST_TEMPLATE, outboxStates } from "../support/outbox";
+import { BROADCAST_TEMPLATE } from "../support/outbox";
 
 export const BAD_ID = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
 export const MEDIA_TARGET = "Event";
@@ -96,6 +96,19 @@ export async function snapshotDb(): Promise<{ events: number; media: number }> {
 }
 
 /** Avisos de evento no outbox por estado (o envio é assíncrono; o que importa é o estado final). */
-export const eventNoticeStates = (): Promise<Record<string, number>> => outboxStates(BROADCAST_TEMPLATE);
+export async function eventNoticeStates(title: string, cancelled = false) {
+  // Ancorar no relógio do MySQL antes da mutação. O aviso é gravado em lotes.
+  const anchor = await queryOne<{ since: string }>("SELECT NOW() AS since");
+  if (!anchor) throw new Error("Relógio do banco indisponível");
+  return async (): Promise<Record<string, number>> => {
+    const rows = await queryAll<{ status: string; n: number }>(
+      `SELECT status, COUNT(*) AS n FROM email_outbox
+       WHERE status IN ('pending','sent','failed','skipped') AND scheduledFor >= ?
+       AND templateKey = ? AND LOCATE(?, text) > 0 AND subject LIKE ? GROUP BY status`,
+      [anchor.since, BROADCAST_TEMPLATE, title, cancelled ? "Evento Cancelado%" : "%"],
+    );
+    return Object.fromEntries(rows.map(row => [row.status, Number(row.n)]));
+  };
+}
 
 export const label = (name: string): string => tagged(name);

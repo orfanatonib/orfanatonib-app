@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import {
   Dialog,
@@ -64,13 +65,9 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
 
       if (initialData.date) {
 
-        const isoString = initialData.date;
-
-        const dateMatch = isoString.match(/^(\d{4}-\d{2}-\d{2})/);
-        const timeMatch = isoString.match(/T(\d{2}:\d{2})/);
-
-        if (dateMatch) setDate(dateMatch[1]);
-        if (timeMatch) setTime(timeMatch[1]);
+        const local = dayjs(initialData.date);
+        setDate(local.format('YYYY-MM-DD'));
+        setTime(local.format('HH:mm'));
       } else {
         setDate('');
         setTime('');
@@ -84,7 +81,7 @@ const EventFormModal: React.FC<EventFormModalProps> = ({
     } else {
 
       setTitle('');
-      const today = new Date().toISOString().split('T')[0];
+      const today = dayjs().format('YYYY-MM-DD');
       setDate(today);
       setTime('19:36');
       setLocation('');

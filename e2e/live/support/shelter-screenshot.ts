@@ -12,8 +12,9 @@ export async function shelterScreenshot(page: Page, screen: string, state: strin
       .map(image => image.decode().catch(() => image.currentSrc)));
     await Promise.allSettled(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished));
   });
+  const directory = process.env.CAMPAIGN_DIR ?? `../doc/e2e-campaign/${campaign}/screenshots`;
   await page.screenshot({
-    path: `../doc/e2e-campaign/${campaign}/screenshots/${screen}__${state}__${role}__${mode}-${width}x${height}.png`,
+    path: `${directory}/${screen}__${state}__${role}__${mode}-${width}x${height}.png`,
     fullPage, animations: "disabled", scale: "css",
   });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

@@ -1,3 +1,4 @@
+import { FeatureFlagKeys, useIsFeatureEnabled } from "@/features/feature-flags";
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { gradients } from "@/theme";
 import {
@@ -77,7 +78,8 @@ export default function EventosPage() {
   const authState = useSelector((state: RootState) => state.auth);
   const { isAuthenticated, user } = authState;
 
-  const isAdmin = Boolean(isAuthenticated && user?.role === UserRole.ADMIN);
+  const managementEnabled = useIsFeatureEnabled(FeatureFlagKeys.EVENT_MANAGEMENT);
+  const isAdmin = Boolean(managementEnabled && isAuthenticated && user?.role === UserRole.ADMIN);
 
   const [viewMode, setViewMode] = useState<ViewMode>("calendar");
 
@@ -153,7 +155,7 @@ export default function EventosPage() {
     try {
       await api.delete(`/events/${deleteTargetEvent.id}`);
       closeDeleteModal();
-      await fetchEventos();
+      await fetchEventos(searchTerm);
     } catch (error: unknown) {
       closeDeleteModal();
       setErrorMessage(getApiErrorMessage(error, "Não foi possível excluir o evento."));
@@ -412,7 +414,7 @@ export default function EventosPage() {
         <EventFormModal
           open={dialogAddEditOpen}
           onClose={() => setDialogAddEditOpen(false)}
-          onSuccess={fetchEventos}
+          onSuccess={() => fetchEventos(searchTerm)}
           mode={dialogAddEditMode}
           initialData={currentEditEvent}
         />

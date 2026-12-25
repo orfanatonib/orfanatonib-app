@@ -212,16 +212,19 @@ export default function TeamMemberAttendance({
               sx={{ mb: 2 }}
             >
               <Chip
-                label={`${form.counts.present} presentes`}
+                data-testid="team-attendance-present-count"
+                label={`${form.counts.present} ${form.counts.present === 1 ? "presente" : "presentes"}`}
                 color="success"
                 variant="outlined"
               />
               <Chip
-                label={`${form.counts.absent} faltas`}
+                data-testid="team-attendance-absent-count"
+                label={`${form.counts.absent} ${form.counts.absent === 1 ? "falta" : "faltas"}`}
                 color="error"
                 variant="outlined"
               />
               <Chip
+                data-testid="team-attendance-pending-count"
                 label={`${form.counts.pending} por marcar`}
                 variant="outlined"
               />

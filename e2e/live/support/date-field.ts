@@ -25,7 +25,8 @@ export async function fillDatePickerGroup(group: Locator, iso: string): Promise<
   await first.click();
   if (!iso) {
     await first.press("Control+A");
-    await first.press("Backspace");
+    // Ctrl+A transfere o foco das partes individuais para a seleção completa do MUI.
+    await group.page().keyboard.press("Backspace");
     return;
   }
   const [year, month, day] = iso.split("-");

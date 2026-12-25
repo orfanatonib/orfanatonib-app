@@ -129,6 +129,10 @@ export function useTeamAttendance({
   const counts = countAttendanceRows(memberAttendances);
   const handleSubmit = async () => {
     if (!ready || saving.current || !membersOnly.length || !isDirty) return;
+    // O endpoint aceita lotes parciais. Não reenviar linhas de outra sessão.
+    const persisted = new Map(
+      records.map((record) => [record.memberId, record]),
+    );
     const attendances = [];
     for (const row of Object.values(memberAttendances)) {
       if (row.type === null || row.comment.length > ATTENDANCE_COMMENT_LIMIT) {
@@ -141,6 +145,12 @@ export function useTeamAttendance({
         }));
         return;
       }
+      const original = persisted.get(row.member.id);
+      if (
+        original?.type === row.type &&
+        (original.comment ?? "") === row.comment
+      )
+        continue;
       attendances.push({
         memberId: row.member.id,
         type: row.type,
@@ -157,10 +167,12 @@ export function useTeamAttendance({
         category: eventTypeFilter,
         attendances,
       });
-      const rows = buildAttendanceRows(membersOnly, saved);
+      for (const record of saved) persisted.set(record.memberId, record);
+      const merged = Array.from(persisted.values());
+      const rows = buildAttendanceRows(membersOnly, merged);
       setRows(rows);
       setBaseline(attendanceSnapshot(rows));
-      setRecords(saved);
+      setRecords(merged);
       setFormState({
         loading: false,
         error: null,

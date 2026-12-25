@@ -170,3 +170,39 @@ describe("safe attendance editing", () => {
     expect(result.current.memberAttendances.member.type).toBeNull();
   });
 });
+
+it("sends only edited members and preserves untouched rows after a partial response", async () => {
+  const group = {
+    ...team,
+    members: [
+      ...team.members,
+      { ...team.members[0], id: "other", name: "Bia" },
+    ],
+  };
+  vi.mocked(getOccurrenceAttendance).mockResolvedValue([
+    saved,
+    { ...saved, id: "second", memberId: "other" },
+  ]);
+  vi.mocked(registerTeamAttendance).mockResolvedValue([
+    { ...saved, comment: "Novo" },
+  ]);
+  const { result } = renderHook(
+    () =>
+      useTeamAttendance({
+        team: group,
+        schedules,
+        onAttendanceRegistered: vi.fn(),
+      }),
+    { wrapper },
+  );
+  await waitFor(() => expect(result.current.ready).toBe(true));
+  act(() => result.current.handleMemberCommentChange("member", "Novo"));
+  await act(async () => result.current.handleSubmit());
+  expect(
+    vi.mocked(registerTeamAttendance).mock.calls[0][0].attendances,
+  ).toEqual([
+    { memberId: "member", type: AttendanceType.ABSENT, comment: "Novo" },
+  ]);
+  expect(result.current.memberAttendances.other.comment).toBe("Justificativa");
+  expect(result.current.isDirty).toBe(false);
+});

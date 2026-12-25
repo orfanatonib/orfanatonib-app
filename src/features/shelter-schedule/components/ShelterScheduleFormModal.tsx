@@ -107,7 +107,8 @@ export default function ShelterScheduleFormModal({
   }, [open, initialData, teams]);
 
   const combineDateAndTime = (date: Dayjs | null, time: Dayjs | null): string | undefined => {
-    if (!date) return undefined;
+    // Omitir no PUT preserva a data anterior. Texto vazio remove a ocorrência.
+    if (!date) return isEdit ? "" : undefined;
 
     let combined = date.startOf("day");
     if (time) {

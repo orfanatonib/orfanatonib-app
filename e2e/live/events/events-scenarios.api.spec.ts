@@ -47,16 +47,13 @@ test.describe.serial("Eventos — cenários por handler", () => {
 
   const idsOf = <T extends { id: string }>(items: T[]): string[] => items.map((item) => item.id);
 
-  /** Espera o aviso assíncrono terminar de entrar no outbox (o estado final é o que se prova). */
-  const settle = async (): Promise<Record<string, number>> => {
-    let previous = JSON.stringify(await eventNoticeStates());
-    for (let i = 0; i < 8; i += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      const current = JSON.stringify(await eventNoticeStates());
-      if (current === previous) break;
-      previous = current;
-    }
-    return eventNoticeStates();
+  const settle = async (states: () => Promise<Record<string, number>>) => {
+    let current: Record<string, number> = {};
+    await expect.poll(async () => {
+      current = await states();
+      return current.skipped ?? 0;
+    }, { timeout: 300_000, intervals: [500, 1500, 5000] }).toBeGreaterThan(0);
+    return current;
   };
 
   test.beforeAll(async ({ request }) => {
@@ -120,9 +117,12 @@ test.describe.serial("Eventos — cenários por handler", () => {
   });
 
   test("[event.post.events#email-enviado-ou-bloqueado-por-flag] criar evento com e-mail desligado no E2E: o aviso entra no outbox só como `skipped` (nada pendente nem enviado)", async ({ request }) => {
-    const before = await settle();
+    test.setTimeout(360_000);
+    const states = await eventNoticeStates(label("post-email"));
+    const before = await states();
     await make(request, "post-email", { audience: "all" });
-    const after = await settle();
+    const after = await settle(states);
+    expect(after.failed ?? 0).toBe(0);
     expect((after.skipped ?? 0) - (before.skipped ?? 0)).toBeGreaterThan(0);
     expect(after.pending ?? 0).toBe(before.pending ?? 0);
     expect(after.sent ?? 0).toBe(before.sent ?? 0);
@@ -247,11 +247,14 @@ test.describe.serial("Eventos — cenários por handler", () => {
   });
 
   test("[event.patch.events-id#email-enviado-ou-bloqueado-por-flag] alterar evento com e-mail desligado no E2E: o aviso entra no outbox só como `skipped`", async ({ request }) => {
+    test.setTimeout(360_000);
     const event = await make(request, "patch-email", { audience: "all" });
-    const before = await settle();
+    const states = await eventNoticeStates(label("patch-email-novo"));
+    const before = await states();
     const res = await patchRaw(request, admin, event.id, { title: label("patch-email-novo"), location: "Outro local" });
     expect(res.status()).toBe(200);
-    const after = await settle();
+    const after = await settle(states);
+    expect(after.failed ?? 0).toBe(0);
     expect((after.skipped ?? 0) - (before.skipped ?? 0)).toBeGreaterThan(0);
     expect(after.pending ?? 0).toBe(before.pending ?? 0);
     expect(after.sent ?? 0).toBe(before.sent ?? 0);
@@ -289,10 +292,13 @@ test.describe.serial("Eventos — cenários por handler", () => {
   });
 
   test("[event.delete.events-id#email-enviado-ou-bloqueado-por-flag] remover evento com e-mail desligado no E2E: o aviso entra no outbox só como `skipped`", async ({ request }) => {
+    test.setTimeout(360_000);
     const event = await make(request, "delete-email", { audience: "all" });
-    const before = await settle();
+    const states = await eventNoticeStates(label("delete-email"), true);
+    const before = await states();
     expect((await request.delete(`${API_URL}/events/${event.id}`, { headers: authHeaders(admin) })).status()).toBe(204);
-    const after = await settle();
+    const after = await settle(states);
+    expect(after.failed ?? 0).toBe(0);
     expect((after.skipped ?? 0) - (before.skipped ?? 0)).toBeGreaterThan(0);
     expect(after.pending ?? 0).toBe(before.pending ?? 0);
     expect(after.sent ?? 0).toBe(before.sent ?? 0);

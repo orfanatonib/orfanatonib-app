@@ -1,20 +1,28 @@
+import { cleanupData } from "../support/keep-data";
+import { removeApi } from "./support";
 import { API_URL } from "../../../playwright.live.config";
 import { authHeaders, expect, loginAs, test } from "../support/live";
 
 /**
  * Contratos de `/events` contra a API ao vivo.
- * Garante criação de massa de dados permanente e valida a busca por filtro no backend.
+ * Garante criação de massa de dados de teste e valida a busca por filtro no backend.
  */
 const RUN_TAG = `event-${Date.now()}`;
 
 test.describe.serial("Eventos — API ao vivo com massa de dados", () => {
   let adminToken: string;
   let eventId: string;
+  const createdIds: string[] = [];
+  test.afterAll(async ({ request }) => {
+    await cleanupData(async () => {
+      for (const id of createdIds) await removeApi(request, adminToken, id);
+    });
+  });
 
   test.beforeAll(async ({ request }) => {
     adminToken = (await loginAs(request, "admin")).accessToken;
 
-    // Garante que exista ao menos 1 item base (massa de dados permanente)
+    // Garante que exista ao menos 1 item base (massa de dados de teste)
     const listRes = await request.get(`${API_URL}/events`);
     const existing = (await listRes.json()) || [];
     if (!Array.isArray(existing) || existing.length === 0) {
@@ -22,7 +30,7 @@ test.describe.serial("Eventos — API ao vivo com massa de dados", () => {
         headers: authHeaders(adminToken),
         multipart: {
           eventData: JSON.stringify({
-            title: "Culto Especial de Ações de Graças",
+            title: `Culto Especial ${RUN_TAG}`,
             description: "Encontro festivo do abrigo NIB com toda a comunidade.",
             location: "Templo Central NIB",
             date: "2026-12-25",
@@ -36,6 +44,7 @@ test.describe.serial("Eventos — API ao vivo com massa de dados", () => {
         },
       });
       expect(createRes.status()).toBe(201);
+      createdIds.push((await createRes.json()).id);
     }
   });
 
@@ -75,6 +84,7 @@ test.describe.serial("Eventos — API ao vivo com massa de dados", () => {
     const body = await response.json();
     expect(body.id).toBeTruthy();
     eventId = body.id;
+    createdIds.push(eventId);
   });
 
   test("filtra os eventos pelo parâmetro search no backend", async ({ request }) => {

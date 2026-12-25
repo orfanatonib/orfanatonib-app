@@ -50,7 +50,7 @@ const toEventDayKey = (iso: string) => dayjs(iso).format("YYYY-MM-DD");
 function getStatusColor(dateISO: string) {
   const d = dayjs(dateISO);
   const hoje = dayjs();
-  const diff = d.diff(hoje, "day");
+  const diff = d.startOf("day").diff(hoje.startOf("day"), "day");
 
   if (d.isSame(hoje, "day")) return "#ef4444";
   if (diff === 1) return "#f59e0b";
@@ -214,11 +214,11 @@ export default function EventsCalendarView({
 
           <Box className="events-calendar-box">
             <Box className="custom-calendar-header">
-              <IconButton onClick={handlePrevMonth} className="month-nav-button">
+              <IconButton aria-label="Mês anterior" onClick={handlePrevMonth} className="month-nav-button">
                 <ChevronLeftIcon />
               </IconButton>
               <Typography className="month-label">{monthLabel}</Typography>
-              <IconButton onClick={handleNextMonth} className="month-nav-button">
+              <IconButton aria-label="Próximo mês" onClick={handleNextMonth} className="month-nav-button">
                 <ChevronRightIcon />
               </IconButton>
             </Box>
@@ -254,6 +254,17 @@ export default function EventsCalendarView({
                         key={dayKey}
                         className={`calendar-day ${!isCurrentMonth ? "outside-month" : ""} ${isSelected ? "selected" : ""
                           } ${isToday ? "today" : ""} ${hasEvents ? "has-events" : ""}`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={day.format("DD/MM/YYYY")}
+                        aria-pressed={isSelected}
+                        data-testid={`events-calendar-day-${dayKey}`}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            handleDayClick(day);
+                          }
+                        }}
                         onClick={() => handleDayClick(day)}
                         style={
                           {

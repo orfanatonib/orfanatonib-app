@@ -1,4 +1,5 @@
 import { API_URL } from "../../../playwright.live.config";
+import { createActor, removeActors } from "../users/support";
 import { cleanupData } from "../support/keep-data";
 import {
   authHeaders,
@@ -19,7 +20,6 @@ import {
  * devolve o membro ao estado sem equipe.
  */
 const RUN_TAG = `e2e-presenca-${Date.now()}`;
-const MEMBER_EMAIL = "e2e.member@orfanatonib.test";
 
 /** Data local em ISO e em pt-BR, das mesmas partes — sem passar por UTC. */
 const daysAgo = (days: number): { iso: string; br: string } => {
@@ -126,8 +126,10 @@ test.describe.serial("Frequência — UI ao vivo", () => {
     shelterId = shelter.id;
     teamId = shelter.teams[0].id;
 
+    const actor = await createActor(request, token, "member", "attendance-ui");
+    memberUserId = actor.id;
     const membersResponse = await request.get(
-      `${API_URL}/member-profiles?memberSearchString=${MEMBER_EMAIL}&limit=1`,
+      `${API_URL}/member-profiles?memberSearchString=${actor.email}&limit=1`,
       { headers: authHeaders(token) },
     );
     const members = (await membersResponse.json()) as {
@@ -135,10 +137,10 @@ test.describe.serial("Frequência — UI ao vivo", () => {
     };
     expect(
       members.items.length,
-      `A conta ${MEMBER_EMAIL} não tem perfil de membro. Rode: (cd ../orfanatonib-api && npm run seed:local)`,
+      `A conta ${actor.email} não tem perfil de membro. Rode: (cd ../orfanatonib-api && npm run seed:local)`,
     ).toBe(1);
     memberProfileId = members.items[0].id;
-    memberUserId = members.items[0].user.id;
+    expect(members.items[0].user.id).toBe(memberUserId);
 
     // Vincular à equipe: sem membro, não há o que lançar nem o que pendurar.
     const linkResponse = await request.put(
@@ -169,11 +171,13 @@ test.describe.serial("Frequência — UI ao vivo", () => {
 
   test.afterAll(async ({ request }) => {
     if (!shelterId) return;
-    // Cascateia equipe e agendamento; o vínculo do membro volta a ser nulo.
+    // Só a conta desta execução é vinculada e removida.
     await cleanupData(async () => {
-      await request.delete(`${API_URL}/shelters/${shelterId}`, {
+      const removed = await request.delete(`${API_URL}/shelters/${shelterId}`, {
         headers: authHeaders(token),
       });
+      if (memberUserId) await removeActors(request, token, [memberUserId]);
+      expect(removed.ok()).toBeTruthy();
     });
   });
 
@@ -446,8 +450,10 @@ test.describe.serial("Frequência — UI ao vivo", () => {
   }) => {
     await seedBrowserSession(page, await loginAs(request, "member"));
 
+    await page.goto("/adm/presenca/lancar");
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+    await expect(page.getByTestId("attendance-page")).toHaveCount(0);
     await page.goto("/adm/presenca/pendencias");
-
-    await expect(page.getByTestId("pendings-page")).toHaveCount(0);
+    await expect(page.getByTestId("pendings-page")).toBeVisible();
   });
 });

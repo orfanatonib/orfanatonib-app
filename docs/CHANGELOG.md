@@ -1,5 +1,13 @@
 # Changelog do app (orfanatonib-app)
 
+## 2026-12-24 — Eventos e frequência
+
+A edição de eventos converte o instante UTC para data e hora locais. A busca permanece ativa depois de salvar ou excluir. Os controles de gestão respeitam a flag event_management. O calendário permite selecionar um dia pelo teclado e os cards oferecem um único botão de inclusão no celular. Os totais de presença e falta usam o singular quando há uma pessoa. Os cartões incluem todos os eventos de hoje e as cores do calendário comparam dias civis.
+
+## 2026-12-24 — Agendamentos
+
+Ao apagar uma data no formulário de edição, o app envia uma string vazia para remover o evento correspondente. Na criação, datas em branco continuam omitidas.
+
 ## 2026-11-23 — Verificação final das 24 telas administrativas
 
 ### Corrigido
@@ -135,3 +143,7 @@
 ### Testes
 - Vitest de caracterização para todos os exports dos 5 utils (`TZ=America/Manaus`, 29/02, ida e volta `brToISO`/`isoToBR`).
 - `coverageThreshold` de 100% (statements/branches/functions/lines) em `dateUtils`, `masks`, `textUtils`, `validators`, `whatsapp`: `npm run test:coverage`.
+
+### Edição de frequência em duas sessões
+
+A chamada continua exigindo todas as marcações. A edição envia somente as pessoas alteradas e conserva as demais na tela depois de salvar. Assim uma mudança do líder não é desfeita pelo admin ao editar outra pessoa da mesma chamada.

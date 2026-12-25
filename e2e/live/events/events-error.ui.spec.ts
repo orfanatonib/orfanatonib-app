@@ -6,7 +6,11 @@ import { expect, loginAs, seedBrowserSession, test } from "../support/live";
 test("falha da API ao listar eventos mostra o aviso de erro, não uma lista vazia silenciosa", async ({ page, request }) => {
   const admin = await loginAs(request, "admin");
   await seedBrowserSession(page, admin);
+  const initial = page.waitForResponse(response =>
+    response.url() === API_URL + "/events" && response.request().method() === "GET",
+  );
   await page.goto("/eventos");
+  expect((await initial).status()).toBe(200);
   const search = page.getByPlaceholder("Buscar eventos...");
   await expect(search).toBeVisible();
   await withFlagsOff(request, admin.accessToken, ["events_section"], async () => {

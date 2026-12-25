@@ -16,9 +16,8 @@ import {
   Paper,
   Stack,
   Tooltip,
-  Typography,
-  useMediaQuery,
   useTheme,
+  Typography,
 } from "@mui/material";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import PlaceIcon from "@mui/icons-material/Place";
@@ -39,7 +38,7 @@ dayjs.locale("pt-br");
 const getEventStatus = (dateISO: string) => {
   const eventoDate = dayjs(dateISO);
   const hoje = dayjs();
-  const diffDays = eventoDate.diff(hoje, "day");
+  const diffDays = eventoDate.startOf("day").diff(hoje.startOf("day"), "day");
 
   if (eventoDate.isSame(hoje, "day")) return "hoje";
   if (diffDays === 1) return "amanha";
@@ -66,7 +65,7 @@ const createEventArrangement = (eventos: AppEvent[]) => {
     temHoje: eventosHoje.length > 0,
     temPassado: eventosPassadosOrdenados.length > 0,
     temFuturo: eventosFuturosOrdenados.length > 0,
-    eventoHoje: eventosHoje[0] || null,
+    eventosHoje,
     eventoAnterior: eventosPassadosOrdenados[0] || null,
     proximoEvento: eventosFuturosOrdenados[0] || null,
     segundoFuturo: eventosFuturosOrdenados[1] || null,
@@ -177,7 +176,6 @@ type Props = {
 
 export default function EventsCardsView({ eventos, isAdmin, onOpenDetails, onAdd, onEdit, onDelete }: Props) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [mostrarAntigos, setMostrarAntigos] = useState(false);
   const eventosAntigosRef = useRef<HTMLDivElement | null>(null);
@@ -354,55 +352,36 @@ export default function EventsCardsView({ eventos, isAdmin, onOpenDetails, onAdd
 
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-      {isMobile && isAdmin && (
-        <Box sx={{ position: "fixed", bottom: 16, right: 16, zIndex: 9999 }}>
-          <Tooltip title="Adicionar Evento">
-            <Fab
-              color="primary"
-              aria-label="adicionar"
-              onClick={onAdd}
-              size="medium"
-              sx={{
-                width: { xs: 48, md: 56 },
-                height: { xs: 48, md: 56 },
-                boxShadow: "0 8px 32px rgba(102, 126, 234, 0.3)",
-                "&:hover": { transform: "scale(1.1)", boxShadow: "0 12px 40px rgba(102, 126, 234, 0.4)" },
-                transition: "all 0.3s ease",
-              }}
-            >
-              <AddIcon sx={{ fontSize: { xs: "1.2rem", md: "1.5rem" } }} />
-            </Fab>
-          </Tooltip>
-        </Box>
-      )}
-
       <Box sx={{ width: "100%", mb: 6 }}>
         {arrangement.temHoje ? (
           <Box sx={{ width: "100%" }}>
-            <motion.div
-              initial={{ opacity: 0, y: 30, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.8, type: "spring", stiffness: 100, damping: 15 }}
-              style={{ width: "100%", maxWidth: "800px", margin: "0 auto", marginBottom: "2rem" }}
-            >
-              <Paper
-                elevation={0}
-                sx={{
-                  width: "100%",
-                  borderRadius: 4,
-                  overflow: "hidden",
-                  position: "relative",
-                  background: "rgba(255, 255, 255, 0.98)",
-                  border: "2px solid rgba(239, 68, 68, 0.3)",
-                  boxShadow: "0 24px 48px rgba(239, 68, 68, 0.2), 0 12px 24px rgba(0, 0, 0, 0.15)",
-                  "&:hover": { transform: "translateY(-6px)" },
-                  transition: "all 0.3s ease",
-                }}
+            {arrangement.eventosHoje.map((event) => (
+              <motion.div
+                key={event.id}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.8, type: "spring", stiffness: 100, damping: 15 }}
+                style={{ width: "100%", maxWidth: "800px", margin: "0 auto", marginBottom: "2rem" }}
               >
-                <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: 6, background: "linear-gradient(90deg, #ef4444 0%, #dc2626 100%)" }} />
-                <Box sx={{ p: 0 }}>{renderCard(arrangement.eventoHoje!, "hoje")}</Box>
-              </Paper>
-            </motion.div>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    width: "100%",
+                    borderRadius: 4,
+                    overflow: "hidden",
+                    position: "relative",
+                    background: "rgba(255, 255, 255, 0.98)",
+                    border: "2px solid rgba(239, 68, 68, 0.3)",
+                    boxShadow: "0 24px 48px rgba(239, 68, 68, 0.2), 0 12px 24px rgba(0, 0, 0, 0.15)",
+                    "&:hover": { transform: "translateY(-6px)" },
+                    transition: "all 0.3s ease",
+                  }}
+                >
+                  <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: 6, background: "linear-gradient(90deg, #ef4444 0%, #dc2626 100%)" }} />
+                  <Box sx={{ p: 0 }}>{renderCard(event, "hoje")}</Box>
+                </Paper>
+              </motion.div>
+            ))}
 
             {(arrangement.proximoEvento || arrangement.eventoAnterior) && (
               <Grid container spacing={{ xs: 2, md: 3 }} sx={{ justifyContent: "center" }}>
@@ -562,6 +541,7 @@ export default function EventsCardsView({ eventos, isAdmin, onOpenDetails, onAdd
       {isAdmin && (
         <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3 }}>
           <Fab
+            aria-label="Adicionar evento"
             onClick={onAdd}
             sx={{
               position: "fixed",
