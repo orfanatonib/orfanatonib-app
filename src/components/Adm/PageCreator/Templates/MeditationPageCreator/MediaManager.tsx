@@ -13,11 +13,11 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '@mui/material';
-import { Fragment, useState } from 'react';
-import { MediaPlatform, MediaUploadType } from 'store/slices/types';
-import { getAcceptAttribute } from '../shared/mediaUtils';
-import { MediaFileKind } from '../shared/types';
+} from "@mui/material";
+import { Fragment, useState } from "react";
+import { MediaPlatform, MediaUploadType } from "store/slices/types";
+import { getAcceptAttribute } from "../shared/mediaUtils";
+import { MediaFileKind } from "../shared/types";
 
 interface MediaManagerProps {
   uploadType: MediaUploadType;
@@ -45,7 +45,7 @@ export default function MediaManager({
 
   const handleRemoveMedia = () => {
     setFile(null);
-    setUrl('');
+    setUrl("");
     setShowMediaForm(false);
     setDeleteDialogOpen(false);
   };
@@ -94,7 +94,9 @@ export default function MediaManager({
                   }
                 >
                   <MenuItem value={MediaPlatform.ANY}>Qualquer</MenuItem>
-                  <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>Google Drive</MenuItem>
+                  <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>
+                    Google Drive
+                  </MenuItem>
                   <MenuItem value={MediaPlatform.ONEDRIVE}>OneDrive</MenuItem>
                   <MenuItem value={MediaPlatform.DROPBOX}>Dropbox</MenuItem>
                 </Select>
@@ -104,7 +106,7 @@ export default function MediaManager({
 
           {uploadType === MediaUploadType.UPLOAD && (
             <Button component="label" variant="outlined" size="small" fullWidth>
-              {file ? file.name : 'Selecionar arquivo'}
+              {file ? file.name : "Selecionar arquivo"}
               <input
                 type="file"
                 hidden
@@ -125,10 +127,15 @@ export default function MediaManager({
         </Stack>
       )}
 
-      <Dialog open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
+      <Dialog
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+      >
         <DialogTitle> Remover Doc da meditação</DialogTitle>
         <DialogContent>
-          <Typography>Deseja realmente remover o Doc da meditação selecionada?</Typography>
+          <Typography>
+            Deseja realmente remover o Doc da meditação selecionada?
+          </Typography>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setDeleteDialogOpen(false)}>Cancelar</Button>

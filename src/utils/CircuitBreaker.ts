@@ -1,6 +1,6 @@
-import { logger } from './logger';
+import { logger } from "./logger";
 
-export type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
+export type CircuitState = "CLOSED" | "OPEN" | "HALF_OPEN";
 
 export interface CircuitBreakerConfig {
   failureThreshold: number;
@@ -23,7 +23,7 @@ export interface CircuitBreakerStats {
 
 export class CircuitBreaker {
   private config: CircuitBreakerConfig;
-  private state: CircuitState = 'CLOSED';
+  private state: CircuitState = "CLOSED";
   private failures = 0;
   private successes = 0;
   private lastFailureTime: number | null = null;
@@ -41,22 +41,27 @@ export class CircuitBreaker {
   async execute<T>(operation: () => Promise<T>): Promise<T> {
     this.totalRequests++;
 
-    if (this.state === 'OPEN') {
+    if (this.state === "OPEN") {
       if (this.shouldAttemptReset()) {
-        this.state = 'HALF_OPEN';
+        this.state = "HALF_OPEN";
         this.halfOpenSuccessCount = 0;
-        logger.info(`Circuit breaker ${this.config.name} transitioning to HALF_OPEN`, {
-          feature: 'circuit-breaker',
-          action: 'state-change',
-          metadata: {
-            fromState: 'OPEN',
-            toState: 'HALF_OPEN',
-            failures: this.failures,
-            totalRequests: this.totalRequests,
+        logger.info(
+          `Circuit breaker ${this.config.name} transitioning to HALF_OPEN`,
+          {
+            feature: "circuit-breaker",
+            action: "state-change",
+            metadata: {
+              fromState: "OPEN",
+              toState: "HALF_OPEN",
+              failures: this.failures,
+              totalRequests: this.totalRequests,
+            },
           },
-        });
+        );
       } else {
-        throw new Error(`Circuit breaker ${this.config.name} is OPEN - service unavailable`);
+        throw new Error(
+          `Circuit breaker ${this.config.name} is OPEN - service unavailable`,
+        );
       }
     }
 
@@ -76,21 +81,24 @@ export class CircuitBreaker {
     this.lastSuccessTime = Date.now();
     this.successes++;
 
-    if (this.state === 'HALF_OPEN') {
+    if (this.state === "HALF_OPEN") {
       this.halfOpenSuccessCount++;
 
       if (this.halfOpenSuccessCount >= this.config.successThreshold) {
         this.reset();
-        logger.info(`Circuit breaker ${this.config.name} reset to CLOSED after ${this.halfOpenSuccessCount} successes`, {
-          feature: 'circuit-breaker',
-          action: 'reset',
-          metadata: {
-            successCount: this.halfOpenSuccessCount,
-            totalRequests: this.totalRequests,
+        logger.info(
+          `Circuit breaker ${this.config.name} reset to CLOSED after ${this.halfOpenSuccessCount} successes`,
+          {
+            feature: "circuit-breaker",
+            action: "reset",
+            metadata: {
+              successCount: this.halfOpenSuccessCount,
+              totalRequests: this.totalRequests,
+            },
           },
-        });
+        );
       }
-    } else if (this.state === 'CLOSED') {
+    } else if (this.state === "CLOSED") {
       this.resetMonitoringPeriodIfNeeded();
     }
   }
@@ -100,29 +108,36 @@ export class CircuitBreaker {
     this.lastFailureTime = Date.now();
     this.failures++;
 
-    logger.warn(`Circuit breaker ${this.config.name} failure recorded`, {
-      feature: 'circuit-breaker',
-      action: 'failure',
-      metadata: {
-        failures: this.failures,
-        failureThreshold: this.config.failureThreshold,
-        state: this.state,
-        totalRequests: this.totalRequests,
+    logger.warn(
+      `Circuit breaker ${this.config.name} failure recorded`,
+      {
+        feature: "circuit-breaker",
+        action: "failure",
+        metadata: {
+          failures: this.failures,
+          failureThreshold: this.config.failureThreshold,
+          state: this.state,
+          totalRequests: this.totalRequests,
+        },
       },
-    }, error);
+      error,
+    );
 
-    if (this.state === 'CLOSED' && this.failures >= this.config.failureThreshold) {
+    if (
+      this.state === "CLOSED" &&
+      this.failures >= this.config.failureThreshold
+    ) {
       this.trip();
-    } else if (this.state === 'HALF_OPEN') {
+    } else if (this.state === "HALF_OPEN") {
       this.trip();
     }
   }
 
   private trip(): void {
-    this.state = 'OPEN';
+    this.state = "OPEN";
     logger.error(`Circuit breaker ${this.config.name} tripped to OPEN state`, {
-      feature: 'circuit-breaker',
-      action: 'trip',
+      feature: "circuit-breaker",
+      action: "trip",
       metadata: {
         failures: this.failures,
         failureThreshold: this.config.failureThreshold,
@@ -132,7 +147,7 @@ export class CircuitBreaker {
   }
 
   private reset(): void {
-    this.state = 'CLOSED';
+    this.state = "CLOSED";
     this.failures = 0;
     this.successes = 0;
     this.halfOpenSuccessCount = 0;
@@ -169,27 +184,33 @@ export class CircuitBreaker {
   }
 
   forceOpen(): void {
-    this.state = 'OPEN';
+    this.state = "OPEN";
     logger.warn(`Circuit breaker ${this.config.name} manually forced to OPEN`, {
-      feature: 'circuit-breaker',
-      action: 'manual-force-open',
+      feature: "circuit-breaker",
+      action: "manual-force-open",
     });
   }
 
   forceClose(): void {
     this.reset();
-    logger.warn(`Circuit breaker ${this.config.name} manually forced to CLOSED`, {
-      feature: 'circuit-breaker',
-      action: 'manual-force-close',
-    });
+    logger.warn(
+      `Circuit breaker ${this.config.name} manually forced to CLOSED`,
+      {
+        feature: "circuit-breaker",
+        action: "manual-force-close",
+      },
+    );
   }
 
   forceHalfOpen(): void {
-    this.state = 'HALF_OPEN';
+    this.state = "HALF_OPEN";
     this.halfOpenSuccessCount = 0;
-    logger.warn(`Circuit breaker ${this.config.name} manually forced to HALF_OPEN`, {
-      feature: 'circuit-breaker',
-      action: 'manual-force-half-open',
-    });
+    logger.warn(
+      `Circuit breaker ${this.config.name} manually forced to HALF_OPEN`,
+      {
+        feature: "circuit-breaker",
+        action: "manual-force-half-open",
+      },
+    );
   }
 }

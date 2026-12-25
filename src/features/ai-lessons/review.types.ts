@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from 'react';
+import type { ReactNode, RefObject } from "react";
 import type {
   Lesson,
   LessonComment,
@@ -9,9 +9,9 @@ import type {
   StageAssetIssue,
   StudioFeedback,
   TiptapDocument,
-} from './types';
-import type { reviewHeaderStatus } from './review.utils';
-import type { useReviewFeedback } from './useReviewFeedback';
+} from "./types";
+import type { reviewHeaderStatus } from "./review.utils";
+import type { useReviewFeedback } from "./useReviewFeedback";
 
 export type ReviewFeedbackNotes = ReturnType<typeof useReviewFeedback>;
 
@@ -81,7 +81,7 @@ export interface ReviewStageTabsProps {
 }
 
 export interface ReviewStagePanelProps {
-  category: Lesson['category'];
+  category: Lesson["category"];
   stage: LessonStage | undefined;
   stageLabel: string;
   currentVersion: LessonVersion | null;

@@ -9,18 +9,21 @@ import {
 } from "./types";
 import { UserRole } from "@/store/slices/auth/authSlice";
 
-export async function apiListUsers(params: {
-  page: number;
-  limit: number;
-  q?: string;
-  role?: string;
-  active?: ActiveFilter;
-  completed?: CompletedFilter;
-  createdFrom?: string;
-  createdTo?: string;
-  sort?: string;
-  order?: "ASC" | "DESC";
-}, signal?: AbortSignal): Promise<UsersPage> {
+export async function apiListUsers(
+  params: {
+    page: number;
+    limit: number;
+    q?: string;
+    role?: string;
+    active?: ActiveFilter;
+    completed?: CompletedFilter;
+    createdFrom?: string;
+    createdTo?: string;
+    sort?: string;
+    order?: "ASC" | "DESC";
+  },
+  signal?: AbortSignal,
+): Promise<UsersPage> {
   const {
     page,
     limit,
@@ -98,7 +101,7 @@ export async function apiGetUserProfile(id: string): Promise<UserProfile> {
 }
 
 export async function apiCreateUser(
-  payload: Omit<CreateUserForm, "confirmPassword">
+  payload: Omit<CreateUserForm, "confirmPassword">,
 ): Promise<UserRow> {
   const { name, email, password, phone, role } = payload;
 
@@ -115,17 +118,10 @@ export async function apiCreateUser(
 
 export async function apiUpdateUser(
   id: string,
-  payload: Omit<UpadateUserForm, "password"> & { password?: string }
+  payload: Omit<UpadateUserForm, "password"> & { password?: string },
 ): Promise<UserRow> {
-  const {
-    name,
-    role,
-    phone,
-    active,
-    completed,
-    commonUser,
-    password,
-  } = payload;  
+  const { name, role, phone, active, completed, commonUser, password } =
+    payload;
 
   const { data } = await api.put<UserRow>(`/users/${id}`, {
     name,

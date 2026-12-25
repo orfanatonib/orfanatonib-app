@@ -547,5 +547,10 @@ export interface GenerationActivityResponse {
   };
   active: GenerationActivityItem[];
   recent: GenerationFinishedItem[];
-  last24h: { succeeded: number; failed: number; cancelled: number; averageDurationMs: number | null };
+  last24h: {
+    succeeded: number;
+    failed: number;
+    cancelled: number;
+    averageDurationMs: number | null;
+  };
 }

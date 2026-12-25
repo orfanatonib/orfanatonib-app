@@ -58,18 +58,39 @@ export const ATTENDANCE_STATUS_FILTER_OPTIONS = [
 ] as const;
 
 export const ATTENDANCE_HISTORY_SORT_OPTIONS = [
-  { value: `${AttendanceHistorySortKey.DATE}:DESC`, label: "Data (mais recente)" },
-  { value: `${AttendanceHistorySortKey.DATE}:ASC`, label: "Data (mais antiga)" },
+  {
+    value: `${AttendanceHistorySortKey.DATE}:DESC`,
+    label: "Data (mais recente)",
+  },
+  {
+    value: `${AttendanceHistorySortKey.DATE}:ASC`,
+    label: "Data (mais antiga)",
+  },
   { value: `${AttendanceHistorySortKey.SHELTER}:ASC`, label: "Abrigo (A–Z)" },
   { value: `${AttendanceHistorySortKey.SHELTER}:DESC`, label: "Abrigo (Z–A)" },
-  { value: `${AttendanceHistorySortKey.PRESENT}:DESC`, label: "Mais presenças" },
-  { value: `${AttendanceHistorySortKey.PENDING}:DESC`, label: "Mais pendências" },
+  {
+    value: `${AttendanceHistorySortKey.PRESENT}:DESC`,
+    label: "Mais presenças",
+  },
+  {
+    value: `${AttendanceHistorySortKey.PENDING}:DESC`,
+    label: "Mais pendências",
+  },
 ] as const;
 
 export const ATTENDANCE_PENDINGS_SORT_OPTIONS = [
-  { value: `${AttendancePendingsSortKey.DATE}:ASC`, label: "Data (mais antiga)" },
-  { value: `${AttendancePendingsSortKey.DATE}:DESC`, label: "Data (mais recente)" },
+  {
+    value: `${AttendancePendingsSortKey.DATE}:ASC`,
+    label: "Data (mais antiga)",
+  },
+  {
+    value: `${AttendancePendingsSortKey.DATE}:DESC`,
+    label: "Data (mais recente)",
+  },
   { value: `${AttendancePendingsSortKey.SHELTER}:ASC`, label: "Abrigo (A–Z)" },
   { value: `${AttendancePendingsSortKey.SHELTER}:DESC`, label: "Abrigo (Z–A)" },
-  { value: `${AttendancePendingsSortKey.PENDING}:DESC`, label: "Mais membros sem registro" },
+  {
+    value: `${AttendancePendingsSortKey.PENDING}:DESC`,
+    label: "Mais membros sem registro",
+  },
 ] as const;

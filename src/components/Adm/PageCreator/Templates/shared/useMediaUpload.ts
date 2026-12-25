@@ -1,12 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { getAcceptAttribute, validateMediaFile } from './mediaUtils';
-import type { MediaSelection, UseMediaUploadOptions, UseMediaUploadResult } from './types';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getAcceptAttribute, validateMediaFile } from "./mediaUtils";
+import type {
+  MediaSelection,
+  UseMediaUploadOptions,
+  UseMediaUploadResult,
+} from "./types";
 
 /**
  * Seleção, validação, pré-visualização e remoção de arquivos de mídia.
  * Cria as URLs de pré-visualização e as libera na remoção e ao desmontar.
  */
-export function useMediaUpload(options: UseMediaUploadOptions): UseMediaUploadResult {
+export function useMediaUpload(
+  options: UseMediaUploadOptions,
+): UseMediaUploadResult {
   const { kind, multiple = false, maxFileSizeBytes, strictType } = options;
   const [selections, setSelections] = useState<MediaSelection[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +39,11 @@ export function useMediaUpload(options: UseMediaUploadOptions): UseMediaUploadRe
       let firstError: string | null = null;
 
       for (const file of incoming) {
-        const result = validateMediaFile(file, { kind, maxFileSizeBytes, strictType });
+        const result = validateMediaFile(file, {
+          kind,
+          maxFileSizeBytes,
+          strictType,
+        });
         if (!result.valid) {
           firstError = firstError ?? result.message ?? null;
           continue;
@@ -83,5 +93,13 @@ export function useMediaUpload(options: UseMediaUploadOptions): UseMediaUploadRe
     setError(null);
   }, [revoke]);
 
-  return { selections, error, accept: getAcceptAttribute(kind), selectFiles, removeAt, clear, detachAll };
+  return {
+    selections,
+    error,
+    accept: getAcceptAttribute(kind),
+    selectFiles,
+    removeAt,
+    clear,
+    detachAll,
+  };
 }

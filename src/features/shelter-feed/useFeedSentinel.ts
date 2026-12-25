@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { FEED_SENTINEL_MARGIN } from './constants';
+import { useCallback, useEffect, useRef } from "react";
+import { FEED_SENTINEL_MARGIN } from "./constants";
 
 interface UseFeedSentinelOptions {
   enabled: boolean;

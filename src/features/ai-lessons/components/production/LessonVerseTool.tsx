@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 import {
   Alert,
   AlertTitle,
@@ -17,17 +17,20 @@ import {
   TextField,
   Typography,
   alpha,
-} from '@mui/material';
+} from "@mui/material";
 import {
   Close as CloseIcon,
   EditOutlined as EditIcon,
   MenuBook as VerseIcon,
-} from '@mui/icons-material';
-import { extractErrorMessage } from '@/utils/apiError';
-import { useChangeMemoryVerse } from '../../hooks';
-import { LESSON_VERSE_TEXTS, VERSE_FIELD_LIMITS } from '../../production.constants';
-import { lessonStageLabel } from '../../presentation.utils';
-import { LessonStageType, type Lesson } from '../../types';
+} from "@mui/icons-material";
+import { extractErrorMessage } from "@/utils/apiError";
+import { useChangeMemoryVerse } from "../../hooks";
+import {
+  LESSON_VERSE_TEXTS,
+  VERSE_FIELD_LIMITS,
+} from "../../production.constants";
+import { lessonStageLabel } from "../../presentation.utils";
+import { LessonStageType, type Lesson } from "../../types";
 import {
   isSameVerse,
   isVerseLocked,
@@ -35,7 +38,7 @@ import {
   verseChangeNeedsAcknowledgement,
   verseReferenceError,
   verseTextError,
-} from '../../verse.utils';
+} from "../../verse.utils";
 
 interface LessonVerseToolProps {
   lesson: Lesson;
@@ -45,7 +48,10 @@ interface LessonVerseToolProps {
   /** A generation is running. */
   busy: boolean;
   /** Called with the new verse once the API accepted it, so the screen can go back to item 1. */
-  onChanged: (verse: { reference: string; text: string }, outdated: LessonStageType[]) => void;
+  onChanged: (
+    verse: { reference: string; text: string },
+    outdated: LessonStageType[],
+  ) => void;
 }
 
 /**
@@ -53,14 +59,22 @@ interface LessonVerseToolProps {
  * a quiet line with the current verse and a dialog that says plainly what the
  * change costs before it is confirmed.
  */
-export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: LessonVerseToolProps) {
+export function LessonVerseTool({
+  lesson,
+  verse,
+  unsaved,
+  busy,
+  onChanged,
+}: LessonVerseToolProps) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState(verse.text);
   const [reference, setReference] = useState(verse.reference);
   const [acknowledged, setAcknowledged] = useState(false);
   const change = useChangeMemoryVerse();
 
-  const base = lesson.stages.find((stage) => stage.type === LessonStageType.LESSON);
+  const base = lesson.stages.find(
+    (stage) => stage.type === LessonStageType.LESSON,
+  );
   const outdated = useMemo(() => itemsOutdatedByVerse(lesson), [lesson]);
   const needsAcknowledgement = verseChangeNeedsAcknowledgement(lesson);
   const locked = isVerseLocked(lesson.status);
@@ -109,9 +123,12 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
       {
         onSuccess: () => {
           setOpen(false);
-          onChanged({ text: trimmedText, reference: trimmedReference }, outdated);
+          onChanged(
+            { text: trimmedText, reference: trimmedReference },
+            outdated,
+          );
         },
-      }
+      },
     );
   };
 
@@ -122,30 +139,44 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
         sx={(theme) => ({
           minWidth: 0,
           p: 1.5,
-          display: 'flex',
-          flexDirection: 'column',
+          display: "flex",
+          flexDirection: "column",
           gap: 1,
           borderRadius: 3,
-          border: '1px solid',
+          border: "1px solid",
           borderColor: alpha(theme.palette.primary.main, 0.35),
           bgcolor: alpha(theme.palette.primary.main, 0.05),
         })}
       >
-        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+        <Stack
+          direction="row"
+          spacing={1}
+          alignItems="center"
+          flexWrap="wrap"
+          useFlexGap
+        >
           <VerseIcon fontSize="small" color="primary" aria-hidden />
-          <Typography variant="overline" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
+          <Typography
+            variant="overline"
+            sx={{ fontWeight: 800, lineHeight: 1.2 }}
+          >
             {LESSON_VERSE_TEXTS.label}
           </Typography>
-          <Chip size="small" color="primary" label={verse.reference} sx={{ fontWeight: 700 }} />
+          <Chip
+            size="small"
+            color="primary"
+            label={verse.reference}
+            sx={{ fontWeight: 700 }}
+          />
         </Stack>
         <Typography
           data-testid="ai-lesson-verse-current"
           variant="body2"
           sx={{
-            display: '-webkit-box',
+            display: "-webkit-box",
             WebkitLineClamp: 3,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
             lineHeight: 1.5,
           }}
         >
@@ -179,7 +210,7 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             aria-label={LESSON_VERSE_TEXTS.changeLabel}
             disabled={Boolean(blockedReason)}
             onClick={openDialog}
-            sx={{ textTransform: 'none', fontWeight: 700, minHeight: 36 }}
+            sx={{ textTransform: "none", fontWeight: 700, minHeight: 36 }}
           >
             {LESSON_VERSE_TEXTS.change}
           </Button>
@@ -192,7 +223,9 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
         onClose={close}
         fullWidth
         maxWidth="sm"
-        slotProps={{ paper: { sx: { borderRadius: 3, m: { xs: 1.5, sm: 3 } } } }}
+        slotProps={{
+          paper: { sx: { borderRadius: 3, m: { xs: 1.5, sm: 3 } } },
+        }}
       >
         <DialogTitle sx={{ pr: 6, fontWeight: 800 }}>
           {LESSON_VERSE_TEXTS.dialogTitle}
@@ -200,21 +233,33 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             aria-label={LESSON_VERSE_TEXTS.cancel}
             onClick={close}
             disabled={change.isPending}
-            sx={{ position: 'absolute', right: 8, top: 8 }}
+            sx={{ position: "absolute", right: 8, top: 8 }}
           >
             <CloseIcon />
           </IconButton>
         </DialogTitle>
         <DialogContent>
-          <Alert data-testid="ai-lesson-verse-warning" severity="warning" sx={{ mb: 2 }}>
-            <AlertTitle sx={{ fontWeight: 800 }}>{LESSON_VERSE_TEXTS.warningTitle}</AlertTitle>
-            <Typography variant="body2">{LESSON_VERSE_TEXTS.warningBody}</Typography>
+          <Alert
+            data-testid="ai-lesson-verse-warning"
+            severity="warning"
+            sx={{ mb: 2 }}
+          >
+            <AlertTitle sx={{ fontWeight: 800 }}>
+              {LESSON_VERSE_TEXTS.warningTitle}
+            </AlertTitle>
+            <Typography variant="body2">
+              {LESSON_VERSE_TEXTS.warningBody}
+            </Typography>
             {outdated.length > 0 ? (
               <>
                 <Typography variant="body2" sx={{ mt: 1, fontWeight: 700 }}>
                   {LESSON_VERSE_TEXTS.impactTitle}
                 </Typography>
-                <Box component="ul" data-testid="ai-lesson-verse-impact" sx={{ pl: 2.5, my: 0.5 }}>
+                <Box
+                  component="ul"
+                  data-testid="ai-lesson-verse-impact"
+                  sx={{ pl: 2.5, my: 0.5 }}
+                >
                   {outdated.map((type) => (
                     <Typography component="li" variant="body2" key={type}>
                       {lessonStageLabel(type, lesson.category)}
@@ -223,7 +268,11 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
                 </Box>
               </>
             ) : (
-              <Typography variant="body2" sx={{ mt: 1 }} data-testid="ai-lesson-verse-no-impact">
+              <Typography
+                variant="body2"
+                sx={{ mt: 1 }}
+                data-testid="ai-lesson-verse-no-impact"
+              >
                 {LESSON_VERSE_TEXTS.noImpact}
               </Typography>
             )}
@@ -238,11 +287,14 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
               minRows={3}
               fullWidth
               error={Boolean(textError)}
-              helperText={textError ?? `${trimmedText.length}/${VERSE_FIELD_LIMITS.textMax}`}
+              helperText={
+                textError ??
+                `${trimmedText.length}/${VERSE_FIELD_LIMITS.textMax}`
+              }
               slotProps={{
                 htmlInput: {
                   maxLength: VERSE_FIELD_LIMITS.textMax + 50,
-                  'data-testid': 'ai-lesson-verse-text',
+                  "data-testid": "ai-lesson-verse-text",
                 },
               }}
             />
@@ -253,11 +305,13 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
                 onChange={(event) => setReference(event.target.value)}
                 fullWidth
                 error={Boolean(referenceError)}
-                helperText={referenceError ?? LESSON_VERSE_TEXTS.referenceHelper}
+                helperText={
+                  referenceError ?? LESSON_VERSE_TEXTS.referenceHelper
+                }
                 slotProps={{
                   htmlInput: {
                     maxLength: VERSE_FIELD_LIMITS.referenceMax,
-                    'data-testid': 'ai-lesson-verse-reference',
+                    "data-testid": "ai-lesson-verse-reference",
                   },
                 }}
               />
@@ -271,7 +325,7 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
 
           {needsAcknowledgement && (
             <FormControlLabel
-              sx={{ mt: 1.5, alignItems: 'flex-start' }}
+              sx={{ mt: 1.5, alignItems: "flex-start" }}
               control={
                 <Checkbox
                   data-testid="ai-lesson-verse-acknowledge"
@@ -279,11 +333,19 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
                   onChange={(event) => setAcknowledged(event.target.checked)}
                 />
               }
-              label={<Typography variant="body2">{LESSON_VERSE_TEXTS.acknowledge}</Typography>}
+              label={
+                <Typography variant="body2">
+                  {LESSON_VERSE_TEXTS.acknowledge}
+                </Typography>
+              }
             />
           )}
           {unchanged && (
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: "block", mt: 1 }}
+            >
               {LESSON_VERSE_TEXTS.unchanged}
             </Typography>
           )}
@@ -298,12 +360,12 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             </Alert>
           )}
         </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2, flexWrap: 'wrap', gap: 1 }}>
+        <DialogActions sx={{ px: 3, pb: 2, flexWrap: "wrap", gap: 1 }}>
           <Button
             onClick={close}
             color="inherit"
             disabled={change.isPending}
-            sx={{ textTransform: 'none' }}
+            sx={{ textTransform: "none" }}
           >
             {LESSON_VERSE_TEXTS.cancel}
           </Button>
@@ -314,11 +376,15 @@ export function LessonVerseTool({ lesson, verse, unsaved, busy, onChanged }: Les
             disabled={!canSubmit}
             onClick={submit}
             startIcon={
-              change.isPending ? <CircularProgress size={16} color="inherit" /> : undefined
+              change.isPending ? (
+                <CircularProgress size={16} color="inherit" />
+              ) : undefined
             }
-            sx={{ minHeight: 44, fontWeight: 700, textTransform: 'none' }}
+            sx={{ minHeight: 44, fontWeight: 700, textTransform: "none" }}
           >
-            {change.isPending ? LESSON_VERSE_TEXTS.saving : LESSON_VERSE_TEXTS.confirm}
+            {change.isPending
+              ? LESSON_VERSE_TEXTS.saving
+              : LESSON_VERSE_TEXTS.confirm}
           </Button>
         </DialogActions>
       </Dialog>

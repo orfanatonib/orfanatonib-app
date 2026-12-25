@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useAdminList } from '@/components/common/admin-shell/useAdminList';
-import { VideoPageData } from './types';
-import { apiDeleteVideoPage, apiGetVideoPage, fetchVideoPagesPage } from './api';
-import { VIDEO_PAGES_DEFAULT_SORT, VIDEO_PAGES_MESSAGES } from './constants';
+import { useCallback, useEffect, useState } from "react";
+import { useAdminList } from "@/components/common/admin-shell/useAdminList";
+import { VideoPageData } from "./types";
+import {
+  apiDeleteVideoPage,
+  apiGetVideoPage,
+  fetchVideoPagesPage,
+} from "./api";
+import { VIDEO_PAGES_DEFAULT_SORT, VIDEO_PAGES_MESSAGES } from "./constants";
 
 const DEFAULT_FILTERS = { sort: VIDEO_PAGES_DEFAULT_SORT };
 
@@ -16,19 +20,23 @@ export function useVideoPagesList() {
   const { reload } = list;
 
   /** Exclui e recarrega a lista; em falha recarrega também (a página pode já ter sumido) e propaga o erro. */
-  const removePage = useCallback(async (id: string) => {
-    try {
-      await apiDeleteVideoPage(id);
-    } finally {
-      reload();
-    }
-  }, [reload]);
+  const removePage = useCallback(
+    async (id: string) => {
+      try {
+        await apiDeleteVideoPage(id);
+      } finally {
+        reload();
+      }
+    },
+    [reload],
+  );
 
   return { list, removePage };
 }
 
-export const VIDEO_PAGE_LOAD_ERROR = 'Erro ao carregar a página de vídeos. Tente novamente mais tarde.';
-export const VIDEO_PAGE_MISSING_ID = 'ID da página de vídeos não fornecido.';
+export const VIDEO_PAGE_LOAD_ERROR =
+  "Erro ao carregar a página de vídeos. Tente novamente mais tarde.";
+export const VIDEO_PAGE_MISSING_ID = "ID da página de vídeos não fornecido.";
 
 /** Dono único da página de vídeos carregada por id (visualização e edição). */
 export function useVideoPageById(id: string | null | undefined) {

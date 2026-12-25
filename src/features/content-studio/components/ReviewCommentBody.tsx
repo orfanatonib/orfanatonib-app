@@ -14,7 +14,11 @@ interface ReviewCommentBodyProps {
 }
 
 /** Uma observação do revisor, com o recado da produção logo abaixo (quando houve). */
-export function ReviewCommentBody({ comment, versionLabel, replyLabel }: ReviewCommentBodyProps) {
+export function ReviewCommentBody({
+  comment,
+  versionLabel,
+  replyLabel,
+}: ReviewCommentBodyProps) {
   return (
     <Stack spacing={0.5}>
       <Typography variant="body2" sx={TEXT_SX}>
@@ -25,10 +29,14 @@ export function ReviewCommentBody({ comment, versionLabel, replyLabel }: ReviewC
         {formatContentStudioDateTime(comment.createdAt)}
       </Typography>
       {comment.resolutionMessage && (
-        <Box sx={{ borderLeft: 3, borderColor: "success.main", pl: 1.5, mt: 0.5 }}>
+        <Box
+          sx={{ borderLeft: 3, borderColor: "success.main", pl: 1.5, mt: 0.5 }}
+        >
           <Typography variant="caption" color="text.secondary" fontWeight={700}>
             {replyLabel}
-            {comment.resolvedAt ? ` · ${formatContentStudioDateTime(comment.resolvedAt)}` : ""}
+            {comment.resolvedAt
+              ? ` · ${formatContentStudioDateTime(comment.resolvedAt)}`
+              : ""}
           </Typography>
           <Typography variant="body2" sx={TEXT_SX}>
             {comment.resolutionMessage}

@@ -42,7 +42,8 @@ export default function LeaderSelect({
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const displayLabel = label || (multiple ? "Líderes (opcional)" : "Líder (opcional)");
+  const displayLabel =
+    label || (multiple ? "Líderes (opcional)" : "Líder (opcional)");
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -66,7 +67,7 @@ export default function LeaderSelect({
         onChange(v ? v : null);
       }
     },
-    [onChange, multiple]
+    [onChange, multiple],
   );
 
   const clearSelection = () => onChange(multiple ? [] : null);
@@ -76,7 +77,9 @@ export default function LeaderSelect({
     ? { direction: "column" as const, sx: { width: "100%" } }
     : { direction: "row" as const };
 
-  const btnProps = isXs ? { fullWidth: true, size: "medium" as const } : { size: "small" as const };
+  const btnProps = isXs
+    ? { fullWidth: true, size: "medium" as const }
+    : { size: "small" as const };
 
   const menuWidth = isXs ? "98vw" : 480;
   const menuMaxH = isXs ? "70vh" : 420;
@@ -89,15 +92,17 @@ export default function LeaderSelect({
         open={open}
         onOpen={() => setOpen(true)}
         onClose={() => setOpen(false)}
-        value={multiple ? (value as string[] ?? []) : (value ?? "")}
+        value={multiple ? ((value as string[]) ?? []) : (value ?? "")}
         onChange={handleChange}
         multiple={multiple}
         renderValue={(selected) => {
           if (multiple) {
             const selectedArray = selected as string[];
             if (!selectedArray.length) return "—";
-            const opts = options.filter((o) => selectedArray.includes(o.leaderProfileId));
-            return opts.map(o => o.name || o.leaderProfileId).join(", ");
+            const opts = options.filter((o) =>
+              selectedArray.includes(o.leaderProfileId),
+            );
+            return opts.map((o) => o.name || o.leaderProfileId).join(", ");
           } else {
             if (!selected) return "—";
             const opt = options.find((o) => o.leaderProfileId === selected);
@@ -151,7 +156,11 @@ export default function LeaderSelect({
               <Button {...btnProps} color="secondary" onClick={clearSelection}>
                 Limpar seleção
               </Button>
-              <Button {...btnProps} variant="outlined" onClick={() => setOpen(false)}>
+              <Button
+                {...btnProps}
+                variant="outlined"
+                onClick={() => setOpen(false)}
+              >
                 OK
               </Button>
             </Stack>
@@ -166,7 +175,10 @@ export default function LeaderSelect({
           <MenuItem disabled>
             <ListItemText
               primary="Nenhum líder encontrado."
-              primaryTypographyProps={{ variant: "body2", color: "text.secondary" }}
+              primaryTypographyProps={{
+                variant: "body2",
+                color: "text.secondary",
+              }}
             />
           </MenuItem>
         ) : (

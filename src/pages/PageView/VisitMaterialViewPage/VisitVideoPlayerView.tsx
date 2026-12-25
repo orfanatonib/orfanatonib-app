@@ -1,26 +1,29 @@
-import { Box, Alert } from '@mui/material';
-import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
-import DownloadButton from './DownloadButton';
-import { VISIT_MATERIAL_MEDIA_CONFIG } from '@/features/visit-materials/constants';
-import { VisitMaterialMediaSection } from '@/features/visit-materials/types';
-import VisitMediaCard from './VisitMediaCard';
-import { formatMediaSizeMb } from './utils';
-import { MediaItem, MediaUploadType, MediaPlatform } from 'store/slices/types';
+import { Box, Alert } from "@mui/material";
+import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
+import DownloadButton from "./DownloadButton";
+import { VISIT_MATERIAL_MEDIA_CONFIG } from "@/features/visit-materials/constants";
+import { VisitMaterialMediaSection } from "@/features/visit-materials/types";
+import VisitMediaCard from "./VisitMediaCard";
+import { formatMediaSizeMb } from "./utils";
+import { MediaItem, MediaUploadType, MediaPlatform } from "store/slices/types";
 
 interface Props {
   video: MediaItem;
 }
 
 export default function VisitVideoPlayer({ video }: Props) {
-
   const getYouTubeEmbedUrl = (url: string): string | null => {
-    if (url.includes('youtube.com')) {
-      const id = url.split('v=')[1]?.split('&')[0];
-      return id ? `https://www.youtube.com/embed/${id}?autoplay=0&mute=0` : null;
+    if (url.includes("youtube.com")) {
+      const id = url.split("v=")[1]?.split("&")[0];
+      return id
+        ? `https://www.youtube.com/embed/${id}?autoplay=0&mute=0`
+        : null;
     }
-    if (url.includes('youtu.be')) {
-      const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return id ? `https://www.youtube.com/embed/${id}?autoplay=0&mute=0` : null;
+    if (url.includes("youtu.be")) {
+      const id = url.split("youtu.be/")[1]?.split("?")[0];
+      return id
+        ? `https://www.youtube.com/embed/${id}?autoplay=0&mute=0`
+        : null;
     }
     return null;
   };
@@ -31,12 +34,16 @@ export default function VisitVideoPlayer({ video }: Props) {
   };
 
   const getDropboxRawUrl = (url: string): string => {
-    const cleanUrl = url.split('?')[0];
-    return cleanUrl.replace('www.dropbox.com', 'dl.dropboxusercontent.com') + '?raw=1';
+    const cleanUrl = url.split("?")[0];
+    return (
+      cleanUrl.replace("www.dropbox.com", "dl.dropboxusercontent.com") +
+      "?raw=1"
+    );
   };
 
   const shouldRenderVideo = (): boolean => {
-    if (video.isLocalFile || video.uploadType === MediaUploadType.UPLOAD) return true;
+    if (video.isLocalFile || video.uploadType === MediaUploadType.UPLOAD)
+      return true;
     if (
       video.uploadType === MediaUploadType.LINK &&
       (video.platformType === MediaPlatform.YOUTUBE ||
@@ -79,9 +86,9 @@ export default function VisitVideoPlayer({ video }: Props) {
           component="video"
           controls
           sx={{
-            width: '100%',
+            width: "100%",
             borderRadius: 3,
-            boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+            boxShadow: "0 8px 32px rgba(0,0,0,0.1)",
           }}
         >
           <source src={video.url} />
@@ -101,11 +108,11 @@ export default function VisitVideoPlayer({ video }: Props) {
               title={video.title}
               allowFullScreen
               sx={{
-                width: '100%',
-                aspectRatio: '16/9',
-                border: 'none',
+                width: "100%",
+                aspectRatio: "16/9",
+                border: "none",
                 borderRadius: 3,
-                boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+                boxShadow: "0 8px 32px rgba(0,0,0,0.1)",
               }}
             />
           ) : (
@@ -124,11 +131,11 @@ export default function VisitVideoPlayer({ video }: Props) {
               title={video.title}
               allowFullScreen
               sx={{
-                width: '100%',
-                aspectRatio: '16/9',
-                border: 'none',
+                width: "100%",
+                aspectRatio: "16/9",
+                border: "none",
                 borderRadius: 3,
-                boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+                boxShadow: "0 8px 32px rgba(0,0,0,0.1)",
               }}
             />
           ) : (
@@ -160,15 +167,21 @@ export default function VisitVideoPlayer({ video }: Props) {
     <VisitMediaCard
       testId="visit-media-video"
       icon={PlayCircleOutlineIcon}
-      accentColor={VISIT_MATERIAL_MEDIA_CONFIG[VisitMaterialMediaSection.VIDEOS].color}
+      accentColor={
+        VISIT_MATERIAL_MEDIA_CONFIG[VisitMaterialMediaSection.VIDEOS].color
+      }
       title={video.title}
       fileSize={fileSize}
       description={video.description}
       actions={
         shouldAllowDownload() ? (
           <DownloadButton
-            url={video.platformType === MediaPlatform.DROPBOX ? getDropboxRawUrl(video.url) : video.url}
-            filename={video.originalName || video.title || 'video'}
+            url={
+              video.platformType === MediaPlatform.DROPBOX
+                ? getDropboxRawUrl(video.url)
+                : video.url
+            }
+            filename={video.originalName || video.title || "video"}
             size="medium"
             fullWidth
           />

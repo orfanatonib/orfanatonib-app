@@ -11,7 +11,8 @@ import {
 export const CONTENT_STUDIO_WORKFLOW = [
   {
     title: "Produção editorial",
-    description: "Cada material nasce com Baby, Crianças, Adolescentes e Adultos, cada um com as cinco etapas.",
+    description:
+      "Cada material nasce com Baby, Crianças, Adolescentes e Adultos, cada um com as cinco etapas.",
     icon: AutoAwesome,
     path: "/adm/estudio/producao",
     action: "Abrir produção",

@@ -1,6 +1,6 @@
-import { useEffect, useId } from 'react';
+import { useEffect, useId } from "react";
 
-import { clearFormDirty, markFormDirty } from '@/utils/unsavedChanges';
+import { clearFormDirty, markFormDirty } from "@/utils/unsavedChanges";
 
 /**
  * Avisa antes de descartar a página com alterações pendentes.
@@ -24,12 +24,12 @@ export function useUnsavedChangesGuard(isDirty: boolean): void {
 
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault();
-      event.returnValue = '';
+      event.returnValue = "";
     };
 
-    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener("beforeunload", handleBeforeUnload);
     return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
       // Sair da tela com o rascunho por salvar também limpa o registro: quem
       // saiu já foi avisado, e o aviso não pode sobreviver à tela.
       clearFormDirty(formId);

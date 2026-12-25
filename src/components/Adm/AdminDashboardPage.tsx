@@ -183,7 +183,6 @@ export default function AdminDashboardPage() {
               }}
             >
               {section.items.map((item) => {
-
                 return (
                   <Paper
                     key={item.path}
@@ -197,7 +196,10 @@ export default function AdminDashboardPage() {
                       sx={{ minHeight: 44 }}
                     >
                       <ListItemIcon sx={{ minWidth: 40 }}>
-                        <AdminNavigationItemIcon item={item} iconProps={{ color: "primary" }} />
+                        <AdminNavigationItemIcon
+                          item={item}
+                          iconProps={{ color: "primary" }}
+                        />
                       </ListItemIcon>
                       <ListItemText
                         primary={
@@ -292,7 +294,6 @@ export default function AdminDashboardPage() {
 
       <Grid container spacing={3}>
         {filteredItems.map((item) => {
-
           return (
             <Grid item key={item.path} xs={12} sm={6} md={4} lg={3}>
               <Paper

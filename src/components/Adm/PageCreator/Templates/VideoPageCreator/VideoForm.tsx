@@ -10,19 +10,27 @@ import {
   CircularProgress,
   Paper,
   Box,
-} from '@mui/material';
-import { Dispatch, SetStateAction, useState } from 'react';
-import { MediaItem, MediaPlatform, MediaUploadType } from 'store/slices/types';
-import { VideoFieldErrors } from './types';
+} from "@mui/material";
+import { Dispatch, SetStateAction, useState } from "react";
+import { MediaItem, MediaPlatform, MediaUploadType } from "store/slices/types";
+import { VideoFieldErrors } from "./types";
 
 const FIELD_SX = {
-  '& .MuiOutlinedInput-root': {
+  "& .MuiOutlinedInput-root": {
     borderRadius: 2,
-    transition: 'all 0.2s ease',
-    '&:hover:not(.Mui-error)': { '& .MuiOutlinedInput-notchedOutline': { borderColor: 'primary.main' } },
-    '&.Mui-focused': { '& .MuiOutlinedInput-notchedOutline': { borderWidth: 2 } },
+    transition: "all 0.2s ease",
+    "&:hover:not(.Mui-error)": {
+      "& .MuiOutlinedInput-notchedOutline": { borderColor: "primary.main" },
+    },
+    "&.Mui-focused": {
+      "& .MuiOutlinedInput-notchedOutline": { borderWidth: 2 },
+    },
   },
-  '& .MuiFormHelperText-root': { marginLeft: 0, marginTop: 1, fontSize: '0.75rem' },
+  "& .MuiFormHelperText-root": {
+    marginLeft: 0,
+    marginTop: 1,
+    fontSize: "0.75rem",
+  },
 } as const;
 
 interface VideoFormProps {
@@ -58,27 +66,30 @@ export default function VideoForm({
         p: { xs: 2, md: 4 },
         mb: { xs: 2, md: 4 },
         borderRadius: 3,
-        bgcolor: 'background.paper',
+        bgcolor: "background.paper",
       }}
     >
       <Typography variant="h6" mb={3} fontWeight="bold">
-        {isEditing ? '✏️ Editar Vídeo' : '➕ Adicionar Novo Vídeo'}
+        {isEditing ? "✏️ Editar Vídeo" : "➕ Adicionar Novo Vídeo"}
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12} sm={6}>
           <TextField
             label="Título do Vídeo"
-            inputProps={{ 'data-testid': 'video-form-title' }}
+            inputProps={{ "data-testid": "video-form-title" }}
             fullWidth
             required
             value={newVideo.title}
             onChange={(e) => {
               setNewVideo((prev) => ({ ...prev, title: e.target.value }));
-              if (touched.title) setTouched((prev) => ({ ...prev, title: false }));
+              if (touched.title)
+                setTouched((prev) => ({ ...prev, title: false }));
             }}
             onBlur={() => setTouched((prev) => ({ ...prev, title: true }))}
             error={touched.title && errors.newVideoTitle}
-            helperText={touched.title && errors.newVideoTitle ? 'Campo obrigatório' : ''}
+            helperText={
+              touched.title && errors.newVideoTitle ? "Campo obrigatório" : ""
+            }
             sx={FIELD_SX}
           />
         </Grid>
@@ -86,17 +97,24 @@ export default function VideoForm({
         <Grid item xs={12} sm={6}>
           <TextField
             label="Descrição do Vídeo"
-            inputProps={{ 'data-testid': 'video-form-description' }}
+            inputProps={{ "data-testid": "video-form-description" }}
             fullWidth
             required
             value={newVideo.description}
             onChange={(e) => {
               setNewVideo((prev) => ({ ...prev, description: e.target.value }));
-              if (touched.description) setTouched((prev) => ({ ...prev, description: false }));
+              if (touched.description)
+                setTouched((prev) => ({ ...prev, description: false }));
             }}
-            onBlur={() => setTouched((prev) => ({ ...prev, description: true }))}
+            onBlur={() =>
+              setTouched((prev) => ({ ...prev, description: true }))
+            }
             error={touched.description && errors.newVideoDescription}
-            helperText={touched.description && errors.newVideoDescription ? 'Campo obrigatório' : ''}
+            helperText={
+              touched.description && errors.newVideoDescription
+                ? "Campo obrigatório"
+                : ""
+            }
             sx={FIELD_SX}
           />
         </Grid>
@@ -107,30 +125,44 @@ export default function VideoForm({
             <Select
               value={newVideo.uploadType}
               label="Tipo"
-              SelectDisplayProps={{ 'data-testid': 'video-form-type' } as object}
+              SelectDisplayProps={
+                { "data-testid": "video-form-type" } as object
+              }
               onChange={(e) =>
                 setNewVideo((prev) => ({
                   ...prev,
                   uploadType: e.target.value as MediaUploadType,
                   platformType:
-                    e.target.value === MediaUploadType.LINK ? MediaPlatform.YOUTUBE : undefined,
-                  url: '',
+                    e.target.value === MediaUploadType.LINK
+                      ? MediaPlatform.YOUTUBE
+                      : undefined,
+                  url: "",
                   file: undefined,
                   isLocalFile: e.target.value === MediaUploadType.UPLOAD,
                 }))
               }
               sx={{
                 borderRadius: 2,
-                '&:hover .MuiOutlinedInput-notchedOutline': {
-                  borderColor: 'primary.main',
+                "&:hover .MuiOutlinedInput-notchedOutline": {
+                  borderColor: "primary.main",
                 },
-                '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
                   borderWidth: 2,
                 },
               }}
             >
-              <MenuItem value={MediaUploadType.LINK} data-testid="video-form-type-link">Link</MenuItem>
-              <MenuItem value={MediaUploadType.UPLOAD} data-testid="video-form-type-upload">Upload</MenuItem>
+              <MenuItem
+                value={MediaUploadType.LINK}
+                data-testid="video-form-type-link"
+              >
+                Link
+              </MenuItem>
+              <MenuItem
+                value={MediaUploadType.UPLOAD}
+                data-testid="video-form-type-upload"
+              >
+                Upload
+              </MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -140,9 +172,11 @@ export default function VideoForm({
             <FormControl fullWidth>
               <InputLabel>Plataforma</InputLabel>
               <Select
-                value={newVideo.platformType || ''}
+                value={newVideo.platformType || ""}
                 label="Plataforma"
-                SelectDisplayProps={{ 'data-testid': 'video-form-platform' } as object}
+                SelectDisplayProps={
+                  { "data-testid": "video-form-platform" } as object
+                }
                 onChange={(e) =>
                   setNewVideo((prev) => ({
                     ...prev,
@@ -151,16 +185,18 @@ export default function VideoForm({
                 }
                 sx={{
                   borderRadius: 2,
-                  '&:hover .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                  "&:hover .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
-                  '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 }}
               >
                 <MenuItem value={MediaPlatform.YOUTUBE}>YouTube</MenuItem>
-                <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>Google Drive</MenuItem>
+                <MenuItem value={MediaPlatform.GOOGLE_DRIVE}>
+                  Google Drive
+                </MenuItem>
                 <MenuItem value={MediaPlatform.ONEDRIVE}>OneDrive</MenuItem>
                 <MenuItem value={MediaPlatform.DROPBOX}>Dropbox</MenuItem>
                 <MenuItem value={MediaPlatform.ANY}>Outro</MenuItem>
@@ -173,22 +209,23 @@ export default function VideoForm({
           <Grid item xs={12}>
             <TextField
               label="URL do Vídeo (embed)"
-              inputProps={{ 'data-testid': 'video-form-url' }}
+              inputProps={{ "data-testid": "video-form-url" }}
               fullWidth
               required
-              value={newVideo.url || ''}
+              value={newVideo.url || ""}
               onChange={(e) => {
                 setNewVideo((prev) => ({ ...prev, url: e.target.value }));
-                if (touched.url) setTouched((prev) => ({ ...prev, url: false }));
+                if (touched.url)
+                  setTouched((prev) => ({ ...prev, url: false }));
               }}
               onBlur={() => setTouched((prev) => ({ ...prev, url: true }))}
               error={touched.url && (errors.newVideoSrc || errors.newVideoURL)}
               helperText={
                 touched.url && errors.newVideoSrc
-                  ? 'Campo obrigatório'
+                  ? "Campo obrigatório"
                   : touched.url && errors.newVideoURL
-                    ? 'URL inválida para a plataforma selecionada'
-                    : ''
+                    ? "URL inválida para a plataforma selecionada"
+                    : ""
               }
               sx={FIELD_SX}
             />
@@ -197,16 +234,23 @@ export default function VideoForm({
 
         {newVideo.uploadType === MediaUploadType.UPLOAD && (
           <Grid item xs={12}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+                flexWrap: "wrap",
+              }}
+            >
               <Button
                 variant="outlined"
                 component="label"
                 sx={{
                   borderRadius: 2,
-                  textTransform: 'none',
+                  textTransform: "none",
                   fontWeight: 600,
                   borderWidth: 2,
-                  '&:hover': {
+                  "&:hover": {
                     borderWidth: 2,
                   },
                 }}
@@ -221,8 +265,12 @@ export default function VideoForm({
                 />
               </Button>
               {newVideo.file && (
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <Typography variant="body2" color="text.secondary" data-testid="video-form-file-name">
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    data-testid="video-form-file-name"
+                  >
                     {newVideo.file.name}
                   </Typography>
                   {uploadProgress[newVideo.file.name] === false ? (
@@ -254,20 +302,20 @@ export default function VideoForm({
             }
             sx={{
               borderRadius: 2,
-              textTransform: 'none',
+              textTransform: "none",
               fontWeight: 600,
               py: 1.5,
-              '&:hover:not(:disabled)': {
-                transform: 'translateY(-2px)',
+              "&:hover:not(:disabled)": {
+                transform: "translateY(-2px)",
                 boxShadow: 4,
               },
-              '&:disabled': {
+              "&:disabled": {
                 opacity: 0.6,
               },
-              transition: 'all 0.2s ease',
+              transition: "all 0.2s ease",
             }}
           >
-            {isEditing ? 'Atualizar Vídeo' : 'Adicionar Vídeo'}
+            {isEditing ? "Atualizar Vídeo" : "Adicionar Vídeo"}
           </Button>
         </Grid>
       </Grid>

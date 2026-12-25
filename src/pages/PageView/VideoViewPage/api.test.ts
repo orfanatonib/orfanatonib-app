@@ -13,7 +13,9 @@ beforeEach(() => vi.clearAllMocks());
 
 describe("VideoViewPage/api", () => {
   it("toVideoPageData aplica padrões para campos ausentes", () => {
-    expect(toVideoPageData({ id: "1", title: "T", videos: undefined as never })).toEqual({
+    expect(
+      toVideoPageData({ id: "1", title: "T", videos: undefined as never }),
+    ).toEqual({
       id: "1",
       title: "T",
       description: "",
@@ -38,7 +40,15 @@ describe("VideoViewPage/api", () => {
         updatedAt: "2026-01-01T00:00:00.000Z",
       },
     ] as never;
-    expect(toVideoPageData({ id: "1", title: "T", description: "D", public: true, videos })).toMatchObject({
+    expect(
+      toVideoPageData({
+        id: "1",
+        title: "T",
+        description: "D",
+        public: true,
+        videos,
+      }),
+    ).toMatchObject({
       description: "D",
       public: true,
       videos,

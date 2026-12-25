@@ -1,5 +1,11 @@
-import { apiDeleteVideoPage, apiGetVideoPage } from "@/features/video-pages/api";
-import type { VideoMediaResponse, VideoPageData } from "@/features/video-pages/types";
+import {
+  apiDeleteVideoPage,
+  apiGetVideoPage,
+} from "@/features/video-pages/api";
+import type {
+  VideoMediaResponse,
+  VideoPageData,
+} from "@/features/video-pages/types";
 
 export interface GetVideoPageResponse {
   id: string;

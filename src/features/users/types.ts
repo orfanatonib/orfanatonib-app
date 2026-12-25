@@ -19,7 +19,7 @@ export type CreateUserForm = {
   password: string;
   confirmPassword?: string;
   phone?: string;
-  role: UserRole
+  role: UserRole;
 };
 
 export type UpadateUserForm = {
@@ -46,4 +46,3 @@ export type CompletedFilter = "all" | "completed" | "incomplete";
 
 export const TZ = "America/Manaus";
 export const SENSITIVE_KEYS = new Set(["password", "refreshToken"]);
-

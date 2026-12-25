@@ -1,11 +1,18 @@
-import type { BellPreviewSectionProps } from '../types';
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
-import { useSelector } from 'react-redux';
-import type { RootState } from '@/store/slices';
-import { notificationPreview } from '../notificationPreview';
-import { NOTIFICATIONS_PREVIEW_LIMIT, NOTIFICATIONS_TEXTS } from '../constants';
+import type { BellPreviewSectionProps } from "../types";
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store/slices";
+import { notificationPreview } from "../notificationPreview";
+import { NOTIFICATIONS_PREVIEW_LIMIT, NOTIFICATIONS_TEXTS } from "../constants";
 
-import { relativeTime } from '../utils';
+import { relativeTime } from "../utils";
 
 /** Os avisos da caixa de entrada dentro do sininho: prévia com até quatro avisos. */
 export function BellPreviewSection({
@@ -24,7 +31,11 @@ export function BellPreviewSection({
   return (
     <Box data-testid="notifications-inbox" sx={{ px: 1 }}>
       {loading && items.length === 0 && (
-        <Stack alignItems="center" sx={{ py: 2 }} data-testid="notifications-inbox-loading">
+        <Stack
+          alignItems="center"
+          sx={{ py: 2 }}
+          data-testid="notifications-inbox-loading"
+        >
           <CircularProgress size={20} />
         </Stack>
       )}
@@ -34,7 +45,12 @@ export function BellPreviewSection({
           severity="error"
           data-testid="notifications-inbox-error"
           action={
-            <Button color="inherit" size="small" onClick={onRetry} sx={{ minHeight: 44 }}>
+            <Button
+              color="inherit"
+              size="small"
+              onClick={onRetry}
+              sx={{ minHeight: 44 }}
+            >
               {NOTIFICATIONS_TEXTS.retry}
             </Button>
           }
@@ -47,14 +63,18 @@ export function BellPreviewSection({
       {showEmpty && !loading && !failed && items.length === 0 && (
         <Typography
           variant="body2"
-          sx={{ color: colors.faint, px: 2, py: 2, textAlign: 'center' }}
+          sx={{ color: colors.faint, px: 2, py: 2, textAlign: "center" }}
           data-testid="notifications-inbox-empty"
         >
           {NOTIFICATIONS_TEXTS.empty}
         </Typography>
       )}
 
-      <Stack component="ul" spacing={0.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+      <Stack
+        component="ul"
+        spacing={0.5}
+        sx={{ listStyle: "none", m: 0, p: 0 }}
+      >
         {items.map((notice) => {
           const unread = notice.readAt === null;
           return (
@@ -67,40 +87,69 @@ export function BellPreviewSection({
                 data-testid="notifications-inbox-item"
                 data-unread={unread}
                 sx={{
-                  all: 'unset',
-                  boxSizing: 'border-box',
-                  display: 'block',
-                  width: '100%',
+                  all: "unset",
+                  boxSizing: "border-box",
+                  display: "block",
+                  width: "100%",
                   minHeight: 44,
                   px: 1.5,
                   py: 1,
                   borderRadius: 1.5,
-                  cursor: 'pointer',
-                  bgcolor: unread ? 'rgba(255, 255, 0, 0.08)' : 'transparent',
-                  '&:hover, &:focus-visible': { bgcolor: 'rgba(255, 255, 0, 0.16)' },
-                  '&:focus-visible': { outline: '2px solid', outlineColor: colors.text },
+                  cursor: "pointer",
+                  bgcolor: unread ? "rgba(255, 255, 0, 0.08)" : "transparent",
+                  "&:hover, &:focus-visible": {
+                    bgcolor: "rgba(255, 255, 0, 0.16)",
+                  },
+                  "&:focus-visible": {
+                    outline: "2px solid",
+                    outlineColor: colors.text,
+                  },
                 }}
               >
-                <Stack direction="row" spacing={1} alignItems="center" flexWrap="nowrap" useFlexGap>
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  alignItems="center"
+                  flexWrap="nowrap"
+                  useFlexGap
+                >
                   {unread && (
                     <Box
                       component="span"
                       role="img"
                       aria-label={NOTIFICATIONS_TEXTS.unreadLabel}
-                      sx={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', bgcolor: 'error.main' }}
+                      sx={{
+                        flexShrink: 0,
+                        width: 8,
+                        height: 8,
+                        borderRadius: "50%",
+                        bgcolor: "error.main",
+                      }}
                     />
                   )}
-                  <Typography noWrap variant="body2" sx={{ color: colors.text, fontWeight: unread ? 700 : 400 }}>
+                  <Typography
+                    noWrap
+                    variant="body2"
+                    sx={{ color: colors.text, fontWeight: unread ? 700 : 400 }}
+                  >
                     {notice.title}
                   </Typography>
-                  <Typography variant="caption" sx={{ flexShrink: 0, color: colors.faint, ml: 'auto' }}>
+                  <Typography
+                    variant="caption"
+                    sx={{ flexShrink: 0, color: colors.faint, ml: "auto" }}
+                  >
                     {relativeTime(notice.createdAt, now)}
                   </Typography>
                 </Stack>
                 <Typography
                   noWrap
                   variant="body2"
-                  sx={{ color: colors.text, mt: 0.5, overflowWrap: 'anywhere', fontWeight: unread ? 600 : 400 }}
+                  sx={{
+                    color: colors.text,
+                    mt: 0.5,
+                    overflowWrap: "anywhere",
+                    fontWeight: unread ? 600 : 400,
+                  }}
                 >
                   {notificationPreview(notice, role)}
                 </Typography>

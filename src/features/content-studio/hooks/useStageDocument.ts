@@ -10,8 +10,16 @@ interface State {
 }
 
 /** Carrega o documento da etapa (editado à mão ou montado dos campos); recarrega quando a versão muda. */
-export function useStageDocument(packageId: string, stageId: string, versionKey: string | null) {
-  const [state, setState] = useState<State>({ data: null, loading: true, error: false });
+export function useStageDocument(
+  packageId: string,
+  stageId: string,
+  versionKey: string | null,
+) {
+  const [state, setState] = useState<State>({
+    data: null,
+    loading: true,
+    error: false,
+  });
   const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
@@ -20,7 +28,8 @@ export function useStageDocument(packageId: string, stageId: string, versionKey:
     getStageDocument(packageId, stageId, controller.signal)
       .then((data) => setState({ data, loading: false, error: false }))
       .catch(() => {
-        if (!controller.signal.aborted) setState({ data: null, loading: false, error: true });
+        if (!controller.signal.aborted)
+          setState({ data: null, loading: false, error: true });
       });
     return () => controller.abort();
   }, [packageId, stageId, versionKey, nonce]);

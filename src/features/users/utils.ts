@@ -29,8 +29,12 @@ export async function fetchUsersPage(
       limit: params.limit,
       q: params.search.trim() || undefined,
       role: params.filters[USERS_FILTER_KEYS.ROLE] || undefined,
-      active: (params.filters[USERS_FILTER_KEYS.ACTIVE] || undefined) as ActiveFilter | undefined,
-      completed: (params.filters[USERS_FILTER_KEYS.COMPLETED] || undefined) as CompletedFilter | undefined,
+      active: (params.filters[USERS_FILTER_KEYS.ACTIVE] || undefined) as
+        | ActiveFilter
+        | undefined,
+      completed: (params.filters[USERS_FILTER_KEYS.COMPLETED] || undefined) as
+        | CompletedFilter
+        | undefined,
       createdFrom: params.filters[USERS_FILTER_KEYS.CREATED_FROM] || undefined,
       createdTo: params.filters[USERS_FILTER_KEYS.CREATED_TO] || undefined,
       sort: sortBy,

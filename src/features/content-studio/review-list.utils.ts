@@ -1,4 +1,9 @@
-import { REVIEW_DEFAULT_VIEW, REVIEW_PARAMS, REVIEW_QUEUE_VIEWS, ReviewQueueView } from "./review-list.constants";
+import {
+  REVIEW_DEFAULT_VIEW,
+  REVIEW_PARAMS,
+  REVIEW_QUEUE_VIEWS,
+  ReviewQueueView,
+} from "./review-list.constants";
 import { ContentAudience, type ContentPackageStatus } from "./types";
 
 export interface ReviewListState {
@@ -8,20 +13,32 @@ export interface ReviewListState {
   page: number;
 }
 
-const isView = (value: string): value is ReviewQueueView => REVIEW_QUEUE_VIEWS.some((item) => item.view === value);
-const isAudience = (value: string): value is ContentAudience => (Object.values(ContentAudience) as string[]).includes(value);
+const isView = (value: string): value is ReviewQueueView =>
+  REVIEW_QUEUE_VIEWS.some((item) => item.view === value);
+const isAudience = (value: string): value is ContentAudience =>
+  (Object.values(ContentAudience) as string[]).includes(value);
 
 /** Situações do recorte (o padrão se o recorte for desconhecido). */
-export function reviewViewStatuses(view: ReviewQueueView): readonly ContentPackageStatus[] {
-  return (REVIEW_QUEUE_VIEWS.find((item) => item.view === view) ?? REVIEW_QUEUE_VIEWS[0]).statuses;
+export function reviewViewStatuses(
+  view: ReviewQueueView,
+): readonly ContentPackageStatus[] {
+  return (
+    REVIEW_QUEUE_VIEWS.find((item) => item.view === view) ??
+    REVIEW_QUEUE_VIEWS[0]
+  ).statuses;
 }
 
 /** O painel do Estúdio abre a fila já no recorte certo (`?situacao=IN_REVIEW`): situação fora da fila cai em "Todos". */
-export function reviewViewFromStatus(status: string | null | undefined): ReviewQueueView {
+export function reviewViewFromStatus(
+  status: string | null | undefined,
+): ReviewQueueView {
   if (!status) return REVIEW_DEFAULT_VIEW;
   return (
-    REVIEW_QUEUE_VIEWS.find((item) => item.view !== ReviewQueueView.ALL && (item.statuses as readonly string[]).includes(status))?.view ??
-    ReviewQueueView.ALL
+    REVIEW_QUEUE_VIEWS.find(
+      (item) =>
+        item.view !== ReviewQueueView.ALL &&
+        (item.statuses as readonly string[]).includes(status),
+    )?.view ?? ReviewQueueView.ALL
   );
 }
 
@@ -37,7 +54,10 @@ export function readReviewListState(params: URLSearchParams): ReviewListState {
 }
 
 /** Só grava o que difere do padrão; a URL limpa é a fila "Para revisar". */
-export function writeReviewListState(current: URLSearchParams, state: ReviewListState): URLSearchParams {
+export function writeReviewListState(
+  current: URLSearchParams,
+  state: ReviewListState,
+): URLSearchParams {
   const next = new URLSearchParams(current);
   next.delete("situacao");
   const set = (key: string, value: string, fallback = "") => {
@@ -52,8 +72,13 @@ export function writeReviewListState(current: URLSearchParams, state: ReviewList
 }
 
 /** Quantos materiais há em cada recorte, a partir da contagem por situação do painel. */
-export function reviewQueueCounts(byStatus: Partial<Record<ContentPackageStatus, number>> | undefined): Record<ReviewQueueView, number> {
+export function reviewQueueCounts(
+  byStatus: Partial<Record<ContentPackageStatus, number>> | undefined,
+): Record<ReviewQueueView, number> {
   return Object.fromEntries(
-    REVIEW_QUEUE_VIEWS.map((item) => [item.view, item.statuses.reduce((sum, status) => sum + (byStatus?.[status] ?? 0), 0)]),
+    REVIEW_QUEUE_VIEWS.map((item) => [
+      item.view,
+      item.statuses.reduce((sum, status) => sum + (byStatus?.[status] ?? 0), 0),
+    ]),
   ) as Record<ReviewQueueView, number>;
 }

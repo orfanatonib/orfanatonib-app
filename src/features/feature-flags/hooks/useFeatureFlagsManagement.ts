@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import axios from 'axios';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import axios from "axios";
 
-import { extractErrorMessage } from '@/utils/errorHandler';
+import { extractErrorMessage } from "@/utils/errorHandler";
 
 import {
   apiCreateFeatureFlag,
@@ -11,14 +11,18 @@ import {
   apiSetFeatureFlagEnabled,
   apiSyncFeatureFlagCatalog,
   apiUpdateFeatureFlag,
-} from '../api';
-import { countFlagsByArea, featureFlagAreaOf, groupFlagsByArea } from '../areas';
+} from "../api";
+import {
+  countFlagsByArea,
+  featureFlagAreaOf,
+  groupFlagsByArea,
+} from "../areas";
 import {
   FEATURE_FLAGS_DEFAULT_LIMIT,
   FEATURE_FLAGS_FETCH_LIMIT,
   FEATURE_FLAGS_FETCH_MAX_PAGES,
   FEATURE_FLAGS_SEARCH_DEBOUNCE_MS,
-} from '../constants';
+} from "../constants";
 import type {
   FeatureFlagAreaId,
   FeatureFlagAudience,
@@ -27,18 +31,18 @@ import type {
   FeatureFlagQuery,
   FeatureFlagResponse,
   FeatureFlagStats,
-} from '../types';
+} from "../types";
 import {
   isFeatureFlagVersionConflict,
   toCreateFeatureFlagRequest,
   toUpdateFeatureFlagRequest,
-} from '../utils/featureFlagUtils';
+} from "../utils/featureFlagUtils";
 
 const INITIAL_FILTERS: FeatureFlagListFilters = {
-  status: '',
-  audience: '',
-  sort: 'name',
-  order: 'ASC',
+  status: "",
+  audience: "",
+  sort: "name",
+  order: "ASC",
 };
 
 const EMPTY_STATS: FeatureFlagStats = {
@@ -68,7 +72,7 @@ function useDebouncedValue<T>(value: T, delayMs: number): T {
 
 /** Lê o catálogo inteiro (poucas dezenas de flags): o painel agrupa e pagina no cliente. */
 async function fetchAllFlags(
-  query: Omit<FeatureFlagQuery, 'page' | 'limit'>,
+  query: Omit<FeatureFlagQuery, "page" | "limit">,
   signal: AbortSignal,
 ): Promise<FeatureFlagResponse[]> {
   const all: FeatureFlagResponse[] = [];
@@ -85,15 +89,15 @@ async function fetchAllFlags(
 
 export function useFeatureFlagsManagement() {
   const [allFlags, setAllFlags] = useState<FeatureFlagResponse[]>([]);
-  const [area, setArea] = useState<FeatureFlagAreaId | ''>('');
+  const [area, setArea] = useState<FeatureFlagAreaId | "">("");
   const [stats, setStats] = useState<FeatureFlagStats>(EMPTY_STATS);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(FEATURE_FLAGS_DEFAULT_LIMIT);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [filters, setFilters] =
     useState<FeatureFlagListFilters>(INITIAL_FILTERS);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const debouncedSearch = useDebouncedValue(
     search,
@@ -107,18 +111,17 @@ export function useFeatureFlagsManagement() {
 
     const load = async () => {
       setLoading(true);
-      setError('');
+      setError("");
       try {
         const [flags, summary] = await Promise.all([
           fetchAllFlags(
             {
               searchString: debouncedSearch.trim() || undefined,
               enabled:
-                filters.status === '' ? undefined : filters.status === 'true',
-              audience:
-                (filters.audience || undefined) as
-                  | FeatureFlagAudience
-                  | undefined,
+                filters.status === "" ? undefined : filters.status === "true",
+              audience: (filters.audience || undefined) as
+                | FeatureFlagAudience
+                | undefined,
               sort: filters.sort,
               order: filters.order,
             },
@@ -150,7 +153,7 @@ export function useFeatureFlagsManagement() {
     () =>
       groupFlagsByArea(allFlags)
         .flatMap((group) => group.items)
-        .filter((flag) => area === '' || featureFlagAreaOf(flag.key) === area),
+        .filter((flag) => area === "" || featureFlagAreaOf(flag.key) === area),
     [allFlags, area],
   );
   const total = filtered.length;
@@ -183,13 +186,13 @@ export function useFeatureFlagsManagement() {
 
 export function useFeatureFlagMutations(refresh: () => void) {
   const [saving, setSaving] = useState(false);
-  const [actionError, setActionError] = useState('');
-  const [actionMessage, setActionMessage] = useState('');
+  const [actionError, setActionError] = useState("");
+  const [actionMessage, setActionMessage] = useState("");
 
   const run = useCallback(
     async (action: () => Promise<string>): Promise<boolean> => {
       setSaving(true);
-      setActionError('');
+      setActionError("");
       try {
         setActionMessage(await action());
         refresh();
@@ -218,10 +221,10 @@ export function useFeatureFlagMutations(refresh: () => void) {
             editingKey,
             toUpdateFeatureFlagRequest(values, expectedVersion),
           );
-          return 'Feature flag atualizada.';
+          return "Feature flag atualizada.";
         }
         await apiCreateFeatureFlag(toCreateFeatureFlagRequest(values));
-        return 'Feature flag criada.';
+        return "Feature flag criada.";
       }),
     [run],
   );
@@ -234,7 +237,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
           enabled: !target.enabled,
           expectedVersion: target.version,
         });
-        return `"${flag.name}" ${flag.enabled ? 'ligada' : 'desligada'}.`;
+        return `"${flag.name}" ${flag.enabled ? "ligada" : "desligada"}.`;
       }),
     [run],
   );
@@ -243,7 +246,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
     (key: string) =>
       run(async () => {
         await apiDeleteFeatureFlag(key);
-        return 'Feature flag removida.';
+        return "Feature flag removida.";
       }),
     [run],
   );
@@ -253,7 +256,7 @@ export function useFeatureFlagMutations(refresh: () => void) {
       run(async () => {
         const result = await apiSyncFeatureFlagCatalog();
         return result.count === 0 && result.retired.length === 0
-          ? 'O catálogo já estava em dia.'
+          ? "O catálogo já estava em dia."
           : `Catálogo conferido: ${result.count} criada(s) e ${result.retired.length} aposentada(s).`;
       }),
     [run],

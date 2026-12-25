@@ -1,15 +1,15 @@
-import { useMemo, useState } from 'react';
-import { getErrorMessage, getHttpStatus } from '@/utils/apiError';
-import { HTTP_STATUS_CONFLICT } from './constants';
-import { useRegenerateStageImages } from './hooks';
-import { IMAGE_REGENERATION_TEXTS } from './image-regeneration.constants';
+import { useMemo, useState } from "react";
+import { getErrorMessage, getHttpStatus } from "@/utils/apiError";
+import { HTTP_STATUS_CONFLICT } from "./constants";
+import { useRegenerateStageImages } from "./hooks";
+import { IMAGE_REGENERATION_TEXTS } from "./image-regeneration.constants";
 import {
   imageBriefView,
   imageRegenerationBlockedReason,
   mustRegenerateAllImages,
   regenerableImages,
-} from './image-regeneration.utils';
-import type { LessonStage, LessonVersion } from './types';
+} from "./image-regeneration.utils";
+import type { LessonStage, LessonVersion } from "./types";
 
 interface UseImageRegenerationInput {
   lessonId: string;
@@ -37,12 +37,13 @@ export function useImageRegeneration({
   const mutation = useRegenerateStageImages();
   const [open, setOpen] = useState(false);
   const images = useMemo(
-    () => (stage ? regenerableImages(stage.type, version?.structuredDataJson) : []),
-    [stage, version?.structuredDataJson]
+    () =>
+      stage ? regenerableImages(stage.type, version?.structuredDataJson) : [],
+    [stage, version?.structuredDataJson],
   );
   const brief = useMemo(
     () => imageBriefView(version?.structuredDataJson),
-    [version?.structuredDataJson]
+    [version?.structuredDataJson],
   );
   const blockedReason = !stage
     ? null
@@ -77,7 +78,7 @@ export function useImageRegeneration({
         onError: (error) => {
           if (getHttpStatus(error) === HTTP_STATUS_CONFLICT) void refetch();
         },
-      }
+      },
     );
   };
 

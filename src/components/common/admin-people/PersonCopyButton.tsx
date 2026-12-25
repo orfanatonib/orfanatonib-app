@@ -1,7 +1,7 @@
-import { IconButton, Tooltip } from '@mui/material';
-import { ContentCopy } from '@mui/icons-material';
-import { logger } from '@/utils/logger';
-import { PERSON_TOUCH_TARGET_PX } from './constants';
+import { IconButton, Tooltip } from "@mui/material";
+import { ContentCopy } from "@mui/icons-material";
+import { logger } from "@/utils/logger";
+import { PERSON_TOUCH_TARGET_PX } from "./constants";
 
 interface Props {
   value?: string;
@@ -15,7 +15,9 @@ export default function PersonCopyButton({ value, title, testId }: Props) {
     if (!value) return;
     navigator.clipboard
       ?.writeText(String(value))
-      .catch((error: unknown) => logger.warn('Clipboard write failed', undefined, error));
+      .catch((error: unknown) =>
+        logger.warn("Clipboard write failed", undefined, error),
+      );
   };
 
   return (
@@ -25,7 +27,11 @@ export default function PersonCopyButton({ value, title, testId }: Props) {
         onClick={copy}
         aria-label={title}
         data-testid={testId}
-        sx={{ width: PERSON_TOUCH_TARGET_PX, height: PERSON_TOUCH_TARGET_PX, flexShrink: 0 }}
+        sx={{
+          width: PERSON_TOUCH_TARGET_PX,
+          height: PERSON_TOUCH_TARGET_PX,
+          flexShrink: 0,
+        }}
       >
         <ContentCopy fontSize="small" />
       </IconButton>

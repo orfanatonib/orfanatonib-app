@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import { getContentStudioCatalog } from '../api';
-import type { ContentStudioCatalogState } from '../types';
+import { getContentStudioCatalog } from "../api";
+import type { ContentStudioCatalogState } from "../types";
 
 const INITIAL_STATE: ContentStudioCatalogState = {
   catalog: null,
@@ -36,4 +36,3 @@ export function useContentStudioCatalog() {
 
   return { ...state, reload: load };
 }
-

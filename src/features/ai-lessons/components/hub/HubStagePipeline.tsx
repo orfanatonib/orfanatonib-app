@@ -1,7 +1,7 @@
-import React from 'react';
-import { Box, Stack, Tooltip, useTheme } from '@mui/material';
+import React from "react";
+import { Box, Stack, Tooltip, useTheme } from "@mui/material";
 
-import { StudioHubStageTone, type StudioHubStageDot } from '../../types';
+import { StudioHubStageTone, type StudioHubStageDot } from "../../types";
 
 interface Props {
   stages: StudioHubStageDot[];
@@ -31,10 +31,14 @@ export const HubStagePipeline: React.FC<Props> = ({ stages }) => {
       role="list"
       aria-label="Etapas da lição"
       data-testid="ai-lessons-hub-pipeline"
-      sx={{ width: '100%' }}
+      sx={{ width: "100%" }}
     >
       {stages.map((stage) => (
-        <Tooltip key={stage.type} title={`${stage.label} — ${stage.statusLabel}`} arrow>
+        <Tooltip
+          key={stage.type}
+          title={`${stage.label} — ${stage.statusLabel}`}
+          arrow
+        >
           <Box
             role="listitem"
             aria-label={`${stage.label}: ${stage.statusLabel}`}

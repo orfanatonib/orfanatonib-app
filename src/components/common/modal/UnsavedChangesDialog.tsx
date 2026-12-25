@@ -1,5 +1,5 @@
-import ConfirmDialog from './ConfirmDialog';
-import { UNSAVED_CHANGES_COPY } from './constants';
+import ConfirmDialog from "./ConfirmDialog";
+import { UNSAVED_CHANGES_COPY } from "./constants";
 
 interface UnsavedChangesDialogProps {
   open: boolean;
@@ -22,7 +22,8 @@ export default function UnsavedChangesDialog({
   onLeave,
 }: UnsavedChangesDialogProps) {
   return (
-    <ConfirmDialog data-testid="modal-unsaved-changes-dialog"
+    <ConfirmDialog
+      data-testid="modal-unsaved-changes-dialog"
       open={open}
       title={UNSAVED_CHANGES_COPY.title}
       content={UNSAVED_CHANGES_COPY.content}

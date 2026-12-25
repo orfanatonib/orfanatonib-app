@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 export interface PersonCardAction {
   /** Compõe o `data-testid`: `<prefix>-<key>-<id>`. */
@@ -7,7 +7,7 @@ export interface PersonCardAction {
   ariaLabel: string;
   icon: ReactNode;
   onClick: () => void;
-  color?: 'primary' | 'error' | 'inherit';
+  color?: "primary" | "error" | "inherit";
 }
 
 export interface PersonCardProps {
@@ -32,7 +32,7 @@ export interface SortHeadCellProps {
   label: string;
   testId: string;
   active: boolean;
-  direction: 'asc' | 'desc';
+  direction: "asc" | "desc";
   onClick: () => void;
   width?: number | string;
 }

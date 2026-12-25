@@ -1,9 +1,9 @@
-import { Edit } from '@mui/icons-material';
-import { AdminEntityCard } from '@/components/common/admin-shell';
-import AdminChipRow from '@/components/common/admin-shell/AdminChipRow';
-import { formatCreatedDate } from '@/components/common/admin-shell/dates';
-import type { InformativeBannerData } from 'store/slices/informative/informativeBannerSlice';
-import { INFORMATIVES_LABELS, INFORMATIVES_TEST_ID_PREFIX } from '../constants';
+import { Edit } from "@mui/icons-material";
+import { AdminEntityCard } from "@/components/common/admin-shell";
+import AdminChipRow from "@/components/common/admin-shell/AdminChipRow";
+import { formatCreatedDate } from "@/components/common/admin-shell/dates";
+import type { InformativeBannerData } from "store/slices/informative/informativeBannerSlice";
+import { INFORMATIVES_LABELS, INFORMATIVES_TEST_ID_PREFIX } from "../constants";
 
 interface Props {
   banner: InformativeBannerData;
@@ -14,8 +14,12 @@ interface Props {
 const P = INFORMATIVES_TEST_ID_PREFIX;
 
 /** Cartão do banner: selo de visibilidade, data de criação e as ações de editar/excluir. */
-export default function InformativeCard({ banner, onEdit, onDeleteAsk }: Props) {
-  const id = banner.id ?? '';
+export default function InformativeCard({
+  banner,
+  onEdit,
+  onDeleteAsk,
+}: Props) {
+  const id = banner.id ?? "";
   return (
     <AdminEntityCard
       testId={`${P}-card-${id}`}
@@ -23,7 +27,9 @@ export default function InformativeCard({ banner, onEdit, onDeleteAsk }: Props) 
       titleTestId={`${P}-card-title-${id}`}
       description={banner.description}
       visibility={{
-        label: banner.public ? INFORMATIVES_LABELS.PUBLIC : INFORMATIVES_LABELS.PRIVATE,
+        label: banner.public
+          ? INFORMATIVES_LABELS.PUBLIC
+          : INFORMATIVES_LABELS.PRIVATE,
         isPublic: banner.public,
         testId: `${P}-card-visibility-${id}`,
       }}
@@ -35,7 +41,7 @@ export default function InformativeCard({ banner, onEdit, onDeleteAsk }: Props) 
           testId={`${P}-card-chips-${id}`}
           chips={[
             {
-              key: 'created',
+              key: "created",
               label: `${INFORMATIVES_LABELS.CREATED_AT} ${formatCreatedDate(banner.createdAt)}`,
               testId: `${P}-card-created-${id}`,
             },
@@ -44,7 +50,7 @@ export default function InformativeCard({ banner, onEdit, onDeleteAsk }: Props) 
       }
       actions={[
         {
-          key: 'edit',
+          key: "edit",
           label: INFORMATIVES_LABELS.EDIT,
           testId: `${P}-card-edit-${id}`,
           icon: <Edit />,

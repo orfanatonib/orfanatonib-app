@@ -27,7 +27,12 @@ export const buildMemberColumns = (
         <Typography fontWeight={600} title={member.user?.name}>
           {member.user?.name || "—"}
         </Typography>
-        <Typography variant="caption" color="text.secondary" component="div" title={member.user?.email}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          component="div"
+          title={member.user?.email}
+        >
           {member.user?.email || "—"}
         </Typography>
       </Box>
@@ -50,20 +55,39 @@ export const buildMemberColumns = (
     header: "Equipe",
     render: (member) =>
       member.shelter?.team?.numberTeam !== undefined ? (
-        <Chip size="small" color="info" variant="outlined" label={`Equipe ${member.shelter.team.numberTeam}`} />
+        <Chip
+          size="small"
+          color="info"
+          variant="outlined"
+          label={`Equipe ${member.shelter.team.numberTeam}`}
+        />
       ) : (
         <Typography variant="body2" color="text.secondary">
           —
         </Typography>
       ),
   },
-  { key: "createdAt", header: "Criado em", sortKey: "createdAt", render: (member) => fmtDate(member.createdAt) },
-  { key: "updatedAt", header: "Atualizado em", sortKey: "updatedAt", render: (member) => fmtDate(member.updatedAt) },
+  {
+    key: "createdAt",
+    header: "Criado em",
+    sortKey: "createdAt",
+    render: (member) => fmtDate(member.createdAt),
+  },
+  {
+    key: "updatedAt",
+    header: "Atualizado em",
+    sortKey: "updatedAt",
+    render: (member) => fmtDate(member.updatedAt),
+  },
   {
     key: "actions",
     header: "Ações",
     render: (member) => {
-      const whatsapp = buildWhatsappLink(member.user?.name, loggedUserName, member.user?.phone);
+      const whatsapp = buildWhatsappLink(
+        member.user?.name,
+        loggedUserName,
+        member.user?.phone,
+      );
       return (
         <Box sx={{ display: "flex", gap: 0.5 }}>
           <Tooltip title="Detalhes">
@@ -91,7 +115,13 @@ export const buildMemberColumns = (
               </IconButton>
             </Tooltip>
           )}
-          <Tooltip title={member.shelter?.id ? "Gerenciar equipes do abrigo" : "Gerenciar equipes"}>
+          <Tooltip
+            title={
+              member.shelter?.id
+                ? "Gerenciar equipes do abrigo"
+                : "Gerenciar equipes"
+            }
+          >
             <IconButton
               data-testid={`edit-member-button-${member.id}`}
               onClick={() => onEdit(member)}

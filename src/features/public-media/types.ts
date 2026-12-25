@@ -1,6 +1,6 @@
-import type { RouteData } from '@/store/slices/route/routeSlice';
+import type { RouteData } from "@/store/slices/route/routeSlice";
 
-import type { PublicMediaKind } from './constants';
+import type { PublicMediaKind } from "./constants";
 
 /** Rota pública de fotos ou vídeos, já classificada. */
 export interface PublicMediaItem {

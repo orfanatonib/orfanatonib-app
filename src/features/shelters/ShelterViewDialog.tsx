@@ -72,7 +72,12 @@ function LineCard({
   );
 }
 
-export default function ShelterViewDialog({ open, loading, shelter, onClose }: Props) {
+export default function ShelterViewDialog({
+  open,
+  loading,
+  shelter,
+  onClose,
+}: Props) {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   const navigate = useNavigate();
@@ -95,15 +100,17 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
         onClose={onClose}
         fullWidth
         maxWidth="lg"
-        PaperProps={{
-          "data-testid": "shelter-view-dialog",
-          sx: {
-            width: isXs ? "98%" : "44rem",
-            m: 0,
-            borderRadius: { xs: 2, sm: 3 },
-            overflow: "hidden",
-          },
-        } as React.HTMLAttributes<HTMLDivElement>}
+        PaperProps={
+          {
+            "data-testid": "shelter-view-dialog",
+            sx: {
+              width: isXs ? "98%" : "44rem",
+              m: 0,
+              borderRadius: { xs: 2, sm: 3 },
+              overflow: "hidden",
+            },
+          } as React.HTMLAttributes<HTMLDivElement>
+        }
       >
         <Box
           sx={{
@@ -219,10 +226,22 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
               )}
 
               {shelter.description && (
-                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "grey.50" }}>
-                  <Stack direction="row" spacing={1} alignItems="flex-start" sx={{ mb: 1 }}>
+                <Paper
+                  variant="outlined"
+                  sx={{ p: 2, borderRadius: 2, bgcolor: "grey.50" }}
+                >
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    alignItems="flex-start"
+                    sx={{ mb: 1 }}
+                  >
                     <DescriptionOutlined fontSize="small" color="primary" />
-                    <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      fontWeight={600}
+                    >
                       Descrição
                     </Typography>
                   </Stack>
@@ -234,7 +253,10 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
 
               <Grid container spacing={1.25}>
                 <Grid item xs={12} sm={6}>
-                  <LineCard icon={<NumbersOutlined fontSize="small" />} title="Nome">
+                  <LineCard
+                    icon={<NumbersOutlined fontSize="small" />}
+                    title="Nome"
+                  >
                     <Typography variant="body1" fontWeight={600}>
                       {shelter.name}
                     </Typography>
@@ -242,7 +264,10 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                 </Grid>
                 {shelter.teamsQuantity !== undefined && (
                   <Grid item xs={12} sm={6}>
-                    <LineCard icon={<GroupOutlined fontSize="small" />} title="Quantidade de Equipes">
+                    <LineCard
+                      icon={<GroupOutlined fontSize="small" />}
+                      title="Quantidade de Equipes"
+                    >
                       <Typography variant="body1" fontWeight={600}>
                         {shelter.teamsQuantity}
                       </Typography>
@@ -250,7 +275,10 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                   </Grid>
                 )}
                 <Grid item xs={12} sm={6}>
-                  <LineCard icon={<UpdateIcon fontSize="small" />} title="Atualizado em">
+                  <LineCard
+                    icon={<UpdateIcon fontSize="small" />}
+                    title="Atualizado em"
+                  >
                     <Typography variant="body1">
                       {fmtDate(shelter.updatedAt)}
                     </Typography>
@@ -259,7 +287,14 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
               </Grid>
 
               <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 2 }}>
-                <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between" flexWrap="wrap" rowGap={1}>
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  alignItems="center"
+                  justifyContent="space-between"
+                  flexWrap="wrap"
+                  rowGap={1}
+                >
                   <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1}>
                     <Chip
                       size="small"
@@ -300,7 +335,10 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
               {isAddressEnabled && address && (
                 <Grid container spacing={1.25}>
                   <Grid item xs={12}>
-                    <LineCard icon={<PlaceOutlined fontSize="small" />} title="Endereço">
+                    <LineCard
+                      icon={<PlaceOutlined fontSize="small" />}
+                      title="Endereço"
+                    >
                       <Stack spacing={0.5}>
                         <Typography variant="body1" fontWeight={600}>
                           {address.street}
@@ -346,36 +384,71 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                     {leaders.length > 0 ? (
                       <Grid container spacing={1}>
                         {leaders.map((leader) => {
-                          const name = leader.user?.name || leader.user?.email || `Líder ${leader.id}`;
+                          const name =
+                            leader.user?.name ||
+                            leader.user?.email ||
+                            `Líder ${leader.id}`;
                           const phone = leader.user?.phone;
-                          const waLink = buildWhatsappLink(name, user?.name, phone);
+                          const waLink = buildWhatsappLink(
+                            name,
+                            user?.name,
+                            phone,
+                          );
 
                           return (
                             <Grid item xs={12} sm={6} key={leader.id}>
-                              <Box sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 1, p: 1 }}>
-                                <Stack direction="row" spacing={1.5} alignItems="center">
+                              <Box
+                                sx={{
+                                  border: "1px solid",
+                                  borderColor: "divider",
+                                  borderRadius: 1,
+                                  p: 1,
+                                }}
+                              >
+                                <Stack
+                                  direction="row"
+                                  spacing={1.5}
+                                  alignItems="center"
+                                >
                                   <Avatar
                                     src={leader.user?.imageProfile?.url}
                                     alt={name}
-                                    onClick={() => leader.user?.imageProfile?.url && setPreviewImage(leader.user.imageProfile.url)}
+                                    onClick={() =>
+                                      leader.user?.imageProfile?.url &&
+                                      setPreviewImage(
+                                        leader.user.imageProfile.url,
+                                      )
+                                    }
                                     sx={{
-                                      bgcolor: 'primary.light',
-                                      color: 'primary.dark',
+                                      bgcolor: "primary.light",
+                                      color: "primary.dark",
                                       width: 32,
                                       height: 32,
-                                      fontSize: '0.875rem',
-                                      cursor: leader.user?.imageProfile?.url ? 'pointer' : 'default',
+                                      fontSize: "0.875rem",
+                                      cursor: leader.user?.imageProfile?.url
+                                        ? "pointer"
+                                        : "default",
                                     }}
                                   >
                                     {initials(name)}
                                   </Avatar>
                                   <Box flex={1}>
-                                    <Typography variant="subtitle2" lineHeight={1.2}>
+                                    <Typography
+                                      variant="subtitle2"
+                                      lineHeight={1.2}
+                                    >
                                       {name}
                                     </Typography>
                                     {phone ? (
-                                      <Stack direction="row" spacing={0.5} alignItems="center">
-                                        <Typography variant="caption" color="text.secondary">
+                                      <Stack
+                                        direction="row"
+                                        spacing={0.5}
+                                        alignItems="center"
+                                      >
+                                        <Typography
+                                          variant="caption"
+                                          color="text.secondary"
+                                        >
                                           {phone}
                                         </Typography>
 
@@ -384,7 +457,10 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                                             size="small"
                                             href={`tel:${phone}`}
                                             color="primary"
-                                            sx={{ bgcolor: 'action.hover', p: 0.25 }}
+                                            sx={{
+                                              bgcolor: "action.hover",
+                                              p: 0.25,
+                                            }}
                                           >
                                             <PhoneIcon sx={{ fontSize: 16 }} />
                                           </IconButton>
@@ -397,16 +473,25 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                                             target="_blank"
                                             color="success"
                                             disabled={!waLink}
-                                            sx={{ bgcolor: 'action.hover', p: 0.25 }}
+                                            sx={{
+                                              bgcolor: "action.hover",
+                                              p: 0.25,
+                                            }}
                                           >
                                             <WhatsApp sx={{ fontSize: 16 }} />
                                           </IconButton>
                                         </Tooltip>
 
-                                        <CopyButton value={phone} title="Copiar telefone" />
+                                        <CopyButton
+                                          value={phone}
+                                          title="Copiar telefone"
+                                        />
                                       </Stack>
                                     ) : (
-                                      <Typography variant="caption" color="text.disabled">
+                                      <Typography
+                                        variant="caption"
+                                        color="text.disabled"
+                                      >
                                         Sem telefone
                                       </Typography>
                                     )}
@@ -454,36 +539,71 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                     {members.length > 0 ? (
                       <Grid container spacing={1}>
                         {members.map((member) => {
-                          const name = member.user?.name || member.user?.email || `Membro ${member.id}`;
+                          const name =
+                            member.user?.name ||
+                            member.user?.email ||
+                            `Membro ${member.id}`;
                           const phone = member.user?.phone;
-                          const waLink = buildWhatsappLink(name, user?.name, phone);
+                          const waLink = buildWhatsappLink(
+                            name,
+                            user?.name,
+                            phone,
+                          );
 
                           return (
                             <Grid item xs={12} sm={6} key={member.id}>
-                              <Box sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 1, p: 1 }}>
-                                <Stack direction="row" spacing={1.5} alignItems="center">
+                              <Box
+                                sx={{
+                                  border: "1px solid",
+                                  borderColor: "divider",
+                                  borderRadius: 1,
+                                  p: 1,
+                                }}
+                              >
+                                <Stack
+                                  direction="row"
+                                  spacing={1.5}
+                                  alignItems="center"
+                                >
                                   <Avatar
                                     src={member.user?.imageProfile?.url}
                                     alt={name}
-                                    onClick={() => member.user?.imageProfile?.url && setPreviewImage(member.user.imageProfile.url)}
+                                    onClick={() =>
+                                      member.user?.imageProfile?.url &&
+                                      setPreviewImage(
+                                        member.user.imageProfile.url,
+                                      )
+                                    }
                                     sx={{
-                                      bgcolor: 'grey.300',
-                                      color: 'grey.700',
+                                      bgcolor: "grey.300",
+                                      color: "grey.700",
                                       width: 32,
                                       height: 32,
-                                      fontSize: '0.875rem',
-                                      cursor: member.user?.imageProfile?.url ? 'pointer' : 'default',
+                                      fontSize: "0.875rem",
+                                      cursor: member.user?.imageProfile?.url
+                                        ? "pointer"
+                                        : "default",
                                     }}
                                   >
                                     {initials(name)}
                                   </Avatar>
                                   <Box flex={1}>
-                                    <Typography variant="subtitle2" lineHeight={1.2}>
+                                    <Typography
+                                      variant="subtitle2"
+                                      lineHeight={1.2}
+                                    >
                                       {name}
                                     </Typography>
                                     {phone ? (
-                                      <Stack direction="row" spacing={0.5} alignItems="center">
-                                        <Typography variant="caption" color="text.secondary">
+                                      <Stack
+                                        direction="row"
+                                        spacing={0.5}
+                                        alignItems="center"
+                                      >
+                                        <Typography
+                                          variant="caption"
+                                          color="text.secondary"
+                                        >
                                           {phone}
                                         </Typography>
 
@@ -492,7 +612,10 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                                             size="small"
                                             href={`tel:${phone}`}
                                             color="primary"
-                                            sx={{ bgcolor: 'action.hover', p: 0.25 }}
+                                            sx={{
+                                              bgcolor: "action.hover",
+                                              p: 0.25,
+                                            }}
                                           >
                                             <PhoneIcon sx={{ fontSize: 16 }} />
                                           </IconButton>
@@ -505,16 +628,25 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
                                             target="_blank"
                                             color="success"
                                             disabled={!waLink}
-                                            sx={{ bgcolor: 'action.hover', p: 0.25 }}
+                                            sx={{
+                                              bgcolor: "action.hover",
+                                              p: 0.25,
+                                            }}
                                           >
                                             <WhatsApp sx={{ fontSize: 16 }} />
                                           </IconButton>
                                         </Tooltip>
 
-                                        <CopyButton value={phone} title="Copiar telefone" />
+                                        <CopyButton
+                                          value={phone}
+                                          title="Copiar telefone"
+                                        />
                                       </Stack>
                                     ) : (
-                                      <Typography variant="caption" color="text.disabled">
+                                      <Typography
+                                        variant="caption"
+                                        color="text.disabled"
+                                      >
                                         Sem telefone
                                       </Typography>
                                     )}
@@ -545,7 +677,12 @@ export default function ShelterViewDialog({ open, loading, shelter, onClose }: P
             justifyContent: "space-between",
           }}
         >
-          <Button data-testid="close-shelter-view-dialog-button" fullWidth={isXs} onClick={onClose} variant="outlined">
+          <Button
+            data-testid="close-shelter-view-dialog-button"
+            fullWidth={isXs}
+            onClick={onClose}
+            variant="outlined"
+          >
             Fechar
           </Button>
         </DialogActions>

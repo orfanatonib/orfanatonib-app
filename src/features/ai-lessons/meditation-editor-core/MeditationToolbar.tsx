@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useState } from "react";
 import {
   Box,
   Divider,
@@ -12,7 +12,7 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from '@mui/material';
+} from "@mui/material";
 import {
   FormatAlignCenter,
   FormatAlignJustify,
@@ -34,11 +34,11 @@ import {
   TableChart,
   Title,
   Undo,
-} from '@mui/icons-material';
-import { LessonEditorAdvancedTools } from '../components/LessonEditorAdvancedTools';
-import { LessonEditorColorTools } from '../components/LessonEditorColorTools';
-import { LessonEditorColorMode } from '../editor.types';
-import type { MeditationToolbarProps } from './types';
+} from "@mui/icons-material";
+import { LessonEditorAdvancedTools } from "../components/LessonEditorAdvancedTools";
+import { LessonEditorColorTools } from "../components/LessonEditorColorTools";
+import { LessonEditorColorMode } from "../editor.types";
+import type { MeditationToolbarProps } from "./types";
 
 export function MeditationToolbar({
   editor,
@@ -46,15 +46,15 @@ export function MeditationToolbar({
   onToggleFullscreen,
 }: MeditationToolbarProps) {
   const theme = useTheme();
-  const compact = useMediaQuery(theme.breakpoints.down('md'));
+  const compact = useMediaQuery(theme.breakpoints.down("md"));
   const [toolsAnchor, setToolsAnchor] = useState<HTMLElement | null>(null);
   const [tableAnchor, setTableAnchor] = useState<HTMLElement | null>(null);
   const [, refresh] = useReducer((value: number) => value + 1, 0);
   useEffect(() => {
     if (!editor) return;
-    editor.on('transaction', refresh);
+    editor.on("transaction", refresh);
     return () => {
-      editor.off('transaction', refresh);
+      editor.off("transaction", refresh);
     };
   }, [editor]);
   const toggleFullscreen = () => {
@@ -63,29 +63,34 @@ export function MeditationToolbar({
   };
   if (!editor)
     return (
-      <Paper data-testid="meditation-editor-toolbar" variant="outlined" sx={{ p: 1 }}>
+      <Paper
+        data-testid="meditation-editor-toolbar"
+        variant="outlined"
+        sx={{ p: 1 }}
+      >
         <Typography variant="caption">Clique no texto para editar.</Typography>
       </Paper>
     );
   const toolbarControls = (
     <Stack
       onMouseDown={(event) => {
-        if ((event.target as HTMLElement).closest('button')) event.preventDefault();
+        if ((event.target as HTMLElement).closest("button"))
+          event.preventDefault();
       }}
       data-testid="meditation-editor-toolbar-controls"
       direction="row"
       spacing={compact ? 0 : 0.5}
       alignItems="center"
       sx={{
-        display: compact ? 'grid' : 'flex',
-        gridTemplateColumns: 'repeat(4, minmax(44px, 1fr))',
+        display: compact ? "grid" : "flex",
+        gridTemplateColumns: "repeat(4, minmax(44px, 1fr))",
         gap: compact ? 0.5 : undefined,
-        flexWrap: 'wrap',
+        flexWrap: "wrap",
         minWidth: 0,
-        width: '100%',
-        '& > .MuiDivider-root': { display: compact ? 'none' : undefined },
-        '& > *': { flexShrink: 0 },
-        '& .MuiIconButton-root': { minWidth: 44, minHeight: 44 },
+        width: "100%",
+        "& > .MuiDivider-root": { display: compact ? "none" : undefined },
+        "& > *": { flexShrink: 0 },
+        "& .MuiIconButton-root": { minWidth: 44, minHeight: 44 },
       }}
     >
       <LessonEditorAdvancedTools
@@ -127,7 +132,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-bold"
           aria-label="Negrito (Ctrl+B)"
-          color={editor.isActive('bold') ? 'primary' : 'default'}
+          color={editor.isActive("bold") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleBold().run()}
         >
           <FormatBold />
@@ -137,7 +142,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-italic"
           aria-label="Itálico (Ctrl+I)"
-          color={editor.isActive('italic') ? 'primary' : 'default'}
+          color={editor.isActive("italic") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleItalic().run()}
         >
           <FormatItalic />
@@ -147,7 +152,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-underline"
           aria-label="Sublinhado (Ctrl+U)"
-          color={editor.isActive('underline') ? 'primary' : 'default'}
+          color={editor.isActive("underline") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleUnderline().run()}
         >
           <FormatUnderlined />
@@ -157,7 +162,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-strike"
           aria-label="Tachado"
-          color={editor.isActive('strike') ? 'primary' : 'default'}
+          color={editor.isActive("strike") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleStrike().run()}
         >
           <StrikethroughS />
@@ -167,7 +172,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-subscript"
           aria-label="Subscrito (<sub>)"
-          color={editor.isActive('subscript') ? 'primary' : 'default'}
+          color={editor.isActive("subscript") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleSubscript().run()}
         >
           <SubscriptIcon />
@@ -177,7 +182,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-superscript"
           aria-label="Sobrescrito (<sup>)"
-          color={editor.isActive('superscript') ? 'primary' : 'default'}
+          color={editor.isActive("superscript") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleSuperscript().run()}
         >
           <SuperscriptIcon />
@@ -188,7 +193,10 @@ export function MeditationToolbar({
         mode={LessonEditorColorMode.HIGHLIGHT}
         onOpenTool={() => setToolsAnchor(null)}
       />
-      <LessonEditorColorTools editor={editor} onOpenTool={() => setToolsAnchor(null)} />
+      <LessonEditorColorTools
+        editor={editor}
+        onOpenTool={() => setToolsAnchor(null)}
+      />
 
       <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
@@ -197,8 +205,12 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-heading-1"
           aria-label="Título 1 (H1)"
-          color={editor.isActive('heading', { level: 1 }) ? 'primary' : 'default'}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+          color={
+            editor.isActive("heading", { level: 1 }) ? "primary" : "default"
+          }
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 1 }).run()
+          }
         >
           <Title />
         </IconButton>
@@ -207,8 +219,12 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-heading-2"
           aria-label="Subtítulo H2"
-          color={editor.isActive('heading', { level: 2 }) ? 'primary' : 'default'}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+          color={
+            editor.isActive("heading", { level: 2 }) ? "primary" : "default"
+          }
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 2 }).run()
+          }
         >
           <Box component="span" sx={{ fontWeight: 800, fontSize: 13 }}>
             H2
@@ -219,8 +235,12 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-heading-3"
           aria-label="Subtítulo H3"
-          color={editor.isActive('heading', { level: 3 }) ? 'primary' : 'default'}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+          color={
+            editor.isActive("heading", { level: 3 }) ? "primary" : "default"
+          }
+          onClick={() =>
+            editor.chain().focus().toggleHeading({ level: 3 }).run()
+          }
         >
           <Box component="span" sx={{ fontWeight: 800, fontSize: 13 }}>
             H3
@@ -235,8 +255,8 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-align-left"
           aria-label="Alinhar à Esquerda"
-          color={editor.isActive({ textAlign: 'left' }) ? 'primary' : 'default'}
-          onClick={() => editor.chain().focus().setTextAlign('left').run()}
+          color={editor.isActive({ textAlign: "left" }) ? "primary" : "default"}
+          onClick={() => editor.chain().focus().setTextAlign("left").run()}
         >
           <FormatAlignLeft />
         </IconButton>
@@ -245,8 +265,10 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-align-center"
           aria-label="Centralizar"
-          color={editor.isActive({ textAlign: 'center' }) ? 'primary' : 'default'}
-          onClick={() => editor.chain().focus().setTextAlign('center').run()}
+          color={
+            editor.isActive({ textAlign: "center" }) ? "primary" : "default"
+          }
+          onClick={() => editor.chain().focus().setTextAlign("center").run()}
         >
           <FormatAlignCenter />
         </IconButton>
@@ -255,8 +277,10 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-align-right"
           aria-label="Alinhar à Direita"
-          color={editor.isActive({ textAlign: 'right' }) ? 'primary' : 'default'}
-          onClick={() => editor.chain().focus().setTextAlign('right').run()}
+          color={
+            editor.isActive({ textAlign: "right" }) ? "primary" : "default"
+          }
+          onClick={() => editor.chain().focus().setTextAlign("right").run()}
         >
           <FormatAlignRight />
         </IconButton>
@@ -265,8 +289,10 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-align-justify"
           aria-label="Justificar (Ambos os Lados)"
-          color={editor.isActive({ textAlign: 'justify' }) ? 'primary' : 'default'}
-          onClick={() => editor.chain().focus().setTextAlign('justify').run()}
+          color={
+            editor.isActive({ textAlign: "justify" }) ? "primary" : "default"
+          }
+          onClick={() => editor.chain().focus().setTextAlign("justify").run()}
         >
           <FormatAlignJustify />
         </IconButton>
@@ -279,7 +305,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-bullet-list"
           aria-label="Lista com Marcadores"
-          color={editor.isActive('bulletList') ? 'primary' : 'default'}
+          color={editor.isActive("bulletList") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleBulletList().run()}
         >
           <FormatListBulleted />
@@ -289,7 +315,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-ordered-list"
           aria-label="Lista Numerada"
-          color={editor.isActive('orderedList') ? 'primary' : 'default'}
+          color={editor.isActive("orderedList") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
         >
           <FormatListNumbered />
@@ -299,7 +325,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-blockquote"
           aria-label="Bloco de Citação"
-          color={editor.isActive('blockquote') ? 'primary' : 'default'}
+          color={editor.isActive("blockquote") ? "primary" : "default"}
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
         >
           <FormatQuote />
@@ -322,7 +348,7 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-table"
           aria-label="Inserir / Gerenciar Tabela"
-          color={editor.isActive('table') ? 'primary' : 'default'}
+          color={editor.isActive("table") ? "primary" : "default"}
           onClick={(e) => setTableAnchor(e.currentTarget)}
         >
           <TableChart />
@@ -336,14 +362,18 @@ export function MeditationToolbar({
       >
         <MenuItem
           onClick={() => {
-            editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+            editor
+              .chain()
+              .focus()
+              .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+              .run();
             setTableAnchor(null);
           }}
         >
           Inserir Tabela 3x3
         </MenuItem>
         <MenuItem
-          disabled={!editor.isActive('table')}
+          disabled={!editor.isActive("table")}
           onClick={() => {
             editor.chain().focus().addRowAfter().run();
             setTableAnchor(null);
@@ -352,7 +382,7 @@ export function MeditationToolbar({
           Adicionar Linha Abaixo
         </MenuItem>
         <MenuItem
-          disabled={!editor.isActive('table')}
+          disabled={!editor.isActive("table")}
           onClick={() => {
             editor.chain().focus().addColumnAfter().run();
             setTableAnchor(null);
@@ -361,7 +391,7 @@ export function MeditationToolbar({
           Adicionar Coluna à Direita
         </MenuItem>
         <MenuItem
-          disabled={!editor.isActive('table')}
+          disabled={!editor.isActive("table")}
           onClick={() => {
             editor.chain().focus().deleteRow().run();
             setTableAnchor(null);
@@ -370,7 +400,7 @@ export function MeditationToolbar({
           Excluir Linha Selecionada
         </MenuItem>
         <MenuItem
-          disabled={!editor.isActive('table')}
+          disabled={!editor.isActive("table")}
           onClick={() => {
             editor.chain().focus().deleteColumn().run();
             setTableAnchor(null);
@@ -399,7 +429,7 @@ export function MeditationToolbar({
           Dividir célula mesclada
         </MenuItem>
         <MenuItem
-          disabled={!editor.isActive('table')}
+          disabled={!editor.isActive("table")}
           onClick={() => {
             editor.chain().focus().deleteTable().run();
             setTableAnchor(null);
@@ -416,7 +446,9 @@ export function MeditationToolbar({
         <IconButton
           data-testid="meditation-editor-clear"
           aria-label="Limpar Toda Formatação"
-          onClick={() => editor.chain().focus().clearNodes().unsetAllMarks().run()}
+          onClick={() =>
+            editor.chain().focus().clearNodes().unsetAllMarks().run()
+          }
         >
           <FormatClear />
         </IconButton>
@@ -433,15 +465,15 @@ export function MeditationToolbar({
       sx={{
         p: 1,
         mb: 2,
-        mx: 'auto',
-        maxWidth: '100%',
+        mx: "auto",
+        maxWidth: "100%",
         minWidth: 0,
-        width: { xs: '100%', md: '95%' },
-        boxSizing: 'border-box',
-        position: 'sticky',
+        width: { xs: "100%", md: "95%" },
+        boxSizing: "border-box",
+        position: "sticky",
         top: 0,
         zIndex: theme.zIndex.appBar - 1,
-        bgcolor: 'background.paper',
+        bgcolor: "background.paper",
         boxShadow: 2,
       }}
     >
@@ -451,7 +483,7 @@ export function MeditationToolbar({
             data-testid="meditation-editor-mobile-tools"
             direction="row"
             spacing={0.5}
-            sx={{ '& .MuiIconButton-root': { minWidth: 44, minHeight: 44 } }}
+            sx={{ "& .MuiIconButton-root": { minWidth: 44, minHeight: 44 } }}
           >
             <IconButton
               data-testid="meditation-editor-mobile-undo"
@@ -464,7 +496,7 @@ export function MeditationToolbar({
             <IconButton
               data-testid="meditation-editor-mobile-bold"
               aria-label="Negrito"
-              color={editor.isActive('bold') ? 'primary' : 'default'}
+              color={editor.isActive("bold") ? "primary" : "default"}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => editor.chain().focus().toggleBold().run()}
             >
@@ -473,7 +505,7 @@ export function MeditationToolbar({
             <IconButton
               data-testid="meditation-editor-mobile-italic"
               aria-label="Itálico"
-              color={editor.isActive('italic') ? 'primary' : 'default'}
+              color={editor.isActive("italic") ? "primary" : "default"}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => editor.chain().focus().toggleItalic().run()}
             >
@@ -486,7 +518,9 @@ export function MeditationToolbar({
               aria-expanded={Boolean(toolsAnchor)}
               onClick={(event) => setToolsAnchor(event.currentTarget)}
             >
-              <KeyboardArrowDown sx={{ transform: toolsAnchor ? 'rotate(180deg)' : undefined }} />
+              <KeyboardArrowDown
+                sx={{ transform: toolsAnchor ? "rotate(180deg)" : undefined }}
+              />
             </IconButton>
           </Stack>
           <Popover
@@ -495,13 +529,18 @@ export function MeditationToolbar({
             anchorEl={toolsAnchor}
             open={Boolean(toolsAnchor)}
             onClose={() => setToolsAnchor(null)}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+            transformOrigin={{ vertical: "top", horizontal: "right" }}
           >
             <Box
               role="dialog"
               aria-label="Mais ferramentas de edição"
-              sx={{ p: 1.5, width: 240, maxWidth: 'calc(100vw - 32px)', boxSizing: 'border-box' }}
+              sx={{
+                p: 1.5,
+                width: 240,
+                maxWidth: "calc(100vw - 32px)",
+                boxSizing: "border-box",
+              }}
             >
               <Typography fontWeight={700} sx={{ mb: 1 }}>
                 Mais ferramentas

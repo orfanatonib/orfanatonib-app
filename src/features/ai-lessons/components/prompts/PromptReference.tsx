@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from "react";
 import {
   Accordion,
   AccordionDetails,
@@ -9,11 +9,17 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from '@mui/material';
-import { CheckCircle, ContentCopy, ExpandMore, Gavel, Visibility } from '@mui/icons-material';
+} from "@mui/material";
+import {
+  CheckCircle,
+  ContentCopy,
+  ExpandMore,
+  Gavel,
+  Visibility,
+} from "@mui/icons-material";
 
-import { PROMPT_COPY_FEEDBACK_MS } from '../../constants';
-import { PROMPT_TEXTS } from '../../promptConstants';
+import { PROMPT_COPY_FEEDBACK_MS } from "../../constants";
+import { PROMPT_TEXTS } from "../../promptConstants";
 
 interface Props {
   basePrompt: string;
@@ -23,17 +29,17 @@ interface Props {
 }
 
 const readOnlyInputSx = {
-  fontFamily: 'monospace',
-  fontSize: '0.825rem',
-  bgcolor: 'background.paper',
+  fontFamily: "monospace",
+  fontSize: "0.825rem",
+  bgcolor: "background.paper",
   borderRadius: 2,
 } as const;
 
 const accordionSx = {
-  border: '1px solid',
-  borderColor: 'divider',
-  borderRadius: '12px !important',
-  '&:before': { display: 'none' },
+  border: "1px solid",
+  borderColor: "divider",
+  borderRadius: "12px !important",
+  "&:before": { display: "none" },
 } as const;
 
 /**
@@ -42,7 +48,11 @@ const accordionSx = {
  * Fica recolhido e depois do campo de edição: é referência, e quem chega à
  * tela quer primeiro escrever.
  */
-export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview, resetKey }) => {
+export const PromptReference: React.FC<Props> = ({
+  basePrompt,
+  effectivePreview,
+  resetKey,
+}) => {
   const [baseOpen, setBaseOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -108,16 +118,27 @@ export const PromptReference: React.FC<Props> = ({ basePrompt, effectivePreview,
           </Stack>
         </AccordionSummary>
         <AccordionDetails>
-          <Box sx={{ position: 'relative' }}>
-            <Tooltip title={copied ? 'Copiado!' : 'Copiar as regras oficiais'}>
+          <Box sx={{ position: "relative" }}>
+            <Tooltip title={copied ? "Copiado!" : "Copiar as regras oficiais"}>
               <IconButton
                 data-testid="admin-prompts-copy-base"
                 aria-label="Copiar as regras oficiais"
                 size="small"
                 onClick={copy}
-                sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1, minWidth: 44, minHeight: 44 }}
+                sx={{
+                  position: "absolute",
+                  top: 8,
+                  right: 8,
+                  zIndex: 1,
+                  minWidth: 44,
+                  minHeight: 44,
+                }}
               >
-                {copied ? <CheckCircle color="success" fontSize="small" /> : <ContentCopy fontSize="small" />}
+                {copied ? (
+                  <CheckCircle color="success" fontSize="small" />
+                ) : (
+                  <ContentCopy fontSize="small" />
+                )}
               </IconButton>
             </Tooltip>
             <TextField

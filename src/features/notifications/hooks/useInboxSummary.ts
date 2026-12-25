@@ -1,15 +1,15 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
-import { getHttpStatus } from '@/utils/apiError';
-import { fetchInboxSummary } from '../api';
-import { NOTIFICATIONS_SUMMARY_STALE_MS } from '../constants';
-import { notificationKeys } from '../queryKeys';
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
+import { getHttpStatus } from "@/utils/apiError";
+import { fetchInboxSummary } from "../api";
+import { NOTIFICATIONS_SUMMARY_STALE_MS } from "../constants";
+import { notificationKeys } from "../queryKeys";
 import {
   isTerminalStatus,
   notificationsRetryDelay,
   shouldRetryNotifications,
   summaryPollInterval,
-} from '../utils';
+} from "../utils";
 
 /**
  * Resumo da caixa de entrada: contador e `revision`. Polling com política própria (não depende dos defaults
@@ -31,7 +31,7 @@ export function useInboxSummary(userId: string | null, enabled: boolean) {
   }, [userId, client]);
 
   return useQuery({
-    queryKey: notificationKeys.summary(userId ?? ''),
+    queryKey: notificationKeys.summary(userId ?? ""),
     enabled: enabled && Boolean(userId),
     queryFn: ({ signal }) => fetchInboxSummary(signal),
     staleTime: NOTIFICATIONS_SUMMARY_STALE_MS,
@@ -40,10 +40,13 @@ export function useInboxSummary(userId: string | null, enabled: boolean) {
     refetchIntervalInBackground: true,
     refetchInterval: (query) =>
       summaryPollInterval({
-        visible: typeof document === 'undefined' || document.visibilityState === 'visible',
+        visible:
+          typeof document === "undefined" ||
+          document.visibilityState === "visible",
         stopped: isTerminalStatus(getHttpStatus(query.state.error)),
       }),
-    retry: (failureCount, error) => shouldRetryNotifications(failureCount, getHttpStatus(error)),
+    retry: (failureCount, error) =>
+      shouldRetryNotifications(failureCount, getHttpStatus(error)),
     retryDelay: notificationsRetryDelay,
   });
 }

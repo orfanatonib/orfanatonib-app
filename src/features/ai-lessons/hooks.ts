@@ -1,15 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
-import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { aiLessonsService } from './api';
+import { useEffect, useRef, useState } from "react";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
+import { aiLessonsService } from "./api";
 import {
   AI_LESSON_EVENTS_FAILURES_BEFORE_NOTICE,
   PUBLICATION_PREVIEW_STALE_TIME_MS,
-} from './constants';
-import { ACTIVE_GENERATIONS_POLL_MS } from './generation.constants';
-import { nextReconnectDelay } from './stream';
-import { aiLessonsKeys } from './queryKeys';
-import { setCurrentMaterial } from '@/features/visit-materials/api';
-import { computeLessonSnapshotSignature, isLessonSnapshotNewerOrEqual } from './utils';
+} from "./constants";
+import { ACTIVE_GENERATIONS_POLL_MS } from "./generation.constants";
+import { nextReconnectDelay } from "./stream";
+import { aiLessonsKeys } from "./queryKeys";
+import { setCurrentMaterial } from "@/features/visit-materials/api";
+import {
+  computeLessonSnapshotSignature,
+  isLessonSnapshotNewerOrEqual,
+} from "./utils";
 import {
   LessonArchiveAction,
   LessonConnectionState,
@@ -25,7 +33,7 @@ import {
   type SaveLessonVariables,
   type StageActionVariables,
   type LessonStreamMetrics,
-} from './types';
+} from "./types";
 
 function invalidateSummaries(client: QueryClient) {
   return Promise.all([
@@ -41,7 +49,8 @@ function updateLesson(client: QueryClient, lesson: Lesson) {
 export function useGenerateLessonDraft() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (payload: GenerateLessonPayload) => aiLessonsService.generateDraft(payload),
+    mutationFn: (payload: GenerateLessonPayload) =>
+      aiLessonsService.generateDraft(payload),
     onSuccess: (lesson) => updateLesson(client, lesson),
   });
 }
@@ -84,11 +93,14 @@ export function useLessonDraftEvents(id: string) {
           if (disposed || lesson.id !== id) return;
           failures = 0;
           setState(LessonConnectionState.CONNECTED);
-          const previous = client.getQueryData<Lesson>(aiLessonsKeys.detail(id));
+          const previous = client.getQueryData<Lesson>(
+            aiLessonsKeys.detail(id),
+          );
           if (!isLessonSnapshotNewerOrEqual(previous, lesson)) return;
           if (
             previous &&
-            computeLessonSnapshotSignature(previous) === computeLessonSnapshotSignature(lesson)
+            computeLessonSnapshotSignature(previous) ===
+              computeLessonSnapshotSignature(lesson)
           ) {
             return;
           }
@@ -98,19 +110,23 @@ export function useLessonDraftEvents(id: string) {
             (previous.status !== lesson.status ||
               previous.stages.some(
                 (stage) =>
-                  lesson.stages.find((item) => item.id === stage.id)?.status !== stage.status
+                  lesson.stages.find((item) => item.id === stage.id)?.status !==
+                  stage.status,
               ))
           )
             void invalidateSummaries(client);
         },
         onDisconnect: (reason) => {
           if (disposed || reason === LessonStreamEnd.CANCELLED) return;
-          if (reason === LessonStreamEnd.DENIED || reason === LessonStreamEnd.NOT_FOUND) {
+          if (
+            reason === LessonStreamEnd.DENIED ||
+            reason === LessonStreamEnd.NOT_FOUND
+          ) {
             terminal = true;
             setState(
               reason === LessonStreamEnd.DENIED
                 ? LessonConnectionState.DENIED
-                : LessonConnectionState.NOT_FOUND
+                : LessonConnectionState.NOT_FOUND,
             );
             return;
           }
@@ -144,11 +160,11 @@ export function useLessonDraftEvents(id: string) {
       void client.invalidateQueries({ queryKey: aiLessonsKeys.detail(id) });
       connect();
     };
-    document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener("visibilitychange", onVisibility);
     connect();
     return () => {
       disposed = true;
-      document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener("visibilitychange", onVisibility);
       stop();
     };
   }, [client, id]);
@@ -193,8 +209,13 @@ export function useGenerateStage() {
 export function useChangeMemoryVerse() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, payload }: { id: string; payload: ChangeMemoryVersePayload }) =>
-      aiLessonsService.changeMemoryVerse(id, payload),
+    mutationFn: ({
+      id,
+      payload,
+    }: {
+      id: string;
+      payload: ChangeMemoryVersePayload;
+    }) => aiLessonsService.changeMemoryVerse(id, payload),
     onSuccess: (lesson) => updateLesson(client, lesson),
     // A refused change (another session edited item 1) must leave the screen with the server copy.
     onSettled: (_, __, value) =>
@@ -206,7 +227,8 @@ export function useRegenerateLessonCover() {
   return useMutation({
     mutationFn: aiLessonsService.regenerateCover,
     onSuccess: (lesson) => updateLesson(client, lesson),
-    onSettled: (_, __, id) => client.invalidateQueries({ queryKey: aiLessonsKeys.detail(id) }),
+    onSettled: (_, __, id) =>
+      client.invalidateQueries({ queryKey: aiLessonsKeys.detail(id) }),
   });
 }
 export function useRegenerateStageImages() {
@@ -222,14 +244,30 @@ export function useRegenerateStageImages() {
 export function useStageAction(action: LessonStageAction) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, stage, lockVersion, note, acknowledgeStale }: StageActionVariables) =>
+    mutationFn: ({
+      id,
+      stage,
+      lockVersion,
+      note,
+      acknowledgeStale,
+    }: StageActionVariables) =>
       action === LessonStageAction.COMPLETE
-        ? aiLessonsService.completeProductionStage(id, stage, lockVersion, acknowledgeStale)
+        ? aiLessonsService.completeProductionStage(
+            id,
+            stage,
+            lockVersion,
+            acknowledgeStale,
+          )
         : action === LessonStageAction.APPROVE
           ? aiLessonsService.approveStage(id, stage, lockVersion)
           : action === LessonStageAction.REOPEN
-            ? aiLessonsService.reopenStage(id, stage, note ?? '', lockVersion)
-            : aiLessonsService.requestChanges(id, stage, note ?? '', lockVersion),
+            ? aiLessonsService.reopenStage(id, stage, note ?? "", lockVersion)
+            : aiLessonsService.requestChanges(
+                id,
+                stage,
+                note ?? "",
+                lockVersion,
+              ),
     onSuccess: (lesson) => updateLesson(client, lesson),
   });
 }
@@ -242,7 +280,9 @@ export function useLessonArchive(action: LessonArchiveAction) {
         : aiLessonsService.unarchive(id),
     onSuccess: async (lesson) => {
       await updateLesson(client, lesson);
-      await client.invalidateQueries({ queryKey: aiLessonsKeys.publicationPreviews(lesson.id) });
+      await client.invalidateQueries({
+        queryKey: aiLessonsKeys.publicationPreviews(lesson.id),
+      });
     },
   });
 }
@@ -253,7 +293,7 @@ export function useLessonArchive(action: LessonArchiveAction) {
 export function useLessonPublicationPreview(
   id: string,
   status: string | undefined,
-  enabled: boolean
+  enabled: boolean,
 ) {
   return useQuery({
     queryKey: aiLessonsKeys.publicationPreview(id, status),
@@ -264,13 +304,19 @@ export function useLessonPublicationPreview(
   });
 }
 /** Publishes the lesson's page as the current week, then refreshes the preview and the public routes. */
-export function useSetLessonMaterialCurrentWeek(lessonId: string, onRoutesChanged: () => unknown) {
+export function useSetLessonMaterialCurrentWeek(
+  lessonId: string,
+  onRoutesChanged: () => unknown,
+) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (weekMaterialId: string) => setCurrentMaterial({ id: weekMaterialId }),
+    mutationFn: (weekMaterialId: string) =>
+      setCurrentMaterial({ id: weekMaterialId }),
     onSuccess: async () => {
       await Promise.all([
-        client.invalidateQueries({ queryKey: aiLessonsKeys.publicationPreviews(lessonId) }),
+        client.invalidateQueries({
+          queryKey: aiLessonsKeys.publicationPreviews(lessonId),
+        }),
         Promise.resolve(onRoutesChanged()),
       ]);
     },
@@ -311,8 +357,8 @@ export function usePublishLesson() {
         client.invalidateQueries({
           queryKey: aiLessonsKeys.publicationPreviews(result.lesson.id),
         }),
-        client.invalidateQueries({ queryKey: ['week-material-pages'] }),
-        client.invalidateQueries({ queryKey: ['week-materials'] }),
+        client.invalidateQueries({ queryKey: ["week-material-pages"] }),
+        client.invalidateQueries({ queryKey: ["week-materials"] }),
       ]);
     },
   });

@@ -23,5 +23,7 @@ export function hasUnseenCover(
   coverGenerating: boolean,
   seenCoverUrl: string | null,
 ): boolean {
-  return Boolean(coverImageUrl) && !coverGenerating && coverImageUrl !== seenCoverUrl;
+  return (
+    Boolean(coverImageUrl) && !coverGenerating && coverImageUrl !== seenCoverUrl
+  );
 }

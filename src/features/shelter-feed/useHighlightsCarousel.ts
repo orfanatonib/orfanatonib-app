@@ -1,23 +1,39 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FEED_HIGHLIGHTS_INTERVAL_MS, FEED_HIGHLIGHTS_TOUCH_RESUME_MS } from './constants';
-import { buildLoopItems, rotateLoop, stepLoopOffset } from './feedHighlights.utils';
-import type { FeedSectionViewModel } from './types';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  FEED_HIGHLIGHTS_INTERVAL_MS,
+  FEED_HIGHLIGHTS_TOUCH_RESUME_MS,
+} from "./constants";
+import {
+  buildLoopItems,
+  rotateLoop,
+  stepLoopOffset,
+} from "./feedHighlights.utils";
+import type { FeedSectionViewModel } from "./types";
 
-type PauseReason = 'hover' | 'focus' | 'touch';
+type PauseReason = "hover" | "focus" | "touch";
 
 /**
  * Estado do carrossel de destaques: deslocamento circular, avanço automático a
  * cada 5 s e pausa por mouse, foco ou toque. Sem avanço automático quando o
  * usuário prefere movimento reduzido (só os botões).
  */
-export function useHighlightsCarousel(sections: FeedSectionViewModel[], reducedMotion: boolean, minLoopItems: number) {
+export function useHighlightsCarousel(
+  sections: FeedSectionViewModel[],
+  reducedMotion: boolean,
+  minLoopItems: number,
+) {
   const [offset, setOffset] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [announcement, setAnnouncement] = useState('');
-  const [pauses, setPauses] = useState<ReadonlySet<PauseReason>>(() => new Set());
+  const [announcement, setAnnouncement] = useState("");
+  const [pauses, setPauses] = useState<ReadonlySet<PauseReason>>(
+    () => new Set(),
+  );
   const touchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const loop = useMemo(() => buildLoopItems(sections, minLoopItems), [sections, minLoopItems]);
+  const loop = useMemo(
+    () => buildLoopItems(sections, minLoopItems),
+    [sections, minLoopItems],
+  );
   const rotated = useMemo(() => rotateLoop(loop, offset), [loop, offset]);
   const total = sections.length;
   const activeIndex = loop.length === 0 ? 0 : offset % total;
@@ -25,9 +41,12 @@ export function useHighlightsCarousel(sections: FeedSectionViewModel[], reducedM
   const canRotate = loop.length > 1;
 
   useEffect(() => setOffset(0), [sections.length]);
-  useEffect(() => () => {
-    if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!canRotate || reducedMotion || isPaused) return;
@@ -51,7 +70,10 @@ export function useHighlightsCarousel(sections: FeedSectionViewModel[], reducedM
   const announce = useCallback(
     (nextOffset: number) => {
       const section = loop[nextOffset]?.section;
-      if (section) setAnnouncement(`Destaque ${(nextOffset % total) + 1} de ${total}: ${section.caption}`);
+      if (section)
+        setAnnouncement(
+          `Destaque ${(nextOffset % total) + 1} de ${total}: ${section.caption}`,
+        );
     },
     [loop, total],
   );
@@ -77,12 +99,15 @@ export function useHighlightsCarousel(sections: FeedSectionViewModel[], reducedM
 
   const onTouchStart = useCallback(() => {
     if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
-    setPause('touch', true);
+    setPause("touch", true);
   }, [setPause]);
 
   const onTouchEnd = useCallback(() => {
     if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
-    touchTimerRef.current = setTimeout(() => setPause('touch', false), FEED_HIGHLIGHTS_TOUCH_RESUME_MS);
+    touchTimerRef.current = setTimeout(
+      () => setPause("touch", false),
+      FEED_HIGHLIGHTS_TOUCH_RESUME_MS,
+    );
   }, [setPause]);
 
   return {

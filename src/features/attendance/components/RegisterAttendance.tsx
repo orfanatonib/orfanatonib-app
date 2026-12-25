@@ -1,5 +1,5 @@
-import { invalidateAttendancePendings } from '@/features/attendance/pendingKeys';
-import { useEffect, useMemo, useState, memo, useCallback } from 'react';
+import { invalidateAttendancePendings } from "@/features/attendance/pendingKeys";
+import { useEffect, useMemo, useState, memo, useCallback } from "react";
 import {
   Alert,
   Box,
@@ -15,27 +15,25 @@ import {
   Button,
   Chip,
   CircularProgress,
-} from '@mui/material';
-import PersonPinCircleIcon from '@mui/icons-material/PersonPinCircle';
-import MenuItem from '@mui/material/MenuItem';
+} from "@mui/material";
+import PersonPinCircleIcon from "@mui/icons-material/PersonPinCircle";
+import MenuItem from "@mui/material/MenuItem";
 
-import { registerAttendance } from '../api';
-import { AttendanceType } from '../types';
+import { registerAttendance } from "../api";
+import { AttendanceType } from "../types";
 import type {
   RegisterAttendanceDto,
   TeamScheduleDto,
-  ValidationResult
-} from '../types';
+  ValidationResult,
+} from "../types";
 import {
   occurrenceKey,
   validateScheduleDates,
   validateAttendanceComment,
   formatScheduleLabel,
-  formatDateBR
-} from '../utils';
-import { useFormSubmit } from '@/hooks/error-handling';
-
-
+  formatDateBR,
+} from "../utils";
+import { useFormSubmit } from "@/hooks/error-handling";
 
 interface Props {
   schedules: TeamScheduleDto[];
@@ -44,9 +42,11 @@ interface Props {
 }
 
 const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
-  const [selectedKey, setSelectedKey] = useState<string>(schedules[0] ? occurrenceKey(schedules[0]) : '');
+  const [selectedKey, setSelectedKey] = useState<string>(
+    schedules[0] ? occurrenceKey(schedules[0]) : "",
+  );
   const [type, setType] = useState<AttendanceType>(AttendanceType.PRESENT);
-  const [comment, setComment] = useState('');
+  const [comment, setComment] = useState("");
 
   const submitAttendance = useCallback(async (data: RegisterAttendanceDto) => {
     await registerAttendance(data);
@@ -55,25 +55,26 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
 
   const { submit, isSubmitting, error, clearError } = useFormSubmit(
     submitAttendance,
-    'register-attendance',
+    "register-attendance",
     {
       showSuccessNotification: true,
-      successMessage: 'Presença registrada com sucesso!',
-    }
+      successMessage: "Presença registrada com sucesso!",
+    },
   );
 
   const selectedSchedule = useMemo(
-    () => schedules.find(s => occurrenceKey(s) === selectedKey),
-    [schedules, selectedKey]
+    () => schedules.find((s) => occurrenceKey(s) === selectedKey),
+    [schedules, selectedKey],
   );
 
   const scheduleKind = (s: TeamScheduleDto) => {
-    const cat = s.category || (s.visitDate ? 'visit' : 'meeting');
-    return cat === 'visit' ? 'Visita' : 'Reunião';
+    const cat = s.category || (s.visitDate ? "visit" : "meeting");
+    return cat === "visit" ? "Visita" : "Reunião";
   };
 
   const scheduleValidation = useMemo((): ValidationResult => {
-    if (!selectedSchedule) return { isValid: false, errors: ['Selecione um evento'] };
+    if (!selectedSchedule)
+      return { isValid: false, errors: ["Selecione um evento"] };
     return validateScheduleDates(selectedSchedule);
   }, [selectedSchedule]);
 
@@ -82,41 +83,62 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
   }, [comment]);
 
   const isFormValid = useMemo(() => {
-    return scheduleValidation.isValid && commentValidation.isValid && !isSubmitting && !disabled;
-  }, [scheduleValidation.isValid, commentValidation.isValid, isSubmitting, disabled]);
+    return (
+      scheduleValidation.isValid &&
+      commentValidation.isValid &&
+      !isSubmitting &&
+      !disabled
+    );
+  }, [
+    scheduleValidation.isValid,
+    commentValidation.isValid,
+    isSubmitting,
+    disabled,
+  ]);
 
   useEffect(() => {
     if (schedules.length > 0) setSelectedKey(occurrenceKey(schedules[0]));
-    else setSelectedKey('');
+    else setSelectedKey("");
   }, [schedules]);
 
-  const handleSubmit = useCallback(async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
 
-    if (!selectedSchedule) {
-      // This would be handled by form validation, but let's be explicit
-      return;
-    }
-
-    if (!scheduleValidation.isValid || !commentValidation.isValid) {
-      return;
-    }
-
-    const dto: RegisterAttendanceDto = {
-      scheduleId: selectedSchedule.id,
-      category: selectedSchedule.category,
-      type,
-      comment: comment.trim() || undefined,
-    };
-
-    const success = await submit(dto);
-    if (success) {
-      setComment('');
-      if (onSuccess) {
-        onSuccess();
+      if (!selectedSchedule) {
+        // This would be handled by form validation, but let's be explicit
+        return;
       }
-    }
-  }, [selectedSchedule, scheduleValidation.isValid, commentValidation.isValid, type, comment, submit, onSuccess]);
+
+      if (!scheduleValidation.isValid || !commentValidation.isValid) {
+        return;
+      }
+
+      const dto: RegisterAttendanceDto = {
+        scheduleId: selectedSchedule.id,
+        category: selectedSchedule.category,
+        type,
+        comment: comment.trim() || undefined,
+      };
+
+      const success = await submit(dto);
+      if (success) {
+        setComment("");
+        if (onSuccess) {
+          onSuccess();
+        }
+      }
+    },
+    [
+      selectedSchedule,
+      scheduleValidation.isValid,
+      commentValidation.isValid,
+      type,
+      comment,
+      submit,
+      onSuccess,
+    ],
+  );
 
   return (
     <Card variant="outlined" sx={{ borderRadius: 3 }}>
@@ -127,10 +149,10 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
               width: 40,
               height: 40,
               borderRadius: 2,
-              bgcolor: 'primary.main',
-              color: 'primary.contrastText',
-              display: 'grid',
-              placeItems: 'center',
+              bgcolor: "primary.main",
+              color: "primary.contrastText",
+              display: "grid",
+              placeItems: "center",
             }}
             aria-hidden="true"
           >
@@ -145,49 +167,63 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
         <Stack spacing={2}>
           <form onSubmit={handleSubmit}>
             <Stack spacing={2}>
-              {schedules.length !== 1 && <TextField
-                select
-                label="Evento do time"
-                value={selectedKey}
-                onChange={e => setSelectedKey(e.target.value)}
-                required
-                size="small"
-                disabled={disabled || schedules.length === 0}
-                error={!scheduleValidation.isValid}
-                helperText={
-                  schedules.length === 0
-                    ? 'Nenhum evento retornado para este time.'
-                    : !scheduleValidation.isValid
-                      ? scheduleValidation.errors.join(', ')
-                      : 'Escolha o evento onde você participou ou faltou.'
-                }
-                aria-describedby="schedule-helper-text"
-                inputProps={{
-                  'aria-label': 'Selecionar evento do time',
-                }}
-              >
-                {schedules.map(s => (
-                  <MenuItem key={occurrenceKey(s)} value={occurrenceKey(s)}>
-                    {formatScheduleLabel(s)}
-                  </MenuItem>
-                ))}
-              </TextField>}
+              {schedules.length !== 1 && (
+                <TextField
+                  select
+                  label="Evento do time"
+                  value={selectedKey}
+                  onChange={(e) => setSelectedKey(e.target.value)}
+                  required
+                  size="small"
+                  disabled={disabled || schedules.length === 0}
+                  error={!scheduleValidation.isValid}
+                  helperText={
+                    schedules.length === 0
+                      ? "Nenhum evento retornado para este time."
+                      : !scheduleValidation.isValid
+                        ? scheduleValidation.errors.join(", ")
+                        : "Escolha o evento onde você participou ou faltou."
+                  }
+                  aria-describedby="schedule-helper-text"
+                  inputProps={{
+                    "aria-label": "Selecionar evento do time",
+                  }}
+                >
+                  {schedules.map((s) => (
+                    <MenuItem key={occurrenceKey(s)} value={occurrenceKey(s)}>
+                      {formatScheduleLabel(s)}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              )}
 
               {selectedSchedule && (
                 <Box
                   sx={{
                     p: 1.5,
                     borderRadius: 2,
-                    bgcolor: 'grey.50',
-                    border: '1px solid',
-                    borderColor: 'divider',
+                    bgcolor: "grey.50",
+                    border: "1px solid",
+                    borderColor: "divider",
                   }}
                 >
-                  <Stack direction="row" alignItems="center" gap={1} flexWrap="wrap">
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    gap={1}
+                    flexWrap="wrap"
+                  >
                     <Chip size="small" label={scheduleKind(selectedSchedule)} />
-                    <Chip size="small" label={`#${selectedSchedule.visitNumber}`} />
+                    <Chip
+                      size="small"
+                      label={`#${selectedSchedule.visitNumber}`}
+                    />
                     <Typography variant="body2" color="text.secondary">
-                      {formatDateBR(selectedSchedule.date || selectedSchedule.visitDate || selectedSchedule.meetingDate)}
+                      {formatDateBR(
+                        selectedSchedule.date ||
+                          selectedSchedule.visitDate ||
+                          selectedSchedule.meetingDate,
+                      )}
                     </Typography>
                   </Stack>
 
@@ -197,11 +233,23 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
                     </Typography>
                   )}
 
-                  {(selectedSchedule.meetingRoom || selectedSchedule.observation) && (
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-                      {selectedSchedule.meetingRoom ? `Sala: ${selectedSchedule.meetingRoom}` : ''}
-                      {selectedSchedule.meetingRoom && selectedSchedule.observation ? ' • ' : ''}
-                      {selectedSchedule.observation ? `Obs.: ${selectedSchedule.observation}` : ''}
+                  {(selectedSchedule.meetingRoom ||
+                    selectedSchedule.observation) && (
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mt: 0.5 }}
+                    >
+                      {selectedSchedule.meetingRoom
+                        ? `Sala: ${selectedSchedule.meetingRoom}`
+                        : ""}
+                      {selectedSchedule.meetingRoom &&
+                      selectedSchedule.observation
+                        ? " • "
+                        : ""}
+                      {selectedSchedule.observation
+                        ? `Obs.: ${selectedSchedule.observation}`
+                        : ""}
                     </Typography>
                   )}
                 </Box>
@@ -226,10 +274,7 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
                   >
                     Presente
                   </ToggleButton>
-                  <ToggleButton
-                    value="absent"
-                    aria-label="Marcar como falta"
-                  >
+                  <ToggleButton value="absent" aria-label="Marcar como falta">
                     Falta
                   </ToggleButton>
                 </ToggleButtonGroup>
@@ -239,7 +284,7 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
                 label="Comentário (opcional)"
                 placeholder="Ex.: Cheguei 10 minutos antes / estava doente"
                 value={comment}
-                onChange={e => setComment(e.target.value)}
+                onChange={(e) => setComment(e.target.value)}
                 size="small"
                 multiline
                 minRows={2}
@@ -247,13 +292,13 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
                 error={!commentValidation.isValid}
                 helperText={
                   !commentValidation.isValid
-                    ? commentValidation.errors.join(', ')
+                    ? commentValidation.errors.join(", ")
                     : `${comment.length}/500 caracteres`
                 }
                 inputProps={{
                   maxLength: 500,
-                  'aria-label': 'Comentário opcional sobre presença',
-                  'aria-describedby': 'comment-helper-text'
+                  "aria-label": "Comentário opcional sobre presença",
+                  "aria-describedby": "comment-helper-text",
                 }}
                 aria-describedby="comment-helper-text"
               />
@@ -265,10 +310,18 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
                 sx={{ minHeight: 44 }}
                 variant="contained"
                 disabled={!isFormValid || !selectedKey || isSubmitting}
-                startIcon={isSubmitting ? <CircularProgress size={16} color="inherit" /> : null}
-                aria-label={isSubmitting ? 'Enviando registro de presença' : 'Registrar presença no evento selecionado'}
+                startIcon={
+                  isSubmitting ? (
+                    <CircularProgress size={16} color="inherit" />
+                  ) : null
+                }
+                aria-label={
+                  isSubmitting
+                    ? "Enviando registro de presença"
+                    : "Registrar presença no evento selecionado"
+                }
               >
-                {isSubmitting ? 'Enviando...' : 'Registrar Presença'}
+                {isSubmitting ? "Enviando..." : "Registrar Presença"}
               </Button>
             </Stack>
           </form>
@@ -284,6 +337,6 @@ const RegisterAttendance = ({ schedules, disabled, onSuccess }: Props) => {
   );
 };
 
-RegisterAttendance.displayName = 'RegisterAttendance';
+RegisterAttendance.displayName = "RegisterAttendance";
 
 export default memo(RegisterAttendance);

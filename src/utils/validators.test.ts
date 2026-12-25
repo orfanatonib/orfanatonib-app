@@ -10,9 +10,19 @@ describe("e-mail", () => {
   });
 
   it.each([
-    ["ana@exemplo.com", true], ["  ANA@exemplo.com.br ", true], ["a.b+c@x.co", true],
-    ["ana@exemplo", false], ["ana exemplo@x.com", false], ["@x.com", false], ["ana@.com", false], ["", false], [null, false], [123, false],
-  ])("isValidEmail(%s) = %s", (input, expected) => expect(isValidEmail(input)).toBe(expected));
+    ["ana@exemplo.com", true],
+    ["  ANA@exemplo.com.br ", true],
+    ["a.b+c@x.co", true],
+    ["ana@exemplo", false],
+    ["ana exemplo@x.com", false],
+    ["@x.com", false],
+    ["ana@.com", false],
+    ["", false],
+    [null, false],
+    [123, false],
+  ])("isValidEmail(%s) = %s", (input, expected) =>
+    expect(isValidEmail(input)).toBe(expected),
+  );
 
   it("EMAIL_REGEX exige um ponto depois do @", () => {
     expect(EMAIL_REGEX.test("a@b.c")).toBe(true);

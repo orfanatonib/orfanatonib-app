@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import { getContentPackages } from '../api';
-import type { ContentPackagesState, QueryContentPackagesParams } from '../types';
+import { getContentPackages } from "../api";
+import type {
+  ContentPackagesState,
+  QueryContentPackagesParams,
+} from "../types";
 
 const INITIAL_STATE: ContentPackagesState = {
   packages: [],

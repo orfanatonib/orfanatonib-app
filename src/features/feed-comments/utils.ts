@@ -1,29 +1,37 @@
-import { MediaType } from '@/store/slices/types';
-import type { MediaItem } from '@/store/slices/types';
-import { getMediaPreviewUrl } from '@/utils/getMediaPreviewUrl';
-import { ADMIN_SORT_FILTER_KEY } from '@/components/common/admin-shell/constants';
-import { splitSort } from '@/components/common/admin-shell/listQuery';
-import type { AdminListParams } from '@/components/common/admin-shell/types';
-import { FEED_COMMENTS_MAX_LENGTH, FEED_COMMENT_FILTER_KEYS, FEED_COMMENT_STATUS_LABELS } from './constants';
-import { FeedCommentStatus } from './types';
+import { MediaType } from "@/store/slices/types";
+import type { MediaItem } from "@/store/slices/types";
+import { getMediaPreviewUrl } from "@/utils/getMediaPreviewUrl";
+import { ADMIN_SORT_FILTER_KEY } from "@/components/common/admin-shell/constants";
+import { splitSort } from "@/components/common/admin-shell/listQuery";
+import type { AdminListParams } from "@/components/common/admin-shell/types";
+import {
+  FEED_COMMENTS_MAX_LENGTH,
+  FEED_COMMENT_FILTER_KEYS,
+  FEED_COMMENT_STATUS_LABELS,
+} from "./constants";
+import { FeedCommentStatus } from "./types";
 import type {
   FeedCommentCover,
   FeedCommentStatusFilter,
   ModerationFeedCommentsQuery,
-} from './types';
+} from "./types";
 
 export function isFeedCommentStatus(value: string): value is FeedCommentStatus {
   return Object.values(FeedCommentStatus).some((status) => status === value);
 }
 
 export function toStatusFilter(value: string): FeedCommentStatusFilter {
-  return isFeedCommentStatus(value) ? value : '';
+  return isFeedCommentStatus(value) ? value : "";
 }
 
 /** Parâmetros da lista administrativa → query da fila de moderação (só o que foi preenchido). */
-export function toModerationQuery(params: AdminListParams): ModerationFeedCommentsQuery {
+export function toModerationQuery(
+  params: AdminListParams,
+): ModerationFeedCommentsQuery {
   const term = params.search.trim();
-  const status = toStatusFilter(params.filters[FEED_COMMENT_FILTER_KEYS.STATUS] ?? '');
+  const status = toStatusFilter(
+    params.filters[FEED_COMMENT_FILTER_KEYS.STATUS] ?? "",
+  );
   const createdFrom = params.filters[FEED_COMMENT_FILTER_KEYS.CREATED_FROM];
   const createdTo = params.filters[FEED_COMMENT_FILTER_KEYS.CREATED_TO];
   const { sortBy, order } = splitSort(params.filters[ADMIN_SORT_FILTER_KEY]);
@@ -49,11 +57,13 @@ export function isAwaitingOrRejected(status: FeedCommentStatus): boolean {
 }
 
 /** URL da miniatura da publicação; `null` para vídeo ou sem capa. */
-export function getCoverPreviewUrl(cover: FeedCommentCover | null): string | null {
+export function getCoverPreviewUrl(
+  cover: FeedCommentCover | null,
+): string | null {
   if (!cover?.url || cover.mediaType === MediaType.VIDEO) return null;
   const media: MediaItem = {
-    title: cover.title ?? '',
-    description: cover.description ?? '',
+    title: cover.title ?? "",
+    description: cover.description ?? "",
     mediaType: cover.mediaType,
     uploadType: cover.uploadType,
     platformType: cover.platformType,
@@ -69,19 +79,19 @@ export function isVideoCover(cover: FeedCommentCover | null): boolean {
 
 export function formatFeedCommentDate(value: string): string {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
 }
 
 /** Valida o motivo da reprovação: `null` quando serve. */
-export function validateRejectionReason(reason: string): 'required' | null {
-  return reason.trim().length === 0 ? 'required' : null;
+export function validateRejectionReason(reason: string): "required" | null {
+  return reason.trim().length === 0 ? "required" : null;
 }
 
 export function clampBadgeCount(count: number, max: number): string {

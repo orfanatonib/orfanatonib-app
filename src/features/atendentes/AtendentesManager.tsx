@@ -2,7 +2,11 @@ import React from "react";
 import { Alert, Button, Snackbar } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import GavelIcon from "@mui/icons-material/Gavel";
-import { AdminCardGrid, AdminListScreen, useAdminList } from "@/components/common/admin-shell";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
 import type { AdminFilterField } from "@/components/common/admin-shell";
 import DeleteConfirmationModal from "@/components/common/DeleteConfirmationModal";
 import MediaDocumentPreviewModal from "@/utils/MediaDocumentPreviewModal";
@@ -40,23 +44,40 @@ const FIELDS: AdminFilterField[] = [
     key: K.ATTENDABLE_TYPE,
     label: ATENDENTES_LABELS.FILTER_LINK,
     allLabel: ATENDENTES_LABELS.FILTER_LINK_ALL,
-    options: ATENDENTE_LINK_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: ATENDENTE_LINK_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
   {
     kind: "select",
     key: K.DOCUMENTS,
     label: ATENDENTES_LABELS.FILTER_DOCUMENTS,
     allLabel: ATENDENTES_LABELS.FILTER_DOCUMENTS_ALL,
-    options: ATENDENTE_DOCUMENTS_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: ATENDENTE_DOCUMENTS_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
-  { kind: "date", key: K.CREATED_FROM, label: ATENDENTES_LABELS.FILTER_CREATED_FROM },
-  { kind: "date", key: K.CREATED_TO, label: ATENDENTES_LABELS.FILTER_CREATED_TO },
+  {
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: ATENDENTES_LABELS.FILTER_CREATED_FROM,
+  },
+  {
+    kind: "date",
+    key: K.CREATED_TO,
+    label: ATENDENTES_LABELS.FILTER_CREATED_TO,
+  },
   {
     kind: "select",
     key: K.SORT,
     label: ATENDENTES_LABELS.FILTER_SORT,
     allLabel: null,
-    options: ATENDENTE_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: ATENDENTE_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -72,40 +93,70 @@ export default function AtendentesManager() {
   });
   const { reload } = list;
 
-  const [snack, setSnack] = React.useState<{ open: boolean; message: string; severity: SnackSeverity }>({
+  const [snack, setSnack] = React.useState<{
+    open: boolean;
+    message: string;
+    severity: SnackSeverity;
+  }>({
     open: false,
     message: "",
     severity: "success",
   });
-  const showSnack = React.useCallback((message: string, severity: SnackSeverity = "success") => {
-    setSnack({ open: true, message, severity });
-  }, []);
+  const showSnack = React.useCallback(
+    (message: string, severity: SnackSeverity = "success") => {
+      setSnack({ open: true, message, severity });
+    },
+    [],
+  );
   const closeSnack = (_?: unknown, reason?: string) => {
     if (reason === "clickaway") return;
     setSnack((current) => ({ ...current, open: false }));
   };
 
-  const [viewing, setViewing] = React.useState<AtendenteResponseDto | null>(null);
-  const [editing, setEditing] = React.useState<AtendenteResponseDto | null>(null);
+  const [viewing, setViewing] = React.useState<AtendenteResponseDto | null>(
+    null,
+  );
+  const [editing, setEditing] = React.useState<AtendenteResponseDto | null>(
+    null,
+  );
   const [creating, setCreating] = React.useState(false);
-  const [deleting, setDeleting] = React.useState<AtendenteResponseDto | null>(null);
-  const [pdfPreviewMedia, setPdfPreviewMedia] = React.useState<MediaItem | null>(null);
+  const [deleting, setDeleting] = React.useState<AtendenteResponseDto | null>(
+    null,
+  );
+  const [pdfPreviewMedia, setPdfPreviewMedia] =
+    React.useState<MediaItem | null>(null);
 
   /**
    * O PDF de antecedente é privado: a URL da lista é assinada e vale poucos minutos. Ao abrir, busca uma URL nova
    * (a da lista pode ter vencido se a tela ficou aberta); se a busca falhar, usa a que já tinha.
    */
-  const openPdfPreview = async (atendente: AtendenteResponseDto, scope: PdfScope, fallback: AtendentePdf) => {
+  const openPdfPreview = async (
+    atendente: AtendenteResponseDto,
+    scope: PdfScope,
+    fallback: AtendentePdf,
+  ) => {
     try {
       const fresh = await apiGetAtendente(atendente.id);
-      setPdfPreviewMedia(pdfToMediaItem((scope === "estadual" ? fresh.pdfEstadual : fresh.pdfFederal) ?? fallback, scope));
+      setPdfPreviewMedia(
+        pdfToMediaItem(
+          (scope === "estadual" ? fresh.pdfEstadual : fresh.pdfFederal) ??
+            fallback,
+          scope,
+        ),
+      );
     } catch {
       setPdfPreviewMedia(pdfToMediaItem(fallback, scope));
     }
   };
 
-  const { dialogLoading, dialogError, setDialogError, handleCreate, handleUpdate, handleDelete } =
-    useAtendenteMutations(reload);
+  const {
+    dialogLoading,
+    dialogError,
+    setDialogError,
+    handleCreate,
+    handleUpdate,
+    handleDelete,
+  } = useAtendenteMutations(reload);
 
   const handleConfirmDelete = async () => {
     if (!deleting) return;
@@ -121,14 +172,19 @@ export default function AtendentesManager() {
   const handleFormSubmit = async (
     data: CreateAtendenteDto | UpdateAtendenteDto,
     files: AtendenteFiles,
-    options?: { updateId?: string }
+    options?: { updateId?: string },
   ) => {
     if (options?.updateId) {
-      await handleUpdate(options.updateId, data as UpdateAtendenteDto, files, () =>
-        showSnack(ATENDENTES_LABELS.UPDATED_OK, "success")
+      await handleUpdate(
+        options.updateId,
+        data as UpdateAtendenteDto,
+        files,
+        () => showSnack(ATENDENTES_LABELS.UPDATED_OK, "success"),
       );
     } else {
-      await handleCreate(data as CreateAtendenteDto, files, () => showSnack(ATENDENTES_LABELS.CREATED_OK, "success"));
+      await handleCreate(data as CreateAtendenteDto, files, () =>
+        showSnack(ATENDENTES_LABELS.CREATED_OK, "success"),
+      );
     }
   };
 
@@ -156,7 +212,12 @@ export default function AtendentesManager() {
           startIcon={<AddIcon />}
           onClick={() => setCreating(true)}
           fullWidth
-          sx={{ minHeight: 44, textTransform: "none", fontWeight: 600, whiteSpace: "nowrap" }}
+          sx={{
+            minHeight: 44,
+            textTransform: "none",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+          }}
         >
           {ATENDENTES_LABELS.CREATE}
         </Button>
@@ -184,7 +245,9 @@ export default function AtendentesManager() {
             open={!!viewing}
             onClose={handleCloseDialogs}
             atendente={viewing}
-            onPreviewPdf={(pdf, label) => setPdfPreviewMedia(pdfToMediaItem(pdf, label))}
+            onPreviewPdf={(pdf, label) =>
+              setPdfPreviewMedia(pdfToMediaItem(pdf, label))
+            }
           />
 
           <MediaDocumentPreviewModal
@@ -203,7 +266,8 @@ export default function AtendentesManager() {
             description={
               <span>
                 Tem certeza que deseja excluir o antecedente criminal de{" "}
-                <strong>{deleting ? displayNameOf(deleting) : ""}</strong>? {ATENDENTES_LABELS.DELETE_WARNING}
+                <strong>{deleting ? displayNameOf(deleting) : ""}</strong>?{" "}
+                {ATENDENTES_LABELS.DELETE_WARNING}
               </span>
             }
           />
@@ -214,7 +278,13 @@ export default function AtendentesManager() {
             onClose={closeSnack}
             anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
           >
-            <Alert data-testid={`${P}-snackbar`} elevation={6} variant="filled" onClose={closeSnack} severity={snack.severity}>
+            <Alert
+              data-testid={`${P}-snackbar`}
+              elevation={6}
+              variant="filled"
+              onClose={closeSnack}
+              severity={snack.severity}
+            >
               {snack.message}
             </Alert>
           </Snackbar>

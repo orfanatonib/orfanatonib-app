@@ -1,8 +1,8 @@
-import type { ThemeOptions } from '@mui/material/styles';
+import type { ThemeOptions } from "@mui/material/styles";
 
-import { colors } from './colors';
+import { colors } from "./colors";
 
-export const typography: ThemeOptions['typography'] = {
+export const typography: ThemeOptions["typography"] = {
   fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
   h1: {
     color: colors.secondary,

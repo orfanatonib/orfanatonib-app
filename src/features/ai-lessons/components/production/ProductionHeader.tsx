@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useState } from "react";
 import {
   Box,
   Button,
@@ -13,13 +13,24 @@ import {
   Stack,
   Tooltip,
   Typography,
-} from '@mui/material';
-import { ArrowForward, DeleteOutline, MoreVert, RateReview } from '@mui/icons-material';
-import { LESSON_STATUS_PRESENTATION } from '../../presentation.constants';
-import { PRODUCTION_HEADER_ACTIONS_WIDTH, PRODUCTION_TEXTS } from '../../production.constants';
-import { ProductionHeaderTarget, type ProductionHeaderProps } from '../../production.types';
-import { LessonCategory } from '../../types';
-import { formatLessonBadgeLabel } from '../../utils';
+} from "@mui/material";
+import {
+  ArrowForward,
+  DeleteOutline,
+  MoreVert,
+  RateReview,
+} from "@mui/icons-material";
+import { LESSON_STATUS_PRESENTATION } from "../../presentation.constants";
+import {
+  PRODUCTION_HEADER_ACTIONS_WIDTH,
+  PRODUCTION_TEXTS,
+} from "../../production.constants";
+import {
+  ProductionHeaderTarget,
+  type ProductionHeaderProps,
+} from "../../production.types";
+import { LessonCategory } from "../../types";
+import { formatLessonBadgeLabel } from "../../utils";
 
 /** Lesson identity, overall progress and the one thing to do next. */
 export function ProductionHeader({
@@ -35,7 +46,8 @@ export function ProductionHeader({
   const menuId = useId();
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const status = LESSON_STATUS_PRESENTATION[lesson.status];
-  const nextStage = step.target === ProductionHeaderTarget.STAGE ? step.stage : null;
+  const nextStage =
+    step.target === ProductionHeaderTarget.STAGE ? step.stage : null;
 
   return (
     <Paper
@@ -45,26 +57,36 @@ export function ProductionHeader({
         p: { xs: 2, md: 3 },
         mb: 3,
         borderRadius: 4,
-        border: '1px solid',
-        borderColor: 'divider',
-        bgcolor: 'background.paper',
+        border: "1px solid",
+        borderColor: "divider",
+        bgcolor: "background.paper",
         // Two columns on desktop: the title takes what is left and the actions have a
         // fixed width, so they never squeeze the title into a few words per line.
-        display: 'grid',
+        display: "grid",
         gridTemplateColumns: {
-          xs: 'minmax(0, 1fr)',
+          xs: "minmax(0, 1fr)",
           md: `minmax(0, 1fr) ${PRODUCTION_HEADER_ACTIONS_WIDTH}px`,
         },
         gap: { xs: 2, md: 3 },
-        alignItems: 'center',
+        alignItems: "center",
       }}
     >
       <Box sx={{ minWidth: 0 }}>
-        <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1} sx={{ mb: 1 }}>
+        <Stack
+          direction="row"
+          flexWrap="wrap"
+          alignItems="center"
+          gap={1}
+          sx={{ mb: 1 }}
+        >
           <Chip
             label={formatLessonBadgeLabel(lesson)}
             size="small"
-            color={lesson.category === LessonCategory.SPECIAL ? 'secondary' : 'primary'}
+            color={
+              lesson.category === LessonCategory.SPECIAL
+                ? "secondary"
+                : "primary"
+            }
             sx={{ fontWeight: 800, borderRadius: 1.5 }}
           />
           <Chip
@@ -80,10 +102,10 @@ export function ProductionHeader({
           component="h1"
           color="text.primary"
           sx={{
-            fontSize: { xs: '1.2rem', md: '1.5rem' },
+            fontSize: { xs: "1.2rem", md: "1.5rem" },
             fontWeight: 800,
             lineHeight: 1.25,
-            overflowWrap: 'anywhere',
+            overflowWrap: "anywhere",
           }}
         >
           {lesson.theme}
@@ -92,41 +114,55 @@ export function ProductionHeader({
           variant="body2"
           color="text.secondary"
           fontWeight={600}
-          sx={{ overflowWrap: 'anywhere', mt: 0.5 }}
+          sx={{ overflowWrap: "anywhere", mt: 0.5 }}
         >
           {lesson.biblicalReference}
         </Typography>
 
-        {lesson.category === LessonCategory.SPECIAL && lesson.specialContext && (
-          <Typography
-            data-testid="ai-lesson-special-context"
-            variant="body2"
-            color="text.secondary"
-            sx={{ overflowWrap: 'anywhere', mt: 0.5, fontStyle: 'italic' }}
-          >
-            {PRODUCTION_TEXTS.specialContextPrefix} {lesson.specialContext}
-          </Typography>
-        )}
+        {lesson.category === LessonCategory.SPECIAL &&
+          lesson.specialContext && (
+            <Typography
+              data-testid="ai-lesson-special-context"
+              variant="body2"
+              color="text.secondary"
+              sx={{ overflowWrap: "anywhere", mt: 0.5, fontStyle: "italic" }}
+            >
+              {PRODUCTION_TEXTS.specialContextPrefix} {lesson.specialContext}
+            </Typography>
+          )}
 
         {lesson.editorialPurpose && (
           <Typography
             data-testid="ai-lesson-editorial-purpose"
             variant="body2"
             color="text.secondary"
-            sx={{ overflowWrap: 'anywhere', mt: 0.5, fontStyle: 'italic' }}
+            sx={{ overflowWrap: "anywhere", mt: 0.5, fontStyle: "italic" }}
           >
             {PRODUCTION_TEXTS.editorialPurposePrefix} {lesson.editorialPurpose}
           </Typography>
         )}
 
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
-          Criada em {new Date(lesson.createdAt).toLocaleString('pt-BR')} · Atualizada em{' '}
-          {new Date(lesson.updatedAt).toLocaleString('pt-BR')}
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: "block", mt: 0.5 }}
+        >
+          Criada em {new Date(lesson.createdAt).toLocaleString("pt-BR")} ·
+          Atualizada em {new Date(lesson.updatedAt).toLocaleString("pt-BR")}
         </Typography>
 
         <Box sx={{ mt: 2, maxWidth: 560 }}>
-          <Stack direction="row" justifyContent="space-between" gap={1} sx={{ mb: 0.75 }}>
-            <Typography variant="caption" fontWeight={700} color="text.secondary">
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            gap={1}
+            sx={{ mb: 0.75 }}
+          >
+            <Typography
+              variant="caption"
+              fontWeight={700}
+              color="text.secondary"
+            >
               {PRODUCTION_TEXTS.progressLabel}
             </Typography>
             <Typography
@@ -134,9 +170,9 @@ export function ProductionHeader({
               variant="caption"
               fontWeight={800}
               color="text.primary"
-              sx={{ textAlign: 'right' }}
+              sx={{ textAlign: "right" }}
             >
-              {progress.count}/{progress.total}{' '}
+              {progress.count}/{progress.total}{" "}
               {progress.finalReview
                 ? PRODUCTION_TEXTS.progressApproved
                 : PRODUCTION_TEXTS.progressCompleted}
@@ -145,14 +181,18 @@ export function ProductionHeader({
           <LinearProgress
             variant="determinate"
             value={progress.percent}
-            color={progress.percent === 100 ? 'success' : 'primary'}
+            color={progress.percent === 100 ? "success" : "primary"}
             aria-label={PRODUCTION_TEXTS.progressLabel}
             sx={{ height: 8, borderRadius: 4 }}
           />
         </Box>
       </Box>
 
-      <Stack data-testid="ai-lesson-header-actions" spacing={1} sx={{ minWidth: 0 }}>
+      <Stack
+        data-testid="ai-lesson-header-actions"
+        spacing={1}
+        sx={{ minWidth: 0 }}
+      >
         <Stack direction="row" spacing={1} alignItems="center">
           {nextStage ? (
             <Button
@@ -160,7 +200,13 @@ export function ProductionHeader({
               variant="contained"
               endIcon={<ArrowForward />}
               onClick={() => onOpenStage(nextStage)}
-              sx={{ flex: 1, minWidth: 0, minHeight: 48, borderRadius: 2.5, fontWeight: 700 }}
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                minHeight: 48,
+                borderRadius: 2.5,
+                fontWeight: 700,
+              }}
             >
               {step.label}
             </Button>
@@ -170,7 +216,13 @@ export function ProductionHeader({
               variant="contained"
               startIcon={<RateReview />}
               onClick={onGoToReview}
-              sx={{ flex: 1, minWidth: 0, minHeight: 48, borderRadius: 2.5, fontWeight: 700 }}
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                minHeight: 48,
+                borderRadius: 2.5,
+                fontWeight: 700,
+              }}
             >
               {PRODUCTION_TEXTS.goToReview}
             </Button>
@@ -184,7 +236,7 @@ export function ProductionHeader({
                   aria-label={PRODUCTION_TEXTS.moreActions}
                   aria-haspopup="menu"
                   aria-controls={menuAnchor ? menuId : undefined}
-                  aria-expanded={menuAnchor ? 'true' : undefined}
+                  aria-expanded={menuAnchor ? "true" : undefined}
                   onClick={(event) => setMenuAnchor(event.currentTarget)}
                   sx={{ width: 48, height: 48, flexShrink: 0 }}
                 >
@@ -197,8 +249,8 @@ export function ProductionHeader({
                 anchorEl={menuAnchor}
                 open={Boolean(menuAnchor)}
                 onClose={() => setMenuAnchor(null)}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+                transformOrigin={{ vertical: "top", horizontal: "right" }}
               >
                 <MenuItem
                   data-testid="ai-lesson-delete-button"
@@ -207,9 +259,9 @@ export function ProductionHeader({
                     setMenuAnchor(null);
                     onDelete();
                   }}
-                  sx={{ minHeight: 44, color: 'error.main' }}
+                  sx={{ minHeight: 44, color: "error.main" }}
                 >
-                  <ListItemIcon sx={{ color: 'inherit' }}>
+                  <ListItemIcon sx={{ color: "inherit" }}>
                     <DeleteOutline fontSize="small" />
                   </ListItemIcon>
                   <ListItemText>{PRODUCTION_TEXTS.deleteLesson}</ListItemText>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Alert,
   Box,
@@ -12,12 +12,12 @@ import {
   Skeleton,
   Stack,
   Typography,
-} from '@mui/material';
-import { getAllPendings } from '../api';
-import { EventCategory } from '../types';
-import type { PendingForLeaderDto, TeamPendingsDto } from '../types';
-import { attendanceErrorMessage } from '../errors';
-import { formatDayBR } from 'utils/dateUtils';
+} from "@mui/material";
+import { getAllPendings } from "../api";
+import { EventCategory } from "../types";
+import type { PendingForLeaderDto, TeamPendingsDto } from "../types";
+import { attendanceErrorMessage } from "../errors";
+import { formatDayBR } from "utils/dateUtils";
 
 interface Props {
   teamId?: string;
@@ -26,7 +26,7 @@ interface Props {
 
 const formatScheduleLabel = (pending: PendingForLeaderDto) => {
   const readableDate = formatDayBR(pending.date);
-  const kind = pending.category === EventCategory.VISIT ? 'Visita' : 'Reunião';
+  const kind = pending.category === EventCategory.VISIT ? "Visita" : "Reunião";
   return `${kind} #${pending.visitNumber} • ${readableDate}`;
 };
 
@@ -42,11 +42,11 @@ const PendingLeader = ({ teamId, disabled }: Props) => {
       const res = await getAllPendings();
       let leaderPendings = res.leaderPendings;
       if (teamId) {
-        leaderPendings = leaderPendings.filter(tp => tp.teamId === teamId);
+        leaderPendings = leaderPendings.filter((tp) => tp.teamId === teamId);
       }
       setTeamPendings(leaderPendings);
     } catch (err: unknown) {
-      const message = attendanceErrorMessage(err, 'Erro ao buscar pendências.');
+      const message = attendanceErrorMessage(err, "Erro ao buscar pendências.");
       setError(message);
       setTeamPendings([]);
     } finally {
@@ -54,7 +54,10 @@ const PendingLeader = ({ teamId, disabled }: Props) => {
     }
   };
 
-  const totalPendings = teamPendings.reduce((acc, tp) => acc + tp.pendings.length, 0);
+  const totalPendings = teamPendings.reduce(
+    (acc, tp) => acc + tp.pendings.length,
+    0,
+  );
 
   return (
     <Card variant="outlined">
@@ -73,9 +76,11 @@ const PendingLeader = ({ teamId, disabled }: Props) => {
             variant="contained"
             onClick={handleFetch}
             disabled={loading || disabled}
-            startIcon={loading ? <CircularProgress size={16} color="inherit" /> : null}
+            startIcon={
+              loading ? <CircularProgress size={16} color="inherit" /> : null
+            }
           >
-            {loading ? 'Buscando...' : 'Buscar pendências'}
+            {loading ? "Buscando..." : "Buscar pendências"}
           </Button>
 
           {error && (
@@ -86,8 +91,8 @@ const PendingLeader = ({ teamId, disabled }: Props) => {
 
           {loading && (
             <Stack spacing={2}>
-              {[1, 2].map(i => (
-                <Card key={i} variant="outlined" sx={{ bgcolor: 'grey.50' }}>
+              {[1, 2].map((i) => (
+                <Card key={i} variant="outlined" sx={{ bgcolor: "grey.50" }}>
                   <CardContent>
                     <Stack spacing={1}>
                       <Skeleton width={180} height={24} />
@@ -108,45 +113,60 @@ const PendingLeader = ({ teamId, disabled }: Props) => {
           )}
 
           {!loading && totalPendings > 0 && (
-          <Stack spacing={3}>
-            {teamPendings.map(team => (
-              <Box key={team.teamId}>
-                <Typography variant="subtitle1" fontWeight="bold" sx={{ mb: 1 }}>
-                  {team.teamName} • {team.shelterName}
-                </Typography>
-                <Stack spacing={2}>
-                  {team.pendings.map(pending => (
-                    <Card key={`${pending.scheduleId}-${pending.category}`} variant="outlined" sx={{ bgcolor: 'grey.50' }}>
-                      <CardContent>
-                        <Stack spacing={1}>
-                          <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-                            <Typography variant="subtitle1">{formatScheduleLabel(pending)}</Typography>
-                          </Stack>
-                          <Typography variant="body2" color="text.secondary">
-                            {pending.location}
-                          </Typography>
-                          <Typography variant="body2" color="text.secondary">
-                            {pending.lessonContent}
-                          </Typography>
+            <Stack spacing={3}>
+              {teamPendings.map((team) => (
+                <Box key={team.teamId}>
+                  <Typography
+                    variant="subtitle1"
+                    fontWeight="bold"
+                    sx={{ mb: 1 }}
+                  >
+                    {team.teamName} • {team.shelterName}
+                  </Typography>
+                  <Stack spacing={2}>
+                    {team.pendings.map((pending) => (
+                      <Card
+                        key={`${pending.scheduleId}-${pending.category}`}
+                        variant="outlined"
+                        sx={{ bgcolor: "grey.50" }}
+                      >
+                        <CardContent>
+                          <Stack spacing={1}>
+                            <Stack
+                              direction="row"
+                              gap={1}
+                              alignItems="center"
+                              flexWrap="wrap"
+                            >
+                              <Typography variant="subtitle1">
+                                {formatScheduleLabel(pending)}
+                              </Typography>
+                            </Stack>
+                            <Typography variant="body2" color="text.secondary">
+                              {pending.location}
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary">
+                              {pending.lessonContent}
+                            </Typography>
 
-                          <List dense disablePadding>
-                            {pending.pendingMembers.map(member => (
-                              <ListItem key={member.memberId} disableGutters>
-                                <ListItemText
-                                  primary={member.memberName}
-                                  secondary={member.memberEmail}
-                                />
-                              </ListItem>
-                            ))}
-                          </List>
-                        </Stack>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </Stack>
-              </Box>
-            ))}
-          </Stack>
+                            <List dense disablePadding>
+                              {pending.pendingMembers.map((member) => (
+                                <ListItem key={member.memberId} disableGutters>
+                                  <ListItemText
+                                    primary={member.memberName}
+                                    secondary={member.memberEmail}
+                                  />
+                                </ListItem>
+                              ))}
+                            </List>
+                          </Stack>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </Stack>
+                </Box>
+              ))}
+            </Stack>
           )}
         </Stack>
       </CardContent>

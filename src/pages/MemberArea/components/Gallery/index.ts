@@ -1,1 +1,1 @@
-export { default as MemberGalleryGrid } from './MemberGalleryGrid';
+export { default as MemberGalleryGrid } from "./MemberGalleryGrid";

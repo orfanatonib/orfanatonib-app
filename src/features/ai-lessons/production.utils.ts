@@ -1,6 +1,6 @@
-import { AI_PROVIDER_LABELS } from '@/features/ai-providers/constants';
-import type { AiProviderSettings } from '@/features/ai-providers/types';
-import { matchingAiProviderProfile } from '@/features/ai-providers/utils';
+import { AI_PROVIDER_LABELS } from "@/features/ai-providers/constants";
+import type { AiProviderSettings } from "@/features/ai-providers/types";
+import { matchingAiProviderProfile } from "@/features/ai-providers/utils";
 import {
   DEFAULT_LESSON_VISUAL_STYLE,
   FINAL_REVIEW_LESSON_STATUSES,
@@ -11,16 +11,16 @@ import {
   STORY_VISUAL_MIN_QUANTITY,
   STUDIO_STAGE_QUERY_PARAM,
   getStudioStageOrder,
-} from './constants';
-import { studioSnapshotKey } from './draftStorage';
-import { hubNextStep, hubStageLabel } from './hub.utils';
+} from "./constants";
+import { studioSnapshotKey } from "./draftStorage";
+import { hubNextStep, hubStageLabel } from "./hub.utils";
 import {
   AI_PROVIDER_PROFILE_CAPTIONS,
   PRODUCTION_INSTRUCTIONS_KEY_SUFFIX,
   PRODUCTION_SAVE_SHORTCUT_KEY,
   PRODUCTION_STEP_ACTIONS,
   PRODUCTION_TEXTS,
-} from './production.constants';
+} from "./production.constants";
 import {
   InstructionsOutcome,
   ProductionHeaderTarget,
@@ -31,7 +31,7 @@ import {
   type ProductionProgress,
   type SaveShortcutEvent,
   type VisualConfigForm,
-} from './production.types';
+} from "./production.types";
 import {
   LessonStageStatus,
   LessonVisualOrientation,
@@ -41,8 +41,8 @@ import {
   type Lesson,
   type LessonStage,
   type LessonStageType,
-} from './types';
-import { parseStageType } from './utils';
+} from "./types";
+import { parseStageType } from "./utils";
 
 /**
  * Pure rules of the lesson production screen: which action is highlighted, what
@@ -50,7 +50,9 @@ import { parseStageType } from './utils';
  */
 
 /** The producer already signed this item off (it may be with the reviewer or approved). */
-export function isProductionCompleted(stage: Pick<LessonStage, 'status'> | undefined): boolean {
+export function isProductionCompleted(
+  stage: Pick<LessonStage, "status"> | undefined,
+): boolean {
   return Boolean(stage && PRODUCTION_COMPLETED_STATUSES.includes(stage.status));
 }
 
@@ -60,16 +62,16 @@ export function isProductionCompleted(stage: Pick<LessonStage, 'status'> | undef
  * too, but a save sends it back to "Em produção", so it comes back here on its own.
  */
 export function canCompleteProductionStage(
-  stage: Pick<LessonStage, 'status'> | undefined,
+  stage: Pick<LessonStage, "status"> | undefined,
   allowed: boolean,
-  layoutOverflow: boolean
+  layoutOverflow: boolean,
 ): boolean {
   return allowed && !layoutOverflow && !isProductionCompleted(stage);
 }
 
 /** Why "Concluir item" is unavailable, when the producer can do something about it. */
 export function completeBlockedReason(input: {
-  stage: Pick<LessonStage, 'status'> | undefined;
+  stage: Pick<LessonStage, "status"> | undefined;
   layoutOverflow: boolean;
   hasDrafts: boolean;
 }): string | null {
@@ -85,13 +87,18 @@ export function completeBlockedReason(input: {
  * replaces content that already exists.
  */
 export function productionStagePrimaryAction(input: {
-  stage: Pick<LessonStage, 'status' | 'currentVersionId'> | undefined;
+  stage: Pick<LessonStage, "status" | "currentVersionId"> | undefined;
   /** This item has an edit that was not saved yet. */
   edited: boolean;
   generating: boolean;
 }): ProductionStageAction | null {
   const { stage } = input;
-  if (!stage || input.generating || stage.status === LessonStageStatus.GENERATING) return null;
+  if (
+    !stage ||
+    input.generating ||
+    stage.status === LessonStageStatus.GENERATING
+  )
+    return null;
   if (input.edited) return ProductionStageAction.SAVE;
   if (!stage.currentVersionId) return ProductionStageAction.GENERATE;
   if (isProductionCompleted(stage)) return null;
@@ -107,13 +114,19 @@ export function productionHeaderStep(lesson: Lesson): ProductionHeaderStep {
   const step = hubNextStep(lesson);
   const stage = PRODUCTION_STEP_ACTIONS.includes(step.action)
     ? parseStageType(
-        new URLSearchParams(step.href.split('?')[1] ?? '').get(STUDIO_STAGE_QUERY_PARAM),
-        getStudioStageOrder(lesson.category)
+        new URLSearchParams(step.href.split("?")[1] ?? "").get(
+          STUDIO_STAGE_QUERY_PARAM,
+        ),
+        getStudioStageOrder(lesson.category),
       )
     : null;
   return stage
     ? { target: ProductionHeaderTarget.STAGE, label: step.actionLabel, stage }
-    : { target: ProductionHeaderTarget.REVIEW, label: PRODUCTION_TEXTS.goToReview, stage: null };
+    : {
+        target: ProductionHeaderTarget.REVIEW,
+        label: PRODUCTION_TEXTS.goToReview,
+        stage: null,
+      };
 }
 
 /**
@@ -121,8 +134,8 @@ export function productionHeaderStep(lesson: Lesson): ProductionHeaderStep {
  * that is not concluded yet. Null when the whole package is done.
  */
 export function nextStageNeedingProduction(
-  lesson: Pick<Lesson, 'stages' | 'category'>,
-  completed: LessonStageType
+  lesson: Pick<Lesson, "stages" | "category">,
+  completed: LessonStageType,
 ): LessonStageType | null {
   return (
     getStudioStageOrder(lesson.category).find((type) => {
@@ -134,8 +147,8 @@ export function nextStageNeedingProduction(
 }
 
 export function completionNoticeText(
-  lesson: Pick<Lesson, 'category'>,
-  notice: ProductionCompletionNotice
+  lesson: Pick<Lesson, "category">,
+  notice: ProductionCompletionNotice,
 ): string {
   const done = `“${hubStageLabel(lesson, notice.completed)}” concluído.`;
   return notice.next
@@ -143,28 +156,44 @@ export function completionNoticeText(
     : `${done} ${PRODUCTION_TEXTS.packageReady}`;
 }
 
-export function productionProgress(lesson: Pick<Lesson, 'stages' | 'status'>): ProductionProgress {
+export function productionProgress(
+  lesson: Pick<Lesson, "stages" | "status">,
+): ProductionProgress {
   const finalReview = FINAL_REVIEW_LESSON_STATUSES.includes(lesson.status);
   const count = lesson.stages.filter((stage) =>
-    finalReview ? stage.status === LessonStageStatus.APPROVED : isProductionCompleted(stage)
+    finalReview
+      ? stage.status === LessonStageStatus.APPROVED
+      : isProductionCompleted(stage),
   ).length;
   const total = lesson.stages.length;
-  return { count, total, percent: total ? Math.round((count / total) * 100) : 0, finalReview };
+  return {
+    count,
+    total,
+    percent: total ? Math.round((count / total) * 100) : 0,
+    finalReview,
+  };
 }
 
 /** "IA: OpenAI · gpt-4o-mini — perfil de teste"; null while the settings are unknown. */
 export function aiProviderCaption(
-  settings: Pick<AiProviderSettings, 'llmProvider' | 'openai' | 'gemini'> | undefined
+  settings:
+    | Pick<AiProviderSettings, "llmProvider" | "openai" | "gemini">
+    | undefined,
 ): string | null {
   const active = settings?.[settings.llmProvider];
-  const provider = settings ? AI_PROVIDER_LABELS[settings.llmProvider] : undefined;
+  const provider = settings
+    ? AI_PROVIDER_LABELS[settings.llmProvider]
+    : undefined;
   if (!settings || !provider || !active?.generalModel) return null;
-  const profile = AI_PROVIDER_PROFILE_CAPTIONS[matchingAiProviderProfile(settings)];
+  const profile =
+    AI_PROVIDER_PROFILE_CAPTIONS[matchingAiProviderProfile(settings)];
   return `IA: ${provider} · ${active.generalModel} — ${profile}`;
 }
 
-const enumValue = <T extends string>(values: readonly T[], value: unknown): T | '' =>
-  values.find((item) => item === value) ?? '';
+const enumValue = <T extends string>(
+  values: readonly T[],
+  value: unknown,
+): T | "" => values.find((item) => item === value) ?? "";
 
 /**
  * Form values for the story visuals from the saved configuration. The weekly lesson
@@ -172,7 +201,7 @@ const enumValue = <T extends string>(values: readonly T[], value: unknown): T | 
  */
 export function resolveVisualConfigForm(
   config: Record<string, unknown>,
-  isSpecial: boolean
+  isSpecial: boolean,
 ): VisualConfigForm {
   const savedType = enumValue(Object.values(LessonVisualType), config.type);
   const quantity = config.quantity;
@@ -183,17 +212,22 @@ export function resolveVisualConfigForm(
         ? savedType
         : LessonVisualType.CUTOUT_KIT
       : savedType === LessonVisualType.CUTOUT_KIT
-        ? ''
+        ? ""
         : savedType,
     // A saved version without style was drawn before styles existed.
     visualStyle:
       enumValue(Object.values(LessonVisualStyle), config.style) ||
       (savedType ? LEGACY_LESSON_VISUAL_STYLE : DEFAULT_LESSON_VISUAL_STYLE),
-    visualOrientation: enumValue(Object.values(LessonVisualOrientation), config.orientation),
+    visualOrientation: enumValue(
+      Object.values(LessonVisualOrientation),
+      config.orientation,
+    ),
     visualQuantity:
-      typeof quantity === 'number' && quantity >= 1 && quantity <= STORY_VISUAL_MAX_QUANTITY
+      typeof quantity === "number" &&
+      quantity >= 1 &&
+      quantity <= STORY_VISUAL_MAX_QUANTITY
         ? quantity
-        : '',
+        : "",
   };
 }
 
@@ -215,10 +249,12 @@ export function isVisualConfigComplete(form: VisualConfigForm): boolean {
  */
 export function instructionsOutcome(
   pending: PendingInstructions,
-  stage: Pick<LessonStage, 'status' | 'currentVersionId'> | undefined
+  stage: Pick<LessonStage, "status" | "currentVersionId"> | undefined,
 ): InstructionsOutcome {
-  if (!stage || stage.status === LessonStageStatus.FAILED) return InstructionsOutcome.KEEP;
-  if (stage.status === LessonStageStatus.GENERATING) return InstructionsOutcome.WAIT;
+  if (!stage || stage.status === LessonStageStatus.FAILED)
+    return InstructionsOutcome.KEEP;
+  if (stage.status === LessonStageStatus.GENERATING)
+    return InstructionsOutcome.WAIT;
   return stage.currentVersionId !== pending.versionId
     ? InstructionsOutcome.CLEAR
     : InstructionsOutcome.WAIT;
@@ -233,12 +269,15 @@ export function isSaveShortcut(event: SaveShortcutEvent): boolean {
   );
 }
 
-export function productionInstructionsKey(userId: string, lessonId: string): string {
+export function productionInstructionsKey(
+  userId: string,
+  lessonId: string,
+): string {
   return userId && lessonId
     ? studioSnapshotKey(
         StudioSnapshotScope.LESSON_DRAFTS,
         userId,
-        `${lessonId}:${PRODUCTION_INSTRUCTIONS_KEY_SUFFIX}`
+        `${lessonId}:${PRODUCTION_INSTRUCTIONS_KEY_SUFFIX}`,
       )
-    : '';
+    : "";
 }

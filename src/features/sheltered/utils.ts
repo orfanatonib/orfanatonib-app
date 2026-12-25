@@ -20,7 +20,9 @@ const ISO_DATE_PATTERN = /^(\d{4,})-(\d{2})-(\d{2})$/;
 /** Flattens the backend `message`, which may be a string or a list of strings. */
 export const normalizeBackendMessage = (message: unknown): string => {
   if (Array.isArray(message)) {
-    return message.filter((part): part is string => typeof part === "string").join("\n");
+    return message
+      .filter((part): part is string => typeof part === "string")
+      .join("\n");
   }
   return typeof message === "string" ? message : "";
 };
@@ -31,11 +33,17 @@ type AxiosLikeError = {
 };
 
 /** Reads the API error envelope, falling back to the network error message. */
-export const extractApiErrorMessage = (error: unknown, fallback: string): string => {
+export const extractApiErrorMessage = (
+  error: unknown,
+  fallback: string,
+): string => {
   const candidate = error as AxiosLikeError | null;
-  const backendMessage = normalizeBackendMessage(candidate?.response?.data?.message);
+  const backendMessage = normalizeBackendMessage(
+    candidate?.response?.data?.message,
+  );
   if (backendMessage) return backendMessage;
-  if (typeof candidate?.message === "string" && candidate.message) return candidate.message;
+  if (typeof candidate?.message === "string" && candidate.message)
+    return candidate.message;
   return fallback;
 };
 
@@ -108,18 +116,23 @@ const hasText = (value?: string): value is string => Boolean(value?.trim());
  * Drops blank filters so the request never sends an empty value the API would
  * treat as a real filter.
  */
-export const compactFilters = (filters?: ShelteredFilters): ShelteredFilters => {
+export const compactFilters = (
+  filters?: ShelteredFilters,
+): ShelteredFilters => {
   if (!filters) return {};
 
   const compacted: ShelteredFilters = {};
-  if (hasText(filters.searchString)) compacted.searchString = filters.searchString.trim();
+  if (hasText(filters.searchString))
+    compacted.searchString = filters.searchString.trim();
   if (hasText(filters.shelterSearchingString)) {
     compacted.shelterSearchingString = filters.shelterSearchingString.trim();
   }
-  if (hasText(filters.addressFilter)) compacted.addressFilter = filters.addressFilter.trim();
+  if (hasText(filters.addressFilter))
+    compacted.addressFilter = filters.addressFilter.trim();
   if (hasText(filters.shelterId)) compacted.shelterId = filters.shelterId;
   if (filters.gender) compacted.gender = filters.gender;
-  if (hasText(filters.birthDateFrom)) compacted.birthDateFrom = filters.birthDateFrom;
+  if (hasText(filters.birthDateFrom))
+    compacted.birthDateFrom = filters.birthDateFrom;
   if (hasText(filters.birthDateTo)) compacted.birthDateTo = filters.birthDateTo;
   if (hasText(filters.joinedFrom)) compacted.joinedFrom = filters.joinedFrom;
   if (hasText(filters.joinedTo)) compacted.joinedTo = filters.joinedTo;
@@ -128,11 +141,15 @@ export const compactFilters = (filters?: ShelteredFilters): ShelteredFilters => 
 };
 
 /** Builds the create payload with dates and masks already normalized. */
-export const buildCreatePayload = (form: CreateShelteredForm): CreateShelteredForm => ({
+export const buildCreatePayload = (
+  form: CreateShelteredForm,
+): CreateShelteredForm => ({
   ...form,
   birthDate: normalizeIsoDateString(form.birthDate) ?? null,
   joinedAt: normalizeIsoDateString(form.joinedAt) ?? null,
-  guardianPhone: form.guardianPhone ? digitsOnly(form.guardianPhone) : form.guardianPhone,
+  guardianPhone: form.guardianPhone
+    ? digitsOnly(form.guardianPhone)
+    : form.guardianPhone,
   address: normalizeAddressForm(form.address),
   shelterId: form.shelterId ?? null,
 });
@@ -159,7 +176,9 @@ export const buildUpdatePayload = (
   return payload;
 };
 
-export type DateValidationResult = { valid: true } | { valid: false; message: string };
+export type DateValidationResult =
+  | { valid: true }
+  | { valid: false; message: string };
 
 const VALID: DateValidationResult = { valid: true };
 
@@ -221,15 +240,18 @@ export const buildMapsUrl = (
   address?: ShelteredAddressResponseDto | null,
 ): string | undefined => {
   const line = formatAddressLine(address);
-  return line ? `${GOOGLE_MAPS_SEARCH_URL}${encodeURIComponent(line)}` : undefined;
+  return line
+    ? `${GOOGLE_MAPS_SEARCH_URL}${encodeURIComponent(line)}`
+    : undefined;
 };
 
 export const shortAddressLabel = (
   address?: ShelteredAddressResponseDto | null,
 ): string => (address ? `${address.city} / ${address.state}` : "—");
 
-export const isFemale = (sheltered: Pick<ShelteredResponseDto, "gender">): boolean =>
-  sheltered.gender === ShelteredGender.FEMALE;
+export const isFemale = (
+  sheltered: Pick<ShelteredResponseDto, "gender">,
+): boolean => sheltered.gender === ShelteredGender.FEMALE;
 
 /** Turns a display name into a stable kebab-case `data-testid` suffix. */
 export const toTestIdSuffix = (value: string): string =>
@@ -254,7 +276,8 @@ export const resolveMemberShelter = (
   if (teamShelter?.id) return { id: teamShelter.id, name: teamShelter.name };
 
   const directShelter = profile.shelter;
-  if (directShelter?.id) return { id: directShelter.id, name: directShelter.name };
+  if (directShelter?.id)
+    return { id: directShelter.id, name: directShelter.name };
 
   return null;
 };

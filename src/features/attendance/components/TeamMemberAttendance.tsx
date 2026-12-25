@@ -146,7 +146,12 @@ export default function TeamMemberAttendance({
             alignItems={{ xs: "stretch", sm: "center" }}
             gap={1.5}
           >
-            <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
+            <Stack
+              direction="row"
+              spacing={1.5}
+              alignItems="center"
+              sx={{ minWidth: 0 }}
+            >
               <Avatar
                 aria-hidden="true"
                 variant="rounded"
@@ -197,7 +202,9 @@ export default function TeamMemberAttendance({
                   <Chip
                     size="small"
                     label={`${form.membersOnly.length} ${
-                      form.membersOnly.length === 1 ? "integrante" : "integrantes"
+                      form.membersOnly.length === 1
+                        ? "integrante"
+                        : "integrantes"
                     }`}
                     sx={{
                       fontWeight: 700,
@@ -325,7 +332,9 @@ export default function TeamMemberAttendance({
               size="small"
               label="Evento"
               value={form.scheduleId}
-              disabled={form.formState.loading || !form.filteredSchedules.length}
+              disabled={
+                form.formState.loading || !form.filteredSchedules.length
+              }
               onChange={(event) =>
                 changeSelection(() => {
                   form.setScheduleId(event.target.value);
@@ -415,7 +424,11 @@ export default function TeamMemberAttendance({
                       sx={{ fontSize: 15 }}
                       aria-hidden="true"
                     />
-                    <Typography variant="body2" fontWeight={700} sx={{ color: attendanceColors.ink }}>
+                    <Typography
+                      variant="body2"
+                      fontWeight={700}
+                      sx={{ color: attendanceColors.ink }}
+                    >
                       {selectedScheduleDate}
                     </Typography>
                   </Stack>
@@ -436,14 +449,28 @@ export default function TeamMemberAttendance({
                       sx={{ minWidth: 0, flex: 1 }}
                     >
                       <MenuBookOutlined
-                        sx={{ fontSize: 17, mt: "2px", color: attendanceColors.accent, flexShrink: 0 }}
+                        sx={{
+                          fontSize: 17,
+                          mt: "2px",
+                          color: attendanceColors.accent,
+                          flexShrink: 0,
+                        }}
                         aria-hidden="true"
                       />
                       <Typography
                         variant="body2"
-                        sx={{ color: attendanceColors.ink, overflowWrap: "anywhere" }}
+                        sx={{
+                          color: attendanceColors.ink,
+                          overflowWrap: "anywhere",
+                        }}
                       >
-                        <Box component="span" sx={{ fontWeight: 700, color: attendanceColors.muted }}>
+                        <Box
+                          component="span"
+                          sx={{
+                            fontWeight: 700,
+                            color: attendanceColors.muted,
+                          }}
+                        >
                           Conteúdo:{" "}
                         </Box>
                         {selectedSchedule.lessonContent}
@@ -459,7 +486,12 @@ export default function TeamMemberAttendance({
                       sx={{ minWidth: 0 }}
                     >
                       <RoomOutlined
-                        sx={{ fontSize: 17, mt: "2px", color: attendanceColors.muted, flexShrink: 0 }}
+                        sx={{
+                          fontSize: 17,
+                          mt: "2px",
+                          color: attendanceColors.muted,
+                          flexShrink: 0,
+                        }}
                         aria-hidden="true"
                       />
                       <Typography
@@ -486,7 +518,11 @@ export default function TeamMemberAttendance({
                   type="button"
                   onClick={() => form.setScheduleId("")}
                   color="inherit"
-                  sx={{ minHeight: ATTENDANCE_TOUCH_SIZE, textTransform: "none", fontWeight: 700 }}
+                  sx={{
+                    minHeight: ATTENDANCE_TOUCH_SIZE,
+                    textTransform: "none",
+                    fontWeight: 700,
+                  }}
                 >
                   Escolher evento
                 </Button>
@@ -524,7 +560,11 @@ export default function TeamMemberAttendance({
               type="button"
               onClick={form.retryLoad}
               color="inherit"
-              sx={{ minHeight: ATTENDANCE_TOUCH_SIZE, textTransform: "none", fontWeight: 700 }}
+              sx={{
+                minHeight: ATTENDANCE_TOUCH_SIZE,
+                textTransform: "none",
+                fontWeight: 700,
+              }}
             >
               Tentar novamente
             </Button>
@@ -697,8 +737,13 @@ export default function TeamMemberAttendance({
                 alignItems="center"
                 sx={{ mb: 0.5 }}
               >
-                <Typography variant="caption" fontWeight={700} color="text.secondary">
-                  Progresso da chamada ({progress.completed} de {form.counts.total})
+                <Typography
+                  variant="caption"
+                  fontWeight={700}
+                  color="text.secondary"
+                >
+                  Progresso da chamada ({progress.completed} de{" "}
+                  {form.counts.total})
                 </Typography>
                 <Typography
                   variant="caption"
@@ -764,7 +809,10 @@ export default function TeamMemberAttendance({
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <Search sx={{ color: "text.secondary" }} aria-hidden="true" />
+                      <Search
+                        sx={{ color: "text.secondary" }}
+                        aria-hidden="true"
+                      />
                     </InputAdornment>
                   ),
                   endAdornment: search ? (
@@ -799,7 +847,9 @@ export default function TeamMemberAttendance({
                 type="button"
                 variant="outlined"
                 data-testid="team-attendance-bulk-present"
-                startIcon={<DoneAllOutlined fontSize="small" aria-hidden="true" />}
+                startIcon={
+                  <DoneAllOutlined fontSize="small" aria-hidden="true" />
+                }
                 disabled={disabled || !form.counts.pending}
                 onClick={() =>
                   Object.values(form.memberAttendances)
@@ -878,7 +928,11 @@ export default function TeamMemberAttendance({
                       setSearch("");
                       setPage(1);
                     }}
-                    sx={{ minHeight: ATTENDANCE_TOUCH_SIZE, textTransform: "none", fontWeight: 700 }}
+                    sx={{
+                      minHeight: ATTENDANCE_TOUCH_SIZE,
+                      textTransform: "none",
+                      fontWeight: 700,
+                    }}
                   >
                     Limpar busca
                   </Button>

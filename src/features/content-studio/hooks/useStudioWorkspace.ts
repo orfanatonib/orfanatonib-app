@@ -40,7 +40,12 @@ import { readStudioDrafts, writeStudioDrafts } from "../draftStorage";
 import { GenerationConnectionState, nextReconnectDelay } from "../stream.utils";
 import type { StudioDrafts } from "../workspace.types";
 import type { FeedbackState } from "../workspace.types";
-import { capabilityForStage, stageDraftValue, isRecord, canSubmitForReview } from "../workspace.utils";
+import {
+  capabilityForStage,
+  stageDraftValue,
+  isRecord,
+  canSubmitForReview,
+} from "../workspace.utils";
 
 /** Etapas cujo texto é só o plano: as imagens vêm depois, em um segundo job. */
 const IMAGE_STAGE_TYPES: readonly ContentStageType[] = [
@@ -52,13 +57,22 @@ const IMAGE_STAGE_TYPES: readonly ContentStageType[] = [
 
 export function useStudioWorkspace(id: string | undefined) {
   const { contentPackage, loading, error, reload } = useContentPackage(id);
-  const reviewEnabled = useIsFeatureEnabled(FeatureFlagKeys.CONTENT_STUDIO_REVIEW);
+  const reviewEnabled = useIsFeatureEnabled(
+    FeatureFlagKeys.CONTENT_STUDIO_REVIEW,
+  );
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const localDrafts = useRef<StudioDrafts>({});
   const [draftStorageFailed, setDraftStorageFailed] = useState(false);
   useEffect(() => {
     localDrafts.current = id ? readStudioDrafts(id) : {};
-    setDrafts(Object.fromEntries(Object.entries(localDrafts.current).map(([key, draft]) => [key, draft.value])));
+    setDrafts(
+      Object.fromEntries(
+        Object.entries(localDrafts.current).map(([key, draft]) => [
+          key,
+          draft.value,
+        ]),
+      ),
+    );
   }, [id]);
   const [busyStageId, setBusyStageId] = useState<string | null>(null);
   const [packageBusy, setPackageBusy] = useState(false);
@@ -66,43 +80,64 @@ export function useStudioWorkspace(id: string | undefined) {
   const [instructions, setInstructions] = useState<Record<string, string>>({});
   const generationKeys = useRef<Record<string, string>>({});
   /** Andamento por etapa (fila → gerando → nova tentativa → fim), alimentado por polling. */
-  const [generationJobs, setGenerationJobs] = useState<Record<string, ContentGenerationJobResponse>>({});
+  const [generationJobs, setGenerationJobs] = useState<
+    Record<string, ContentGenerationJobResponse>
+  >({});
   const pollControllers = useRef<Record<string, AbortController>>({});
   /** Stream SSE de andamento (um por pacote): empurra os jobs; o polling HTTP só entra se ele falhar. */
   /** Etapas cujo texto acabou e cujo job de imagens ainda vai nascer: o progresso não pode sumir nesse intervalo. */
-  const [awaitingImages, setAwaitingImages] = useState<Record<string, boolean>>({});
+  const [awaitingImages, setAwaitingImages] = useState<Record<string, boolean>>(
+    {},
+  );
   const streamJobs = useRef<Record<string, ContentGenerationJobResponse>>({});
   const streamController = useRef<AbortController | null>(null);
   const streamFailures = useRef(0);
   /** Só reabre o stream depois deste instante (backoff após falha). */
   const streamRetryAt = useRef(0);
-  const [connection, setConnection] = useState<GenerationConnectionState>(GenerationConnectionState.IDLE);
+  const [connection, setConnection] = useState<GenerationConnectionState>(
+    GenerationConnectionState.IDLE,
+  );
   const wakeups = useRef(new Set<() => void>());
   const wakeAll = () => wakeups.current.forEach((wake) => wake());
-  const generationEnabled = useIsFeatureEnabled(FeatureFlagKeys.CONTENT_STUDIO_GENERATION);
+  const generationEnabled = useIsFeatureEnabled(
+    FeatureFlagKeys.CONTENT_STUDIO_GENERATION,
+  );
 
   useEffect(() => {
     if (!contentPackage) return;
 
     const stages = contentPackage.tracks.flatMap((track) => track.stages);
-    setDrafts(Object.fromEntries(stages.map((stage) => [stage.id, localDrafts.current[stage.id]?.value ?? stageDraftValue(stage)])));
+    setDrafts(
+      Object.fromEntries(
+        stages.map((stage) => [
+          stage.id,
+          localDrafts.current[stage.id]?.value ?? stageDraftValue(stage),
+        ]),
+      ),
+    );
   }, [contentPackage]);
 
   const handleDraftChange = (stageId: string, value: string) => {
     setDrafts((current) => ({ ...current, [stageId]: value }));
-    const stage = contentPackage?.tracks.flatMap((track) => track.stages).find((item) => item.id === stageId);
+    const stage = contentPackage?.tracks
+      .flatMap((track) => track.stages)
+      .find((item) => item.id === stageId);
     if (!stage || !id) return;
     if (value === stageDraftValue(stage)) delete localDrafts.current[stageId];
     else
       localDrafts.current[stageId] = {
         value,
-        baseVersionId: localDrafts.current[stageId] ? localDrafts.current[stageId].baseVersionId : stage.currentVersionId,
+        baseVersionId: localDrafts.current[stageId]
+          ? localDrafts.current[stageId].baseVersionId
+          : stage.currentVersionId,
       };
     setDraftStorageFailed(!writeStudioDrafts(id, localDrafts.current));
   };
 
   /** Envia as categorias para a revisão (só quando o usuário manda). Devolve `true` se enviou. */
-  const handleSubmitReview = async (audiences?: readonly ContentAudience[]): Promise<boolean> => {
+  const handleSubmitReview = async (
+    audiences?: readonly ContentAudience[],
+  ): Promise<boolean> => {
     if (!contentPackage) return false;
 
     setFeedback(null);
@@ -124,7 +159,8 @@ export function useStudioWorkspace(id: string | undefined) {
     } catch {
       setFeedback({
         severity: "error",
-        message: "Não foi possível enviar para revisão. Confira se os itens das categorias escolhidas estão concluídos.",
+        message:
+          "Não foi possível enviar para revisão. Confira se os itens das categorias escolhidas estão concluídos.",
       });
       return false;
     } finally {
@@ -163,7 +199,8 @@ export function useStudioWorkspace(id: string | undefined) {
       })
       .finally(() => {
         window.clearInterval(watchdog);
-        if (streamController.current === controller) streamController.current = null;
+        if (streamController.current === controller)
+          streamController.current = null;
         // Abortado por saída da tela: não reconecta. Qualquer outro fim (queda, 5xx, conexão parada, rodízio do
         // servidor) reconecta com backoff.
         if (controller.signal.aborted && !stale) return;
@@ -172,7 +209,8 @@ export function useStudioWorkspace(id: string | undefined) {
           streamRetryAt.current = 0;
         } else {
           streamFailures.current += 1;
-          streamRetryAt.current = Date.now() + nextReconnectDelay(streamFailures.current);
+          streamRetryAt.current =
+            Date.now() + nextReconnectDelay(streamFailures.current);
           setConnection(GenerationConnectionState.RECONNECTING);
         }
         wakeAll();
@@ -224,11 +262,18 @@ export function useStudioWorkspace(id: string | undefined) {
     let seeded = false;
     let followedImages = false;
 
-    while (!controller.signal.aborted && Date.now() - startedAt < GENERATION_POLL_MAX_MS) {
+    while (
+      !controller.signal.aborted &&
+      Date.now() - startedAt < GENERATION_POLL_MAX_MS
+    ) {
       ensureStream(packageId);
       const streamed = streamJobs.current[stageId];
       const streamUsable =
-        seeded && !!streamed && (!seed || streamed.id === seed.id || new Date(streamed.createdAt) > new Date(seed.createdAt));
+        seeded &&
+        !!streamed &&
+        (!seed ||
+          streamed.id === seed.id ||
+          new Date(streamed.createdAt) > new Date(seed.createdAt));
       let job: ContentGenerationJobResponse | null = null;
       if (streamUsable) {
         job = streamed;
@@ -255,12 +300,20 @@ export function useStudioWorkspace(id: string | undefined) {
           job.status === GenerationJobStatus.SUCCEEDED &&
           contentPackage.tracks
             .flatMap((track) => track.stages)
-            .some((item) => item.id === stageId && IMAGE_STAGE_TYPES.includes(item.stageType))
+            .some(
+              (item) =>
+                item.id === stageId &&
+                IMAGE_STAGE_TYPES.includes(item.stageType),
+            )
         ) {
           followedImages = true;
           setAwaitingImages((current) => ({ ...current, [stageId]: true }));
           let next: ContentGenerationJobResponse | null = null;
-          for (let attempt = 0; attempt < 6 && !next && !controller.signal.aborted; attempt += 1) {
+          for (
+            let attempt = 0;
+            attempt < 6 && !next && !controller.signal.aborted;
+            attempt += 1
+          ) {
             await waitForUpdate(1_000, controller.signal);
             try {
               const latest = await getLatestStageGeneration(packageId, stageId);
@@ -272,7 +325,10 @@ export function useStudioWorkspace(id: string | undefined) {
           setAwaitingImages((current) => ({ ...current, [stageId]: false }));
           if (next) {
             seed = next;
-            setGenerationJobs((current) => ({ ...current, [stageId]: next as ContentGenerationJobResponse }));
+            setGenerationJobs((current) => ({
+              ...current,
+              [stageId]: next as ContentGenerationJobResponse,
+            }));
             await reload();
             continue;
           }
@@ -297,12 +353,18 @@ export function useStudioWorkspace(id: string | undefined) {
         await reload();
         return;
       }
-      await waitForUpdate(streamController.current ? STREAM_FALLBACK_WAIT_MS : GENERATION_POLL_INTERVAL_MS, controller.signal);
+      await waitForUpdate(
+        streamController.current
+          ? STREAM_FALLBACK_WAIT_MS
+          : GENERATION_POLL_INTERVAL_MS,
+        controller.signal,
+      );
     }
     if (!controller.signal.aborted) {
       setFeedback({
         severity: "error",
-        message: "A geração está demorando mais que o normal. Atualize a página para ver o resultado.",
+        message:
+          "A geração está demorando mais que o normal. Atualize a página para ver o resultado.",
       });
     }
   };
@@ -310,10 +372,19 @@ export function useStudioWorkspace(id: string | undefined) {
   // Ao abrir o pacote, retoma o acompanhamento de etapas que já estavam gerando; ao sair, para tudo.
   useEffect(() => {
     if (!contentPackage) return;
-    for (const stage of contentPackage.tracks.flatMap((track) => track.stages)) {
-      if (stage.status === ContentStageStatus.GENERATING && !pollControllers.current[stage.id]) {
+    for (const stage of contentPackage.tracks.flatMap(
+      (track) => track.stages,
+    )) {
+      if (
+        stage.status === ContentStageStatus.GENERATING &&
+        !pollControllers.current[stage.id]
+      ) {
         void pollGeneration(stage.id);
-      } else if (IMAGE_STAGE_TYPES.includes(stage.stageType) && stage.currentVersionId && !pollControllers.current[stage.id]) {
+      } else if (
+        IMAGE_STAGE_TYPES.includes(stage.stageType) &&
+        stage.currentVersionId &&
+        !pollControllers.current[stage.id]
+      ) {
         // Visuais com versão: as imagens podem estar sendo geradas (a etapa fica em rascunho). Retoma o acompanhamento
         // se a página foi atualizada ou caiu no meio do trabalho.
         void getLatestStageGeneration(contentPackage.id, stage.id)
@@ -327,7 +398,8 @@ export function useStudioWorkspace(id: string | undefined) {
         // Etapa que já abriu falhada: busca o motivo para a mensagem ser específica.
         void getLatestStageGeneration(contentPackage.id, stage.id)
           .then((job) => {
-            if (job) setGenerationJobs((current) => ({ ...current, [stage.id]: job }));
+            if (job)
+              setGenerationJobs((current) => ({ ...current, [stage.id]: job }));
           })
           .catch(() => undefined);
       }
@@ -336,19 +408,25 @@ export function useStudioWorkspace(id: string | undefined) {
   }, [contentPackage?.id]);
   useEffect(
     () => () => {
-      Object.values(pollControllers.current).forEach((controller) => controller.abort());
+      Object.values(pollControllers.current).forEach((controller) =>
+        controller.abort(),
+      );
       streamController.current?.abort();
     },
     [],
   );
 
-  const handleRequestGeneration = async (stage: ContentStageResponse, visualConfig?: VisualConfig) => {
+  const handleRequestGeneration = async (
+    stage: ContentStageResponse,
+    visualConfig?: VisualConfig,
+  ) => {
     if (!contentPackage) return;
 
     setFeedback(null);
     setBusyStageId(stage.id);
     try {
-      const idempotencyKey = generationKeys.current[stage.id] ?? crypto.randomUUID();
+      const idempotencyKey =
+        generationKeys.current[stage.id] ?? crypto.randomUUID();
       generationKeys.current[stage.id] = idempotencyKey;
       await requestStageGeneration(contentPackage.id, stage.id, {
         capability: capabilityForStage(),
@@ -358,7 +436,8 @@ export function useStudioWorkspace(id: string | undefined) {
       });
       setFeedback({
         severity: "success",
-        message: "Geração iniciada. O conteúdo aparecerá aqui quando estiver pronto.",
+        message:
+          "Geração iniciada. O conteúdo aparecerá aqui quando estiver pronto.",
       });
       delete generationKeys.current[stage.id];
       await reload();
@@ -366,7 +445,10 @@ export function useStudioWorkspace(id: string | undefined) {
     } catch (failure: unknown) {
       setFeedback({
         severity: "error",
-        message: generationRequestErrorMessage(failure, "Não foi possível solicitar geração para esta etapa."),
+        message: generationRequestErrorMessage(
+          failure,
+          "Não foi possível solicitar geração para esta etapa.",
+        ),
       });
     } finally {
       setBusyStageId(null);
@@ -374,18 +456,27 @@ export function useStudioWorkspace(id: string | undefined) {
   };
 
   /** Refaz uma ou mais imagens dos visuais (o texto não muda); sem `slots`, as que faltam. */
-  const handleRegenerateImages = async (stage: ContentStageResponse, payload: RegenerateStageImagesPayload) => {
+  const handleRegenerateImages = async (
+    stage: ContentStageResponse,
+    payload: RegenerateStageImagesPayload,
+  ) => {
     if (!contentPackage) return;
     setFeedback(null);
     setBusyStageId(stage.id);
     try {
       await regenerateStageImages(contentPackage.id, stage.id, payload);
-      setFeedback({ severity: "success", message: "Gerando as imagens. O andamento aparece aqui." });
+      setFeedback({
+        severity: "success",
+        message: "Gerando as imagens. O andamento aparece aqui.",
+      });
       void pollGeneration(stage.id);
     } catch (failure: unknown) {
       setFeedback({
         severity: "error",
-        message: generationRequestErrorMessage(failure, "Não foi possível pedir as imagens. Tente de novo em instantes."),
+        message: generationRequestErrorMessage(
+          failure,
+          "Não foi possível pedir as imagens. Tente de novo em instantes.",
+        ),
       });
     } finally {
       setBusyStageId(null);
@@ -405,7 +496,8 @@ export function useStudioWorkspace(id: string | undefined) {
     } catch {
       setFeedback({
         severity: "error",
-        message: "Não foi possível cancelar a geração. Atualize para verificar se ela já terminou.",
+        message:
+          "Não foi possível cancelar a geração. Atualize para verificar se ela já terminou.",
       });
     } finally {
       setBusyStageId(null);
@@ -433,7 +525,8 @@ export function useStudioWorkspace(id: string | undefined) {
       });
       delete generationKeys.current[stage.id];
       delete localDrafts.current[stage.id];
-      if (id) setDraftStorageFailed(!writeStudioDrafts(id, localDrafts.current));
+      if (id)
+        setDraftStorageFailed(!writeStudioDrafts(id, localDrafts.current));
       setFeedback({ severity: "success", message: "Nova versão salva." });
       await reload();
     } catch {
@@ -447,7 +540,10 @@ export function useStudioWorkspace(id: string | undefined) {
   };
 
   /** Salva o documento rico como nova versão (os campos estruturados da versão atual seguem como estão). */
-  const handleSaveDocument = async (stage: ContentStageResponse, document: TiptapDocument): Promise<boolean> => {
+  const handleSaveDocument = async (
+    stage: ContentStageResponse,
+    document: TiptapDocument,
+  ): Promise<boolean> => {
     if (!contentPackage) return false;
     setFeedback(null);
     try {
@@ -464,7 +560,8 @@ export function useStudioWorkspace(id: string | undefined) {
       await reload();
       return true;
     } catch (error: unknown) {
-      const status = (error as { response?: { status?: number } })?.response?.status;
+      const status = (error as { response?: { status?: number } })?.response
+        ?.status;
       setFeedback({
         severity: "error",
         message:
@@ -477,7 +574,9 @@ export function useStudioWorkspace(id: string | undefined) {
   };
 
   /** Descarta as edições do documento: salva a versão só com os campos (o documento volta a ser montado deles). */
-  const handleResetDocument = async (stage: ContentStageResponse): Promise<boolean> => {
+  const handleResetDocument = async (
+    stage: ContentStageResponse,
+  ): Promise<boolean> => {
     if (!contentPackage || !stage.currentVersion) return false;
     setFeedback(null);
     try {
@@ -501,7 +600,9 @@ export function useStudioWorkspace(id: string | undefined) {
   };
 
   /** Conclui o item na produção (NÃO envia nada para a revisão). Devolve `true` se concluiu. */
-  const handleCompleteProduction = async (stage: ContentStageResponse): Promise<boolean> => {
+  const handleCompleteProduction = async (
+    stage: ContentStageResponse,
+  ): Promise<boolean> => {
     if (!contentPackage) return false;
 
     setFeedback(null);
@@ -522,17 +623,29 @@ export function useStudioWorkspace(id: string | undefined) {
     }
   };
 
-  const canSubmitReview = contentPackage !== null && canSubmitForReview(contentPackage.status, contentPackage.tracks, reviewEnabled);
+  const canSubmitReview =
+    contentPackage !== null &&
+    canSubmitForReview(
+      contentPackage.status,
+      contentPackage.tracks,
+      reviewEnabled,
+    );
 
   const canArchive =
     contentPackage !== null &&
-    contentPackage.tracks.some((track) => track.stages.some((stage) => stage.currentVersionId !== null)) &&
-    ![ContentPackageStatus.PUBLISHING, ContentPackageStatus.ARCHIVED].includes(contentPackage.status);
+    contentPackage.tracks.some((track) =>
+      track.stages.some((stage) => stage.currentVersionId !== null),
+    ) &&
+    ![ContentPackageStatus.PUBLISHING, ContentPackageStatus.ARCHIVED].includes(
+      contentPackage.status,
+    );
 
   const handleArchive = async () => {
     if (!contentPackage) return;
 
-    const confirmed = window.confirm("Tem certeza de que deseja arquivar este pacote? Esta ação não pode ser desfeita facilmente.");
+    const confirmed = window.confirm(
+      "Tem certeza de que deseja arquivar este pacote? Esta ação não pode ser desfeita facilmente.",
+    );
     if (!confirmed) return;
 
     setFeedback(null);
@@ -554,7 +667,11 @@ export function useStudioWorkspace(id: string | undefined) {
     }
   };
 
-  const resolveComment = async (commentId: string, stageId: string, message: string) => {
+  const resolveComment = async (
+    commentId: string,
+    stageId: string,
+    message: string,
+  ) => {
     if (!contentPackage) return;
     setBusyStageId(stageId);
     try {
@@ -572,7 +689,12 @@ export function useStudioWorkspace(id: string | undefined) {
   const conflictingDraftIds =
     contentPackage?.tracks
       .flatMap((track) => track.stages)
-      .filter((stage) => localDrafts.current[stage.id] && localDrafts.current[stage.id].baseVersionId !== stage.currentVersionId)
+      .filter(
+        (stage) =>
+          localDrafts.current[stage.id] &&
+          localDrafts.current[stage.id].baseVersionId !==
+            stage.currentVersionId,
+      )
       .map((stage) => stage.id) ?? [];
   return {
     draftStorageFailed,

@@ -1,4 +1,4 @@
-import apiAxios from '@/config/axiosConfig';
+import apiAxios from "@/config/axiosConfig";
 import {
   AI_PROVIDER_SETTINGS_ENDPOINT,
   AI_USAGE_ENDPOINT,
@@ -6,8 +6,8 @@ import {
   OPENAI_HEALTH_ENDPOINT,
   GEMINI_MODELS_ENDPOINT,
   OPENAI_MODELS_ENDPOINT,
-} from './constants';
-import { LlmProviderType } from './types';
+} from "./constants";
+import { LlmProviderType } from "./types";
 import type {
   AiProviderHealthResult,
   AiProviderSettings,
@@ -15,50 +15,72 @@ import type {
   GeminiModelsResponse,
   SaveAiProviderSettingsRequest,
   OpenAiModelsResponse,
-} from './types';
-import { publicAiProviderSettings } from './utils';
+} from "./types";
+import { publicAiProviderSettings } from "./utils";
 
-export async function apiGetOpenAiModels(signal?: AbortSignal): Promise<OpenAiModelsResponse> {
-  return (await apiAxios.get<OpenAiModelsResponse>(OPENAI_MODELS_ENDPOINT, { signal })).data;
+export async function apiGetOpenAiModels(
+  signal?: AbortSignal,
+): Promise<OpenAiModelsResponse> {
+  return (
+    await apiAxios.get<OpenAiModelsResponse>(OPENAI_MODELS_ENDPOINT, { signal })
+  ).data;
 }
 
-export async function apiGetGeminiModels(signal?: AbortSignal): Promise<GeminiModelsResponse> {
-  return (await apiAxios.get<GeminiModelsResponse>(GEMINI_MODELS_ENDPOINT, { signal })).data;
+export async function apiGetGeminiModels(
+  signal?: AbortSignal,
+): Promise<GeminiModelsResponse> {
+  return (
+    await apiAxios.get<GeminiModelsResponse>(GEMINI_MODELS_ENDPOINT, { signal })
+  ).data;
 }
 
-export async function apiGetAiProviderSettings(signal?: AbortSignal): Promise<AiProviderSettings> {
+export async function apiGetAiProviderSettings(
+  signal?: AbortSignal,
+): Promise<AiProviderSettings> {
   return publicAiProviderSettings(
     (
       await apiAxios.get<AiProviderSettings>(AI_PROVIDER_SETTINGS_ENDPOINT, {
         skipGlobalError: true,
         signal,
       })
-    ).data
+    ).data,
   );
 }
 
 export async function apiSaveAiProviderSettings(
-  settings: SaveAiProviderSettingsRequest
+  settings: SaveAiProviderSettingsRequest,
 ): Promise<AiProviderSettings> {
   return publicAiProviderSettings(
     (
-      await apiAxios.put<AiProviderSettings>(AI_PROVIDER_SETTINGS_ENDPOINT, settings, {
-        skipGlobalError: true,
-      })
-    ).data
+      await apiAxios.put<AiProviderSettings>(
+        AI_PROVIDER_SETTINGS_ENDPOINT,
+        settings,
+        {
+          skipGlobalError: true,
+        },
+      )
+    ).data,
   );
 }
 
 export async function apiCheckProviderHealth(
-  provider: LlmProviderType
+  provider: LlmProviderType,
 ): Promise<AiProviderHealthResult> {
   const endpoint =
-    provider === LlmProviderType.OPENAI ? OPENAI_HEALTH_ENDPOINT : GEMINI_HEALTH_ENDPOINT;
-  return (await apiAxios.post<AiProviderHealthResult>(endpoint, undefined, { skipGlobalError: true }))
-    .data;
+    provider === LlmProviderType.OPENAI
+      ? OPENAI_HEALTH_ENDPOINT
+      : GEMINI_HEALTH_ENDPOINT;
+  return (
+    await apiAxios.post<AiProviderHealthResult>(endpoint, undefined, {
+      skipGlobalError: true,
+    })
+  ).data;
 }
 
-export async function apiGetAiUsage(days: number, signal?: AbortSignal): Promise<AiUsageResponse> {
+export async function apiGetAiUsage(
+  days: number,
+  signal?: AbortSignal,
+): Promise<AiUsageResponse> {
   return (
     await apiAxios.get<AiUsageResponse>(AI_USAGE_ENDPOINT, {
       params: { days },

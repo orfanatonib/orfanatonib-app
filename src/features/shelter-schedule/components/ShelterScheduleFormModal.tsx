@@ -29,10 +29,10 @@ import "dayjs/locale/pt-br";
 import {
   ShelterScheduleResponseDto,
   CreateShelterScheduleDto,
-  MyTeamResponseDto
+  MyTeamResponseDto,
 } from "../types";
 import { useIsFeatureEnabled, FeatureFlagKeys } from "@/features/feature-flags";
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 dayjs.locale("pt-br");
 
@@ -80,18 +80,24 @@ export default function ShelterScheduleFormModal({
   useEffect(() => {
     if (open) {
       if (initialData) {
-
         setTeamId(initialData.shelter.team.id);
         setVisitNumber(initialData.visitNumber);
-        setVisitDate(initialData.visitDate ? dayjs(initialData.visitDate) : null);
-        setVisitTime(initialData.visitDate ? dayjs(initialData.visitDate) : null);
-        setMeetingDate(initialData.meetingDate ? dayjs(initialData.meetingDate) : null);
-        setMeetingTime(initialData.meetingDate ? dayjs(initialData.meetingDate) : null);
+        setVisitDate(
+          initialData.visitDate ? dayjs(initialData.visitDate) : null,
+        );
+        setVisitTime(
+          initialData.visitDate ? dayjs(initialData.visitDate) : null,
+        );
+        setMeetingDate(
+          initialData.meetingDate ? dayjs(initialData.meetingDate) : null,
+        );
+        setMeetingTime(
+          initialData.meetingDate ? dayjs(initialData.meetingDate) : null,
+        );
         setLessonContent(initialData.lessonContent);
         setObservation(initialData.observation || "");
         setMeetingRoom(initialData.meetingRoom || "");
       } else {
-
         setTeamId(teams.length === 1 ? teams[0].id : "");
         setVisitNumber(1);
         setVisitDate(null);
@@ -106,7 +112,10 @@ export default function ShelterScheduleFormModal({
     }
   }, [open, initialData, teams]);
 
-  const combineDateAndTime = (date: Dayjs | null, time: Dayjs | null): string | undefined => {
+  const combineDateAndTime = (
+    date: Dayjs | null,
+    time: Dayjs | null,
+  ): string | undefined => {
     // Omitir no PUT preserva a data anterior. Texto vazio remove a ocorrência.
     if (!date) return isEdit ? "" : undefined;
 
@@ -119,7 +128,9 @@ export default function ShelterScheduleFormModal({
 
   const handleSubmit = async () => {
     if (!teamId || !visitNumber || !lessonContent.trim()) {
-      setFormError("Preencha os campos obrigatórios: Equipe, Número da Visita e Conteúdo da Lição.");
+      setFormError(
+        "Preencha os campos obrigatórios: Equipe, Número da Visita e Conteúdo da Lição.",
+      );
       return;
     }
 
@@ -153,11 +164,22 @@ export default function ShelterScheduleFormModal({
         sx: { borderRadius: isMobile ? 0 : 3 },
       }}
     >
-      <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <DialogTitle
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <Typography component="span" variant="h6" fontWeight="bold">
           {isEdit ? "Editar Agendamento" : "Novo Agendamento"}
         </Typography>
-        <IconButton onClick={onClose} edge="end" aria-label="Fechar" sx={{ minWidth: 44, minHeight: 44 }}>
+        <IconButton
+          onClick={onClose}
+          edge="end"
+          aria-label="Fechar"
+          sx={{ minWidth: 44, minHeight: 44 }}
+        >
           <CloseIcon />
         </IconButton>
       </DialogTitle>
@@ -175,30 +197,55 @@ export default function ShelterScheduleFormModal({
               boxShadow: 2,
             }}
           >
-            <Typography variant="body1" fontWeight="bold" color="white" sx={{ mb: 0.5 }}>
+            <Typography
+              variant="body1"
+              fontWeight="bold"
+              color="white"
+              sx={{ mb: 0.5 }}
+            >
               📋 Informe qual lição pretende adotar na visita!
             </Typography>
-            <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.9)", fontStyle: "italic" }}>
+            <Typography
+              variant="caption"
+              sx={{ color: "rgba(255,255,255,0.9)", fontStyle: "italic" }}
+            >
               💡 Data, horário e sala podem ser preenchidos depois!
             </Typography>
           </Box>
         )}
 
         {teamsError && (
-          <Alert severity="error" sx={{ mb: 2 }} data-testid="schedule-form-teams-error">
+          <Alert
+            severity="error"
+            sx={{ mb: 2 }}
+            data-testid="schedule-form-teams-error"
+          >
             {teamsError}
           </Alert>
         )}
 
         {formError && (
-          <Alert severity="error" sx={{ mb: 2 }} data-testid="schedule-form-error">
+          <Alert
+            severity="error"
+            sx={{ mb: 2 }}
+            data-testid="schedule-form-error"
+          >
             {formError}
           </Alert>
         )}
 
         <Box display="flex" flexDirection="column" gap={2} mt={1}>
-          <Box display="flex" gap={1.5} flexDirection={{ xs: "column", sm: "row" }}>
-            <FormControl fullWidth required disabled={teamsLoading} sx={{ flex: 2 }}>
+          <Box
+            display="flex"
+            gap={1.5}
+            flexDirection={{ xs: "column", sm: "row" }}
+          >
+            <FormControl
+              fullWidth
+              required
+              disabled={teamsLoading}
+              sx={{ flex: 2 }}
+            >
               <InputLabel>Equipe</InputLabel>
               <Select
                 data-testid="schedule-form-team"
@@ -208,7 +255,8 @@ export default function ShelterScheduleFormModal({
               >
                 {teams.map((team) => (
                   <MenuItem key={team.id} value={team.id}>
-                    Equipe {team.numberTeam}{team.shelter ? ` - ${team.shelter.name}` : ' (Sem abrigo)'}
+                    Equipe {team.numberTeam}
+                    {team.shelter ? ` - ${team.shelter.name}` : " (Sem abrigo)"}
                   </MenuItem>
                 ))}
               </Select>
@@ -218,10 +266,15 @@ export default function ShelterScheduleFormModal({
               label="Nº da Visita"
               type="number"
               value={visitNumber}
-              onChange={(e) => setVisitNumber(e.target.value ? Number(e.target.value) : "")}
+              onChange={(e) =>
+                setVisitNumber(e.target.value ? Number(e.target.value) : "")
+              }
               required
               sx={{ flex: 1, minWidth: 120 }}
-              inputProps={{ min: 1, "data-testid": "schedule-form-visit-number" }}
+              inputProps={{
+                min: 1,
+                "data-testid": "schedule-form-visit-number",
+              }}
               helperText="Ex: 1, 2, 3..."
             />
           </Box>
@@ -257,81 +310,111 @@ export default function ShelterScheduleFormModal({
               </Typography>
               {isAddressEnabled && selectedTeam.shelter.address && (
                 <Typography variant="caption" color="text.secondary">
-                  {selectedTeam.shelter.address.street}, {selectedTeam.shelter.address.number} -{" "}
-                  {selectedTeam.shelter.address.city}/{selectedTeam.shelter.address.state}
+                  {selectedTeam.shelter.address.street},{" "}
+                  {selectedTeam.shelter.address.number} -{" "}
+                  {selectedTeam.shelter.address.city}/
+                  {selectedTeam.shelter.address.state}
                 </Typography>
               )}
             </Box>
           )}
 
-          <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br">
-            <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+          <LocalizationProvider
+            dateAdapter={AdapterDayjs}
+            adapterLocale="pt-br"
+          >
+            <Typography
+              variant="subtitle2"
+              color="text.secondary"
+              sx={{ mb: 0.5 }}
+            >
               Reunião
             </Typography>
-            <Box display="flex" gap={1.5} flexDirection={{ xs: "column", sm: "row" }} mb={1.5}>
-              <Box data-testid="schedule-form-meeting-date" sx={{ flex: 1, minWidth: 0 }}>
-              <DatePicker
-                label="Data"
-                value={meetingDate}
-                onChange={(newValue) => setMeetingDate(newValue)}
-                format="DD/MM/YYYY"
-                slotProps={{
-                  textField: {
-                    fullWidth: true,
-                    size: "medium",
-                  },
-                }}
-              />
+            <Box
+              display="flex"
+              gap={1.5}
+              flexDirection={{ xs: "column", sm: "row" }}
+              mb={1.5}
+            >
+              <Box
+                data-testid="schedule-form-meeting-date"
+                sx={{ flex: 1, minWidth: 0 }}
+              >
+                <DatePicker
+                  label="Data"
+                  value={meetingDate}
+                  onChange={(newValue) => setMeetingDate(newValue)}
+                  format="DD/MM/YYYY"
+                  slotProps={{
+                    textField: {
+                      fullWidth: true,
+                      size: "medium",
+                    },
+                  }}
+                />
               </Box>
               <Box sx={{ flex: 1, minWidth: 0 }}>
-              <MobileTimePicker
-                label="Hora"
-                value={meetingTime}
-                onChange={(newValue) => setMeetingTime(newValue)}
-                ampm={false}
-                slotProps={{
-                  textField: {
-                    fullWidth: true,
-                    size: "medium",
-                    inputProps: { "data-testid": "schedule-form-meeting-time" },
-                  },
-                }}
-              />
+                <MobileTimePicker
+                  label="Hora"
+                  value={meetingTime}
+                  onChange={(newValue) => setMeetingTime(newValue)}
+                  ampm={false}
+                  slotProps={{
+                    textField: {
+                      fullWidth: true,
+                      size: "medium",
+                      inputProps: {
+                        "data-testid": "schedule-form-meeting-time",
+                      },
+                    },
+                  }}
+                />
               </Box>
             </Box>
 
-            <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+            <Typography
+              variant="subtitle2"
+              color="text.secondary"
+              sx={{ mb: 0.5 }}
+            >
               Visita
             </Typography>
-            <Box display="flex" gap={1.5} flexDirection={{ xs: "column", sm: "row" }}>
-              <Box data-testid="schedule-form-visit-date" sx={{ flex: 1, minWidth: 0 }}>
-              <DatePicker
-                label="Data"
-                value={visitDate}
-                onChange={(newValue) => setVisitDate(newValue)}
-                format="DD/MM/YYYY"
-                slotProps={{
-                  textField: {
-                    fullWidth: true,
-                    size: "medium",
-                  },
-                }}
-              />
+            <Box
+              display="flex"
+              gap={1.5}
+              flexDirection={{ xs: "column", sm: "row" }}
+            >
+              <Box
+                data-testid="schedule-form-visit-date"
+                sx={{ flex: 1, minWidth: 0 }}
+              >
+                <DatePicker
+                  label="Data"
+                  value={visitDate}
+                  onChange={(newValue) => setVisitDate(newValue)}
+                  format="DD/MM/YYYY"
+                  slotProps={{
+                    textField: {
+                      fullWidth: true,
+                      size: "medium",
+                    },
+                  }}
+                />
               </Box>
               <Box sx={{ flex: 1, minWidth: 0 }}>
-              <MobileTimePicker
-                label="Hora"
-                value={visitTime}
-                onChange={(newValue) => setVisitTime(newValue)}
-                ampm={false}
-                slotProps={{
-                  textField: {
-                    fullWidth: true,
-                    size: "medium",
-                    inputProps: { "data-testid": "schedule-form-visit-time" },
-                  },
-                }}
-              />
+                <MobileTimePicker
+                  label="Hora"
+                  value={visitTime}
+                  onChange={(newValue) => setVisitTime(newValue)}
+                  ampm={false}
+                  slotProps={{
+                    textField: {
+                      fullWidth: true,
+                      size: "medium",
+                      inputProps: { "data-testid": "schedule-form-visit-time" },
+                    },
+                  }}
+                />
               </Box>
             </Box>
           </LocalizationProvider>
@@ -371,7 +454,12 @@ export default function ShelterScheduleFormModal({
           },
         }}
       >
-        <Button data-testid="schedule-form-cancel" onClick={onClose} disabled={loading} sx={{ minHeight: 44 }}>
+        <Button
+          data-testid="schedule-form-cancel"
+          onClick={onClose}
+          disabled={loading}
+          sx={{ minHeight: 44 }}
+        >
           Cancelar
         </Button>
         <Button

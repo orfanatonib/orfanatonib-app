@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useState } from "react";
 import {
   Box,
   TextField,
@@ -16,10 +16,15 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-} from '@mui/material';
-import { Delete, Edit } from '@mui/icons-material';
-import { validateMediaURL } from 'utils/validateMediaURL';
-import { MediaItem, MediaPlatform, MediaType, MediaUploadType } from 'store/slices/types';
+} from "@mui/material";
+import { Delete, Edit } from "@mui/icons-material";
+import { validateMediaURL } from "utils/validateMediaURL";
+import {
+  MediaItem,
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "store/slices/types";
 
 interface ImagesProps {
   images: MediaItem[];
@@ -28,16 +33,20 @@ interface ImagesProps {
 
 export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
   const [tempImg, setTempImg] = useState<MediaItem>({
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     mediaType: MediaType.IMAGE,
     uploadType: MediaUploadType.LINK,
-    url: '',
+    url: "",
     platformType: MediaPlatform.GOOGLE_DRIVE,
   });
-  const [fileName, setFileName] = useState('');
+  const [fileName, setFileName] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const [errors, setErrors] = useState({ title: false, description: false, url: false });
+  const [errors, setErrors] = useState({
+    title: false,
+    description: false,
+    url: false,
+  });
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<number | null>(null);
 
@@ -51,14 +60,14 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
 
   const resetForm = () => {
     setTempImg({
-      title: '',
-      description: '',
+      title: "",
+      description: "",
       mediaType: MediaType.IMAGE,
       uploadType: MediaUploadType.LINK,
-      url: '',
+      url: "",
       platformType: MediaPlatform.GOOGLE_DRIVE,
     });
-    setFileName('');
+    setFileName("");
     setEditingIndex(null);
     setErrors({ title: false, description: false, url: false });
   };
@@ -76,7 +85,9 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
     setErrors({
       title: !tempImg.title,
       description: !tempImg.description,
-      url: !tempImg.url || (tempImg.uploadType === MediaUploadType.LINK && !isValid),
+      url:
+        !tempImg.url ||
+        (tempImg.uploadType === MediaUploadType.LINK && !isValid),
     });
 
     if (hasError) return;
@@ -92,7 +103,7 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
 
   const handleEdit = (index: number) => {
     setTempImg(images[index]);
-    setFileName(images[index].file?.name || '');
+    setFileName(images[index].file?.name || "");
     setEditingIndex(index);
   };
 
@@ -119,7 +130,7 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
             value={tempImg.title}
             onChange={(e) => setTempImg({ ...tempImg, title: e.target.value })}
             error={errors.title}
-            helperText={errors.title ? 'Campo obrigatório' : ''}
+            helperText={errors.title ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -127,9 +138,11 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
             label="Descrição da Imagem"
             fullWidth
             value={tempImg.description}
-            onChange={(e) => setTempImg({ ...tempImg, description: e.target.value })}
+            onChange={(e) =>
+              setTempImg({ ...tempImg, description: e.target.value })
+            }
             error={errors.description}
-            helperText={errors.description ? 'Campo obrigatório' : ''}
+            helperText={errors.description ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -141,12 +154,14 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
               onChange={(e) =>
                 setTempImg({
                   ...tempImg,
-                  uploadType: e.target.value as MediaUploadType.LINK | MediaUploadType.UPLOAD,
+                  uploadType: e.target.value as
+                    | MediaUploadType.LINK
+                    | MediaUploadType.UPLOAD,
                   platformType:
                     e.target.value === MediaUploadType.LINK
                       ? MediaPlatform.GOOGLE_DRIVE
                       : undefined,
-                  url: '',
+                  url: "",
                   file: undefined,
                 })
               }
@@ -156,18 +171,18 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
             </Select>
           </FormControl>
         </Grid>
-        {tempImg.uploadType === 'link' && (
+        {tempImg.uploadType === "link" && (
           <Fragment>
             <Grid item xs={12} sm={6}>
               <FormControl fullWidth>
                 <InputLabel>Plataforma</InputLabel>
                 <Select
-                  value={tempImg.platformType || ''}
+                  value={tempImg.platformType || ""}
                   label="Plataforma"
                   onChange={(e) =>
                     setTempImg({
                       ...tempImg,
-                      platformType: e.target.value as MediaItem['platformType'],
+                      platformType: e.target.value as MediaItem["platformType"],
                     })
                   }
                 >
@@ -182,9 +197,11 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
                 label="URL da Imagem"
                 fullWidth
                 value={tempImg.url}
-                onChange={(e) => setTempImg({ ...tempImg, url: e.target.value })}
+                onChange={(e) =>
+                  setTempImg({ ...tempImg, url: e.target.value })
+                }
                 error={errors.url}
-                helperText={errors.url ? 'URL inválida ou obrigatória' : ''}
+                helperText={errors.url ? "URL inválida ou obrigatória" : ""}
               />
             </Grid>
           </Fragment>
@@ -193,7 +210,13 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
           <Grid item xs={12}>
             <Button variant="outlined" component="label">
               Upload de Imagem
-              <input data-testid="ideas-material-image-file" type="file" hidden accept="image/*" onChange={handleUpload} />
+              <input
+                data-testid="ideas-material-image-file"
+                type="file"
+                hidden
+                accept="image/*"
+                onChange={handleUpload}
+              />
             </Button>
             {fileName && (
               <Typography variant="body2" mt={1}>
@@ -203,8 +226,14 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
           </Grid>
         )}
         <Grid item xs={12}>
-          <Button data-testid="ideas-material-image-add" variant="contained" fullWidth onClick={handleAddOrUpdate} sx={{ mt: 2 }}>
-            {editingIndex !== null ? 'Salvar Alterações' : 'Adicionar Imagem'}
+          <Button
+            data-testid="ideas-material-image-add"
+            variant="contained"
+            fullWidth
+            onClick={handleAddOrUpdate}
+            sx={{ mt: 2 }}
+          >
+            {editingIndex !== null ? "Salvar Alterações" : "Adicionar Imagem"}
           </Button>
         </Grid>
       </Grid>
@@ -212,24 +241,31 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
       <Grid container spacing={2} sx={{ mt: 3 }}>
         {images.map((img, index) => (
           <Grid item xs={12} sm={6} md={4} lg={3} key={index}>
-            <Box sx={{ p: 2, border: '1px solid #ddd', borderRadius: 2 }}>
+            <Box sx={{ p: 2, border: "1px solid #ddd", borderRadius: 2 }}>
               <Typography fontWeight="bold">{img.title}</Typography>
               <Typography variant="body2">{img.description}</Typography>
               {img.url && (
                 <img
                   src={img.url}
                   alt={img.title}
-                  style={{ width: '100%', marginTop: 8, borderRadius: 4 }}
+                  style={{ width: "100%", marginTop: 8, borderRadius: 4 }}
                 />
               )}
-              <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
+              <Box sx={{ display: "flex", gap: 1, mt: 1 }}>
                 <Tooltip title="Editar">
-                  <IconButton data-testid="ideas-material-image-edit" onClick={() => handleEdit(index)}>
+                  <IconButton
+                    data-testid="ideas-material-image-edit"
+                    onClick={() => handleEdit(index)}
+                  >
                     <Edit />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title="Remover">
-                  <IconButton data-testid="ideas-material-image-remove" color="error" onClick={() => handleRemoveClick(index)}>
+                  <IconButton
+                    data-testid="ideas-material-image-remove"
+                    color="error"
+                    onClick={() => handleRemoveClick(index)}
+                  >
                     <Delete />
                   </IconButton>
                 </Tooltip>
@@ -239,16 +275,30 @@ export function IdeasMaterialImages({ images, setImages }: ImagesProps) {
         ))}
       </Grid>
 
-      <Dialog data-testid="ideas-material-image-delete-dialog" open={openDeleteDialog} onClose={() => setOpenDeleteDialog(false)}>
+      <Dialog
+        data-testid="ideas-material-image-delete-dialog"
+        open={openDeleteDialog}
+        onClose={() => setOpenDeleteDialog(false)}
+      >
         <DialogTitle>Confirmar Exclusão</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Tem certeza que deseja excluir esta imagem? Esta ação não pode ser desfeita.
+            Tem certeza que deseja excluir esta imagem? Esta ação não pode ser
+            desfeita.
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button data-testid="ideas-material-image-delete-cancel" onClick={() => setOpenDeleteDialog(false)}>Cancelar</Button>
-          <Button data-testid="ideas-material-image-delete-confirm" onClick={confirmRemove} color="error">
+          <Button
+            data-testid="ideas-material-image-delete-cancel"
+            onClick={() => setOpenDeleteDialog(false)}
+          >
+            Cancelar
+          </Button>
+          <Button
+            data-testid="ideas-material-image-delete-confirm"
+            onClick={confirmRemove}
+            color="error"
+          >
             Excluir
           </Button>
         </DialogActions>

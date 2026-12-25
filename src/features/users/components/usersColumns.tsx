@@ -20,16 +20,35 @@ export interface UsersColumnHandlers {
 }
 
 /** Colunas da tabela do desktop; ordenação (`sortKey`) é pedida ao servidor. */
-export function buildUsersColumns({ loggedName, onView, onEdit, onDelete }: UsersColumnHandlers): AdminTableColumn<UserRow>[] {
+export function buildUsersColumns({
+  loggedName,
+  onView,
+  onEdit,
+  onDelete,
+}: UsersColumnHandlers): AdminTableColumn<UserRow>[] {
   return [
     {
       key: "name",
       header: "Nome",
       sortKey: USERS_SORT_COLUMNS.NAME,
       render: (u) => (
-        <Box sx={{ display: "flex", flexDirection: "column", minWidth: 160, overflowWrap: "anywhere" }}>
-          <Typography fontWeight={600} data-testid={`users-row-name-${u.id}`}>{u.name || "—"}</Typography>
-          <Typography variant="caption" color="text.secondary" title={u.email} data-testid={`users-row-email-${u.id}`}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            minWidth: 160,
+            overflowWrap: "anywhere",
+          }}
+        >
+          <Typography fontWeight={600} data-testid={`users-row-name-${u.id}`}>
+            {u.name || "—"}
+          </Typography>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            title={u.email}
+            data-testid={`users-row-email-${u.id}`}
+          >
             {u.email}
           </Typography>
         </Box>
@@ -40,40 +59,95 @@ export function buildUsersColumns({ loggedName, onView, onEdit, onDelete }: User
       header: "Papel",
       sortKey: USERS_SORT_COLUMNS.ROLE,
       render: (u) => (
-        <Chip size="small" variant="outlined" label={ROLE_LABELS[u.role as UserRole] ?? u.role} color={u.role === UserRole.ADMIN ? "secondary" : "default"} data-testid={`users-row-role-${u.id}`} />
+        <Chip
+          size="small"
+          variant="outlined"
+          label={ROLE_LABELS[u.role as UserRole] ?? u.role}
+          color={u.role === UserRole.ADMIN ? "secondary" : "default"}
+          data-testid={`users-row-role-${u.id}`}
+        />
       ),
     },
     {
       key: "active",
       header: "Ativo",
-      render: (u) => <Chip size="small" label={yesNo(u.active)} color={u.active ? "success" : "default"} data-testid={`users-row-active-${u.id}`} />,
+      render: (u) => (
+        <Chip
+          size="small"
+          label={yesNo(u.active)}
+          color={u.active ? "success" : "default"}
+          data-testid={`users-row-active-${u.id}`}
+        />
+      ),
     },
     {
       key: "completed",
       header: "Completo",
-      render: (u) => <Chip size="small" label={yesNo(u.completed)} color={u.completed ? "success" : "default"} data-testid={`users-row-completed-${u.id}`} />,
+      render: (u) => (
+        <Chip
+          size="small"
+          label={yesNo(u.completed)}
+          color={u.completed ? "success" : "default"}
+          data-testid={`users-row-completed-${u.id}`}
+        />
+      ),
     },
-    { key: "phone", header: "Telefone", render: (u) => <span data-testid={`users-row-phone-${u.id}`}>{u.phone || "—"}</span> },
-    { key: "createdAt", header: "Criado em", sortKey: USERS_SORT_COLUMNS.CREATED_AT, render: (u) => formatAdminDate(u.createdAt) ?? "—" },
-    { key: "updatedAt", header: "Atualizado em", sortKey: USERS_SORT_COLUMNS.UPDATED_AT, render: (u) => formatAdminDate(u.updatedAt) ?? "—" },
+    {
+      key: "phone",
+      header: "Telefone",
+      render: (u) => (
+        <span data-testid={`users-row-phone-${u.id}`}>{u.phone || "—"}</span>
+      ),
+    },
+    {
+      key: "createdAt",
+      header: "Criado em",
+      sortKey: USERS_SORT_COLUMNS.CREATED_AT,
+      render: (u) => formatAdminDate(u.createdAt) ?? "—",
+    },
+    {
+      key: "updatedAt",
+      header: "Atualizado em",
+      sortKey: USERS_SORT_COLUMNS.UPDATED_AT,
+      render: (u) => formatAdminDate(u.updatedAt) ?? "—",
+    },
     {
       key: "actions",
       header: "Ações",
       render: (u) => (
         <Box sx={{ display: "flex", gap: 0.5 }}>
-          <PersonWhatsAppButton href={buildWhatsappLink(u.name, loggedName, u.phone)} testId={`users-row-whatsapp-${u.id}`} />
+          <PersonWhatsAppButton
+            href={buildWhatsappLink(u.name, loggedName, u.phone)}
+            testId={`users-row-whatsapp-${u.id}`}
+          />
           <Tooltip title={USERS_LABELS.VIEW}>
-            <IconButton sx={ACTION_SX} aria-label={`Ver usuário ${u.name}`} onClick={() => onView(u)} data-testid={`users-row-view-${u.id}`}>
+            <IconButton
+              sx={ACTION_SX}
+              aria-label={`Ver usuário ${u.name}`}
+              onClick={() => onView(u)}
+              data-testid={`users-row-view-${u.id}`}
+            >
               <Visibility />
             </IconButton>
           </Tooltip>
           <Tooltip title={USERS_LABELS.EDIT}>
-            <IconButton sx={ACTION_SX} aria-label={`Editar usuário ${u.name}`} onClick={() => onEdit(u)} data-testid={`users-row-edit-${u.id}`}>
+            <IconButton
+              sx={ACTION_SX}
+              aria-label={`Editar usuário ${u.name}`}
+              onClick={() => onEdit(u)}
+              data-testid={`users-row-edit-${u.id}`}
+            >
               <Edit />
             </IconButton>
           </Tooltip>
           <Tooltip title={USERS_LABELS.DELETE}>
-            <IconButton sx={ACTION_SX} color="error" aria-label={`Excluir usuário ${u.name}`} onClick={() => onDelete(u)} data-testid={`users-row-delete-${u.id}`}>
+            <IconButton
+              sx={ACTION_SX}
+              color="error"
+              aria-label={`Excluir usuário ${u.name}`}
+              onClick={() => onDelete(u)}
+              data-testid={`users-row-delete-${u.id}`}
+            >
               <Delete />
             </IconButton>
           </Tooltip>

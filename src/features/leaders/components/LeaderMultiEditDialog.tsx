@@ -21,12 +21,17 @@ import {
 } from "@mui/material";
 import { Add, Delete } from "@mui/icons-material";
 import { LeaderProfile, LeaderAssociationUpdateDto } from "../types";
-import { apiUpdateLeaderAssociations, apiListSheltersSimple, apiGetTeamsByShelter } from "../api";
+import {
+  apiUpdateLeaderAssociations,
+  apiListSheltersSimple,
+  apiGetTeamsByShelter,
+} from "../api";
 import { ShelterSimpleResponse } from "../types";
 
 function getErrorMessage(err: unknown, fallback: string): string {
   if (err && typeof err === "object" && "response" in err) {
-    const res = (err as { response?: { data?: { message?: string } } }).response;
+    const res = (err as { response?: { data?: { message?: string } } })
+      .response;
     if (res?.data?.message) return res.data.message;
   }
   if (err instanceof Error) return err.message;
@@ -91,26 +96,34 @@ export default function LeaderMultiEditDialog({
   const loadCurrentAssociations = () => {
     if (!leader) return;
 
-    const currentAssociations: ShelterAssociation[] = leader.shelters.map(shelter => ({
-      shelterId: shelter.id,
-      shelterName: shelter.name,
-      teams: shelter.teams.map(team => team.numberTeam),
-    }));
+    const currentAssociations: ShelterAssociation[] = leader.shelters.map(
+      (shelter) => ({
+        shelterId: shelter.id,
+        shelterName: shelter.name,
+        teams: shelter.teams.map((team) => team.numberTeam),
+      }),
+    );
 
     setAssociations(currentAssociations);
   };
 
   const handleAddAssociation = () => {
-    setAssociations(prev => [...prev, { shelterId: "", shelterName: "", teams: [] }]);
+    setAssociations((prev) => [
+      ...prev,
+      { shelterId: "", shelterName: "", teams: [] },
+    ]);
   };
 
   const handleRemoveAssociation = (index: number) => {
-    setAssociations(prev => prev.filter((_, i) => i !== index));
+    setAssociations((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleShelterChange = async (index: number, shelter: ShelterSimpleResponse | null) => {
+  const handleShelterChange = async (
+    index: number,
+    shelter: ShelterSimpleResponse | null,
+  ) => {
     if (!shelter) {
-      setAssociations(prev => {
+      setAssociations((prev) => {
         const newAssociations = [...prev];
         newAssociations[index] = { shelterId: "", shelterName: "", teams: [] };
         return newAssociations;
@@ -118,8 +131,8 @@ export default function LeaderMultiEditDialog({
       return;
     }
 
-    const isAlreadySelected = associations.some((assoc, i) =>
-      i !== index && assoc.shelterId === shelter.id
+    const isAlreadySelected = associations.some(
+      (assoc, i) => i !== index && assoc.shelterId === shelter.id,
     );
 
     if (isAlreadySelected) {
@@ -127,7 +140,7 @@ export default function LeaderMultiEditDialog({
       return;
     }
 
-    setAssociations(prev => {
+    setAssociations((prev) => {
       const newAssociations = [...prev];
       newAssociations[index] = {
         shelterId: shelter.id,
@@ -139,7 +152,7 @@ export default function LeaderMultiEditDialog({
   };
 
   const handleTeamsChange = (index: number, teamNumbers: number[]) => {
-    setAssociations(prev => {
+    setAssociations((prev) => {
       const newAssociations = [...prev];
       newAssociations[index].teams = teamNumbers;
       return newAssociations;
@@ -148,15 +161,17 @@ export default function LeaderMultiEditDialog({
 
   const getAvailableShelters = (currentIndex: number) => {
     const selectedShelterIds = associations
-      .map((assoc, index) => index !== currentIndex ? assoc.shelterId : null)
+      .map((assoc, index) => (index !== currentIndex ? assoc.shelterId : null))
       .filter(Boolean);
 
-    return shelters.filter(shelter => !selectedShelterIds.includes(shelter.id));
+    return shelters.filter(
+      (shelter) => !selectedShelterIds.includes(shelter.id),
+    );
   };
 
   const validateAssociations = (): string | null => {
     if (associations.length === 0) {
-      return null; 
+      return null;
     }
 
     for (const assoc of associations) {
@@ -182,7 +197,7 @@ export default function LeaderMultiEditDialog({
       return;
     }
 
-    const payload: LeaderAssociationUpdateDto = associations.map(assoc => ({
+    const payload: LeaderAssociationUpdateDto = associations.map((assoc) => ({
       shelterId: assoc.shelterId,
       teams: assoc.teams,
     }));
@@ -199,14 +214,28 @@ export default function LeaderMultiEditDialog({
     }
   };
 
-  const renderAssociationCard = (association: ShelterAssociation, index: number) => {
+  const renderAssociationCard = (
+    association: ShelterAssociation,
+    index: number,
+  ) => {
     const availableShelters = getAvailableShelters(index);
-    const selectedShelter = shelters.find(s => s.id === association.shelterId);
+    const selectedShelter = shelters.find(
+      (s) => s.id === association.shelterId,
+    );
 
     return (
-      <Card key={index} sx={{ mb: 2, border: '1px solid', borderColor: 'divider' }} data-testid="leader-association-card">
+      <Card
+        key={index}
+        sx={{ mb: 2, border: "1px solid", borderColor: "divider" }}
+        data-testid="leader-association-card"
+      >
         <CardContent sx={{ pb: 2 }}>
-          <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            mb={2}
+          >
             <Typography variant="h6" fontWeight={600}>
               Associação {index + 1}
             </Typography>
@@ -301,7 +330,11 @@ export default function LeaderMultiEditDialog({
 
       <DialogContent dividers sx={{ p: { xs: 2, md: 3 } }}>
         {error && (
-          <Alert severity="error" sx={{ mb: 2 }} data-testid="leader-multi-edit-error">
+          <Alert
+            severity="error"
+            sx={{ mb: 2 }}
+            data-testid="leader-multi-edit-error"
+          >
             {error}
           </Alert>
         )}
@@ -312,7 +345,10 @@ export default function LeaderMultiEditDialog({
               Associações atuais:
             </Typography>
             <Typography variant="body2">
-              Este líder está atualmente associado a {leader.shelters.length} abrigo(s) e {leader.shelters.reduce((total, s) => total + s.teams.length, 0)} equipe(s).
+              Este líder está atualmente associado a {leader.shelters.length}{" "}
+              abrigo(s) e{" "}
+              {leader.shelters.reduce((total, s) => total + s.teams.length, 0)}{" "}
+              equipe(s).
             </Typography>
           </Alert>
         )}
@@ -338,7 +374,8 @@ export default function LeaderMultiEditDialog({
               Nenhuma associação selecionada
             </Typography>
             <Typography variant="body2">
-              O líder será desvinculado de todos os abrigos. Clique em "Adicionar Associação" para vincular a abrigos/equipes.
+              O líder será desvinculado de todos os abrigos. Clique em
+              "Adicionar Associação" para vincular a abrigos/equipes.
             </Typography>
           </Alert>
         )}
@@ -361,7 +398,11 @@ export default function LeaderMultiEditDialog({
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={onClose} disabled={loading} data-testid="leader-multi-edit-cancel-button">
+        <Button
+          onClick={onClose}
+          disabled={loading}
+          data-testid="leader-multi-edit-cancel-button"
+        >
           Cancelar
         </Button>
         <Button
@@ -382,14 +423,16 @@ function TeamsSelector({
   shelterId,
   selectedTeams,
   onChange,
-  disabled
+  disabled,
 }: {
   shelterId: string;
   selectedTeams: number[];
   onChange: (teams: number[]) => void;
   disabled?: boolean;
 }) {
-  const [teams, setTeams] = useState<{ id: string; numberTeam: number; description: string | null }[]>([]);
+  const [teams, setTeams] = useState<
+    { id: string; numberTeam: number; description: string | null }[]
+  >([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -404,11 +447,13 @@ function TeamsSelector({
     setLoading(true);
     try {
       const data = await apiGetTeamsByShelter(shelterId);
-      setTeams(data.map(team => ({
-        id: team.id,
-        numberTeam: team.numberTeam,
-        description: team.description ?? null,
-      })));
+      setTeams(
+        data.map((team) => ({
+          id: team.id,
+          numberTeam: team.numberTeam,
+          description: team.description ?? null,
+        })),
+      );
     } catch {
       setTeams([]);
     } finally {
@@ -418,7 +463,7 @@ function TeamsSelector({
 
   const handleTeamToggle = (teamNumber: number) => {
     const newSelected = selectedTeams.includes(teamNumber)
-      ? selectedTeams.filter(t => t !== teamNumber)
+      ? selectedTeams.filter((t) => t !== teamNumber)
       : [...selectedTeams, teamNumber];
     onChange(newSelected);
   };
@@ -441,8 +486,12 @@ function TeamsSelector({
               key={team.id}
               label={`Equipe ${team.numberTeam}`}
               onClick={() => handleTeamToggle(team.numberTeam)}
-              color={selectedTeams.includes(team.numberTeam) ? "primary" : "default"}
-              variant={selectedTeams.includes(team.numberTeam) ? "filled" : "outlined"}
+              color={
+                selectedTeams.includes(team.numberTeam) ? "primary" : "default"
+              }
+              variant={
+                selectedTeams.includes(team.numberTeam) ? "filled" : "outlined"
+              }
               size="small"
               disabled={disabled}
               sx={{ borderRadius: 1 }}
@@ -452,7 +501,11 @@ function TeamsSelector({
         )}
       </Box>
       {teams.length > 0 && selectedTeams.length === 0 && (
-        <Typography variant="caption" color="error" sx={{ mt: 1, display: 'block' }}>
+        <Typography
+          variant="caption"
+          color="error"
+          sx={{ mt: 1, display: "block" }}
+        >
           Selecione pelo menos uma equipe
         </Typography>
       )}

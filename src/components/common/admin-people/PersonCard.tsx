@@ -1,15 +1,15 @@
-import { Avatar, Box, Link, Stack, Typography } from '@mui/material';
-import { AlternateEmail, PhoneIphone } from '@mui/icons-material';
-import { AdminEntityCard } from '@/components/common/admin-shell';
-import type { AdminCardAction } from '@/components/common/admin-shell';
-import { initials } from '@/utils/textUtils';
-import { PERSON_LABELS, PERSON_TOUCH_TARGET_PX } from './constants';
-import PersonCopyButton from './PersonCopyButton';
-import PersonWhatsAppButton from './PersonWhatsAppButton';
-import type { PersonCardProps } from './types';
+import { Avatar, Box, Link, Stack, Typography } from "@mui/material";
+import { AlternateEmail, PhoneIphone } from "@mui/icons-material";
+import { AdminEntityCard } from "@/components/common/admin-shell";
+import type { AdminCardAction } from "@/components/common/admin-shell";
+import { initials } from "@/utils/textUtils";
+import { PERSON_LABELS, PERSON_TOUCH_TARGET_PX } from "./constants";
+import PersonCopyButton from "./PersonCopyButton";
+import PersonWhatsAppButton from "./PersonWhatsAppButton";
+import type { PersonCardProps } from "./types";
 
 const ROW_SX = { minHeight: PERSON_TOUCH_TARGET_PX, minWidth: 0 } as const;
-const DELETE_KEY = 'delete';
+const DELETE_KEY = "delete";
 
 /**
  * Cartão de pessoa do mobile, montado sobre o `AdminEntityCard` padrão: avatar + nome, selos,
@@ -39,7 +39,7 @@ export default function PersonCard({
       icon: action.icon,
       onClick: action.onClick,
       testId: `${testIdPrefix}-${action.key}-${id}`,
-      variant: 'outlined',
+      variant: "outlined",
     }));
 
   return (
@@ -48,7 +48,15 @@ export default function PersonCard({
       title={name}
       titleTestId={`${testIdPrefix}-title-${id}`}
       avatar={
-        <Avatar sx={{ bgcolor: avatarColor, color: 'white', fontWeight: 700, width: 48, height: 48 }}>
+        <Avatar
+          sx={{
+            bgcolor: avatarColor,
+            color: "white",
+            fontWeight: 700,
+            width: 48,
+            height: 48,
+          }}
+        >
           {initials(name)}
         </Avatar>
       }
@@ -59,49 +67,83 @@ export default function PersonCard({
       meta={
         <Box>
           {badges ? (
-            <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap sx={{ mb: 0.5 }}>
+            <Stack
+              direction="row"
+              spacing={0.5}
+              flexWrap="wrap"
+              useFlexGap
+              sx={{ mb: 0.5 }}
+            >
               {badges}
             </Stack>
           ) : null}
           {email ? (
-            <Stack direction="row" alignItems="center" spacing={0.75} sx={ROW_SX}>
-              <AlternateEmail sx={{ fontSize: 18, color: 'primary.main', flexShrink: 0 }} />
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={0.75}
+              sx={ROW_SX}
+            >
+              <AlternateEmail
+                sx={{ fontSize: 18, color: "primary.main", flexShrink: 0 }}
+              />
               <Typography
                 variant="body2"
                 title={email}
                 data-testid={`${testIdPrefix}-email-${id}`}
-                sx={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}
+                sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}
               >
                 {email}
               </Typography>
-              <PersonCopyButton value={email} title={PERSON_LABELS.COPY_EMAIL} testId={`${testIdPrefix}-copy-email-${id}`} />
+              <PersonCopyButton
+                value={email}
+                title={PERSON_LABELS.COPY_EMAIL}
+                testId={`${testIdPrefix}-copy-email-${id}`}
+              />
             </Stack>
           ) : null}
           <Stack direction="row" alignItems="center" spacing={0.75} sx={ROW_SX}>
-            <PhoneIphone sx={{ fontSize: 18, color: 'text.secondary', flexShrink: 0 }} />
+            <PhoneIphone
+              sx={{ fontSize: 18, color: "text.secondary", flexShrink: 0 }}
+            />
             {phone ? (
               <Link
                 href={`tel:${phone}`}
                 underline="hover"
                 color="text.primary"
                 data-testid={`${testIdPrefix}-phone-${id}`}
-                sx={{ flex: 1, minWidth: 0, fontSize: '0.875rem' }}
+                sx={{ flex: 1, minWidth: 0, fontSize: "0.875rem" }}
               >
                 {phone}
               </Link>
             ) : (
-              <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ flex: 1 }}
+              >
                 {PERSON_LABELS.NO_PHONE}
               </Typography>
             )}
             {phone ? (
-              <PersonCopyButton value={phone} title={PERSON_LABELS.COPY_PHONE} testId={`${testIdPrefix}-copy-phone-${id}`} />
+              <PersonCopyButton
+                value={phone}
+                title={PERSON_LABELS.COPY_PHONE}
+                testId={`${testIdPrefix}-copy-phone-${id}`}
+              />
             ) : null}
-            <PersonWhatsAppButton href={whatsappHref} testId={`${testIdPrefix}-whatsapp-${id}`} />
+            <PersonWhatsAppButton
+              href={whatsappHref}
+              testId={`${testIdPrefix}-whatsapp-${id}`}
+            />
           </Stack>
           {children ? <Box sx={{ pt: 0.5 }}>{children}</Box> : null}
           {footnote ? (
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', pt: 1 }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: "block", pt: 1 }}
+            >
               {footnote}
             </Typography>
           ) : null}

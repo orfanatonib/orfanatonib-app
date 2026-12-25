@@ -1,8 +1,24 @@
-import { Alert, Box, Button, CircularProgress, Paper, Stack, Typography } from '@mui/material';
-import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
-import FilterAltOffOutlinedIcon from '@mui/icons-material/FilterAltOffOutlined';
-import type { FeedFilterEmptyStateProps, FeedPaginationFooterProps } from '../componentTypes';
-import { FEED_MIN_TOUCH_TARGET_PX, FEED_PAGE_MESSAGES, FEED_PALETTE, FEED_TEST_IDS } from '../constants';
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
+import FilterAltOffOutlinedIcon from "@mui/icons-material/FilterAltOffOutlined";
+import type {
+  FeedFilterEmptyStateProps,
+  FeedPaginationFooterProps,
+} from "../componentTypes";
+import {
+  FEED_MIN_TOUCH_TARGET_PX,
+  FEED_PAGE_MESSAGES,
+  FEED_PALETTE,
+  FEED_TEST_IDS,
+} from "../constants";
 
 /** Busca sem resultados entre as publicações carregadas. */
 export function FeedFilterEmptyState({ onClear }: FeedFilterEmptyStateProps) {
@@ -12,17 +28,27 @@ export function FeedFilterEmptyState({ onClear }: FeedFilterEmptyStateProps) {
       elevation={0}
       sx={{
         maxWidth: 620,
-        mx: 'auto',
+        mx: "auto",
         my: { xs: 3, md: 5 },
         p: { xs: 3.5, sm: 5 },
-        textAlign: 'center',
+        textAlign: "center",
         borderRadius: 4,
         bgcolor: FEED_PALETTE.canvasElevated,
         border: `1px dashed ${FEED_PALETTE.borderStrong}`,
       }}
     >
-      <FilterAltOffOutlinedIcon sx={{ fontSize: 40, color: FEED_PALETTE.inkMuted, mb: 1 }} />
-      <Typography component="h2" sx={{ fontSize: '1.2rem', fontWeight: 800, color: FEED_PALETTE.inkPrimary, mb: 0.75 }}>
+      <FilterAltOffOutlinedIcon
+        sx={{ fontSize: 40, color: FEED_PALETTE.inkMuted, mb: 1 }}
+      />
+      <Typography
+        component="h2"
+        sx={{
+          fontSize: "1.2rem",
+          fontWeight: 800,
+          color: FEED_PALETTE.inkPrimary,
+          mb: 0.75,
+        }}
+      >
         {FEED_PAGE_MESSAGES.FILTER_EMPTY_TITLE}
       </Typography>
       <Typography sx={{ color: FEED_PALETTE.inkSecondary, mb: 2.5 }}>
@@ -37,10 +63,10 @@ export function FeedFilterEmptyState({ onClear }: FeedFilterEmptyStateProps) {
           minHeight: FEED_MIN_TOUCH_TARGET_PX,
           px: 3,
           borderRadius: 99,
-          textTransform: 'none',
+          textTransform: "none",
           fontWeight: 700,
           bgcolor: FEED_PALETTE.brandForest,
-          '&:hover': { bgcolor: FEED_PALETTE.brandForestDeep },
+          "&:hover": { bgcolor: FEED_PALETTE.brandForestDeep },
         }}
       >
         Limpar filtro
@@ -65,7 +91,7 @@ export function FeedPaginationFooter({
           data-testid={FEED_TEST_IDS.NEXT_PAGE_ERROR}
           role="alert"
           severity="warning"
-          sx={{ maxWidth: 640, mx: 'auto', mb: 2, borderRadius: 3 }}
+          sx={{ maxWidth: 640, mx: "auto", mb: 2, borderRadius: 3 }}
           action={
             <Button
               data-testid={FEED_TEST_IDS.NEXT_PAGE_RETRY}
@@ -73,7 +99,11 @@ export function FeedPaginationFooter({
               color="inherit"
               size="small"
               onClick={onLoadMore}
-              sx={{ minHeight: FEED_MIN_TOUCH_TARGET_PX, fontWeight: 700, textTransform: 'none' }}
+              sx={{
+                minHeight: FEED_MIN_TOUCH_TARGET_PX,
+                fontWeight: 700,
+                textTransform: "none",
+              }}
             >
               Tentar novamente
             </Button>
@@ -84,26 +114,38 @@ export function FeedPaginationFooter({
       )}
       {hasNextPage && (
         <Stack alignItems="center" spacing={1.5}>
-          <Box data-testid={FEED_TEST_IDS.SENTINEL} ref={sentinelRef} sx={{ width: '100%', height: 4 }} />
+          <Box
+            data-testid={FEED_TEST_IDS.SENTINEL}
+            ref={sentinelRef}
+            sx={{ width: "100%", height: 4 }}
+          />
           <Button
             data-testid={FEED_TEST_IDS.LOAD_MORE_BUTTON}
             type="button"
             variant="outlined"
             disabled={isFetchingNextPage}
             onClick={onLoadMore}
-            startIcon={isFetchingNextPage ? <CircularProgress size={18} color="inherit" /> : <ExpandMoreRoundedIcon />}
+            startIcon={
+              isFetchingNextPage ? (
+                <CircularProgress size={18} color="inherit" />
+              ) : (
+                <ExpandMoreRoundedIcon />
+              )
+            }
             sx={{
               minHeight: FEED_MIN_TOUCH_TARGET_PX,
               px: 3.5,
               borderRadius: 99,
-              textTransform: 'none',
+              textTransform: "none",
               fontWeight: 700,
               color: FEED_PALETTE.brandForest,
               borderColor: FEED_PALETTE.borderStrong,
               bgcolor: FEED_PALETTE.canvasElevated,
             }}
           >
-            {isFetchingNextPage ? 'Carregando publicações...' : 'Carregar mais publicações'}
+            {isFetchingNextPage
+              ? "Carregando publicações..."
+              : "Carregar mais publicações"}
           </Button>
         </Stack>
       )}
@@ -116,11 +158,18 @@ export function FeedPaginationFooter({
           spacing={2}
           sx={{ py: 2, opacity: 0.8 }}
         >
-          <Box sx={{ width: 48, height: 1, bgcolor: FEED_PALETTE.borderStrong }} />
-          <Typography variant="caption" sx={{ fontWeight: 700, color: FEED_PALETTE.inkMuted }}>
+          <Box
+            sx={{ width: 48, height: 1, bgcolor: FEED_PALETTE.borderStrong }}
+          />
+          <Typography
+            variant="caption"
+            sx={{ fontWeight: 700, color: FEED_PALETTE.inkMuted }}
+          >
             {FEED_PAGE_MESSAGES.END_OF_FEED}
           </Typography>
-          <Box sx={{ width: 48, height: 1, bgcolor: FEED_PALETTE.borderStrong }} />
+          <Box
+            sx={{ width: 48, height: 1, bgcolor: FEED_PALETTE.borderStrong }}
+          />
         </Stack>
       )}
     </Box>

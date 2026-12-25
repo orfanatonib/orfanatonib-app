@@ -1,15 +1,18 @@
-import { Fragment } from 'react';
-import type { ReactNode } from 'react';
+import { Fragment } from "react";
+import type { ReactNode } from "react";
 import {
   AdminCardGrid,
   AdminListContent,
   AdminListToolbar,
   AdminPagination,
   useAdminList,
-} from '@/components/common/admin-shell';
-import type { AdminFilterField, AdminListFetcher } from '@/components/common/admin-shell';
-import { ADMIN_SORT_FILTER_KEY } from '@/components/common/admin-shell/constants';
-import { PAGELAS_TEST_ID_PREFIX } from '../constants';
+} from "@/components/common/admin-shell";
+import type {
+  AdminFilterField,
+  AdminListFetcher,
+} from "@/components/common/admin-shell";
+import { ADMIN_SORT_FILTER_KEY } from "@/components/common/admin-shell/constants";
+import { PAGELAS_TEST_ID_PREFIX } from "../constants";
 
 interface Props<TItem> {
   fetcher: AdminListFetcher<TItem>;

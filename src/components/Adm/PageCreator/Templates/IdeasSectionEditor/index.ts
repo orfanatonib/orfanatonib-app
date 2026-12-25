@@ -1,2 +1,2 @@
-export { IdeasSectionAdminEditor } from './IdeasSectionAdminEditor';
-export { IdeasSectionUserCreator } from './IdeasSectionUserCreator';
+export { IdeasSectionAdminEditor } from "./IdeasSectionAdminEditor";
+export { IdeasSectionUserCreator } from "./IdeasSectionUserCreator";

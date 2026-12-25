@@ -1,5 +1,11 @@
 import { FeatureFlagKeys, useIsFeatureEnabled } from "@/features/feature-flags";
-import React, { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { gradients } from "@/theme";
 import {
   Alert,
@@ -52,7 +58,12 @@ export type AppEvent = {
   location: string;
   date: string;
   description: string;
-  media?: { url: string; originalName?: string; size?: number; createdAt?: string };
+  media?: {
+    url: string;
+    originalName?: string;
+    size?: number;
+    createdAt?: string;
+  };
   createdAt?: string;
   updatedAt?: string;
   audience?: string;
@@ -78,8 +89,12 @@ export default function EventosPage() {
   const authState = useSelector((state: RootState) => state.auth);
   const { isAuthenticated, user } = authState;
 
-  const managementEnabled = useIsFeatureEnabled(FeatureFlagKeys.EVENT_MANAGEMENT);
-  const isAdmin = Boolean(managementEnabled && isAuthenticated && user?.role === UserRole.ADMIN);
+  const managementEnabled = useIsFeatureEnabled(
+    FeatureFlagKeys.EVENT_MANAGEMENT,
+  );
+  const isAdmin = Boolean(
+    managementEnabled && isAuthenticated && user?.role === UserRole.ADMIN,
+  );
 
   const [viewMode, setViewMode] = useState<ViewMode>("calendar");
 
@@ -87,33 +102,47 @@ export default function EventosPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const [eventoSelecionado, setEventoSelecionado] = useState<AppEvent | null>(null);
+  const [eventoSelecionado, setEventoSelecionado] = useState<AppEvent | null>(
+    null,
+  );
 
   const [dialogAddEditOpen, setDialogAddEditOpen] = useState(false);
-  const [dialogAddEditMode, setDialogAddEditMode] = useState<AddEditMode>("add");
-  const [currentEditEvent, setCurrentEditEvent] = useState<AppEvent | undefined>(undefined);
+  const [dialogAddEditMode, setDialogAddEditMode] =
+    useState<AddEditMode>("add");
+  const [currentEditEvent, setCurrentEditEvent] = useState<
+    AppEvent | undefined
+  >(undefined);
 
   const [dialogDeleteOpen, setDialogDeleteOpen] = useState(false);
-  const [deleteTargetEvent, setDeleteTargetEvent] = useState<AppEvent | null>(null);
+  const [deleteTargetEvent, setDeleteTargetEvent] = useState<AppEvent | null>(
+    null,
+  );
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const fetchEventos = useCallback(async (querySearch?: string) => {
-    setLoading(true);
-    setErrorMessage(null);
-    try {
-      const res = await api.get<AppEvent[]>("/events", {
-        params: querySearch?.trim() ? { search: querySearch.trim() } : undefined,
-      });
-      const mapped = mapEventsWithFallbackDate(res.data || []);
-      dispatch(setEvents(mapped));
-      setEventosState(mapped);
-    } catch (error: unknown) {
-      setErrorMessage(getApiErrorMessage(error, "Não foi possível carregar os eventos."));
-    } finally {
-      setLoading(false);
-    }
-  }, [dispatch]);
+  const fetchEventos = useCallback(
+    async (querySearch?: string) => {
+      setLoading(true);
+      setErrorMessage(null);
+      try {
+        const res = await api.get<AppEvent[]>("/events", {
+          params: querySearch?.trim()
+            ? { search: querySearch.trim() }
+            : undefined,
+        });
+        const mapped = mapEventsWithFallbackDate(res.data || []);
+        dispatch(setEvents(mapped));
+        setEventosState(mapped);
+      } catch (error: unknown) {
+        setErrorMessage(
+          getApiErrorMessage(error, "Não foi possível carregar os eventos."),
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [dispatch],
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -123,7 +152,9 @@ export default function EventosPage() {
   }, [searchTerm, fetchEventos]);
 
   const eventosOrdenados = useMemo(() => {
-    return [...eventos].sort((a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf());
+    return [...eventos].sort(
+      (a, b) => dayjs(a.date).valueOf() - dayjs(b.date).valueOf(),
+    );
   }, [eventos]);
 
   const naoTemEventos = eventosOrdenados.length === 0;
@@ -158,7 +189,9 @@ export default function EventosPage() {
       await fetchEventos(searchTerm);
     } catch (error: unknown) {
       closeDeleteModal();
-      setErrorMessage(getApiErrorMessage(error, "Não foi possível excluir o evento."));
+      setErrorMessage(
+        getApiErrorMessage(error, "Não foi possível excluir o evento."),
+      );
     }
   };
 
@@ -167,13 +200,17 @@ export default function EventosPage() {
       <Box
         sx={{
           minHeight: "100vh",
-          background: "linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 50%, #ffffff 100%)",
+          background:
+            "linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 50%, #ffffff 100%)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }}>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+        >
           <Paper
             elevation={8}
             sx={{
@@ -197,15 +234,32 @@ export default function EventosPage() {
 
   return (
     <Fragment>
-      <Box sx={{ minHeight: "100vh", background: gradients.subtle.greenWhiteSoft }}>
-
-        <Container maxWidth={false} sx={{ width: { xs: '98%', md: '95%' }, mx: 'auto', py: { xs: 2, sm: 2.5, md: 4 }, px: { xs: 1, sm: 2, md: 3 } }}>
+      <Box
+        sx={{ minHeight: "100vh", background: gradients.subtle.greenWhiteSoft }}
+      >
+        <Container
+          maxWidth={false}
+          sx={{
+            width: { xs: "98%", md: "95%" },
+            mx: "auto",
+            py: { xs: 2, sm: 2.5, md: 4 },
+            px: { xs: 1, sm: 2, md: 3 },
+          }}
+        >
           {errorMessage && (
-            <Alert severity="error" data-testid="events-error" onClose={() => setErrorMessage(null)} sx={{ mb: 2 }}>
+            <Alert
+              severity="error"
+              data-testid="events-error"
+              onClose={() => setErrorMessage(null)}
+              sx={{ mb: 2 }}
+            >
               {errorMessage}
             </Alert>
           )}
-          <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }}>
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
             <Box
               sx={{
                 display: "flex",
@@ -217,8 +271,21 @@ export default function EventosPage() {
               }}
             >
               <Box sx={{ textAlign: { xs: "center", md: "left" } }}>
-                <Box sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "center", md: "flex-start" }, gap: { xs: 1, sm: 1.5 }, mb: { xs: 0.5, sm: 1 } }}>
-                  <EventIcon sx={{ fontSize: { xs: 18, sm: 24, md: 40 }, color: "#009933" }} />
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: { xs: "center", md: "flex-start" },
+                    gap: { xs: 1, sm: 1.5 },
+                    mb: { xs: 0.5, sm: 1 },
+                  }}
+                >
+                  <EventIcon
+                    sx={{
+                      fontSize: { xs: 18, sm: 24, md: 40 },
+                      color: "#009933",
+                    }}
+                  />
                   <Typography
                     variant="h3"
                     fontWeight={900}
@@ -283,12 +350,18 @@ export default function EventosPage() {
                   InputProps={{
                     startAdornment: (
                       <InputAdornment position="start">
-                        <SearchIcon fontSize="small" sx={{ color: "text.secondary" }} />
+                        <SearchIcon
+                          fontSize="small"
+                          sx={{ color: "text.secondary" }}
+                        />
                       </InputAdornment>
                     ),
                     endAdornment: searchTerm ? (
                       <InputAdornment position="end">
-                        <IconButton size="small" onClick={() => setSearchTerm("")}>
+                        <IconButton
+                          size="small"
+                          onClick={() => setSearchTerm("")}
+                        >
                           <ClearIcon fontSize="small" />
                         </IconButton>
                       </InputAdornment>
@@ -316,11 +389,17 @@ export default function EventosPage() {
                   }}
                 >
                   <ToggleButton value="cards">
-                    <ViewModuleIcon fontSize="small" style={{ marginRight: 4 }} />
+                    <ViewModuleIcon
+                      fontSize="small"
+                      style={{ marginRight: 4 }}
+                    />
                     Cards
                   </ToggleButton>
                   <ToggleButton value="calendar">
-                    <CalendarMonthIcon fontSize="small" style={{ marginRight: 4 }} />
+                    <CalendarMonthIcon
+                      fontSize="small"
+                      style={{ marginRight: 4 }}
+                    />
                     Calendário
                   </ToggleButton>
                 </ToggleButtonGroup>
@@ -358,13 +437,30 @@ export default function EventosPage() {
                 border: "1px solid rgba(255, 255, 255, 0.2)",
               }}
             >
-              <EventIcon sx={{ fontSize: 80, color: "text.secondary", mb: 3, opacity: 0.6 }} />
+              <EventIcon
+                sx={{
+                  fontSize: 80,
+                  color: "text.secondary",
+                  mb: 3,
+                  opacity: 0.6,
+                }}
+              />
 
-              <Typography variant="h4" fontWeight={700} color="text.secondary" gutterBottom sx={{ mb: 2 }}>
+              <Typography
+                variant="h4"
+                fontWeight={700}
+                color="text.secondary"
+                gutterBottom
+                sx={{ mb: 2 }}
+              >
                 Nenhum evento encontrado
               </Typography>
 
-              <Typography variant="body1" color="text.secondary" sx={{ mb: 4, opacity: 0.8 }}>
+              <Typography
+                variant="body1"
+                color="text.secondary"
+                sx={{ mb: 4, opacity: 0.8 }}
+              >
                 Não há eventos cadastrados no momento. Volte em breve!
               </Typography>
 
@@ -383,7 +479,10 @@ export default function EventosPage() {
                     fontSize: { xs: "0.85rem", md: "1.1rem" },
                     backgroundColor: "#009933",
                     color: "#FFFFFF",
-                    "&:hover": { backgroundColor: "#007a29", transform: "translateY(-2px)" },
+                    "&:hover": {
+                      backgroundColor: "#007a29",
+                      transform: "translateY(-2px)",
+                    },
                     transition: "all 0.25s ease",
                   }}
                 >
@@ -432,7 +531,10 @@ export default function EventosPage() {
             },
           }}
         >
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+          >
             <DialogTitle
               sx={{
                 background: "linear-gradient(135deg, #fef2f2 0%, #ffffff 100%)",
@@ -468,7 +570,10 @@ export default function EventosPage() {
                   textTransform: "none",
                   borderColor: "#d1d5db",
                   color: "#6b7280",
-                  "&:hover": { borderColor: "#9ca3af", backgroundColor: "#f9fafb" },
+                  "&:hover": {
+                    borderColor: "#9ca3af",
+                    backgroundColor: "#f9fafb",
+                  },
                 }}
               >
                 Cancelar
@@ -484,10 +589,12 @@ export default function EventosPage() {
                   py: 1.4,
                   fontWeight: 800,
                   textTransform: "none",
-                  background: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
+                  background:
+                    "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
                   boxShadow: "0 4px 14px rgba(239, 68, 68, 0.4)",
                   "&:hover": {
-                    background: "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)",
+                    background:
+                      "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)",
                     boxShadow: "0 6px 20px rgba(239, 68, 68, 0.6)",
                     transform: "translateY(-1px)",
                   },

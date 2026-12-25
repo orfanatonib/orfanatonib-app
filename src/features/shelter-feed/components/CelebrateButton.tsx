@@ -1,9 +1,9 @@
-import { Box, Button, Typography } from '@mui/material';
-import CelebrationIcon from '@mui/icons-material/Celebration';
-import CelebrationOutlinedIcon from '@mui/icons-material/CelebrationOutlined';
-import { FEED_MESSAGES, FEED_MIN_TOUCH_TARGET_PX } from '../constants';
-import { useCelebration } from '../hooks';
-import { formatCelebrationCount } from '../utils';
+import { Box, Button, Typography } from "@mui/material";
+import CelebrationIcon from "@mui/icons-material/Celebration";
+import CelebrationOutlinedIcon from "@mui/icons-material/CelebrationOutlined";
+import { FEED_MESSAGES, FEED_MIN_TOUCH_TARGET_PX } from "../constants";
+import { useCelebration } from "../hooks";
+import { formatCelebrationCount } from "../utils";
 
 interface CelebrateButtonProps {
   sectionId: string;
@@ -28,23 +28,36 @@ export default function CelebrateButton({
     <Box>
       <Button
         data-testid="shelter-feed-celebrate-button"
-        variant={state.celebratedByMe ? 'contained' : 'outlined'}
+        variant={state.celebratedByMe ? "contained" : "outlined"}
         color="success"
         onClick={toggle}
         disabled={isPending}
         aria-pressed={state.celebratedByMe}
         aria-busy={isPending}
         aria-label={`${
-          state.celebratedByMe ? FEED_MESSAGES.uncelebrateAria : FEED_MESSAGES.celebrateAria
+          state.celebratedByMe
+            ? FEED_MESSAGES.uncelebrateAria
+            : FEED_MESSAGES.celebrateAria
         }. ${formatCelebrationCount(state.count)}`}
-        startIcon={state.celebratedByMe ? <CelebrationIcon /> : <CelebrationOutlinedIcon />}
-        sx={{ minHeight: FEED_MIN_TOUCH_TARGET_PX, minWidth: FEED_MIN_TOUCH_TARGET_PX }}
+        startIcon={
+          state.celebratedByMe ? (
+            <CelebrationIcon />
+          ) : (
+            <CelebrationOutlinedIcon />
+          )
+        }
+        sx={{
+          minHeight: FEED_MIN_TOUCH_TARGET_PX,
+          minWidth: FEED_MIN_TOUCH_TARGET_PX,
+        }}
       >
-        {state.celebratedByMe ? FEED_MESSAGES.celebratedState : FEED_MESSAGES.celebrateAction}
+        {state.celebratedByMe
+          ? FEED_MESSAGES.celebratedState
+          : FEED_MESSAGES.celebrateAction}
         <Box
           component="span"
           data-testid="shelter-feed-celebration-count"
-          sx={{ ml: 1, fontWeight: 'bold' }}
+          sx={{ ml: 1, fontWeight: "bold" }}
         >
           {state.count}
         </Box>

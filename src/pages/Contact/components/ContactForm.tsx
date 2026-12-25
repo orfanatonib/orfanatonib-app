@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Box,
   TextField,
@@ -7,12 +7,12 @@ import {
   CircularProgress,
   useMediaQuery,
   useTheme,
-} from '@mui/material';
-import { Controller, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { ContactFormData, ContactFormProps } from '../types';
-import { contactFormSchema } from '../validation';
-import { maskPhoneBR } from '@/utils/masks';
+} from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { ContactFormData, ContactFormProps } from "../types";
+import { contactFormSchema } from "../validation";
+import { maskPhoneBR } from "@/utils/masks";
 
 const ContactForm: React.FC<ContactFormProps> = ({
   onSubmit,
@@ -21,7 +21,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
   globalError,
 }) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const {
     control,
@@ -30,14 +30,14 @@ const ContactForm: React.FC<ContactFormProps> = ({
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: yupResolver(contactFormSchema),
-    mode: 'onBlur',
-    reValidateMode: 'onChange',
+    mode: "onBlur",
+    reValidateMode: "onChange",
     defaultValues: {
-      name: '',
-      email: '',
-      telefone: '',
-      mensagem: '',
-      website: '',
+      name: "",
+      email: "",
+      telefone: "",
+      mensagem: "",
+      website: "",
     },
   });
 
@@ -59,7 +59,12 @@ const ContactForm: React.FC<ContactFormProps> = ({
         </Alert>
       )}
 
-      <Box component="form" data-testid="contact-form" onSubmit={handleSubmit(handleFormSubmit)} noValidate>
+      <Box
+        component="form"
+        data-testid="contact-form"
+        onSubmit={handleSubmit(handleFormSubmit)}
+        noValidate
+      >
         {/* Isca anti-robô: fora da tela e do teclado; se vier preenchida, a API descarta a mensagem. */}
         <Controller
           name="website"
@@ -72,7 +77,13 @@ const ContactForm: React.FC<ContactFormProps> = ({
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
-              style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, opacity: 0 }}
+              style={{
+                position: "absolute",
+                left: "-10000px",
+                width: 1,
+                height: 1,
+                opacity: 0,
+              }}
             />
           )}
         />
@@ -88,7 +99,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
               error={!!errors.name}
               helperText={errors.name?.message}
               sx={{
-                '& .MuiOutlinedInput-root': {
+                "& .MuiOutlinedInput-root": {
                   borderRadius: 2,
                 },
               }}
@@ -109,7 +120,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
               error={!!errors.email}
               helperText={errors.email?.message}
               sx={{
-                '& .MuiOutlinedInput-root': {
+                "& .MuiOutlinedInput-root": {
                   borderRadius: 2,
                 },
               }}
@@ -133,7 +144,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
               onChange={(e) => field.onChange(maskPhoneBR(e.target.value))}
               placeholder="(DD) 9XXXX-XXXX"
               sx={{
-                '& .MuiOutlinedInput-root': {
+                "& .MuiOutlinedInput-root": {
                   borderRadius: 2,
                 },
               }}
@@ -155,7 +166,7 @@ const ContactForm: React.FC<ContactFormProps> = ({
               error={!!errors.mensagem}
               helperText={errors.mensagem?.message}
               sx={{
-                '& .MuiOutlinedInput-root': {
+                "& .MuiOutlinedInput-root": {
                   borderRadius: 2,
                 },
               }}
@@ -172,19 +183,21 @@ const ContactForm: React.FC<ContactFormProps> = ({
             mt: 3,
             py: 1.5,
             borderRadius: 2,
-            fontSize: '1rem',
+            fontSize: "1rem",
             fontWeight: 600,
-            backgroundColor: '#009933',
-            color: '#FFFFFF',
-            '&:hover': {
-              backgroundColor: '#FFFF00',
-              color: '#000000',
+            backgroundColor: "#009933",
+            color: "#FFFFFF",
+            "&:hover": {
+              backgroundColor: "#FFFF00",
+              color: "#000000",
             },
           }}
           disabled={loading}
-          startIcon={loading ? <CircularProgress size={20} color="inherit" /> : null}
+          startIcon={
+            loading ? <CircularProgress size={20} color="inherit" /> : null
+          }
         >
-          {loading ? 'Enviando...' : 'Enviar Mensagem'}
+          {loading ? "Enviando..." : "Enviar Mensagem"}
         </Button>
       </Box>
     </Box>

@@ -2,7 +2,10 @@ import { useState } from "react";
 import { Box, Tab, Tabs, Typography } from "@mui/material";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ATTENDANCE_PATHS } from "../constants";
-import { adminWorkspaceBleedSx, adminWorkspaceContentSx } from "@/theme/adminWorkspace";
+import {
+  adminWorkspaceBleedSx,
+  adminWorkspaceContentSx,
+} from "@/theme/adminWorkspace";
 import { attendanceColors } from "@/theme/attendance";
 import UnsavedChangesDialog from "@/components/common/modal/UnsavedChangesDialog";
 import { hasUnsavedChanges } from "@/utils/unsavedChanges";
@@ -32,10 +35,7 @@ export default function AttendanceLayout() {
         minHeight: "70vh",
       }}
     >
-      <Box
-        data-testid="attendance-content"
-        sx={adminWorkspaceContentSx}
-      >
+      <Box data-testid="attendance-content" sx={adminWorkspaceContentSx}>
         <Typography
           component="h1"
           variant="h4"

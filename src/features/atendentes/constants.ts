@@ -59,7 +59,8 @@ export const ATENDENTES_LABELS = {
   UPDATED_OK: "Antecedente criminal atualizado com sucesso!",
   DELETED_OK: "Antecedente criminal excluído com sucesso!",
   DELETE_ERROR: "Erro ao excluir antecedente criminal",
-  DELETE_WARNING: "Esta ação não pode ser desfeita (os dois PDFs serão removidos).",
+  DELETE_WARNING:
+    "Esta ação não pode ser desfeita (os dois PDFs serão removidos).",
   CREATE_ERROR: "Erro ao criar antecedente criminal",
   UPDATE_ERROR: "Erro ao atualizar antecedente criminal",
   DELETE_FAILED: "Erro ao deletar antecedente criminal",

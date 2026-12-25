@@ -1,5 +1,5 @@
-import React from 'react';
-import { Box, Divider, Grid, Stack, Typography } from '@mui/material';
+import React from "react";
+import { Box, Divider, Grid, Stack, Typography } from "@mui/material";
 import {
   Favorite as FavoriteIcon,
   Star as StarIcon,
@@ -8,10 +8,10 @@ import {
   MusicNote as MusicNoteIcon,
   EmojiEmotions as EmojiIcon,
   Build as BuildIcon,
-} from '@mui/icons-material';
-import type { SvgIconComponent } from '@mui/icons-material';
-import { PREFERENCE_GRID, PROFILE_DETAIL_TEXTS } from './constants';
-import type { PreferenceGridKey, ProfileDetailPreferences } from './types';
+} from "@mui/icons-material";
+import type { SvgIconComponent } from "@mui/icons-material";
+import { PREFERENCE_GRID, PROFILE_DETAIL_TEXTS } from "./constants";
+import type { PreferenceGridKey, ProfileDetailPreferences } from "./types";
 
 const GRID_ICONS: Record<PreferenceGridKey, SvgIconComponent> = {
   loveLanguages: FavoriteIcon,
@@ -21,10 +21,17 @@ const GRID_ICONS: Record<PreferenceGridKey, SvgIconComponent> = {
   favoriteMusic: MusicNoteIcon,
 };
 
-const ProfilePreferencesSection: React.FC<{ preferences: ProfileDetailPreferences }> = ({ preferences }) => (
+const ProfilePreferencesSection: React.FC<{
+  preferences: ProfileDetailPreferences;
+}> = ({ preferences }) => (
   <Box data-testid="profile-detail-preferences">
     <Divider sx={{ mb: 1.5 }} />
-    <Typography variant="caption" color="text.disabled" fontWeight={600} sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
+    <Typography
+      variant="caption"
+      color="text.disabled"
+      fontWeight={600}
+      sx={{ textTransform: "uppercase", letterSpacing: 0.5 }}
+    >
       {PROFILE_DETAIL_TEXTS.getToKnow}
     </Typography>
 
@@ -37,7 +44,12 @@ const ProfilePreferencesSection: React.FC<{ preferences: ProfileDetailPreference
           <Grid item xs={fullWidth ? 12 : 6} key={key}>
             <Stack direction="row" spacing={0.5} alignItems="center">
               <Icon sx={{ fontSize: 14, color }} />
-              <Typography variant="caption" color="text.secondary" noWrap sx={{ fontSize: '0.7rem' }}>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                noWrap
+                sx={{ fontSize: "0.7rem" }}
+              >
                 {value}
               </Typography>
             </Stack>
@@ -49,27 +61,66 @@ const ProfilePreferencesSection: React.FC<{ preferences: ProfileDetailPreference
     {(preferences.whatMakesYouSmile || preferences.skillsAndTalents) && (
       <Box sx={{ mt: 1.5 }}>
         {preferences.whatMakesYouSmile && (
-          <Box sx={{ p: 1.5, bgcolor: 'rgba(76, 175, 80, 0.06)', borderRadius: 2, mb: 1 }}>
-            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 0.5 }}>
-              <EmojiIcon sx={{ fontSize: 14, color: '#4caf50' }} />
-              <Typography variant="caption" sx={{ color: '#4caf50', fontWeight: 600, fontSize: '0.65rem' }}>
+          <Box
+            sx={{
+              p: 1.5,
+              bgcolor: "rgba(76, 175, 80, 0.06)",
+              borderRadius: 2,
+              mb: 1,
+            }}
+          >
+            <Stack
+              direction="row"
+              spacing={0.5}
+              alignItems="center"
+              sx={{ mb: 0.5 }}
+            >
+              <EmojiIcon sx={{ fontSize: 14, color: "#4caf50" }} />
+              <Typography
+                variant="caption"
+                sx={{ color: "#4caf50", fontWeight: 600, fontSize: "0.65rem" }}
+              >
                 {PROFILE_DETAIL_TEXTS.smile}
               </Typography>
             </Stack>
-            <Typography variant="caption" sx={{ fontStyle: 'italic', color: 'text.secondary', fontSize: '0.75rem' }}>
+            <Typography
+              variant="caption"
+              sx={{
+                fontStyle: "italic",
+                color: "text.secondary",
+                fontSize: "0.75rem",
+              }}
+            >
               "{preferences.whatMakesYouSmile}"
             </Typography>
           </Box>
         )}
         {preferences.skillsAndTalents && (
-          <Box sx={{ p: 1.5, bgcolor: 'rgba(33, 150, 243, 0.06)', borderRadius: 2 }}>
-            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 0.5 }}>
-              <BuildIcon sx={{ fontSize: 14, color: '#2196f3' }} />
-              <Typography variant="caption" sx={{ color: '#2196f3', fontWeight: 600, fontSize: '0.65rem' }}>
+          <Box
+            sx={{
+              p: 1.5,
+              bgcolor: "rgba(33, 150, 243, 0.06)",
+              borderRadius: 2,
+            }}
+          >
+            <Stack
+              direction="row"
+              spacing={0.5}
+              alignItems="center"
+              sx={{ mb: 0.5 }}
+            >
+              <BuildIcon sx={{ fontSize: 14, color: "#2196f3" }} />
+              <Typography
+                variant="caption"
+                sx={{ color: "#2196f3", fontWeight: 600, fontSize: "0.65rem" }}
+              >
                 {PROFILE_DETAIL_TEXTS.talents}
               </Typography>
             </Stack>
-            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.75rem' }}>
+            <Typography
+              variant="caption"
+              sx={{ color: "text.secondary", fontSize: "0.75rem" }}
+            >
               {preferences.skillsAndTalents}
             </Typography>
           </Box>

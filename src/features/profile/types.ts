@@ -75,7 +75,7 @@ export type ChangePasswordDto = {
 };
 
 export type UpdateProfileImageDto = {
-  uploadType: 'UPLOAD' | 'LINK';
+  uploadType: "UPLOAD" | "LINK";
   url?: string;
   title?: string;
   description?: string;
@@ -148,7 +148,6 @@ export type UpdateCompleteProfileDto = {
 };
 
 export type QueryProfilesDto = {
-
   page?: number;
   limit?: number;
 
@@ -168,8 +167,8 @@ export type QueryProfilesDto = {
   createdFrom?: string;
   createdTo?: string;
 
-  sortBy?: 'name' | 'email' | 'createdAt' | 'birthDate';
-  order?: 'ASC' | 'DESC';
+  sortBy?: "name" | "email" | "createdAt" | "birthDate";
+  order?: "ASC" | "DESC";
 };
 
 export type PaginationMeta = {

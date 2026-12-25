@@ -1,6 +1,6 @@
-import api from '@/config/axiosConfig';
-import { ADMIN_SORT_FILTER_KEY } from './constants';
-import type { AdminListPage, AdminListParams } from './types';
+import api from "@/config/axiosConfig";
+import { ADMIN_SORT_FILTER_KEY } from "./constants";
+import type { AdminListPage, AdminListParams } from "./types";
 
 /** Envelope paginado que a API devolve quando recebe `page`. */
 export interface ApiPaginated<TItem> {
@@ -9,10 +9,13 @@ export interface ApiPaginated<TItem> {
 }
 
 /** Separa `createdAt:DESC` em `sortBy`/`order`; valor vazio ou malformado não manda nada. */
-export function splitSort(value: string | undefined): { sortBy?: string; order?: 'ASC' | 'DESC' } {
+export function splitSort(value: string | undefined): {
+  sortBy?: string;
+  order?: "ASC" | "DESC";
+} {
   if (!value) return {};
-  const [sortBy, order] = value.split(':');
-  if (!sortBy || (order !== 'ASC' && order !== 'DESC')) return {};
+  const [sortBy, order] = value.split(":");
+  if (!sortBy || (order !== "ASC" && order !== "DESC")) return {};
   return { sortBy, order };
 }
 
@@ -20,8 +23,13 @@ export function splitSort(value: string | undefined): { sortBy?: string; order?:
  * Query string da listagem: `page`/`limit`, busca e filtros preenchidos.
  * A ordenação (`sort`) vira `sortBy` + `order`; vazios nunca vão na URL.
  */
-export function buildListQuery(params: AdminListParams): Record<string, string | number> {
-  const query: Record<string, string | number> = { page: params.page, limit: params.limit };
+export function buildListQuery(
+  params: AdminListParams,
+): Record<string, string | number> {
+  const query: Record<string, string | number> = {
+    page: params.page,
+    limit: params.limit,
+  };
   const search = params.search.trim();
   if (search) query.search = search;
 

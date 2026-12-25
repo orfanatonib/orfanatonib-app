@@ -1,17 +1,24 @@
-import { useState } from 'react';
-import { Box } from '@mui/material';
-import { Collections } from '@mui/icons-material';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { AppDispatch } from '@/store/slices';
-import { setData, SectionData } from '@/store/slices/image-section/imageSectionSlice';
-import { AdminCardGrid, AdminListScreen, useAdminList } from '@/components/common/admin-shell';
-import type { AdminFilterField } from '@/components/common/admin-shell';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import { RejectImageSectionDialog } from './components/RejectImageSectionDialog';
-import ImagePageCard from './components/ImagePageCard';
-import ImagePageDetailsModal from './components/ImagePageDetailsModal';
-import { deleteImageSection, fetchImageSectionsPage } from './api';
+import { useState } from "react";
+import { Box } from "@mui/material";
+import { Collections } from "@mui/icons-material";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { AppDispatch } from "@/store/slices";
+import {
+  setData,
+  SectionData,
+} from "@/store/slices/image-section/imageSectionSlice";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
+import type { AdminFilterField } from "@/components/common/admin-shell";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import { RejectImageSectionDialog } from "./components/RejectImageSectionDialog";
+import ImagePageCard from "./components/ImagePageCard";
+import ImagePageDetailsModal from "./components/ImagePageDetailsModal";
+import { deleteImageSection, fetchImageSectionsPage } from "./api";
 import {
   ADMIN_IMAGE_SECTION_EDIT_ROUTE,
   IMAGE_SECTIONS_DEFAULT_SORT,
@@ -22,16 +29,16 @@ import {
   IMAGE_SECTION_SORT_OPTIONS,
   IMAGE_SECTION_TEST_IDS,
   REVIEW_STATUS_LABELS,
-} from './constants';
-import { useRefreshImageSectionsPending } from './hooks';
-import { ImageSectionReviewStatus } from './types';
+} from "./constants";
+import { useRefreshImageSectionsPending } from "./hooks";
+import { ImageSectionReviewStatus } from "./types";
 
 const P = IMAGE_SECTIONS_TEST_ID_PREFIX;
 const K = IMAGE_SECTION_FILTER_KEYS;
 
 const FIELDS: AdminFilterField[] = [
   {
-    kind: 'select',
+    kind: "select",
     key: K.REVIEW_STATUS,
     label: IMAGE_SECTION_LABELS.FILTER_STATUS,
     allLabel: IMAGE_SECTION_LABELS.FILTER_STATUS_ALL,
@@ -40,14 +47,25 @@ const FIELDS: AdminFilterField[] = [
       label: REVIEW_STATUS_LABELS[value],
     })),
   },
-  { kind: 'date', key: K.CREATED_FROM, label: IMAGE_SECTION_LABELS.FILTER_CREATED_FROM },
-  { kind: 'date', key: K.CREATED_TO, label: IMAGE_SECTION_LABELS.FILTER_CREATED_TO },
   {
-    kind: 'select',
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: IMAGE_SECTION_LABELS.FILTER_CREATED_FROM,
+  },
+  {
+    kind: "date",
+    key: K.CREATED_TO,
+    label: IMAGE_SECTION_LABELS.FILTER_CREATED_TO,
+  },
+  {
+    kind: "select",
     key: K.SORT,
     label: IMAGE_SECTION_LABELS.FILTER_SORT,
     allLabel: null,
-    options: IMAGE_SECTION_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: IMAGE_SECTION_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -64,10 +82,16 @@ export default function ImageSectionManager() {
     errorMessage: IMAGE_SECTIONS_MESSAGES.LOAD_FAILED,
   });
 
-  const [sectionToDelete, setSectionToDelete] = useState<SectionData | null>(null);
-  const [selectedSection, setSelectedSection] = useState<SectionData | null>(null);
-  const [sectionToReject, setSectionToReject] = useState<SectionData | null>(null);
-  const [actionError, setActionError] = useState('');
+  const [sectionToDelete, setSectionToDelete] = useState<SectionData | null>(
+    null,
+  );
+  const [selectedSection, setSelectedSection] = useState<SectionData | null>(
+    null,
+  );
+  const [sectionToReject, setSectionToReject] = useState<SectionData | null>(
+    null,
+  );
+  const [actionError, setActionError] = useState("");
 
   const handleEdit = (section: SectionData) => {
     dispatch(setData(section));
@@ -78,13 +102,13 @@ export default function ImageSectionManager() {
     if (!sectionToDelete) return;
     const id = sectionToDelete.id;
     setSectionToDelete(null);
-    setActionError('');
+    setActionError("");
     try {
-      await deleteImageSection(id || '');
+      await deleteImageSection(id || "");
       void refreshPending();
       list.reload();
     } catch (failure: unknown) {
-      console.error('Falha ao apagar a publicação', failure);
+      console.error("Falha ao apagar a publicação", failure);
       setActionError(IMAGE_SECTIONS_MESSAGES.DELETE_FAILED);
     }
   };
@@ -98,15 +122,22 @@ export default function ImageSectionManager() {
       fields={FIELDS}
       list={list}
       emptyMessage={IMAGE_SECTIONS_MESSAGES.EMPTY}
-      emptyIcon={<Collections sx={{ fontSize: 64, color: 'text.secondary' }} />}
+      emptyIcon={<Collections sx={{ fontSize: 64, color: "text.secondary" }} />}
       skeletonWithCover
       beforeToolbar={
         actionError ? (
           <Box
             role="alert"
             data-testid={`${P}-action-error`}
-            onClick={() => setActionError('')}
-            sx={{ mb: 2, p: 1.5, borderRadius: 2, bgcolor: 'error.light', color: 'error.contrastText', cursor: 'pointer' }}
+            onClick={() => setActionError("")}
+            sx={{
+              mb: 2,
+              p: 1.5,
+              borderRadius: 2,
+              bgcolor: "error.light",
+              color: "error.contrastText",
+              cursor: "pointer",
+            }}
           >
             {actionError}
           </Box>
@@ -117,7 +148,7 @@ export default function ImageSectionManager() {
           <DeleteConfirmDialog
             testId={IMAGE_SECTION_TEST_IDS.DELETE_DIALOG}
             open={!!sectionToDelete}
-            title={sectionToDelete?.caption || 'Seção'}
+            title={sectionToDelete?.caption || "Seção"}
             onClose={() => setSectionToDelete(null)}
             onConfirm={handleDelete}
           />
@@ -125,7 +156,7 @@ export default function ImageSectionManager() {
           <RejectImageSectionDialog
             open={!!sectionToReject}
             sectionId={sectionToReject?.id ?? null}
-            caption={sectionToReject?.caption ?? ''}
+            caption={sectionToReject?.caption ?? ""}
             onClose={() => setSectionToReject(null)}
             onRejected={() => {
               setSectionToReject(null);
@@ -144,7 +175,11 @@ export default function ImageSectionManager() {
     >
       <AdminCardGrid testId={`${P}-cards`}>
         {list.items.map((section) => (
-          <Box key={section.id} data-testid={`${P}-card-${section.id}`} sx={{ display: 'flex', width: '100%', minWidth: 0 }}>
+          <Box
+            key={section.id}
+            data-testid={`${P}-card-${section.id}`}
+            sx={{ display: "flex", width: "100%", minWidth: 0 }}
+          >
             <ImagePageCard
               section={section}
               onDelete={setSectionToDelete}

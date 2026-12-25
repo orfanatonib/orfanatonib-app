@@ -1,6 +1,12 @@
-import React from 'react';
-import { TextField, InputAdornment, IconButton, Tooltip, CircularProgress } from '@mui/material';
-import { Search, Clear } from '@mui/icons-material';
+import React from "react";
+import {
+  TextField,
+  InputAdornment,
+  IconButton,
+  Tooltip,
+  CircularProgress,
+} from "@mui/material";
+import { Search, Clear } from "@mui/icons-material";
 
 type Props = {
   search: string;
@@ -9,12 +15,20 @@ type Props = {
   testId?: string;
 };
 
-export default function ImagePageToolbar({ search, onSearchChange, loading, testId = 'search-input' }: Props) {
+export default function ImagePageToolbar({
+  search,
+  onSearchChange,
+  loading,
+  testId = "search-input",
+}: Props) {
   const hasQuery = Boolean(search);
 
   return (
     <TextField
-      inputProps={{ "data-testid": testId, 'aria-label': 'Buscar páginas de imagens' }}
+      inputProps={{
+        "data-testid": testId,
+        "aria-label": "Buscar páginas de imagens",
+      }}
       fullWidth
       label="Buscar"
       placeholder="Buscar por título..."
@@ -23,20 +37,22 @@ export default function ImagePageToolbar({ search, onSearchChange, loading, test
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
-            <Search sx={{ color: 'text.secondary' }} />
+            <Search sx={{ color: "text.secondary" }} />
           </InputAdornment>
         ),
         endAdornment: (
           <InputAdornment position="end">
-            {loading && <CircularProgress size={20} sx={{ mr: hasQuery ? 1 : 0 }} />}
+            {loading && (
+              <CircularProgress size={20} sx={{ mr: hasQuery ? 1 : 0 }} />
+            )}
             {hasQuery && (
               <Tooltip title="Limpar busca">
                 <IconButton
                   size="small"
-                  onClick={() => onSearchChange('')}
+                  onClick={() => onSearchChange("")}
                   sx={{
-                    '&:hover': {
-                      bgcolor: 'action.hover',
+                    "&:hover": {
+                      bgcolor: "action.hover",
                     },
                   }}
                 >
@@ -48,15 +64,15 @@ export default function ImagePageToolbar({ search, onSearchChange, loading, test
         ),
       }}
       sx={{
-        '& .MuiOutlinedInput-root': {
+        "& .MuiOutlinedInput-root": {
           borderRadius: 2,
-          '&:hover': {
-            '& .MuiOutlinedInput-notchedOutline': {
-              borderColor: 'primary.main',
+          "&:hover": {
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: "primary.main",
             },
           },
-          '&.Mui-focused': {
-            '& .MuiOutlinedInput-notchedOutline': {
+          "&.Mui-focused": {
+            "& .MuiOutlinedInput-notchedOutline": {
               borderWidth: 2,
             },
           },

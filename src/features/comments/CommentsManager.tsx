@@ -3,7 +3,11 @@ import { Comment as CommentIcon } from "@mui/icons-material";
 
 import { CommentData } from "store/slices/comment/commentsSlice";
 import { useRefreshPendingCounts } from "@/features/admin-pending-counts";
-import { AdminCardGrid, AdminListScreen, useAdminList } from "@/components/common/admin-shell";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
 import type { AdminFilterField } from "@/components/common/admin-shell";
 import { fetchCommentsPage } from "./api";
 import {
@@ -30,7 +34,10 @@ const FIELDS: AdminFilterField[] = [
     key: K.PUBLISHED,
     label: COMMENTS_LABELS.FILTER_PUBLISHED,
     allLabel: COMMENTS_LABELS.FILTER_PUBLISHED_ALL,
-    options: COMMENT_PUBLISHED_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: COMMENT_PUBLISHED_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
   {
     kind: "text",
@@ -38,14 +45,21 @@ const FIELDS: AdminFilterField[] = [
     label: COMMENTS_LABELS.FILTER_SHELTER,
     placeholder: COMMENTS_LABELS.FILTER_SHELTER_PLACEHOLDER,
   },
-  { kind: "date", key: K.CREATED_FROM, label: COMMENTS_LABELS.FILTER_CREATED_FROM },
+  {
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: COMMENTS_LABELS.FILTER_CREATED_FROM,
+  },
   { kind: "date", key: K.CREATED_TO, label: COMMENTS_LABELS.FILTER_CREATED_TO },
   {
     kind: "select",
     key: K.SORT,
     label: COMMENTS_LABELS.FILTER_SORT,
     allLabel: null,
-    options: COMMENT_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: COMMENT_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -63,7 +77,14 @@ export default function CommentsManager() {
     reload();
     void refreshPending();
   }, [reload, refreshPending]);
-  const { actionLoading, actionError, setActionError, publish, remove, update } = useCommentActions(refetchAll);
+  const {
+    actionLoading,
+    actionError,
+    setActionError,
+    publish,
+    remove,
+    update,
+  } = useCommentActions(refetchAll);
 
   React.useEffect(() => {
     void refreshPending();
@@ -74,8 +95,17 @@ export default function CommentsManager() {
   const [toPublish, setToPublish] = React.useState<CommentData | null>(null);
   const [toEdit, setToEdit] = React.useState<CommentData | null>(null);
 
-  const [editValue, setEditValue] = React.useState<EditState>({ name: "", comment: "", shelter: "", neighborhood: "" });
-  const [editErrors, setEditErrors] = React.useState({ comment: false, shelter: false, neighborhood: false });
+  const [editValue, setEditValue] = React.useState<EditState>({
+    name: "",
+    comment: "",
+    shelter: "",
+    neighborhood: "",
+  });
+  const [editErrors, setEditErrors] = React.useState({
+    comment: false,
+    shelter: false,
+    neighborhood: false,
+  });
 
   const openEdit = (c: CommentData) => {
     setToEdit(c);
@@ -113,50 +143,58 @@ export default function CommentsManager() {
       emptyIcon={<CommentIcon sx={{ fontSize: 64, color: "text.secondary" }} />}
       overlays={
         <>
-      <DeleteConfirmDialog
-        open={!!toDelete}
-        testId="comments-delete-dialog"
-        title={toDelete?.name || "Sem Nome"}
-        onClose={() => setToDelete(null)}
-        onConfirm={async () => {
-          if (!toDelete) return;
-          await remove(toDelete);
-          setToDelete(null);
-        }}
-      />
-      
-      <ConfirmDialog
-        open={!!toPublish}
-        title="Confirmar Publicação"
-        testId="comments-publish-dialog"
-        content={<>Deseja publicar o comentário de <strong>{toPublish?.name || "Sem Nome"}</strong>?</>}
-        confirmText="Publicar"
-        confirmColor="success"
-        loading={actionLoading}
-        onClose={() => setToPublish(null)}
-        onConfirm={async () => {
-          if (!toPublish) return;
-          await publish(toPublish);
-          setToPublish(null);
-        }}
-      />
+          <DeleteConfirmDialog
+            open={!!toDelete}
+            testId="comments-delete-dialog"
+            title={toDelete?.name || "Sem Nome"}
+            onClose={() => setToDelete(null)}
+            onConfirm={async () => {
+              if (!toDelete) return;
+              await remove(toDelete);
+              setToDelete(null);
+            }}
+          />
 
-      <EditCommentDialog
-        open={!!toEdit}
-        value={editValue}
-        setValue={setEditValue}
-        errors={editErrors}
-        loading={actionLoading}
-        error={actionError}
-        onCancel={() => { setToEdit(null); setActionError(""); }}
-        onSave={onSaveEdit}
-      />
+          <ConfirmDialog
+            open={!!toPublish}
+            title="Confirmar Publicação"
+            testId="comments-publish-dialog"
+            content={
+              <>
+                Deseja publicar o comentário de{" "}
+                <strong>{toPublish?.name || "Sem Nome"}</strong>?
+              </>
+            }
+            confirmText="Publicar"
+            confirmColor="success"
+            loading={actionLoading}
+            onClose={() => setToPublish(null)}
+            onConfirm={async () => {
+              if (!toPublish) return;
+              await publish(toPublish);
+              setToPublish(null);
+            }}
+          />
 
-      <CommentDetailsModal
-        comment={selected}
-        open={!!selected}
-        onClose={() => setSelected(null)}
-      />
+          <EditCommentDialog
+            open={!!toEdit}
+            value={editValue}
+            setValue={setEditValue}
+            errors={editErrors}
+            loading={actionLoading}
+            error={actionError}
+            onCancel={() => {
+              setToEdit(null);
+              setActionError("");
+            }}
+            onSave={onSaveEdit}
+          />
+
+          <CommentDetailsModal
+            comment={selected}
+            open={!!selected}
+            onClose={() => setSelected(null)}
+          />
         </>
       }
     >

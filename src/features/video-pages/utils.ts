@@ -1,8 +1,8 @@
-export const truncate = (text: string = '', len = 100) =>
-  text.length > len ? text.slice(0, len) + '...' : text;
+export const truncate = (text: string = "", len = 100) =>
+  text.length > len ? text.slice(0, len) + "..." : text;
 
 export const formatDate = (date?: string) =>
-  date ? new Date(date).toLocaleString('pt-BR') : 'Não disponível';
+  date ? new Date(date).toLocaleString("pt-BR") : "Não disponível";
 
 export async function copyToClipboard(text: string) {
   try {
@@ -13,7 +13,7 @@ export async function copyToClipboard(text: string) {
   }
 }
 
-export const VIDEO_PAGES_LIST_PATH = '/adm/paginas-videos';
+export const VIDEO_PAGES_LIST_PATH = "/adm/paginas-videos";
 
 export const videoPageEditPath = (id: string) =>
   `/adm/editar-pagina-videos?id=${encodeURIComponent(id)}`;

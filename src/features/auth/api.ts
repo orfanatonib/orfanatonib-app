@@ -93,9 +93,13 @@ export async function apiResetPassword(
 export async function apiVerifyEmail(
   token: string,
 ): Promise<VerifyEmailResponse> {
-  const { data } = await api.post<VerifyEmailResponse>("/auth/verify-email", {
-    token,
-  }, { skipGlobalError: true });
+  const { data } = await api.post<VerifyEmailResponse>(
+    "/auth/verify-email",
+    {
+      token,
+    },
+    { skipGlobalError: true },
+  );
   return data;
 }
 

@@ -5,7 +5,10 @@ import { useSelector } from "react-redux";
 import type { RootState } from "@/store/slices";
 import { SearchOff } from "@mui/icons-material";
 
-import { AdminTableListScreen, useAdminList } from "@/components/common/admin-shell";
+import {
+  AdminTableListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
 import UserCard from "./components/UserCard";
 import { buildUsersColumns } from "./components/usersColumns";
 import UserViewDialog from "./components/UserViewDialog";
@@ -35,17 +38,30 @@ export default function UsersManager() {
     errorMessage: USERS_LABELS.LOAD_ERROR,
   });
 
-  const { dialogLoading, dialogError, setDialogError, createUser, updateUser, deleteUser } =
-    useUserMutations(list.reload);
+  const {
+    dialogLoading,
+    dialogError,
+    setDialogError,
+    createUser,
+    updateUser,
+    deleteUser,
+  } = useUserMutations(list.reload);
 
   const [viewing, setViewing] = React.useState<UserRow | null>(null);
 
   const [editing, setEditing] = React.useState<
-    (UpadateUserForm & { id: string; confirmPassword?: string; editPassword?: boolean }) | null
+    | (UpadateUserForm & {
+        id: string;
+        confirmPassword?: string;
+        editPassword?: boolean;
+      })
+    | null
   >(null);
 
   const [creating, setCreating] = React.useState<CreateUserForm | null>(null);
-  const [confirmDelete, setConfirmDelete] = React.useState<UserRow | null>(null);
+  const [confirmDelete, setConfirmDelete] = React.useState<UserRow | null>(
+    null,
+  );
 
   const onCreateConfirm = async () => {
     if (!creating) return;
@@ -73,7 +89,12 @@ export default function UsersManager() {
       }
     }
 
-    const { id, confirmPassword: _confirm, editPassword: _edit, ...rest } = editing;
+    const {
+      id,
+      confirmPassword: _confirm,
+      editPassword: _edit,
+      ...rest
+    } = editing;
 
     // `password` é opcional no envio: só vai quando o admin quis trocá-la.
     const payload: Omit<UpadateUserForm, "password"> & { password?: string } = {
@@ -95,24 +116,31 @@ export default function UsersManager() {
   };
 
   const openEdit = (user: UserRow) => {
-      setEditing({
-        id: user.id,
-        name: user.name,
-        phone: user.phone,
-        role: user.role,
-        active: user.active,
-        completed: user.completed,
-        commonUser: user.commonUser,
-        password: "",
-        confirmPassword: "",
-        editPassword: false,
-      });
-
+    setEditing({
+      id: user.id,
+      name: user.name,
+      phone: user.phone,
+      role: user.role,
+      active: user.active,
+      completed: user.completed,
+      commonUser: user.commonUser,
+      password: "",
+      confirmPassword: "",
+      editPassword: false,
+    });
   };
 
-  const teamLabel = useMemberTeamLabel(editing?.role === UserRole.MEMBER ? editing.id : undefined);
+  const teamLabel = useMemberTeamLabel(
+    editing?.role === UserRole.MEMBER ? editing.id : undefined,
+  );
   const columns = React.useMemo(
-    () => buildUsersColumns({ loggedName, onView: setViewing, onEdit: openEdit, onDelete: setConfirmDelete }),
+    () =>
+      buildUsersColumns({
+        loggedName,
+        onView: setViewing,
+        onEdit: openEdit,
+        onDelete: setConfirmDelete,
+      }),
     // openEdit só usa setters estáveis
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [loggedName],
@@ -131,7 +159,13 @@ export default function UsersManager() {
       columns={columns}
       rowKey={(u) => u.id}
       renderCard={(u) => (
-        <UserCard user={u} loggedName={loggedName} onView={setViewing} onEdit={openEdit} onDelete={setConfirmDelete} />
+        <UserCard
+          user={u}
+          loggedName={loggedName}
+          onView={setViewing}
+          onEdit={openEdit}
+          onDelete={setConfirmDelete}
+        />
       )}
       primaryAction={
         <Button
@@ -139,7 +173,12 @@ export default function UsersManager() {
           startIcon={<Add />}
           fullWidth
           data-testid="users-create-button"
-          sx={{ minHeight: 44, textTransform: "none", fontWeight: 600, whiteSpace: "nowrap" }}
+          sx={{
+            minHeight: 44,
+            textTransform: "none",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+          }}
           onClick={() =>
             setCreating({
               name: "",
@@ -156,7 +195,11 @@ export default function UsersManager() {
       }
       overlays={
         <>
-          <UserViewDialog open={!!viewing} user={viewing} onClose={() => setViewing(null)} />
+          <UserViewDialog
+            open={!!viewing}
+            user={viewing}
+            onClose={() => setViewing(null)}
+          />
 
           <UserCreateDialog
             open={!!creating}
@@ -164,7 +207,10 @@ export default function UsersManager() {
             onChange={(v) => setCreating(v)}
             loading={dialogLoading}
             error={dialogError}
-            onCancel={() => { setCreating(null); setDialogError(""); }}
+            onCancel={() => {
+              setCreating(null);
+              setDialogError("");
+            }}
             onConfirm={onCreateConfirm}
           />
 
@@ -172,10 +218,15 @@ export default function UsersManager() {
             open={!!editing}
             value={editing}
             teamLabel={teamLabel}
-            onChange={(v) => setEditing((prev) => (prev ? { ...prev, ...v } : null))}
+            onChange={(v) =>
+              setEditing((prev) => (prev ? { ...prev, ...v } : null))
+            }
             loading={dialogLoading}
             error={dialogError}
-            onCancel={() => { setEditing(null); setDialogError(""); }}
+            onCancel={() => {
+              setEditing(null);
+              setDialogError("");
+            }}
             onConfirm={onEditConfirm}
           />
 

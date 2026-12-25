@@ -12,8 +12,8 @@ export function attendanceErrorMessage(
     error as { response?: { data?: { message?: string | string[] } } }
   )?.response?.data?.message;
 
-  if (Array.isArray(apiMessage)) return apiMessage.join(', ');
-  if (typeof apiMessage === 'string' && apiMessage.trim()) return apiMessage;
+  if (Array.isArray(apiMessage)) return apiMessage.join(", ");
+  if (typeof apiMessage === "string" && apiMessage.trim()) return apiMessage;
 
   return fallback;
 }

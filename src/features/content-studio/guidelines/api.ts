@@ -4,8 +4,14 @@ import { PROMPT_PREFERENCES_ENDPOINT } from "./constants";
 import type { ContentAudience, ContentStageType } from "../types";
 import type { PromptPreference } from "./types";
 
-export async function getPromptPreferences(audience: ContentAudience, signal?: AbortSignal): Promise<PromptPreference[]> {
-  const { data } = await api.get<PromptPreference[]>(PROMPT_PREFERENCES_ENDPOINT, { params: { audience }, signal, skipGlobalError: true });
+export async function getPromptPreferences(
+  audience: ContentAudience,
+  signal?: AbortSignal,
+): Promise<PromptPreference[]> {
+  const { data } = await api.get<PromptPreference[]>(
+    PROMPT_PREFERENCES_ENDPOINT,
+    { params: { audience }, signal, skipGlobalError: true },
+  );
   return data;
 }
 
@@ -24,7 +30,11 @@ export async function savePromptPreference(
   return data;
 }
 
-export async function resetPromptPreference(audience: ContentAudience, stage: ContentStageType, lockVersion: number | null): Promise<PromptPreference> {
+export async function resetPromptPreference(
+  audience: ContentAudience,
+  stage: ContentStageType,
+  lockVersion: number | null,
+): Promise<PromptPreference> {
   const { data } = await api.post<PromptPreference>(
     `${PROMPT_PREFERENCES_ENDPOINT}/reset`,
     { audience, stage, lockVersion: lockVersion ?? undefined },

@@ -1,11 +1,24 @@
 import { describe, expect, it } from "vitest";
 
-import { anchorProps, initials, isCoreOrSensitive, normalize, normalizeName, roleChipColor } from "./textUtils";
+import {
+  anchorProps,
+  initials,
+  isCoreOrSensitive,
+  normalize,
+  normalizeName,
+  roleChipColor,
+} from "./textUtils";
 
 describe("normalizeName", () => {
   it.each([
-    ["JOÃO DA SILVA", "João Da Silva"], ["  maria   souza ", "Maria Souza"], ["", ""], [null, ""], [undefined, ""],
-  ])("%s → %s", (input, expected) => expect(normalizeName(input)).toBe(expected));
+    ["JOÃO DA SILVA", "João Da Silva"],
+    ["  maria   souza ", "Maria Souza"],
+    ["", ""],
+    [null, ""],
+    [undefined, ""],
+  ])("%s → %s", (input, expected) =>
+    expect(normalizeName(input)).toBe(expected),
+  );
 });
 
 describe("normalize (busca sem acento nem caixa)", () => {
@@ -16,9 +29,12 @@ describe("normalize (busca sem acento nem caixa)", () => {
 });
 
 describe("initials", () => {
-  it.each([["Ana Maria Souza", "AM"], ["ana", "A"], ["  ", "?"], [undefined, "?"]])("%s → %s", (input, expected) =>
-    expect(initials(input)).toBe(expected),
-  );
+  it.each([
+    ["Ana Maria Souza", "AM"],
+    ["ana", "A"],
+    ["  ", "?"],
+    [undefined, "?"],
+  ])("%s → %s", (input, expected) => expect(initials(input)).toBe(expected));
 });
 
 describe("roleChipColor", () => {
@@ -33,11 +49,17 @@ describe("roleChipColor", () => {
 
 describe("anchorProps e campos sensíveis", () => {
   it("link externo seguro", () => {
-    expect(anchorProps("https://x.com")).toEqual({ component: "a", href: "https://x.com", target: "_blank", rel: "noopener noreferrer" });
+    expect(anchorProps("https://x.com")).toEqual({
+      component: "a",
+      href: "https://x.com",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    });
     expect(anchorProps(undefined)).toEqual({});
   });
   it("isCoreOrSensitive", () => {
-    for (const k of ["id", "email", "password", "refreshToken", "createdAt"]) expect(isCoreOrSensitive(k)).toBe(true);
+    for (const k of ["id", "email", "password", "refreshToken", "createdAt"])
+      expect(isCoreOrSensitive(k)).toBe(true);
     expect(isCoreOrSensitive("bio")).toBe(false);
   });
 });

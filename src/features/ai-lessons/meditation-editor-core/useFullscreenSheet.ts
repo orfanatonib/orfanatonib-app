@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { FOCUSABLE_SELECTOR, MEDITATION_FULLSCREEN_LABEL } from './constants';
+import { useEffect, useRef, useState } from "react";
+import { FOCUSABLE_SELECTOR, MEDITATION_FULLSCREEN_LABEL } from "./constants";
 
 /**
  * Fullscreen mode for the meditation sheets, behaving like a modal dialog: focus moves in,
@@ -11,16 +11,20 @@ export function useFullscreenSheet() {
   useEffect(() => {
     if (!fullscreen) return;
     const container = containerRef.current;
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    if (container && !container.contains(document.activeElement)) container.focus();
+    const previous =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    if (container && !container.contains(document.activeElement))
+      container.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setFullscreen(false);
         return;
       }
-      if (event.key !== 'Tab' || !container) return;
+      if (event.key !== "Tab" || !container) return;
       const focusable = Array.from(
-        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
       ).filter((element) => element.offsetParent !== null);
       if (!focusable.length) return;
       const first = focusable[0];
@@ -37,9 +41,9 @@ export function useFullscreenSheet() {
         first.focus();
       }
     };
-    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener("keydown", onKeyDown);
       previous?.focus();
     };
   }, [fullscreen]);
@@ -49,9 +53,9 @@ export function useFullscreenSheet() {
     containerRef,
     dialogProps: fullscreen
       ? ({
-          role: 'dialog',
-          'aria-modal': true,
-          'aria-label': MEDITATION_FULLSCREEN_LABEL,
+          role: "dialog",
+          "aria-modal": true,
+          "aria-label": MEDITATION_FULLSCREEN_LABEL,
           tabIndex: -1,
         } as const)
       : {},

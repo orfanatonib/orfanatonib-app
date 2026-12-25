@@ -147,18 +147,49 @@ export default function EventsCalendarView({
   const weekDayLabels = ["D", "S", "T", "Q", "Q", "S", "S"];
 
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
     <>
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
         <Paper elevation={0} className="events-paper-root">
           <Box className="events-header-box">
             {isMobile ? (
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: 1 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, overflow: 'hidden' }}>
-                  <CalendarTodayIcon className="events-header-icon" sx={{ fontSize: '1.2rem !important' }} />
-                  <Typography className="events-date-label-text" sx={{ fontSize: '0.85rem !important', margin: 0, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
+                  gap: 1,
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1,
+                    overflow: "hidden",
+                  }}
+                >
+                  <CalendarTodayIcon
+                    className="events-header-icon"
+                    sx={{ fontSize: "1.2rem !important" }}
+                  />
+                  <Typography
+                    className="events-date-label-text"
+                    sx={{
+                      fontSize: "0.85rem !important",
+                      margin: 0,
+                      lineHeight: 1.2,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
                     {selectedLabel}
                   </Typography>
                 </Box>
@@ -169,14 +200,15 @@ export default function EventsCalendarView({
                     variant="contained"
                     size="small"
                     sx={{
-                      minWidth: 'auto',
+                      minWidth: "auto",
                       px: 1.5,
                       py: 0.5,
                       borderRadius: 2,
-                      fontSize: '0.75rem',
-                      textTransform: 'none',
+                      fontSize: "0.75rem",
+                      textTransform: "none",
                       flexShrink: 0,
-                      background: 'linear-gradient(135deg, var(--events-green) 0%, #00bb44 100%)',
+                      background:
+                        "linear-gradient(135deg, var(--events-green) 0%, #00bb44 100%)",
                     }}
                   >
                     Novo
@@ -188,7 +220,9 @@ export default function EventsCalendarView({
                 <Box className="events-header-left">
                   <CalendarTodayIcon className="events-header-icon" />
                   <Box>
-                    <Typography className="events-header-title">Calendário mensal</Typography>
+                    <Typography className="events-header-title">
+                      Calendário mensal
+                    </Typography>
                     <Typography className="events-header-subtitle">
                       Clique em um dia marcado para ver os eventos
                     </Typography>
@@ -197,11 +231,18 @@ export default function EventsCalendarView({
 
                 <Box className="events-header-right">
                   <Box className="events-date-label-box">
-                    <Typography className="events-date-label-text">{selectedLabel}</Typography>
+                    <Typography className="events-date-label-text">
+                      {selectedLabel}
+                    </Typography>
                   </Box>
 
                   {isAdmin && (
-                    <Button onClick={onAdd} startIcon={<AddIcon />} variant="contained" className="events-add-button">
+                    <Button
+                      onClick={onAdd}
+                      startIcon={<AddIcon />}
+                      variant="contained"
+                      className="events-add-button"
+                    >
                       Novo
                     </Button>
                   )}
@@ -214,18 +255,29 @@ export default function EventsCalendarView({
 
           <Box className="events-calendar-box">
             <Box className="custom-calendar-header">
-              <IconButton aria-label="Mês anterior" onClick={handlePrevMonth} className="month-nav-button">
+              <IconButton
+                aria-label="Mês anterior"
+                onClick={handlePrevMonth}
+                className="month-nav-button"
+              >
                 <ChevronLeftIcon />
               </IconButton>
               <Typography className="month-label">{monthLabel}</Typography>
-              <IconButton aria-label="Próximo mês" onClick={handleNextMonth} className="month-nav-button">
+              <IconButton
+                aria-label="Próximo mês"
+                onClick={handleNextMonth}
+                className="month-nav-button"
+              >
                 <ChevronRightIcon />
               </IconButton>
             </Box>
 
             <Box className="weekday-labels">
               {weekDayLabels.map((label, idx) => (
-                <Box key={idx} className={`weekday-label ${idx === 0 ? "sunday" : ""}`}>
+                <Box
+                  key={idx}
+                  className={`weekday-label ${idx === 0 ? "sunday" : ""}`}
+                >
                   {label}
                 </Box>
               ))}
@@ -244,7 +296,9 @@ export default function EventsCalendarView({
                     const dayKey = toDayKey(day);
                     const list = eventsByDay.get(dayKey);
                     const hasEvents = !!list?.length;
-                    const accentColor = hasEvents ? getStatusColor(list![0].date) : undefined;
+                    const accentColor = hasEvents
+                      ? getStatusColor(list![0].date)
+                      : undefined;
                     const isCurrentMonth = day.month() === currentMonth.month();
                     const isSelected = day.isSame(selectedDate, "day");
                     const isToday = day.isSame(dayjs(), "day");
@@ -252,8 +306,9 @@ export default function EventsCalendarView({
                     return (
                       <motion.div
                         key={dayKey}
-                        className={`calendar-day ${!isCurrentMonth ? "outside-month" : ""} ${isSelected ? "selected" : ""
-                          } ${isToday ? "today" : ""} ${hasEvents ? "has-events" : ""}`}
+                        className={`calendar-day ${!isCurrentMonth ? "outside-month" : ""} ${
+                          isSelected ? "selected" : ""
+                        } ${isToday ? "today" : ""} ${hasEvents ? "has-events" : ""}`}
                         role="button"
                         tabIndex={0}
                         aria-label={day.format("DD/MM/YYYY")}
@@ -275,7 +330,10 @@ export default function EventsCalendarView({
                         whileTap={{ scale: isCurrentMonth ? 0.95 : 1 }}
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: weekIdx * 0.05 + dayIdx * 0.02, duration: 0.2 }}
+                        transition={{
+                          delay: weekIdx * 0.05 + dayIdx * 0.02,
+                          duration: 0.2,
+                        }}
                       >
                         <Box className="day-number">{day.date()}</Box>
 
@@ -286,7 +344,10 @@ export default function EventsCalendarView({
                               style={{ backgroundColor: accentColor }}
                               initial={{ scale: 0 }}
                               animate={{ scale: 1 }}
-                              transition={{ delay: 0.3 + weekIdx * 0.05, type: "spring" }}
+                              transition={{
+                                delay: 0.3 + weekIdx * 0.05,
+                                type: "spring",
+                              }}
                             />
                             {(list?.length || 0) > 1 && (
                               <motion.div
@@ -294,7 +355,10 @@ export default function EventsCalendarView({
                                 style={{ backgroundColor: accentColor }}
                                 initial={{ scale: 0, rotate: -180 }}
                                 animate={{ scale: 1, rotate: 0 }}
-                                transition={{ delay: 0.4 + weekIdx * 0.05, type: "spring" }}
+                                transition={{
+                                  delay: 0.4 + weekIdx * 0.05,
+                                  type: "spring",
+                                }}
                               >
                                 {list!.length > 9 ? "9+" : list!.length}
                               </motion.div>
@@ -306,7 +370,10 @@ export default function EventsCalendarView({
                           <motion.div
                             className="today-pulse"
                             initial={{ scale: 0.8, opacity: 0 }}
-                            animate={{ scale: [0.8, 1.2, 0.8], opacity: [0, 0.5, 0] }}
+                            animate={{
+                              scale: [0.8, 1.2, 0.8],
+                              opacity: [0, 0.5, 0],
+                            }}
                             transition={{ duration: 2, repeat: Infinity }}
                           />
                         )}
@@ -342,7 +409,9 @@ export default function EventsCalendarView({
       >
         <DialogTitle className="events-dialog-title">
           <EventIcon className="events-dialog-icon" />
-          <Typography className="events-dialog-title-text">Eventos em {selectedLabel}</Typography>
+          <Typography className="events-dialog-title-text">
+            Eventos em {selectedLabel}
+          </Typography>
         </DialogTitle>
 
         <DialogContent className="events-dialog-content">
@@ -363,19 +432,30 @@ export default function EventsCalendarView({
                 >
                   <Box className="events-event-item-container">
                     <Box className="events-event-item-content">
-                      <Typography className="events-event-item-title">{ev.title}</Typography>
+                      <Typography className="events-event-item-title">
+                        {ev.title}
+                      </Typography>
 
-                      <Stack spacing={0.7} className="events-event-details-stack">
+                      <Stack
+                        spacing={0.7}
+                        className="events-event-details-stack"
+                      >
                         <Box className="events-event-detail-item">
                           <CalendarTodayIcon className="events-event-detail-icon" />
-                          <Typography variant="body2" className="events-event-detail-text">
+                          <Typography
+                            variant="body2"
+                            className="events-event-detail-text"
+                          >
                             {hora !== "00:00" ? hora : "Horário não informado"}
                           </Typography>
                         </Box>
 
                         <Box className="events-event-detail-item">
                           <PlaceIcon className="events-event-detail-icon" />
-                          <Typography variant="body2" className="events-event-detail-text">
+                          <Typography
+                            variant="body2"
+                            className="events-event-detail-text"
+                          >
                             {ev.location || "—"}
                           </Typography>
                         </Box>
@@ -386,14 +466,26 @@ export default function EventsCalendarView({
                       {isAdmin && (
                         <>
                           <Tooltip title="Editar">
-                            <IconButton size="small" onClick={() => onEdit(ev)} className="events-icon-button-edit">
-                              <EditIcon sx={{ fontSize: 18, color: "#0ea5e9" }} />
+                            <IconButton
+                              size="small"
+                              onClick={() => onEdit(ev)}
+                              className="events-icon-button-edit"
+                            >
+                              <EditIcon
+                                sx={{ fontSize: 18, color: "#0ea5e9" }}
+                              />
                             </IconButton>
                           </Tooltip>
 
                           <Tooltip title="Excluir">
-                            <IconButton size="small" onClick={() => onDelete(ev)} className="events-icon-button-delete">
-                              <DeleteIcon sx={{ fontSize: 18, color: "#ef4444" }} />
+                            <IconButton
+                              size="small"
+                              onClick={() => onDelete(ev)}
+                              className="events-icon-button-delete"
+                            >
+                              <DeleteIcon
+                                sx={{ fontSize: 18, color: "#ef4444" }}
+                              />
                             </IconButton>
                           </Tooltip>
                         </>
@@ -416,7 +508,11 @@ export default function EventsCalendarView({
         </DialogContent>
 
         <DialogActions className="events-dialog-actions">
-          <Button onClick={() => setDialogOpen(false)} variant="outlined" className="events-dialog-close-button">
+          <Button
+            onClick={() => setDialogOpen(false)}
+            variant="outlined"
+            className="events-dialog-close-button"
+          >
             Fechar
           </Button>
         </DialogActions>

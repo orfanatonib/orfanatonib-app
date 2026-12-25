@@ -36,7 +36,11 @@ export const SHELTERS_LABELS = {
   FILTER_SORT: "Ordenar por",
 } as const;
 
-const SORT_OPTIONS: Array<{ value: string; label: string; needsAddress?: boolean }> = [
+const SORT_OPTIONS: Array<{
+  value: string;
+  label: string;
+  needsAddress?: boolean;
+}> = [
   { value: "updatedAt:DESC", label: "Atualizado (mais recente)" },
   { value: "updatedAt:ASC", label: "Atualizado (mais antigo)" },
   { value: "createdAt:DESC", label: "Criado (mais recente)" },
@@ -50,23 +54,45 @@ const SORT_OPTIONS: Array<{ value: string; label: string; needsAddress?: boolean
 ];
 
 /** Campos da toolbar. Cidade/estado só existem quando o endereço está habilitado. */
-export function buildSheltersFields(addressEnabled: boolean): AdminFilterField[] {
+export function buildSheltersFields(
+  addressEnabled: boolean,
+): AdminFilterField[] {
   const fields: AdminFilterField[] = [];
   if (addressEnabled) {
     fields.push(
-      { kind: "text", key: SHELTERS_FILTER.CITY, label: SHELTERS_LABELS.FILTER_CITY, placeholder: "Cidade" },
-      { kind: "text", key: SHELTERS_FILTER.STATE, label: SHELTERS_LABELS.FILTER_STATE, placeholder: "UF" },
+      {
+        kind: "text",
+        key: SHELTERS_FILTER.CITY,
+        label: SHELTERS_LABELS.FILTER_CITY,
+        placeholder: "Cidade",
+      },
+      {
+        kind: "text",
+        key: SHELTERS_FILTER.STATE,
+        label: SHELTERS_LABELS.FILTER_STATE,
+        placeholder: "UF",
+      },
     );
   }
   fields.push(
-    { kind: "date", key: SHELTERS_FILTER.CREATED_FROM, label: SHELTERS_LABELS.FILTER_CREATED_FROM },
-    { kind: "date", key: SHELTERS_FILTER.CREATED_TO, label: SHELTERS_LABELS.FILTER_CREATED_TO },
+    {
+      kind: "date",
+      key: SHELTERS_FILTER.CREATED_FROM,
+      label: SHELTERS_LABELS.FILTER_CREATED_FROM,
+    },
+    {
+      kind: "date",
+      key: SHELTERS_FILTER.CREATED_TO,
+      label: SHELTERS_LABELS.FILTER_CREATED_TO,
+    },
     {
       kind: "select",
       key: SHELTERS_FILTER.SORT,
       label: SHELTERS_LABELS.FILTER_SORT,
       allLabel: null,
-      options: SORT_OPTIONS.filter((o) => addressEnabled || !o.needsAddress).map(({ value, label }) => ({
+      options: SORT_OPTIONS.filter(
+        (o) => addressEnabled || !o.needsAddress,
+      ).map(({ value, label }) => ({
         value,
         label,
       })),

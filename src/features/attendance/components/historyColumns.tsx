@@ -1,4 +1,12 @@
-import { Box, Button, Chip, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Chip,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import OpenInNew from "@mui/icons-material/OpenInNew";
 import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
 import { Link } from "react-router-dom";
@@ -36,7 +44,11 @@ export function buildHistoryColumns({
           data-testid={`attendance-history-event-${entry.schedule.scheduleId}-${entry.schedule.category}`}
           sx={{ whiteSpace: "nowrap" }}
         >
-          <Typography variant="body2" fontWeight={700} sx={{ color: attendanceColors.ink }}>
+          <Typography
+            variant="body2"
+            fontWeight={700}
+            sx={{ color: attendanceColors.ink }}
+          >
             {formatDateBR(entry.schedule.date)}
           </Typography>
           <Typography variant="caption" color="text.secondary">
@@ -50,7 +62,9 @@ export function buildHistoryColumns({
       header: "Tipo",
       sortKey: AttendanceHistorySortKey.CATEGORY,
       width: "120px",
-      render: (entry) => <AttendanceCategoryBadge category={entry.schedule.category} />,
+      render: (entry) => (
+        <AttendanceCategoryBadge category={entry.schedule.category} />
+      ),
     },
     {
       key: "shelter",
@@ -92,7 +106,11 @@ export function buildHistoryColumns({
               </Typography>
             )}
             {place ? (
-              <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25 }}>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ display: "block", mt: 0.25 }}
+              >
                 {place}
               </Typography>
             ) : null}
@@ -140,7 +158,12 @@ export function buildHistoryColumns({
       align: "right",
       width: "190px",
       render: (entry) => (
-        <Stack direction="row" spacing={0.75} justifyContent="flex-end" alignItems="center">
+        <Stack
+          direction="row"
+          spacing={0.75}
+          justifyContent="flex-end"
+          alignItems="center"
+        >
           <Button
             size="small"
             variant="outlined"

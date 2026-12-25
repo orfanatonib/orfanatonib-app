@@ -1,10 +1,17 @@
-import { isAxiosError } from 'axios';
-import { PDF_ERROR_FALLBACK, PDF_NETWORK_ERROR, PDF_TIMEOUT_ERROR } from './constants';
-import { objectValue } from './utils';
+import { isAxiosError } from "axios";
+import {
+  PDF_ERROR_FALLBACK,
+  PDF_NETWORK_ERROR,
+  PDF_TIMEOUT_ERROR,
+} from "./constants";
+import { objectValue } from "./utils";
 
 export async function lessonPdfError(error: unknown): Promise<string> {
   if (!isAxiosError(error)) return PDF_ERROR_FALLBACK;
-  if (!error.response) return error.code === 'ECONNABORTED' ? PDF_TIMEOUT_ERROR : PDF_NETWORK_ERROR;
+  if (!error.response)
+    return error.code === "ECONNABORTED"
+      ? PDF_TIMEOUT_ERROR
+      : PDF_NETWORK_ERROR;
   if (error.response.status >= 500) return PDF_ERROR_FALLBACK;
   let data: unknown = error.response.data;
   if (data instanceof Blob) {
@@ -18,9 +25,9 @@ export async function lessonPdfError(error: unknown): Promise<string> {
   const message = objectValue(envelope.error).message ?? envelope.message;
   // Only public client-error messages, never technical exceptions or raw responses.
   if (
-    typeof message !== 'string' ||
+    typeof message !== "string" ||
     /stack|exception|\bat\s+\w+\s*\(|https?:|\/tmp\/|node_modules|sql|password|token|api.?key/i.test(
-      message
+      message,
     ) ||
     message.length > 500
   )
@@ -30,7 +37,7 @@ export async function lessonPdfError(error: unknown): Promise<string> {
 
 export function downloadLessonPdf(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
+  const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = filename;
   anchor.click();

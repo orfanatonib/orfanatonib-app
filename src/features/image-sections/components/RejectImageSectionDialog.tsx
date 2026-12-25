@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Alert,
   Button,
@@ -9,11 +9,15 @@ import {
   DialogContentText,
   DialogTitle,
   TextField,
-} from '@mui/material';
-import { REJECTION_MESSAGES, REJECTION_REASON_MAX_LENGTH, TOUCH_TARGET_PX } from '../constants';
-import { rejectImageSection } from '../api';
-import { useRefreshImageSectionsPending } from '../hooks';
-import { extractErrorMessage } from '@/utils/apiError';
+} from "@mui/material";
+import {
+  REJECTION_MESSAGES,
+  REJECTION_REASON_MAX_LENGTH,
+  TOUCH_TARGET_PX,
+} from "../constants";
+import { rejectImageSection } from "../api";
+import { useRefreshImageSectionsPending } from "../hooks";
+import { extractErrorMessage } from "@/utils/apiError";
 
 interface RejectImageSectionDialogProps {
   open: boolean;
@@ -32,18 +36,18 @@ export function RejectImageSectionDialog({
   onClose,
   onRejected,
 }: RejectImageSectionDialogProps) {
-  const [reason, setReason] = useState('');
+  const [reason, setReason] = useState("");
   const [touched, setTouched] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const refreshPending = useRefreshImageSectionsPending();
 
   const empty = reason.trim().length === 0;
   const close = () => {
     if (saving) return;
-    setReason('');
+    setReason("");
     setTouched(false);
-    setError('');
+    setError("");
     onClose();
   };
 
@@ -51,11 +55,11 @@ export function RejectImageSectionDialog({
     setTouched(true);
     if (empty || !sectionId || saving) return;
     setSaving(true);
-    setError('');
+    setError("");
     try {
       await rejectImageSection(sectionId, reason.trim());
       void refreshPending();
-      setReason('');
+      setReason("");
       setTouched(false);
       onRejected();
     } catch (failure: unknown) {
@@ -74,10 +78,13 @@ export function RejectImageSectionDialog({
       aria-labelledby="reject-image-section-title"
       data-testid="reject-image-section-dialog"
     >
-      <DialogTitle id="reject-image-section-title">Reprovar publicação</DialogTitle>
+      <DialogTitle id="reject-image-section-title">
+        Reprovar publicação
+      </DialogTitle>
       <DialogContent>
         <DialogContentText sx={{ mb: 2 }}>
-          “{caption}” não será publicada. Quem enviou recebe o motivo na área do membro e por e-mail.
+          “{caption}” não será publicada. Quem enviou recebe o motivo na área do
+          membro e por e-mail.
         </DialogContentText>
         <TextField
           autoFocus
@@ -97,21 +104,31 @@ export function RejectImageSectionDialog({
           }
           inputProps={{
             maxLength: REJECTION_REASON_MAX_LENGTH,
-            'data-testid': 'reject-image-section-reason',
+            "data-testid": "reject-image-section-reason",
           }}
         />
         {error && (
-          <Alert data-testid="reject-image-section-error" severity="error" sx={{ mt: 2 }}>
+          <Alert
+            data-testid="reject-image-section-error"
+            severity="error"
+            sx={{ mt: 2 }}
+          >
             {error}
           </Alert>
         )}
       </DialogContent>
-      <DialogActions sx={{ flexDirection: { xs: 'column-reverse', sm: 'row' }, gap: 1, p: 2 }}>
+      <DialogActions
+        sx={{
+          flexDirection: { xs: "column-reverse", sm: "row" },
+          gap: 1,
+          p: 2,
+        }}
+      >
         <Button
           data-testid="reject-image-section-cancel"
           onClick={close}
           disabled={saving}
-          sx={{ minHeight: TOUCH_TARGET_PX, width: { xs: '100%', sm: 'auto' } }}
+          sx={{ minHeight: TOUCH_TARGET_PX, width: { xs: "100%", sm: "auto" } }}
         >
           Cancelar
         </Button>
@@ -121,8 +138,10 @@ export function RejectImageSectionDialog({
           color="error"
           onClick={() => void confirm()}
           disabled={saving}
-          startIcon={saving ? <CircularProgress size={18} color="inherit" /> : undefined}
-          sx={{ minHeight: TOUCH_TARGET_PX, width: { xs: '100%', sm: 'auto' } }}
+          startIcon={
+            saving ? <CircularProgress size={18} color="inherit" /> : undefined
+          }
+          sx={{ minHeight: TOUCH_TARGET_PX, width: { xs: "100%", sm: "auto" } }}
         >
           Reprovar
         </Button>

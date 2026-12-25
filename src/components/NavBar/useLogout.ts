@@ -1,9 +1,9 @@
-import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
-import { persistor } from '@/store/slices';
+import { useCallback } from "react";
+import { useDispatch } from "react-redux";
+import { persistor } from "@/store/slices";
 
-import { logout } from '@/store/slices/auth/authSlice';
-import { requestServerLogout } from './logoutRequest';
+import { logout } from "@/store/slices/auth/authSlice";
+import { requestServerLogout } from "./logoutRequest";
 
 /** Logout único das navegações (desktop, mobile e links): servidor → sessão local → home. */
 export function useLogout(onDone?: () => void): () => Promise<void> {
@@ -19,7 +19,7 @@ export function useLogout(onDone?: () => void): () => Promise<void> {
         await persistor.flush();
       } finally {
         // Descarta o documento autenticado e os caches em memória.
-        window.location.replace('/');
+        window.location.replace("/");
       }
     }
   }, [dispatch, onDone]);

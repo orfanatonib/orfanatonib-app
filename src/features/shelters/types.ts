@@ -81,9 +81,9 @@ export type ShelterResponseDto = {
 };
 
 export type SimpleShelterResponseDto = {
-  id: string,
-  name: string,
-  leader: boolean
+  id: string;
+  name: string;
+  leader: boolean;
 };
 
 export type Paginated<T> = {
@@ -107,7 +107,11 @@ export type CreateShelterForm = {
   teamsQuantity: number;
   teams?: TeamInputDto[];
   address: Partial<AddressResponseDto> & {
-    street: string; district: string; city: string; state: string; postalCode: string;
+    street: string;
+    district: string;
+    city: string;
+    state: string;
+    postalCode: string;
   };
   mediaItem?: {
     title?: string;
@@ -142,12 +146,21 @@ export type ShelterFilters = {
   memberIds?: string[];
 };
 
-export type ShelterSort =
-  | { id: "name" | "createdAt" | "updatedAt" | "city" | "state"; desc: boolean }
-  | null;
+export type ShelterSort = {
+  id: "name" | "createdAt" | "updatedAt" | "city" | "state";
+  desc: boolean;
+} | null;
 
-export type LeaderOption = { leaderProfileId: string; name: string; vinculado: boolean };
-export type MemberOption = { memberProfileId: string; name: string; vinculado: boolean };
+export type LeaderOption = {
+  leaderProfileId: string;
+  name: string;
+  vinculado: boolean;
+};
+export type MemberOption = {
+  memberProfileId: string;
+  name: string;
+  vinculado: boolean;
+};
 
 export type ShelterListResponseDto = {
   id: string;
@@ -164,13 +177,28 @@ export type ShelterTeamsQuantityResponseDto = {
   teamsQuantity: number;
 };
 
-export type Weekday = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+export type Weekday =
+  | "monday"
+  | "tuesday"
+  | "wednesday"
+  | "thursday"
+  | "friday"
+  | "saturday"
+  | "sunday";
 
-export const WEEKDAYS: Weekday[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+export const WEEKDAYS: Weekday[] = [
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+];
 
 type TeamAssignment = {
   id: string;
-  user: Pick<UserPublicDto, 'name' | 'email'>;
+  user: Pick<UserPublicDto, "name" | "email">;
 };
 
 export type EditableShelterTeam = {

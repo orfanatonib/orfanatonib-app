@@ -1,10 +1,10 @@
-import { MediaItem, MediaType, MediaUploadType } from '@/store/slices/types';
+import { MediaItem, MediaType, MediaUploadType } from "@/store/slices/types";
 import {
   VISIT_MATERIAL_FIELD_SCOPE,
   VISIT_MATERIAL_PAYLOAD_FIELD,
   VISIT_MATERIAL_SECTION_CATEGORIES,
-} from './constants';
-import { isCategoryDraftFilled } from './utils';
+} from "./constants";
+import { isCategoryDraftFilled } from "./utils";
 import {
   CreateVisitMaterialPageRequestDto,
   UpdateVisitMaterialPageRequestDto,
@@ -13,10 +13,10 @@ import {
   VisitMaterialMediaRequestDto,
   VisitMaterialSectionCategory,
   VisitMaterialSectionRequestDto,
-} from './types';
+} from "./types";
 
 const extensionOf = (file: File): string =>
-  file.name.includes('.') ? file.name.split('.').pop() ?? 'bin' : 'bin';
+  file.name.includes(".") ? (file.name.split(".").pop() ?? "bin") : "bin";
 
 /** Nome do campo do arquivo no multipart; o prefixo da categoria evita colisão (o Geral mantém o formato antigo). */
 const fileFieldFor = (
@@ -74,7 +74,7 @@ const mapBucket = (
   items: MediaItem[],
   mediaType: MediaType,
   formData: FormData,
-  scope = '',
+  scope = "",
 ): VisitMaterialMediaRequestDto[] =>
   items.map((item, index) =>
     toMediaRequest(item, mediaType, index, formData, scope),
@@ -113,7 +113,7 @@ const buildSections = (
 
 export const buildVisitMaterialFormData = (
   values: VisitMaterialFormValues,
-  mode: 'create' | 'update',
+  mode: "create" | "update",
 ): FormData => {
   const formData = new FormData();
   const shared = {
@@ -129,12 +129,14 @@ export const buildVisitMaterialFormData = (
     ...(values.sections ? { sections: buildSections(values, formData) } : {}),
   };
 
-  const payload: CreateVisitMaterialPageRequestDto | UpdateVisitMaterialPageRequestDto =
-    mode === 'create'
+  const payload:
+    | CreateVisitMaterialPageRequestDto
+    | UpdateVisitMaterialPageRequestDto =
+    mode === "create"
       ? shared
       : {
           ...shared,
-          id: values.id ?? '',
+          id: values.id ?? "",
           currentWeek: values.currentWeek,
         };
 

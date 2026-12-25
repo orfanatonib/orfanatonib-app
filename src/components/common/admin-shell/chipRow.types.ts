@@ -1,6 +1,12 @@
-import type { ReactElement } from 'react';
+import type { ReactElement } from "react";
 
-export type AdminChipRowColor = 'default' | 'primary' | 'success' | 'info' | 'warning' | 'error';
+export type AdminChipRowColor =
+  | "default"
+  | "primary"
+  | "success"
+  | "info"
+  | "warning"
+  | "error";
 
 export interface AdminChipRowItem {
   key: string;

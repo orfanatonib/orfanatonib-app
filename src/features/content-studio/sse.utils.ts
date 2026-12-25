@@ -8,7 +8,10 @@ export interface SseMessage {
  * Extrai as mensagens COMPLETAS (terminadas por linha em branco) de `text` a partir de `offset`.
  * Devolve também o novo offset (o fim da última mensagem completa); comentários (`: ...`) são ignorados.
  */
-export function parseSseText(text: string, offset: number): { messages: SseMessage[]; offset: number } {
+export function parseSseText(
+  text: string,
+  offset: number,
+): { messages: SseMessage[]; offset: number } {
   const messages: SseMessage[] = [];
   let cursor = offset;
   for (;;) {

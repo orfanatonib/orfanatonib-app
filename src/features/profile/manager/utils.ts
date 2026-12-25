@@ -1,6 +1,6 @@
-import { getBirthdayStatus, getDaysUntilBirthday } from '../utils';
-import type { CompleteProfileListItem } from '../types';
-import { BIRTHDAY_WEEK_DAYS, NO_BIRTHDAY_SORT_DAYS } from './constants';
+import { getBirthdayStatus, getDaysUntilBirthday } from "../utils";
+import type { CompleteProfileListItem } from "../types";
+import { BIRTHDAY_WEEK_DAYS, NO_BIRTHDAY_SORT_DAYS } from "./constants";
 
 export interface BirthdayGroups {
   today: CompleteProfileListItem[];
@@ -9,16 +9,22 @@ export interface BirthdayGroups {
 }
 
 /** Agrupa aniversariantes; semana e mês ficam ordenados pelo mais próximo. */
-export function groupBirthdays(profiles: CompleteProfileListItem[]): BirthdayGroups {
+export function groupBirthdays(
+  profiles: CompleteProfileListItem[],
+): BirthdayGroups {
   const groups: BirthdayGroups = { today: [], week: [], month: [] };
   for (const profile of profiles) {
     const status = getBirthdayStatus(profile.personalData?.birthDate);
-    if (status === 'today') groups.today.push(profile);
-    else if (status === 'this-week') groups.week.push(profile);
-    else if (status === 'this-month') groups.month.push(profile);
+    if (status === "today") groups.today.push(profile);
+    else if (status === "this-week") groups.week.push(profile);
+    else if (status === "this-month") groups.month.push(profile);
   }
-  const days = (p: CompleteProfileListItem) => getDaysUntilBirthday(p.personalData?.birthDate) ?? NO_BIRTHDAY_SORT_DAYS;
-  const byProximity = (a: CompleteProfileListItem, b: CompleteProfileListItem) => days(a) - days(b);
+  const days = (p: CompleteProfileListItem) =>
+    getDaysUntilBirthday(p.personalData?.birthDate) ?? NO_BIRTHDAY_SORT_DAYS;
+  const byProximity = (
+    a: CompleteProfileListItem,
+    b: CompleteProfileListItem,
+  ) => days(a) - days(b);
   groups.week.sort(byProximity);
   groups.month.sort(byProximity);
   return groups;
@@ -39,7 +45,9 @@ export function birthdayMonths(today: Date): number[] {
 }
 
 /** Junta listas de perfis sem repetir a mesma pessoa. */
-export function mergeById(lists: CompleteProfileListItem[][]): CompleteProfileListItem[] {
+export function mergeById(
+  lists: CompleteProfileListItem[][],
+): CompleteProfileListItem[] {
   const seen = new Map<string, CompleteProfileListItem>();
   for (const profile of lists.flat()) seen.set(String(profile.id), profile);
   return [...seen.values()];

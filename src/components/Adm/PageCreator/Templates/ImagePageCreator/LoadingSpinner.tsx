@@ -1,4 +1,4 @@
-import { Backdrop, CircularProgress } from '@mui/material';
+import { Backdrop, CircularProgress } from "@mui/material";
 
 interface LoadingProps {
   open: boolean;
@@ -6,7 +6,11 @@ interface LoadingProps {
 
 export function LoadingSpinner({ open }: LoadingProps) {
   return (
-    <Backdrop data-testid="image-page-saving" open={open} sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}>
+    <Backdrop
+      data-testid="image-page-saving"
+      open={open}
+      sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 1 }}
+    >
       <CircularProgress color="inherit" />
     </Backdrop>
   );

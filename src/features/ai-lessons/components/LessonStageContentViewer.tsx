@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo } from "react";
 import {
   Alert,
   alpha,
@@ -9,29 +9,36 @@ import {
   Stack,
   Typography,
   useTheme,
-} from '@mui/material';
-import { PictureAsPdf } from '@mui/icons-material';
-import { LibreOfficeDocEditor } from '@/components/ai-lessons/LibreOfficeDocEditor';
-import { ManualWorkPreview } from '@/features/ai-lessons/manual-work-preview/ManualWorkPreview';
-import { OlderMeditationEditor } from '@/features/ai-lessons/older-meditation-editor';
-import { YoungerMeditationEditor } from '@/features/ai-lessons/younger-meditation-editor';
-import { IMAGE_ONLY_STAGES } from '../presentation.constants';
+} from "@mui/material";
+import { PictureAsPdf } from "@mui/icons-material";
+import { LibreOfficeDocEditor } from "@/components/ai-lessons/LibreOfficeDocEditor";
+import { ManualWorkPreview } from "@/features/ai-lessons/manual-work-preview/ManualWorkPreview";
+import { OlderMeditationEditor } from "@/features/ai-lessons/older-meditation-editor";
+import { YoungerMeditationEditor } from "@/features/ai-lessons/younger-meditation-editor";
+import { IMAGE_ONLY_STAGES } from "../presentation.constants";
 import {
   LessonStageType,
   LessonVisualOrientation,
   StageAssetIssue,
   type LessonStageContentViewerProps,
-} from '../types';
-import { isGameSummaryAssets, objectValue, resolveStageAssetIssue, visualAssets } from '../utils';
-import { LessonQualityWarnings } from './LessonQualityWarnings';
-import { StoryVisualCarousel } from './StoryVisualCarousel';
+} from "../types";
+import {
+  isGameSummaryAssets,
+  objectValue,
+  resolveStageAssetIssue,
+  visualAssets,
+} from "../utils";
+import { LessonQualityWarnings } from "./LessonQualityWarnings";
+import { StoryVisualCarousel } from "./StoryVisualCarousel";
 
-export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> = ({
+export const LessonStageContentViewer: React.FC<
+  LessonStageContentViewerProps
+> = ({
   stage,
   version,
   document,
   structuredData,
-  visualOrientation = '',
+  visualOrientation = "",
   editable = false,
   onChangeDocument,
   onOpenPdfPreview,
@@ -46,12 +53,14 @@ export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> =
   // A stable array keeps the carousel from resetting on every keystroke of the parent.
   const assets = useMemo(
     () => visualAssets(structuredData, stage.type),
-    [structuredData, stage.type]
+    [structuredData, stage.type],
   );
-  const issue = assetIssue ?? resolveStageAssetIssue(stage.type, structuredData);
+  const issue =
+    assetIssue ?? resolveStageAssetIssue(stage.type, structuredData);
   const resolvedOrientation =
     visualOrientation ||
-    (objectValue(structuredData.visualConfig).orientation === LessonVisualOrientation.PORTRAIT
+    (objectValue(structuredData.visualConfig).orientation ===
+    LessonVisualOrientation.PORTRAIT
       ? LessonVisualOrientation.PORTRAIT
       : LessonVisualOrientation.LANDSCAPE);
 
@@ -65,8 +74,8 @@ export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> =
           sx={{ mb: 2.5, borderRadius: 2.5 }}
         >
           {issue === StageAssetIssue.BROKEN
-            ? 'Uma ou mais imagens deste item não carregaram. Gere a etapa novamente ou recarregue a página antes de aprovar.'
-            : 'Este item possui ilustrações ou artes obrigatórias ausentes. Gere ou atualize a etapa antes de aprovar.'}
+            ? "Uma ou mais imagens deste item não carregaram. Gere a etapa novamente ou recarregue a página antes de aprovar."
+            : "Este item possui ilustrações ou artes obrigatórias ausentes. Gere ou atualize a etapa antes de aprovar."}
         </Alert>
       )}
       {version && stage.type === LessonStageType.LESSON && (
@@ -78,25 +87,30 @@ export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> =
           elevation={0}
           sx={{
             p: 4,
-            textAlign: 'center',
+            textAlign: "center",
             borderRadius: 3,
-            border: '1px dashed',
-            borderColor: 'divider',
+            border: "1px dashed",
+            borderColor: "divider",
             bgcolor: alpha(theme.palette.primary.main, 0.02),
           }}
         >
           <Typography color="text.secondary" fontWeight={500}>
             {readOnly
-              ? 'Este item ainda não possui conteúdo gerado.'
-              : 'Gere esta etapa para visualizar as artes do item.'}
+              ? "Este item ainda não possui conteúdo gerado."
+              : "Gere esta etapa para visualizar as artes do item."}
           </Typography>
         </Paper>
       )}
 
       {!IMAGE_ONLY_STAGES.includes(stage.type) && (
         <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle1" component="h3" fontWeight={800} sx={{ mb: 1.5 }}>
-            {readOnly ? 'Conteúdo do item' : 'Editor de conteúdo do item'}
+          <Typography
+            variant="subtitle1"
+            component="h3"
+            fontWeight={800}
+            sx={{ mb: 1.5 }}
+          >
+            {readOnly ? "Conteúdo do item" : "Editor de conteúdo do item"}
           </Typography>
 
           {version ? (
@@ -128,17 +142,17 @@ export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> =
               elevation={0}
               sx={{
                 p: 4,
-                textAlign: 'center',
+                textAlign: "center",
                 borderRadius: 3,
-                border: '1px dashed',
-                borderColor: 'divider',
+                border: "1px dashed",
+                borderColor: "divider",
                 bgcolor: alpha(theme.palette.primary.main, 0.02),
               }}
             >
               <Typography color="text.secondary" fontWeight={500}>
                 {readOnly
-                  ? 'Este item ainda não possui conteúdo gerado.'
-                  : 'Gere esta etapa para iniciar a revisão e visualização do conteúdo.'}
+                  ? "Este item ainda não possui conteúdo gerado."
+                  : "Gere esta etapa para iniciar a revisão e visualização do conteúdo."}
               </Typography>
             </Paper>
           )}
@@ -150,10 +164,15 @@ export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> =
       )}
 
       {stage.type === LessonStageType.LESSON_VISUALS && (
-        <StoryVisualCarousel assets={assets} orientation={resolvedOrientation} />
+        <StoryVisualCarousel
+          assets={assets}
+          orientation={resolvedOrientation}
+        />
       )}
 
-      {[LessonStageType.STANDARD_GAME, LessonStageType.VERSE_FIXATION].includes(stage.type) && (
+      {[LessonStageType.STANDARD_GAME, LessonStageType.VERSE_FIXATION].includes(
+        stage.type,
+      ) && (
         <Box data-testid="ai-game-instruction-preview-area">
           <StoryVisualCarousel
             assets={assets}
@@ -165,21 +184,21 @@ export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> =
             title={
               stage.type === LessonStageType.VERSE_FIXATION
                 ? isGameSummaryAssets(assets)
-                  ? 'Como fixar o versículo — resumo visual'
-                  : 'Como fixar o versículo — passo a passo visual'
+                  ? "Como fixar o versículo — resumo visual"
+                  : "Como fixar o versículo — passo a passo visual"
                 : isGameSummaryAssets(assets)
-                  ? 'Como brincar — resumo visual'
-                  : 'Como brincar — passo a passo visual'
+                  ? "Como brincar — resumo visual"
+                  : "Como brincar — passo a passo visual"
             }
             ariaLabel={
               stage.type === LessonStageType.VERSE_FIXATION
-                ? 'Instruções visuais da fixação do versículo'
-                : 'Instruções visuais da brincadeira'
+                ? "Instruções visuais da fixação do versículo"
+                : "Instruções visuais da brincadeira"
             }
             testIdPrefix={
               stage.type === LessonStageType.VERSE_FIXATION
-                ? 'ai-verse-fixation-instruction'
-                : 'ai-game-instruction'
+                ? "ai-verse-fixation-instruction"
+                : "ai-game-instruction"
             }
           />
           {onOpenPdfPreview && (
@@ -197,12 +216,16 @@ export const LessonStageContentViewer: React.FC<LessonStageContentViewerProps> =
                 }
                 disabled={pdfPreviewDisabled || pdfPreviewLoading}
                 onClick={onOpenPdfPreview}
-                sx={{ minHeight: 44, borderRadius: 2.5, width: { xs: '100%', sm: 'auto' } }}
+                sx={{
+                  minHeight: 44,
+                  borderRadius: 2.5,
+                  width: { xs: "100%", sm: "auto" },
+                }}
               >
                 {pdfPreviewLabel ??
                   (stage.type === LessonStageType.VERSE_FIXATION
-                    ? 'Visualizar preview do PDF da fixação'
-                    : 'Visualizar preview do PDF da brincadeira')}
+                    ? "Visualizar preview do PDF da fixação"
+                    : "Visualizar preview do PDF da brincadeira")}
               </Button>
             </Stack>
           )}

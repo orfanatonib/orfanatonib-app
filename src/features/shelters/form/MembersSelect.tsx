@@ -50,7 +50,7 @@ export default function MembersSelect({
       (options ?? [])
         .map((o) => `${o.memberProfileId}:${o.vinculado ? 1 : 0}`)
         .join("|"),
-    [options]
+    [options],
   );
 
   const safeValue = useMemo(
@@ -58,23 +58,21 @@ export default function MembersSelect({
       Array.from(
         new Set(
           (value ?? []).filter(
-            (v): v is string => typeof v === "string" && v.trim() !== ""
-          )
-        )
+            (v): v is string => typeof v === "string" && v.trim() !== "",
+          ),
+        ),
       ),
-    [value]
+    [value],
   );
 
   const baseVisible = useMemo(
     () =>
-      (options ?? []).filter(
-        (opt) => {
-          if (!opt.vinculado) return true;
-          
-          return safeValue.includes(opt.memberProfileId);
-        }
-      ),
-    [fingerprint, safeValue]
+      (options ?? []).filter((opt) => {
+        if (!opt.vinculado) return true;
+
+        return safeValue.includes(opt.memberProfileId);
+      }),
+    [fingerprint, safeValue],
   );
 
   const q = normalize(query);
@@ -93,17 +91,20 @@ export default function MembersSelect({
 
   const handleChange = useCallback(
     (e: SelectChangeEvent<string[]>) => {
-      const raw = typeof e.target.value === "string" ? e.target.value.split(",") : e.target.value;
+      const raw =
+        typeof e.target.value === "string"
+          ? e.target.value.split(",")
+          : e.target.value;
       const cleaned = Array.from(
         new Set(
           raw.filter(
-            (v): v is string => typeof v === "string" && v.trim() !== ""
-          )
-        )
+            (v): v is string => typeof v === "string" && v.trim() !== "",
+          ),
+        ),
       );
       onChange(cleaned);
     },
-    [onChange]
+    [onChange],
   );
 
   const selectVisible = useCallback(() => {
@@ -146,20 +147,28 @@ export default function MembersSelect({
             const found = options.find((t) => t.memberProfileId === id);
             const name = found?.name ?? id;
             return (
-              <Chip key={id} size="small" label={name} sx={{ maxWidth: 180 }} title={name} />
+              <Chip
+                key={id}
+                size="small"
+                label={name}
+                sx={{ maxWidth: 180 }}
+                title={name}
+              />
             );
           })}
         </Box>
       );
     },
-    [isXs, options]
+    [isXs, options],
   );
 
   const menuWidth = isXs ? "96vw" : 560;
   const menuMaxHeight = isXs ? "75vh" : 480;
 
   const actionsDirection = isXs ? "column" : "row";
-  const actionsButtonProps = isXs ? { fullWidth: true, size: "medium" as const } : { size: "small" as const };
+  const actionsButtonProps = isXs
+    ? { fullWidth: true, size: "medium" as const }
+    : { size: "small" as const };
 
   return (
     <FormControl fullWidth>
@@ -212,7 +221,11 @@ export default function MembersSelect({
             justifyContent="space-between"
             sx={{ px: 1.5, pb: 0.5 }}
           >
-            <Typography variant="caption" color="text.secondary" sx={{ px: isXs ? 0.5 : 0 }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ px: isXs ? 0.5 : 0 }}
+            >
               {visibleOptions.length} resultado(s)
             </Typography>
 
@@ -225,10 +238,18 @@ export default function MembersSelect({
               <Button {...actionsButtonProps} onClick={selectVisible}>
                 Selecionar visíveis
               </Button>
-              <Button {...actionsButtonProps} color="secondary" onClick={clearVisible}>
+              <Button
+                {...actionsButtonProps}
+                color="secondary"
+                onClick={clearVisible}
+              >
                 Limpar visíveis
               </Button>
-              <Button {...actionsButtonProps} variant="outlined" onClick={() => setOpen(false)}>
+              <Button
+                {...actionsButtonProps}
+                variant="outlined"
+                onClick={() => setOpen(false)}
+              >
                 OK
               </Button>
             </Stack>
@@ -239,7 +260,10 @@ export default function MembersSelect({
           <MenuItem disabled dense>
             <ListItemText
               primary="Nenhum resultado para a busca."
-              primaryTypographyProps={{ variant: "body2", color: "text.secondary" }}
+              primaryTypographyProps={{
+                variant: "body2",
+                color: "text.secondary",
+              }}
             />
           </MenuItem>
         )}
@@ -248,7 +272,12 @@ export default function MembersSelect({
           const isSelected = selectedSet.has(t.memberProfileId);
           const disabled = isDisabled(t);
           return (
-            <MenuItem key={t.memberProfileId} value={t.memberProfileId} disabled={disabled} dense>
+            <MenuItem
+              key={t.memberProfileId}
+              value={t.memberProfileId}
+              disabled={disabled}
+              dense
+            >
               <Checkbox checked={isSelected} />
               <ListItemText
                 primaryTypographyProps={{ noWrap: true }}

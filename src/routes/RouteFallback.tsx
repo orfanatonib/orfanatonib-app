@@ -13,7 +13,14 @@ export default function RouteFallback() {
       aria-busy="true"
       aria-label={ROUTE_FALLBACK_LABEL}
       data-testid={ROUTE_FALLBACK_TEST_ID}
-      sx={{ width: "100%", boxSizing: "border-box", px: 2, py: 3, maxWidth: 1200, mx: "auto" }}
+      sx={{
+        width: "100%",
+        boxSizing: "border-box",
+        px: 2,
+        py: 3,
+        maxWidth: 1200,
+        mx: "auto",
+      }}
     >
       <Stack spacing={2}>
         <Skeleton variant="text" width="60%" height={40} />

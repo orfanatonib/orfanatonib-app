@@ -20,8 +20,13 @@ const {
   apiUpdateShelteredStatus,
 } = await import("./api");
 
-const { AcceptedJesusFilter, ShelteredActiveFilter, ShelteredGender, ShelteredOrderBy, SortOrder } =
-  await import("./enums");
+const {
+  AcceptedJesusFilter,
+  ShelteredActiveFilter,
+  ShelteredGender,
+  ShelteredOrderBy,
+  SortOrder,
+} = await import("./enums");
 
 const lastParams = (): Record<string, unknown> =>
   get.mock.calls.at(-1)?.[1]?.params as Record<string, unknown>;
@@ -107,11 +112,15 @@ describe("sheltered api", () => {
 
     const payload = { name: "Maria", gender: ShelteredGender.FEMALE };
 
-    await expect(apiCreateSheltered(payload)).resolves.toEqual({ id: "new-id" });
+    await expect(apiCreateSheltered(payload)).resolves.toEqual({
+      id: "new-id",
+    });
     expect(post).toHaveBeenCalledWith("/sheltered", payload);
 
     await apiUpdateSheltered("sheltered-id", { name: "Maria Souza" });
-    expect(put).toHaveBeenCalledWith("/sheltered/sheltered-id", { name: "Maria Souza" });
+    expect(put).toHaveBeenCalledWith("/sheltered/sheltered-id", {
+      name: "Maria Souza",
+    });
 
     await apiUpdateShelteredStatus("sheltered-id", false);
     expect(patch).toHaveBeenCalledWith("/sheltered/sheltered-id/status", {

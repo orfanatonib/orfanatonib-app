@@ -1,6 +1,18 @@
 import { useState } from "react";
 import { AutoAwesome, ImageOutlined } from "@mui/icons-material";
-import { Alert, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 import { regeneratePackageCover } from "../../api";
 import type { ContentPackageResponse } from "../../types";
@@ -18,7 +30,12 @@ interface PackageCoverDialogProps {
  * Modal da imagem de apresentação do material: é o card em Materiais de Visita. Nasce junto com o material, NÃO passa
  * por revisão e pode ser refeita quantas vezes for preciso (inclusive depois de publicado).
  */
-export function PackageCoverDialog({ open, onClose, contentPackage, onChanged }: PackageCoverDialogProps) {
+export function PackageCoverDialog({
+  open,
+  onClose,
+  contentPackage,
+  onChanged,
+}: PackageCoverDialogProps) {
   const [instructions, setInstructions] = useState("");
   const [requesting, setRequesting] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -41,7 +58,13 @@ export function PackageCoverDialog({ open, onClose, contentPackage, onChanged }:
   };
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="md" data-testid="content-studio-cover-dialog">
+    <Dialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="md"
+      data-testid="content-studio-cover-dialog"
+    >
       <DialogTitle component="h2" sx={{ fontWeight: 800 }}>
         {T.title}
       </DialogTitle>
@@ -70,16 +93,29 @@ export function PackageCoverDialog({ open, onClose, contentPackage, onChanged }:
                 data-testid="content-studio-cover-image"
                 src={contentPackage.coverImageUrl ?? undefined}
                 alt={T.imageAlt(contentPackage.theme)}
-                sx={{ width: "100%", height: "100%", objectFit: "cover", opacity: generating ? 0.4 : 1 }}
+                sx={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  opacity: generating ? 0.4 : 1,
+                }}
               />
             )}
-            {!hasCover && !generating && <ImageOutlined sx={{ fontSize: 48, color: "text.disabled" }} />}
+            {!hasCover && !generating && (
+              <ImageOutlined sx={{ fontSize: 48, color: "text.disabled" }} />
+            )}
             {generating && (
               <Stack
                 data-testid="content-studio-cover-generating"
                 alignItems="center"
                 spacing={1}
-                sx={{ position: "absolute", inset: 0, justifyContent: "center", textAlign: "center", px: 2 }}
+                sx={{
+                  position: "absolute",
+                  inset: 0,
+                  justifyContent: "center",
+                  textAlign: "center",
+                  px: 2,
+                }}
               >
                 <CircularProgress size={32} />
                 <Typography variant="body2" fontWeight={600}>
@@ -98,7 +134,10 @@ export function PackageCoverDialog({ open, onClose, contentPackage, onChanged }:
             value={instructions}
             onChange={(event) => setInstructions(event.target.value)}
             disabled={generating}
-            inputProps={{ maxLength: 500, "data-testid": "content-studio-cover-instructions" }}
+            inputProps={{
+              maxLength: 500,
+              "data-testid": "content-studio-cover-instructions",
+            }}
           />
           {failed && (
             <Alert severity="error" data-testid="content-studio-cover-error">
@@ -113,7 +152,12 @@ export function PackageCoverDialog({ open, onClose, contentPackage, onChanged }:
         </Stack>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>
-        <Button data-testid="content-studio-cover-close" onClick={onClose} color="inherit" sx={{ minHeight: 44 }}>
+        <Button
+          data-testid="content-studio-cover-close"
+          onClick={onClose}
+          color="inherit"
+          sx={{ minHeight: 44 }}
+        >
           {T.close}
         </Button>
         <Button

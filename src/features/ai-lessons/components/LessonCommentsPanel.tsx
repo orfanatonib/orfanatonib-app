@@ -1,10 +1,19 @@
-import { alpha, Box, Button, Chip, Paper, Stack, Typography, useTheme } from '@mui/material';
-import type { LessonCommentsPanelProps } from '../types';
+import {
+  alpha,
+  Box,
+  Button,
+  Chip,
+  Paper,
+  Stack,
+  Typography,
+  useTheme,
+} from "@mui/material";
+import type { LessonCommentsPanelProps } from "../types";
 
 export function LessonCommentsPanel({
   comments,
   title,
-  'data-testid': testId,
+  "data-testid": testId,
   onResolve,
   resolvingId = null,
 }: LessonCommentsPanelProps) {
@@ -23,10 +32,19 @@ export function LessonCommentsPanel({
         borderColor: alpha(theme.palette.warning.main, 0.3),
       }}
     >
-      <Typography variant="subtitle2" component="h3" fontWeight={800} sx={{ mb: 1 }}>
+      <Typography
+        variant="subtitle2"
+        component="h3"
+        fontWeight={800}
+        sx={{ mb: 1 }}
+      >
         {title} ({open} em aberto de {comments.length})
       </Typography>
-      <Stack spacing={1.25} component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+      <Stack
+        spacing={1.25}
+        component="ul"
+        sx={{ listStyle: "none", p: 0, m: 0 }}
+      >
         {comments.map((comment) => (
           <Box
             component="li"
@@ -36,19 +54,31 @@ export function LessonCommentsPanel({
           >
             <Typography
               variant="body2"
-              color={comment.isResolved ? 'text.secondary' : 'text.primary'}
-              sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+              color={comment.isResolved ? "text.secondary" : "text.primary"}
+              sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
             >
               {comment.commentText}
             </Typography>
-            <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+            <Stack
+              direction="row"
+              spacing={1}
+              alignItems="center"
+              flexWrap="wrap"
+              useFlexGap
+            >
               {comment.createdAt && (
                 <Typography variant="caption" color="text.secondary">
-                  Registrado em {new Date(comment.createdAt).toLocaleString('pt-BR')}
+                  Registrado em{" "}
+                  {new Date(comment.createdAt).toLocaleString("pt-BR")}
                 </Typography>
               )}
               {comment.isResolved ? (
-                <Chip size="small" color="success" variant="outlined" label="Resolvida" />
+                <Chip
+                  size="small"
+                  color="success"
+                  variant="outlined"
+                  label="Resolvida"
+                />
               ) : (
                 onResolve && (
                   <Button
@@ -56,9 +86,11 @@ export function LessonCommentsPanel({
                     size="small"
                     disabled={resolvingId === comment.id}
                     onClick={() => onResolve(comment.id)}
-                    sx={{ minHeight: 44, textTransform: 'none' }}
+                    sx={{ minHeight: 44, textTransform: "none" }}
                   >
-                    {resolvingId === comment.id ? 'Marcando…' : 'Marcar como resolvida'}
+                    {resolvingId === comment.id
+                      ? "Marcando…"
+                      : "Marcar como resolvida"}
                   </Button>
                 )
               )}

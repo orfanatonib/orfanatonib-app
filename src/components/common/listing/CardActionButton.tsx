@@ -4,7 +4,14 @@ import { IconButton, Tooltip } from "@mui/material";
 type Props = {
   /** Vira o rótulo acessível e a dica; o ícone sozinho não diz o que faz. */
   label: string;
-  color?: "default" | "primary" | "secondary" | "success" | "warning" | "error" | "info";
+  color?:
+    | "default"
+    | "primary"
+    | "secondary"
+    | "success"
+    | "warning"
+    | "error"
+    | "info";
   disabled?: boolean;
   onClick: () => void;
   children: React.ReactNode;

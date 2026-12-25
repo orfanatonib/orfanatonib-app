@@ -1,22 +1,25 @@
-import { showShelterImageFallback, LOCAL_SHELTER_IMAGE } from "@/features/shelters/imageFallback";
-import { useVisibleRoutes } from '@/features/feature-flags';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Box, Container, IconButton, Typography } from '@mui/material';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import {
+  showShelterImageFallback,
+  LOCAL_SHELTER_IMAGE,
+} from "@/features/shelters/imageFallback";
+import { useVisibleRoutes } from "@/features/feature-flags";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Box, Container, IconButton, Typography } from "@mui/material";
+import { AnimatePresence, motion } from "framer-motion";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
   Home as HomeIcon,
   LocationOn as LocationIcon,
-} from '@mui/icons-material';
+} from "@mui/icons-material";
 
-import { RootState } from '@/store/slices';
-import { MediaTargetType } from 'store/slices/types';
-import { useIsFeatureEnabled, FeatureFlagKeys } from '@/features/feature-flags';
+import { RootState } from "@/store/slices";
+import { MediaTargetType } from "store/slices/types";
+import { useIsFeatureEnabled, FeatureFlagKeys } from "@/features/feature-flags";
 
-import './../styles/SheltersSection.css';
+import "./../styles/SheltersSection.css";
 
 interface ShelterCard {
   id: string;
@@ -30,17 +33,20 @@ interface ShelterCard {
 
 const AUTO_PLAY_INTERVAL = 3000;
 
-const FALLBACK_SHELTER_IMAGE: string | undefined = import.meta.env.VITE_SHELTER_FALLBACK_IMAGE_URL;
+const FALLBACK_SHELTER_IMAGE: string | undefined = import.meta.env
+  .VITE_SHELTER_FALLBACK_IMAGE_URL;
 
 const SheltersSection: React.FC = () => {
   const navigate = useNavigate();
   const routes = useVisibleRoutes();
-  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
+  const isAuthenticated = useSelector(
+    (state: RootState) => state.auth.isAuthenticated,
+  );
   const isAddressEnabled = useIsFeatureEnabled(FeatureFlagKeys.SHELTER_ADDRESS);
 
   const shelterCards = useMemo(() => {
     return (routes || []).filter(
-      (card) => card.public && card.entityType === MediaTargetType.ShelterPage
+      (card) => card.public && card.entityType === MediaTargetType.ShelterPage,
     ) as unknown as ShelterCard[];
   }, [routes]);
 
@@ -61,7 +67,9 @@ const SheltersSection: React.FC = () => {
   const goToPrevious = useCallback(() => {
     if (shelterCards.length <= 1) return;
     setDirection(-1);
-    setCurrentIndex((prev) => (prev - 1 + shelterCards.length) % shelterCards.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + shelterCards.length) % shelterCards.length,
+    );
   }, [shelterCards.length]);
 
   const goToSlide = useCallback(
@@ -69,7 +77,7 @@ const SheltersSection: React.FC = () => {
       setDirection(index > currentIndex ? 1 : -1);
       setCurrentIndex(index);
     },
-    [currentIndex]
+    [currentIndex],
   );
 
   useEffect(() => {
@@ -87,12 +95,18 @@ const SheltersSection: React.FC = () => {
   const currentCard = shelterCards[currentIndex];
 
   const imageSrc =
-    currentCard?.image && currentCard.image.trim() ? currentCard.image : FALLBACK_SHELTER_IMAGE;
+    currentCard?.image && currentCard.image.trim()
+      ? currentCard.image
+      : FALLBACK_SHELTER_IMAGE;
 
   const slideVariants = {
     enter: (dir: number) => ({ x: dir > 0 ? 1000 : -1000, opacity: 0 }),
     center: { zIndex: 1, x: 0, opacity: 1 },
-    exit: (dir: number) => ({ zIndex: 0, x: dir < 0 ? 1000 : -1000, opacity: 0 }),
+    exit: (dir: number) => ({
+      zIndex: 0,
+      x: dir < 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
   };
 
   return (
@@ -108,14 +122,18 @@ const SheltersSection: React.FC = () => {
         <header className="sheltersSection__header">
           <div className="sheltersSection__titleRow">
             <HomeIcon className="sheltersSection__titleIcon" />
-            <Typography variant="h2" component="h2" className="sheltersSection__title">
+            <Typography
+              variant="h2"
+              component="h2"
+              className="sheltersSection__title"
+            >
               Abrigos onde estamos presentes
             </Typography>
           </div>
 
           <Typography variant="body1" className="sheltersSection__subtitle">
-            Levamos amor e o ensino da palavra de Deus para adultos, crianças e adolescentes do jeito
-            que Jesus Cristo nos ensinou
+            Levamos amor e o ensino da palavra de Deus para adultos, crianças e
+            adolescentes do jeito que Jesus Cristo nos ensinou
           </Typography>
         </header>
 
@@ -130,53 +148,75 @@ const SheltersSection: React.FC = () => {
               animate="center"
               exit="exit"
               transition={{
-                x: { type: 'spring', stiffness: 300, damping: 30 },
+                x: { type: "spring", stiffness: 300, damping: 30 },
                 opacity: { duration: 0.5 },
               }}
             >
               <div
                 className={[
-                  'sheltersSection__card',
-                  isAuthenticated ? 'is-clickable' : 'is-disabled',
-                ].join(' ')}
+                  "sheltersSection__card",
+                  isAuthenticated ? "is-clickable" : "is-disabled",
+                ].join(" ")}
                 onClick={() => {
                   if (isAuthenticated) navigate(`/${currentCard.path}`);
                 }}
-                role={isAuthenticated ? 'button' : undefined}
+                role={isAuthenticated ? "button" : undefined}
                 tabIndex={isAuthenticated ? 0 : -1}
                 onKeyDown={(e) => {
                   if (!isAuthenticated) return;
-                  if (e.key === 'Enter' || e.key === ' ') navigate(`/${currentCard.path}`);
+                  if (e.key === "Enter" || e.key === " ")
+                    navigate(`/${currentCard.path}`);
                 }}
               >
                 <div className="sheltersSection__media">
-                  <img className="sheltersSection__img" src={imageSrc || LOCAL_SHELTER_IMAGE} onError={showShelterImageFallback} alt={currentCard.title || 'Imagem do abrigo'} />
+                  <img
+                    className="sheltersSection__img"
+                    src={imageSrc || LOCAL_SHELTER_IMAGE}
+                    onError={showShelterImageFallback}
+                    alt={currentCard.title || "Imagem do abrigo"}
+                  />
                   <div className="sheltersSection__mediaOverlay" />
                 </div>
 
                 <div className="sheltersSection__content">
-                  <Typography variant="h3" className="sheltersSection__cardTitle">
-                    {currentCard.title || 'Sem título'}
+                  <Typography
+                    variant="h3"
+                    className="sheltersSection__cardTitle"
+                  >
+                    {currentCard.title || "Sem título"}
                   </Typography>
 
                   {isAddressEnabled && currentCard.subtitle ? (
                     <div className="sheltersSection__location">
                       <LocationIcon className="sheltersSection__locationIcon" />
-                      <Typography variant="h6" className="sheltersSection__locationText">
+                      <Typography
+                        variant="h6"
+                        className="sheltersSection__locationText"
+                      >
                         {currentCard.subtitle}
                       </Typography>
                     </div>
                   ) : null}
 
-                  <Typography variant="body1" className="sheltersSection__description">
+                  <Typography
+                    variant="body1"
+                    className="sheltersSection__description"
+                  >
                     {currentCard.description ||
-                      'Conheça mais sobre este abrigo e descubra como fazemos a diferença na vida das crianças.'}
+                      "Conheça mais sobre este abrigo e descubra como fazemos a diferença na vida das crianças."}
                   </Typography>
 
                   {isAuthenticated ? (
                     <Typography
                       data-testid="shelters-section-open-detail"
-                      sx={{ mt: 1.5, display: 'inline-flex', alignItems: 'center', gap: 0.5, fontWeight: 800, color: '#fff' }}
+                      sx={{
+                        mt: 1.5,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 0.5,
+                        fontWeight: 800,
+                        color: "#fff",
+                      }}
                     >
                       Ver líderes, membros e equipes
                       <ChevronRightIcon sx={{ fontSize: 20 }} />
@@ -189,23 +229,40 @@ const SheltersSection: React.FC = () => {
 
           {shelterCards.length > 1 ? (
             <>
-              <IconButton aria-label="Abrigo anterior" className="sheltersSection__nav sheltersSection__nav--left" onClick={(e) => { e.stopPropagation(); goToPrevious(); }}>
+              <IconButton
+                aria-label="Abrigo anterior"
+                className="sheltersSection__nav sheltersSection__nav--left"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToPrevious();
+                }}
+              >
                 <ChevronLeftIcon className="sheltersSection__navIcon" />
               </IconButton>
 
-              <IconButton aria-label="Próximo abrigo" className="sheltersSection__nav sheltersSection__nav--right" onClick={(e) => { e.stopPropagation(); goToNext(); }}>
+              <IconButton
+                aria-label="Próximo abrigo"
+                className="sheltersSection__nav sheltersSection__nav--right"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToNext();
+                }}
+              >
                 <ChevronRightIcon className="sheltersSection__navIcon" />
               </IconButton>
 
               <div className="sheltersSection__dots">
-                {(shelterCards.length <= 5 ? shelterCards : shelterCards.slice(0, 5)).map((_, index) => (
+                {(shelterCards.length <= 5
+                  ? shelterCards
+                  : shelterCards.slice(0, 5)
+                ).map((_, index) => (
                   <button
                     key={index}
                     type="button"
                     className={[
-                      'sheltersSection__dot',
-                      currentIndex === index ? 'is-active' : '',
-                    ].join(' ')}
+                      "sheltersSection__dot",
+                      currentIndex === index ? "is-active" : "",
+                    ].join(" ")}
                     onClick={(e) => {
                       e.stopPropagation();
                       goToSlide(index);

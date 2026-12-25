@@ -1,13 +1,20 @@
-import { FormControlLabel, Grid, Paper, Switch, TextField, Typography } from '@mui/material';
+import {
+  FormControlLabel,
+  Grid,
+  Paper,
+  Switch,
+  TextField,
+  Typography,
+} from "@mui/material";
 import {
   BASIC_INFO_HEADING,
   DEFAULT_PUBLIC_LABEL,
   DESCRIPTION_ROWS,
   PAGE_FORM_TEST_IDS,
   REQUIRED_FIELD_MESSAGE,
-} from './constants';
-import { PAGE_FIELD_SX, PAGE_PAPER_SX } from './styles';
-import type { PageBasicInfoSectionProps } from './types';
+} from "./constants";
+import { PAGE_FIELD_SX, PAGE_PAPER_SX } from "./styles";
+import type { PageBasicInfoSectionProps } from "./types";
 
 /** Campos comuns do formulário: título, descrição e página pública. */
 export default function PageBasicInfoSection({
@@ -28,7 +35,8 @@ export default function PageBasicInfoSection({
   onTouchedChange,
 }: PageBasicInfoSectionProps) {
   const titleError = touched.title && !title.trim();
-  const subtitleError = Boolean(subtitle) && touched.subtitle && !subtitle?.value.trim();
+  const subtitleError =
+    Boolean(subtitle) && touched.subtitle && !subtitle?.value.trim();
   const descriptionError = touched.description && !description.trim();
 
   return (
@@ -50,11 +58,11 @@ export default function PageBasicInfoSection({
             data-testid={`${testId}-${PAGE_FORM_TEST_IDS.TITLE}`}
             onChange={(e) => {
               onTitleChange(e.target.value);
-              if (touched.title) onTouchedChange('title', false);
+              if (touched.title) onTouchedChange("title", false);
             }}
-            onBlur={() => onTouchedChange('title', true)}
+            onBlur={() => onTouchedChange("title", true)}
             error={titleError}
-            helperText={titleError ? REQUIRED_FIELD_MESSAGE : ''}
+            helperText={titleError ? REQUIRED_FIELD_MESSAGE : ""}
             sx={PAGE_FIELD_SX}
           />
         </Grid>
@@ -68,11 +76,11 @@ export default function PageBasicInfoSection({
               data-testid={`${testId}-${PAGE_FORM_TEST_IDS.SUBTITLE}`}
               onChange={(e) => {
                 subtitle.onChange(e.target.value);
-                if (touched.subtitle) onTouchedChange('subtitle', false);
+                if (touched.subtitle) onTouchedChange("subtitle", false);
               }}
-              onBlur={() => onTouchedChange('subtitle', true)}
+              onBlur={() => onTouchedChange("subtitle", true)}
               error={subtitleError}
-              helperText={subtitleError ? REQUIRED_FIELD_MESSAGE : ''}
+              helperText={subtitleError ? REQUIRED_FIELD_MESSAGE : ""}
               sx={PAGE_FIELD_SX}
             />
           </Grid>
@@ -86,29 +94,33 @@ export default function PageBasicInfoSection({
             data-testid={`${testId}-${PAGE_FORM_TEST_IDS.DESCRIPTION}`}
             onChange={(e) => {
               onDescriptionChange(e.target.value);
-              if (touched.description) onTouchedChange('description', false);
+              if (touched.description) onTouchedChange("description", false);
             }}
-            onBlur={() => onTouchedChange('description', true)}
+            onBlur={() => onTouchedChange("description", true)}
             error={descriptionError}
-            helperText={descriptionError ? REQUIRED_FIELD_MESSAGE : ''}
+            helperText={descriptionError ? REQUIRED_FIELD_MESSAGE : ""}
             multiline
             rows={DESCRIPTION_ROWS}
             sx={PAGE_FIELD_SX}
           />
         </Grid>
         {showPublicSwitch && (
-        <Grid item xs={12}>
-          <FormControlLabel
-            control={
-              <Switch
-                checked={isPublic}
-                onChange={(e) => onPublicChange(e.target.checked)}
-                inputProps={{ 'data-testid': `${testId}-${PAGE_FORM_TEST_IDS.PUBLIC}` } as object}
-              />
-            }
-            label={publicLabel}
-          />
-        </Grid>
+          <Grid item xs={12}>
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={isPublic}
+                  onChange={(e) => onPublicChange(e.target.checked)}
+                  inputProps={
+                    {
+                      "data-testid": `${testId}-${PAGE_FORM_TEST_IDS.PUBLIC}`,
+                    } as object
+                  }
+                />
+              }
+              label={publicLabel}
+            />
+          </Grid>
         )}
         {children}
       </Grid>

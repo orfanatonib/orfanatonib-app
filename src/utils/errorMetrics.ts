@@ -1,5 +1,5 @@
-import { logger } from './logger';
-import type { AppError, ErrorCategory, ErrorSeverity } from '@/types/error';
+import { logger } from "./logger";
+import type { AppError, ErrorCategory, ErrorSeverity } from "@/types/error";
 
 interface ErrorMetric {
   timestamp: number;
@@ -55,8 +55,8 @@ class ErrorMetricsCollector {
   recordError(error: AppError): void {
     const metric: ErrorMetric = {
       timestamp: Date.now(),
-      category: error.category || 'UNKNOWN',
-      severity: error.severity || 'MEDIUM',
+      category: error.category || "UNKNOWN",
+      severity: error.severity || "MEDIUM",
       context: error.context,
       userId: error.userId,
       sessionId: error.sessionId,
@@ -71,9 +71,9 @@ class ErrorMetricsCollector {
     if (this.metrics.length > this.config.maxStoredErrors) {
       this.metrics = this.metrics.slice(-this.config.maxStoredErrors);
     }
-    logger.debug('Error metric recorded', {
-      feature: 'error-metrics',
-      action: 'record-metric',
+    logger.debug("Error metric recorded", {
+      feature: "error-metrics",
+      action: "record-metric",
       correlationId: error.correlationId,
       metadata: {
         category: metric.category,
@@ -85,9 +85,13 @@ class ErrorMetricsCollector {
 
   getStats(timeWindow?: number): ErrorStats {
     const now = Date.now();
-    const windowStart = timeWindow ? now - timeWindow : now - this.config.aggregationWindow;
+    const windowStart = timeWindow
+      ? now - timeWindow
+      : now - this.config.aggregationWindow;
 
-    const relevantMetrics = this.metrics.filter(m => m.timestamp >= windowStart);
+    const relevantMetrics = this.metrics.filter(
+      (m) => m.timestamp >= windowStart,
+    );
     const totalErrors = relevantMetrics.length;
 
     const errorsByCategory: Record<ErrorCategory, number> = {
@@ -114,14 +118,15 @@ class ErrorMetricsCollector {
     const errorsOverTime: Array<{ timestamp: number; count: number }> = [];
     const hourMap = new Map<number, number>();
 
-    relevantMetrics.forEach(metric => {
+    relevantMetrics.forEach((metric) => {
       errorsByCategory[metric.category]++;
       errorsBySeverity[metric.severity]++;
 
-      const context = metric.context || 'unknown';
+      const context = metric.context || "unknown";
       errorsByContext[context] = (errorsByContext[context] || 0) + 1;
 
-      const hour = Math.floor(metric.timestamp / (1000 * 60 * 60)) * (1000 * 60 * 60);
+      const hour =
+        Math.floor(metric.timestamp / (1000 * 60 * 60)) * (1000 * 60 * 60);
       hourMap.set(hour, (hourMap.get(hour) || 0) + 1);
     });
     hourMap.forEach((count, timestamp) => {
@@ -141,8 +146,8 @@ class ErrorMetricsCollector {
     const windowMinutes = (now - windowStart) / (1000 * 60);
     const errorRate = windowMinutes > 0 ? totalErrors / windowMinutes : 0;
 
-    const recoverableErrors = relevantMetrics.filter(m =>
-      m.category === 'NETWORK' || m.category === 'SERVER'
+    const recoverableErrors = relevantMetrics.filter(
+      (m) => m.category === "NETWORK" || m.category === "SERVER",
     ).length;
     const recoveryRate = recoverableErrors > 0 ? 0.7 : 0; // Placeholder
 
@@ -164,9 +169,9 @@ class ErrorMetricsCollector {
       const stats = this.getStats(this.config.reportingInterval);
 
       if (stats.totalErrors > 0) {
-        logger.info('Error metrics report', {
-          feature: 'error-metrics',
-          action: 'periodic-report',
+        logger.info("Error metrics report", {
+          feature: "error-metrics",
+          action: "periodic-report",
           metadata: {
             totalErrors: stats.totalErrors,
             errorRate: stats.errorRate.toFixed(2),
@@ -189,9 +194,9 @@ class ErrorMetricsCollector {
 
   clearMetrics(): void {
     this.metrics = [];
-    logger.info('Error metrics cleared', {
-      feature: 'error-metrics',
-      action: 'clear-metrics',
+    logger.info("Error metrics cleared", {
+      feature: "error-metrics",
+      action: "clear-metrics",
     });
   }
 
@@ -200,10 +205,12 @@ class ErrorMetricsCollector {
   }
 
   importMetrics(metrics: ErrorMetric[]): void {
-    this.metrics = [...this.metrics, ...metrics].slice(-this.config.maxStoredErrors);
+    this.metrics = [...this.metrics, ...metrics].slice(
+      -this.config.maxStoredErrors,
+    );
     logger.info(`Error metrics imported: ${metrics.length} entries`, {
-      feature: 'error-metrics',
-      action: 'import-metrics',
+      feature: "error-metrics",
+      action: "import-metrics",
     });
   }
 }
@@ -223,22 +230,21 @@ export function exportErrorMetrics(): ErrorMetric[] {
 }
 
 export function getErrorHealthStatus(): {
-  status: 'healthy' | 'warning' | 'critical';
+  status: "healthy" | "warning" | "critical";
   message: string;
   metrics: Partial<ErrorStats>;
 } {
   const stats = getErrorStats(300000);
   const recentStats = getErrorStats(60000); // Last minute
 
-  let status: 'healthy' | 'warning' | 'critical' = 'healthy';
-  let message = 'Error rates are within acceptable limits';
+  let status: "healthy" | "warning" | "critical" = "healthy";
+  let message = "Error rates are within acceptable limits";
 
   if (recentStats.totalErrors > 10) {
-    status = 'critical';
+    status = "critical";
     message = `Critical: ${recentStats.totalErrors} errors in the last minute`;
-  }
-  else if (recentStats.totalErrors > 5 || stats.errorRate > 2) {
-    status = 'warning';
+  } else if (recentStats.totalErrors > 5 || stats.errorRate > 2) {
+    status = "warning";
     message = `Warning: High error rate (${stats.errorRate.toFixed(2)} errors/min)`;
   }
 

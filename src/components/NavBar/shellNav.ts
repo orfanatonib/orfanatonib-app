@@ -1,6 +1,9 @@
-import { FeatureFlagKeys, FeatureFlagTargetRole as UserRole } from '@/features/feature-flags/types';
+import {
+  FeatureFlagKeys,
+  FeatureFlagTargetRole as UserRole,
+} from "@/features/feature-flags/types";
 
-import { PUBLIC_NAV_ITEMS, type PublicNavItem } from './publicNav';
+import { PUBLIC_NAV_ITEMS, type PublicNavItem } from "./publicNav";
 
 /**
  * Lógica pura do menu da casca do app (Navbar desktop, drawer mobile e NavLinks): quem vê o quê, por papel e flag.
@@ -8,11 +11,11 @@ import { PUBLIC_NAV_ITEMS, type PublicNavItem } from './publicNav';
  */
 
 export enum ShellUserMenuEntryId {
-  MEMBER_AREA = 'member-area',
-  SHELTERED_AREA = 'sheltered-area',
-  ADMIN_AREA = 'admin-area',
-  NOTIFICATIONS = 'notifications',
-  PROFILE = 'profile',
+  MEMBER_AREA = "member-area",
+  SHELTERED_AREA = "sheltered-area",
+  ADMIN_AREA = "admin-area",
+  NOTIFICATIONS = "notifications",
+  PROFILE = "profile",
 }
 
 export interface ShellUserMenuEntry {
@@ -27,28 +30,38 @@ export interface ShellUserMenuEntry {
 
 /** Itens do menu do usuário logado, na ordem de exibição. O "Meu Perfil" fica depois do divisor, no componente. */
 export const SHELL_USER_MENU_ENTRIES: readonly ShellUserMenuEntry[] = [
-  { id: ShellUserMenuEntryId.MEMBER_AREA, label: 'Área do Membro', path: '/area-do-membro', flag: FeatureFlagKeys.MEMBER_AREA },
+  {
+    id: ShellUserMenuEntryId.MEMBER_AREA,
+    label: "Área do Membro",
+    path: "/area-do-membro",
+    flag: FeatureFlagKeys.MEMBER_AREA,
+  },
   {
     id: ShellUserMenuEntryId.SHELTERED_AREA,
-    label: 'Área dos Acolhidos',
-    path: '/area-dos-acolhidos',
+    label: "Área dos Acolhidos",
+    path: "/area-dos-acolhidos",
     // Papel e flag são regras separadas: o papel decide QUEM vê o item; a flag só liga/desliga.
     roles: [UserRole.ADMIN, UserRole.LEADER, UserRole.MEMBER],
     flag: FeatureFlagKeys.SHELTERED_AREA,
   },
-  { id: ShellUserMenuEntryId.ADMIN_AREA, label: 'Administração', path: '/adm', roles: [UserRole.ADMIN, UserRole.LEADER] },
+  {
+    id: ShellUserMenuEntryId.ADMIN_AREA,
+    label: "Administração",
+    path: "/adm",
+    roles: [UserRole.ADMIN, UserRole.LEADER],
+  },
   {
     id: ShellUserMenuEntryId.NOTIFICATIONS,
     roles: [UserRole.MEMBER, UserRole.LEADER, UserRole.ADMIN],
-    label: 'Notificações',
-    path: '/notificacoes',
+    label: "Notificações",
+    path: "/notificacoes",
     flag: FeatureFlagKeys.NOTIFICATION_CENTER,
   },
-  { id: ShellUserMenuEntryId.PROFILE, label: 'Meu Perfil', path: '/perfil' },
+  { id: ShellUserMenuEntryId.PROFILE, label: "Meu Perfil", path: "/perfil" },
 ];
 
-export const SHELL_PROFILE_PATH = '/perfil';
-export const SHELL_LOGIN_PATH = '/login';
+export const SHELL_PROFILE_PATH = "/perfil";
+export const SHELL_LOGIN_PATH = "/login";
 
 export interface ShellVisibility {
   readonly isAuthenticated: boolean;
@@ -56,30 +69,42 @@ export interface ShellVisibility {
   readonly isEnabled: (flag: FeatureFlagKeys) => boolean;
 }
 
-export function isShellEntryVisible(entry: ShellUserMenuEntry, visibility: ShellVisibility): boolean {
+export function isShellEntryVisible(
+  entry: ShellUserMenuEntry,
+  visibility: ShellVisibility,
+): boolean {
   if (!visibility.isAuthenticated || !visibility.role) return false;
-  if (entry.roles && !entry.roles.some((role) => role === visibility.role)) return false;
+  if (entry.roles && !entry.roles.some((role) => role === visibility.role))
+    return false;
   return !entry.flag || visibility.isEnabled(entry.flag);
 }
 
 /** Entradas do menu do usuário que aparecem para este papel e estado das flags (visitante: nenhuma). */
-export function visibleShellUserMenuEntries(visibility: ShellVisibility): readonly ShellUserMenuEntry[] {
-  return SHELL_USER_MENU_ENTRIES.filter((entry) => isShellEntryVisible(entry, visibility));
+export function visibleShellUserMenuEntries(
+  visibility: ShellVisibility,
+): readonly ShellUserMenuEntry[] {
+  return SHELL_USER_MENU_ENTRIES.filter((entry) =>
+    isShellEntryVisible(entry, visibility),
+  );
 }
 
 /** Flags lidas pelo menu da casca (usadas pelo hook para montar o predicado). */
 export const SHELL_NAV_FLAGS: readonly FeatureFlagKeys[] = [
   ...new Set<FeatureFlagKeys>([
-    ...PUBLIC_NAV_ITEMS.flatMap((item: PublicNavItem) => (item.flag ? [item.flag] : [])),
-    ...SHELL_USER_MENU_ENTRIES.flatMap((entry) => (entry.flag ? [entry.flag] : [])),
+    ...PUBLIC_NAV_ITEMS.flatMap((item: PublicNavItem) =>
+      item.flag ? [item.flag] : [],
+    ),
+    ...SHELL_USER_MENU_ENTRIES.flatMap((entry) =>
+      entry.flag ? [entry.flag] : [],
+    ),
   ]),
 ];
 
 export function getRoleLabel(role: string | null | undefined): string {
-  if (role === UserRole.ADMIN) return 'Administrador';
-  if (role === UserRole.LEADER) return 'Líder';
-  if (role === UserRole.MEMBER) return 'Membro';
-  return '';
+  if (role === UserRole.ADMIN) return "Administrador";
+  if (role === UserRole.LEADER) return "Líder";
+  if (role === UserRole.MEMBER) return "Membro";
+  return "";
 }
 
 /** Item ativo quando o caminho é o do link ou está abaixo dele. */

@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { VisitMaterialPageResponseDto } from '@/features/visit-materials/types';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { VisitMaterialPageResponseDto } from "@/features/visit-materials/types";
 
 interface VisitMaterialState {
   visitMaterialSData: VisitMaterialPageResponseDto | null;
@@ -14,7 +14,7 @@ const initialState: VisitMaterialState = {
 };
 
 const visitMaterialSlice = createSlice({
-  name: 'visitMaterial',
+  name: "visitMaterial",
   initialState,
   reducers: {
     setVisitMaterialData: (
@@ -29,5 +29,6 @@ const visitMaterialSlice = createSlice({
   },
 });
 
-export const { setVisitMaterialData, clearVisitMaterialData } = visitMaterialSlice.actions;
+export const { setVisitMaterialData, clearVisitMaterialData } =
+  visitMaterialSlice.actions;
 export default visitMaterialSlice.reducer;

@@ -1,25 +1,25 @@
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
-import { persistReducer, persistStore } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import { persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage";
 
-import imageSectionReducer from './image-section/imageSectionSlice';
-import authReducer from './auth/authSlice';
-import routesReducer from './route/routeSlice';
-import meditationReducer from './meditation/meditationSlice';
-import visitMaterialReducer from './visit-material/visitMaterialSlice';
-import eventsReducer from './events/eventsSlice';
-import commentsReducer from './comment/commentsSlice';
-import documentReducer from './documents/documentSlice';
-import ideasReducer from './ideas/ideasSlice';
-import informativeBannerReducer from './informative/informativeBannerSlice';
-import feedbackReducer from './feedback/feedbackSlice';
-import featureFlagsReducer from './feature-flags/featureFlagsSlice';
-import notificationReducer from './notification/notificationSlice';
+import imageSectionReducer from "./image-section/imageSectionSlice";
+import authReducer from "./auth/authSlice";
+import routesReducer from "./route/routeSlice";
+import meditationReducer from "./meditation/meditationSlice";
+import visitMaterialReducer from "./visit-material/visitMaterialSlice";
+import eventsReducer from "./events/eventsSlice";
+import commentsReducer from "./comment/commentsSlice";
+import documentReducer from "./documents/documentSlice";
+import ideasReducer from "./ideas/ideasSlice";
+import informativeBannerReducer from "./informative/informativeBannerSlice";
+import feedbackReducer from "./feedback/feedbackSlice";
+import featureFlagsReducer from "./feature-flags/featureFlagsSlice";
+import notificationReducer from "./notification/notificationSlice";
 
 const authPersistConfig = {
-  key: 'auth',
+  key: "auth",
   storage,
-  whitelist: ['accessToken', 'refreshToken', 'isAuthenticated'],
+  whitelist: ["accessToken", "refreshToken", "isAuthenticated"],
 };
 
 const rootReducer = combineReducers({
@@ -40,7 +40,8 @@ const rootReducer = combineReducers({
 
 export const store = configureStore({
   reducer: rootReducer,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware({ serializableCheck: false }),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({ serializableCheck: false }),
 });
 
 export const persistor = persistStore(store);

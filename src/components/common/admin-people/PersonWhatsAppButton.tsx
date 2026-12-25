@@ -1,6 +1,6 @@
-import { IconButton, Tooltip } from '@mui/material';
-import { WhatsApp } from '@mui/icons-material';
-import { PERSON_LABELS, PERSON_TOUCH_TARGET_PX } from './constants';
+import { IconButton, Tooltip } from "@mui/material";
+import { WhatsApp } from "@mui/icons-material";
+import { PERSON_LABELS, PERSON_TOUCH_TARGET_PX } from "./constants";
 
 interface Props {
   href: string | null;

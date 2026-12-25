@@ -1,8 +1,8 @@
-import React from 'react';
-import AdministrativeRequirements from './AdministrativeRequirements';
+import React from "react";
+import AdministrativeRequirements from "./AdministrativeRequirements";
 
 const AdministrativeSection: React.FC = () => {
-    return <AdministrativeRequirements />;
+  return <AdministrativeRequirements />;
 };
 
 export default AdministrativeSection;

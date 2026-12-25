@@ -1,16 +1,16 @@
-import { useSelector } from 'react-redux';
-import { Badge } from '@mui/material';
+import { useSelector } from "react-redux";
+import { Badge } from "@mui/material";
 
-import type { RootState } from '@/store/slices';
+import type { RootState } from "@/store/slices";
 
 import {
   PENDING_COUNT_ARIA,
   PENDING_COUNT_BADGE_MAX,
   PENDING_COUNT_TEST_IDS,
-} from '../constants';
-import { usePendingCount } from '../hooks';
-import type { PendingCountBadgeProps } from '../types';
-import { clampBadgeCount } from '../utils';
+} from "../constants";
+import { usePendingCount } from "../hooks";
+import type { PendingCountBadgeProps } from "../types";
+import { clampBadgeCount } from "../utils";
 
 /**
  * Envolve o ícone do item de menu/cartão com o total de itens aguardando o admin.
@@ -28,9 +28,9 @@ export function PendingCountBadge({ kind, children }: PendingCountBadgeProps) {
       invisible={pending === 0}
       slotProps={{
         badge: {
-          'data-testid': PENDING_COUNT_TEST_IDS[kind],
-          'data-count': String(pending),
-          'aria-label': `${clampBadgeCount(pending, PENDING_COUNT_BADGE_MAX)} ${PENDING_COUNT_ARIA[kind]}`,
+          "data-testid": PENDING_COUNT_TEST_IDS[kind],
+          "data-count": String(pending),
+          "aria-label": `${clampBadgeCount(pending, PENDING_COUNT_BADGE_MAX)} ${PENDING_COUNT_ARIA[kind]}`,
         } as Record<string, string>,
       }}
     >

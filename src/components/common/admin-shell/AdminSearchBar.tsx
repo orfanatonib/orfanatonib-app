@@ -6,12 +6,15 @@ import {
   Paper,
   TextField,
   Tooltip,
-} from '@mui/material';
-import { Clear, Refresh, Search } from '@mui/icons-material';
-import { ADMIN_LABELS, ADMIN_TOUCH_TARGET_PX } from './constants';
-import type { AdminSearchBarProps } from './types';
+} from "@mui/material";
+import { Clear, Refresh, Search } from "@mui/icons-material";
+import { ADMIN_LABELS, ADMIN_TOUCH_TARGET_PX } from "./constants";
+import type { AdminSearchBarProps } from "./types";
 
-const TARGET_SX = { width: ADMIN_TOUCH_TARGET_PX, height: ADMIN_TOUCH_TARGET_PX } as const;
+const TARGET_SX = {
+  width: ADMIN_TOUCH_TARGET_PX,
+  height: ADMIN_TOUCH_TARGET_PX,
+} as const;
 
 /** Busca padrão das listagens, com botão de recarregar opcional. */
 export default function AdminSearchBar({
@@ -33,31 +36,41 @@ export default function AdminSearchBar({
     <Paper
       data-testid={rootTestId}
       elevation={2}
-      sx={{ p: { xs: 1.5, md: 3 }, mb: { xs: 2, md: 3 }, borderRadius: 3, bgcolor: 'background.paper' }}
+      sx={{
+        p: { xs: 1.5, md: 3 },
+        mb: { xs: 2, md: 3 },
+        borderRadius: 3,
+        bgcolor: "background.paper",
+      }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <TextField
           fullWidth
           label={label}
           placeholder={placeholder}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          inputProps={{ 'data-testid': testId, 'aria-label': ariaLabel ?? label }}
+          inputProps={{
+            "data-testid": testId,
+            "aria-label": ariaLabel ?? label,
+          }}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <Search sx={{ color: 'text.secondary' }} />
+                <Search sx={{ color: "text.secondary" }} />
               </InputAdornment>
             ),
             endAdornment: (
               <InputAdornment position="end">
-                {loading ? <CircularProgress size={20} sx={{ mr: hasQuery ? 1 : 0 }} /> : null}
+                {loading ? (
+                  <CircularProgress size={20} sx={{ mr: hasQuery ? 1 : 0 }} />
+                ) : null}
                 {hasQuery ? (
                   <Tooltip title={ADMIN_LABELS.CLEAR_SEARCH}>
                     <IconButton
                       aria-label={ADMIN_LABELS.CLEAR_SEARCH}
                       data-testid={clearTestId}
-                      onClick={() => onChange('')}
+                      onClick={() => onChange("")}
                       sx={TARGET_SX}
                     >
                       <Clear fontSize="small" />
@@ -68,10 +81,14 @@ export default function AdminSearchBar({
             ),
           }}
           sx={{
-            '& .MuiOutlinedInput-root': {
+            "& .MuiOutlinedInput-root": {
               borderRadius: 2,
-              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'primary.main' },
-              '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderWidth: 2 },
+              "&:hover .MuiOutlinedInput-notchedOutline": {
+                borderColor: "primary.main",
+              },
+              "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                borderWidth: 2,
+              },
             },
           }}
         />

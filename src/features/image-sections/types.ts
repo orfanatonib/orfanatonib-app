@@ -1,6 +1,11 @@
-import type { ReactNode } from 'react';
-import type { SectionData } from '@/store/slices/image-section/imageSectionSlice';
-import type { MediaItem, MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
+import type { ReactNode } from "react";
+import type { SectionData } from "@/store/slices/image-section/imageSectionSlice";
+import type {
+  MediaItem,
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "@/store/slices/types";
 
 /** Mídia como vai no JSON `sectionData` (contrato da API). */
 export interface ImageSectionMediaInput {
@@ -59,7 +64,7 @@ export interface ShelterMediaEditorProps {
 }
 
 export interface ShelterMediaPreviewProps {
-  media: Pick<MediaItem, 'url' | 'mediaType' | 'title' | 'file'>;
+  media: Pick<MediaItem, "url" | "mediaType" | "title" | "file">;
 }
 
 export interface ShelterVideoPlayerProps {
@@ -78,9 +83,9 @@ export interface ShelterFileSelection {
 
 /** Estado de revisão de uma publicação (contrato da API). */
 export enum ImageSectionReviewStatus {
-  PENDING = 'pending',
-  APPROVED = 'approved',
-  REJECTED = 'rejected',
+  PENDING = "pending",
+  APPROVED = "approved",
+  REJECTED = "rejected",
 }
 
 /** Item de "Minhas publicações" (`GET /image-sections/mine`). */

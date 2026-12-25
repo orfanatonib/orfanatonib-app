@@ -162,7 +162,7 @@ export interface SheltersFilters {
   page?: number;
   limit?: number;
   sort?: string;
-  order?: 'ASC' | 'DESC';
+  order?: "ASC" | "DESC";
   searchString?: string;
 }
 
@@ -170,7 +170,7 @@ export interface ShelteredFilters {
   page?: number;
   limit?: number;
   orderBy?: string;
-  order?: 'ASC' | 'DESC';
+  order?: "ASC" | "DESC";
   searchString?: string;
   shelterId?: string;
 }

@@ -1,9 +1,19 @@
-import { Alert, Box, Button, Chip, CircularProgress, Divider, Paper, Stack, Typography } from '@mui/material';
-import { CheckCircle as ApproveIcon, PictureAsPdf } from '@mui/icons-material';
-import { lessonStageLabel } from '../../presentation.utils';
-import type { ReviewStagePanelProps } from '../../review.types';
-import { LessonStageStatus } from '../../types';
-import { LessonStageContentViewer } from '../LessonStageContentViewer';
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Divider,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { CheckCircle as ApproveIcon, PictureAsPdf } from "@mui/icons-material";
+import { lessonStageLabel } from "../../presentation.utils";
+import type { ReviewStagePanelProps } from "../../review.types";
+import { LessonStageStatus } from "../../types";
+import { LessonStageContentViewer } from "../LessonStageContentViewer";
 
 /** Read-only content of the selected item, with the version warnings the reviewer must see. */
 export function ReviewStagePanel({
@@ -27,20 +37,25 @@ export function ReviewStagePanel({
         p: { xs: 1.5, sm: 3 },
         minWidth: 0,
         borderRadius: 4,
-        border: '1px solid',
-        borderColor: 'divider',
-        bgcolor: 'background.paper',
+        border: "1px solid",
+        borderColor: "divider",
+        bgcolor: "background.paper",
       }}
     >
       <Stack
-        direction={{ xs: 'column', sm: 'row' }}
+        direction={{ xs: "column", sm: "row" }}
         spacing={1.5}
         justifyContent="space-between"
-        alignItems={{ xs: 'flex-start', sm: 'center' }}
+        alignItems={{ xs: "flex-start", sm: "center" }}
         sx={{ mb: 2 }}
       >
         <Box>
-          <Typography variant="h6" component="h2" fontWeight={800} color="text.primary">
+          <Typography
+            variant="h6"
+            component="h2"
+            fontWeight={800}
+            color="text.primary"
+          >
             {stageLabel}
           </Typography>
           {currentVersion && (
@@ -50,26 +65,44 @@ export function ReviewStagePanel({
               color="text.secondary"
               fontWeight={600}
             >
-              Versão {currentVersion.versionNumber} · criada em{' '}
-              {new Date(currentVersion.createdAt).toLocaleString('pt-BR')}
+              Versão {currentVersion.versionNumber} · criada em{" "}
+              {new Date(currentVersion.createdAt).toLocaleString("pt-BR")}
             </Typography>
           )}
         </Box>
-        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+        <Stack
+          direction="row"
+          spacing={1}
+          alignItems="center"
+          flexWrap="wrap"
+          useFlexGap
+        >
           <Button
             data-testid="ai-lesson-review-pdf-preview"
             variant="outlined"
             color="secondary"
             size="small"
-            startIcon={previewLoading ? <CircularProgress size={16} /> : <PictureAsPdf />}
+            startIcon={
+              previewLoading ? <CircularProgress size={16} /> : <PictureAsPdf />
+            }
             disabled={!stage?.currentVersionId || previewLoading}
             onClick={onOpenPreview}
-            sx={{ minHeight: 44, borderRadius: 2, fontWeight: 700, textTransform: 'none' }}
+            sx={{
+              minHeight: 44,
+              borderRadius: 2,
+              fontWeight: 700,
+              textTransform: "none",
+            }}
           >
             Visualizar PDF do item
           </Button>
           {stage?.status === LessonStageStatus.APPROVED && (
-            <Chip icon={<ApproveIcon />} label="Item Aprovado" color="success" sx={{ fontWeight: 800 }} />
+            <Chip
+              icon={<ApproveIcon />}
+              label="Item Aprovado"
+              color="success"
+              sx={{ fontWeight: 800 }}
+            />
           )}
         </Stack>
       </Stack>
@@ -78,12 +111,15 @@ export function ReviewStagePanel({
         <Alert
           data-testid="ai-lesson-review-version-changed"
           severity="warning"
-          sx={{ mb: 2, '& .MuiAlert-message': { width: '100%' } }}
+          sx={{ mb: 2, "& .MuiAlert-message": { width: "100%" } }}
         >
           <Typography variant="body2" sx={{ mb: 1 }}>
             Este item recebeu uma nova versão
-            {currentVersion ? ` (versão ${currentVersion.versionNumber})` : ''} enquanto estava
-            aberto. O conteúdo abaixo já é o atual. Releia antes de decidir.
+            {currentVersion
+              ? ` (versão ${currentVersion.versionNumber})`
+              : ""}{" "}
+            enquanto estava aberto. O conteúdo abaixo já é o atual. Releia antes
+            de decidir.
           </Typography>
           <Button
             data-testid="ai-lesson-review-acknowledge-version"
@@ -98,9 +134,14 @@ export function ReviewStagePanel({
       )}
 
       {newerUpstream && (
-        <Alert data-testid="ai-lesson-review-upstream-changed" severity="info" sx={{ mb: 2 }}>
-          “{lessonStageLabel(newerUpstream, category)}” foi alterado depois desta versão;
-          confira se este item continua coerente com ele. Este aviso é apenas informativo.
+        <Alert
+          data-testid="ai-lesson-review-upstream-changed"
+          severity="info"
+          sx={{ mb: 2 }}
+        >
+          “{lessonStageLabel(newerUpstream, category)}” foi alterado depois
+          desta versão; confira se este item continua coerente com ele. Este
+          aviso é apenas informativo.
         </Alert>
       )}
 

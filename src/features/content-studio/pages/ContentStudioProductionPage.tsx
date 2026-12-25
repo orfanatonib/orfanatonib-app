@@ -1,6 +1,14 @@
 import Add from "@mui/icons-material/Add";
 import Settings from "@mui/icons-material/Settings";
-import { Alert, Box, Button, CircularProgress, Grid2, Stack, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Grid2,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
@@ -26,9 +34,19 @@ import {
   PRODUCTION_SORT_OPTIONS,
   PRODUCTION_STATUS_FILTER_OPTIONS,
 } from "../production-list.constants";
-import { productionQuery, readProductionListState, writeProductionListState, type ProductionListState } from "../production-list.utils";
+import {
+  productionQuery,
+  readProductionListState,
+  writeProductionListState,
+  type ProductionListState,
+} from "../production-list.utils";
 import { formatMaterialsCount } from "../production.utils";
-import { ContentAudience, ContentPackageStatus, ExportFormat, type ContentPackageListItemResponse } from "../types";
+import {
+  ContentAudience,
+  ContentPackageStatus,
+  ExportFormat,
+  type ContentPackageListItemResponse,
+} from "../types";
 
 /**
  * Produção de materiais para visita (`/adm/estudio/producao`).
@@ -39,33 +57,56 @@ import { ContentAudience, ContentPackageStatus, ExportFormat, type ContentPackag
 export function ContentStudioProductionPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const state = useMemo(() => readProductionListState(searchParams), [searchParams]);
+  const state = useMemo(
+    () => readProductionListState(searchParams),
+    [searchParams],
+  );
 
   const [createOpen, setCreateOpen] = useState(false);
   const [pageSize, setPageSize] = useState(PRODUCTION_DEFAULT_PAGE_SIZE);
   const [search, setSearch] = useState(state.search);
   const [feedbackError, setFeedbackError] = useState("");
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
-  const [archiveTarget, setArchiveTarget] = useState<ContentPackageListItemResponse | null>(null);
+  const [archiveTarget, setArchiveTarget] =
+    useState<ContentPackageListItemResponse | null>(null);
   const [archiveError, setArchiveError] = useState<string | null>(null);
   const [archiving, setArchiving] = useState(false);
 
   const patch = useCallback(
     (changes: Partial<ProductionListState>) =>
-      setSearchParams((current) => writeProductionListState(current, { ...readProductionListState(current), ...changes }), { replace: true }),
+      setSearchParams(
+        (current) =>
+          writeProductionListState(current, {
+            ...readProductionListState(current),
+            ...changes,
+          }),
+        { replace: true },
+      ),
     [setSearchParams],
   );
 
   // A busca digitada chega à URL já com a espera, e volta para a página 1.
-  const debouncedSearch = useDebouncedValue(search, PRODUCTION_SEARCH_DEBOUNCE_MS);
+  const debouncedSearch = useDebouncedValue(
+    search,
+    PRODUCTION_SEARCH_DEBOUNCE_MS,
+  );
   useEffect(() => {
-    if (debouncedSearch.trim() !== state.search) patch({ search: debouncedSearch, page: 1 });
+    if (debouncedSearch.trim() !== state.search)
+      patch({ search: debouncedSearch, page: 1 });
     // `state.search` só é lido para comparar; reagir a ele desfaria a digitação.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, patch]);
 
-  const { catalog, loading: catalogLoading, error: catalogError, reload: reloadCatalog } = useContentStudioCatalog();
-  const query = useMemo(() => productionQuery(state, pageSize), [state, pageSize]);
+  const {
+    catalog,
+    loading: catalogLoading,
+    error: catalogError,
+    reload: reloadCatalog,
+  } = useContentStudioCatalog();
+  const query = useMemo(
+    () => productionQuery(state, pageSize),
+    [state, pageSize],
+  );
   const { packages, total, loading, error, reload } = useContentPackages(query);
   const audiences = catalog?.audiences ?? [];
 
@@ -74,9 +115,15 @@ export function ContentStudioProductionPage() {
     setDownloadingId(item.id);
     setFeedbackError("");
     try {
-      await downloadExport(item.id, exportPath.all(ExportFormat.PDF), exportFileName([item.theme, "completo"], ExportFormat.PDF));
+      await downloadExport(
+        item.id,
+        exportPath.all(ExportFormat.PDF),
+        exportFileName([item.theme, "completo"], ExportFormat.PDF),
+      );
     } catch {
-      setFeedbackError("Não foi possível baixar o PDF agora. Confira se alguma etapa já tem conteúdo salvo.");
+      setFeedbackError(
+        "Não foi possível baixar o PDF agora. Confira se alguma etapa já tem conteúdo salvo.",
+      );
     } finally {
       setDownloadingId(null);
     }
@@ -90,7 +137,9 @@ export function ContentStudioProductionPage() {
       setArchiveTarget(null);
       void reload();
     } catch (failure: unknown) {
-      setArchiveError(getErrorMessage(failure, "Não foi possível arquivar o material."));
+      setArchiveError(
+        getErrorMessage(failure, "Não foi possível arquivar o material."),
+      );
     } finally {
       setArchiving(false);
     }
@@ -101,37 +150,63 @@ export function ContentStudioProductionPage() {
       id: "status",
       label: "Situação",
       value: state.status,
-      options: PRODUCTION_STATUS_FILTER_OPTIONS.map(({ value, label }) => ({ value, label })),
-      onChange: (value) => patch({ status: (value as ContentPackageStatus | "") || "", page: 1 }),
+      options: PRODUCTION_STATUS_FILTER_OPTIONS.map(({ value, label }) => ({
+        value,
+        label,
+      })),
+      onChange: (value) =>
+        patch({ status: (value as ContentPackageStatus | "") || "", page: 1 }),
     },
     {
       id: "audience",
       label: "Faixa etária",
       value: state.audience,
-      options: audiences.map((item) => ({ value: item.audience, label: item.name })),
-      onChange: (value) => patch({ audience: (value as ContentAudience | "") || "", page: 1 }),
+      options: audiences.map((item) => ({
+        value: item.audience,
+        label: item.name,
+      })),
+      onChange: (value) =>
+        patch({ audience: (value as ContentAudience | "") || "", page: 1 }),
     },
     {
       id: "sort",
       label: "Ordenar por",
       value: state.sort,
-      options: PRODUCTION_SORT_OPTIONS.map(({ value, label }) => ({ value, label })),
-      onChange: (value) => patch({ sort: value || PRODUCTION_DEFAULT_SORT, page: 1 }),
+      options: PRODUCTION_SORT_OPTIONS.map(({ value, label }) => ({
+        value,
+        label,
+      })),
+      onChange: (value) =>
+        patch({ sort: value || PRODUCTION_DEFAULT_SORT, page: 1 }),
     },
   ];
 
   const clearFilters = () => {
     setSearch("");
-    patch({ status: "", audience: "", sort: PRODUCTION_DEFAULT_SORT, search: "", page: 1 });
+    patch({
+      status: "",
+      audience: "",
+      sort: PRODUCTION_DEFAULT_SORT,
+      search: "",
+      page: 1,
+    });
   };
 
   return (
     <Box component="section" data-testid="content-studio-production-page">
       <Stack spacing={2}>
         {catalogLoading && (
-          <Stack data-testid="content-studio-production-loading" alignItems="center" justifyContent="center" minHeight={120} spacing={2}>
+          <Stack
+            data-testid="content-studio-production-loading"
+            alignItems="center"
+            justifyContent="center"
+            minHeight={120}
+            spacing={2}
+          >
             <CircularProgress />
-            <Typography color="text.secondary">Carregando catálogo editorial…</Typography>
+            <Typography color="text.secondary">
+              Carregando catálogo editorial…
+            </Typography>
           </Stack>
         )}
         {!catalogLoading && catalogError && (
@@ -139,7 +214,11 @@ export function ContentStudioProductionPage() {
             severity="error"
             data-testid="content-studio-production-error"
             action={
-              <Button color="inherit" onClick={() => void reloadCatalog()} sx={{ minHeight: 44 }}>
+              <Button
+                color="inherit"
+                onClick={() => void reloadCatalog()}
+                sx={{ minHeight: 44 }}
+              >
                 Tentar novamente
               </Button>
             }
@@ -159,12 +238,21 @@ export function ContentStudioProductionPage() {
           toolbar={
             <Stack gap={1.5}>
               {/* As ações ficam fora da barra de filtros: junto delas a busca ficava estreita. */}
-              <Stack direction={{ xs: "column", sm: "row" }} justifyContent="flex-end" gap={1}>
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                justifyContent="flex-end"
+                gap={1}
+              >
                 <Button
                   variant="outlined"
                   startIcon={<Settings />}
                   onClick={() => navigate("/adm/estudio/orientacoes")}
-                  sx={{ minHeight: 44, borderRadius: 2.5, fontWeight: 600, textTransform: "none" }}
+                  sx={{
+                    minHeight: 44,
+                    borderRadius: 2.5,
+                    fontWeight: 600,
+                    textTransform: "none",
+                  }}
                 >
                   Orientações
                 </Button>
@@ -174,7 +262,12 @@ export function ContentStudioProductionPage() {
                   disabled={!catalog}
                   onClick={() => setCreateOpen(true)}
                   data-testid="content-studio-new-material"
-                  sx={{ minHeight: 44, borderRadius: 2.5, fontWeight: 700, textTransform: "none" }}
+                  sx={{
+                    minHeight: 44,
+                    borderRadius: 2.5,
+                    fontWeight: 700,
+                    textTransform: "none",
+                  }}
                 >
                   Novo material para visita
                 </Button>
@@ -190,7 +283,10 @@ export function ContentStudioProductionPage() {
             </Stack>
           }
           loading={loading}
-          error={feedbackError || (error ? "Erro ao carregar os materiais." : undefined)}
+          error={
+            feedbackError ||
+            (error ? "Erro ao carregar os materiais." : undefined)
+          }
           onDismissError={() => setFeedbackError("")}
           itemCount={packages.length}
           emptyTitle={PRODUCTION_LIST_TEXTS.emptyTitle}
@@ -213,7 +309,9 @@ export function ContentStudioProductionPage() {
                   open={createOpen}
                   catalog={catalog}
                   onClose={() => setCreateOpen(false)}
-                  onCreated={(packageId) => navigate(`/adm/estudio/pacotes/${packageId}`)}
+                  onCreated={(packageId) =>
+                    navigate(`/adm/estudio/pacotes/${packageId}`)
+                  }
                 />
               )}
               <PackageArchiveDialog
@@ -232,7 +330,9 @@ export function ContentStudioProductionPage() {
                 item={item}
                 audiences={audiences}
                 downloadingId={downloadingId}
-                onOpen={(packageId) => navigate(`/adm/estudio/pacotes/${packageId}`)}
+                onOpen={(packageId) =>
+                  navigate(`/adm/estudio/pacotes/${packageId}`)
+                }
                 onDownload={(target) => void handleDownload(target)}
                 onArchive={(target) => {
                   setArchiveError(null);

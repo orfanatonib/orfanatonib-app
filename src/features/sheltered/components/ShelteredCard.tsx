@@ -1,6 +1,19 @@
 import React from "react";
-import { Avatar, Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
-import { Edit, LocationOnOutlined, Phone, Visibility, WhatsApp } from "@mui/icons-material";
+import {
+  Avatar,
+  Box,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import {
+  Edit,
+  LocationOnOutlined,
+  Phone,
+  Visibility,
+  WhatsApp,
+} from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import { AdminEntityCard } from "@/components/common/admin-shell";
 import AdminChipRow from "@/components/common/admin-shell/AdminChipRow";
@@ -15,7 +28,10 @@ import { shortAddressLabel, toTestIdSuffix } from "../utils";
 import type { ShelteredResponseDto } from "../types";
 import type { ShelteredRowActions } from "./shelteredColumns";
 
-const TARGET_SX = { minWidth: MIN_TOUCH_TARGET_PX, minHeight: MIN_TOUCH_TARGET_PX } as const;
+const TARGET_SX = {
+  minWidth: MIN_TOUCH_TARGET_PX,
+  minHeight: MIN_TOUCH_TARGET_PX,
+} as const;
 
 /**
  * Cartão do celular, no padrão `AdminEntityCard`: avatar + nome, responsável como subtítulo, chips de
@@ -41,13 +57,32 @@ export default function ShelteredCard({
     {
       key: "shelter",
       testId: `sheltered-card-shelter-${suffix}`,
-      label: sheltered.shelter ? `Abrigo ${sheltered.shelter.name}` : SHELTERED_MESSAGES.NO_SHELTER,
+      label: sheltered.shelter
+        ? `Abrigo ${sheltered.shelter.name}`
+        : SHELTERED_MESSAGES.NO_SHELTER,
       color: sheltered.shelter ? "primary" : "default",
     },
-    { key: "gender", testId: `sheltered-card-gender-${suffix}`, label: gLabel(sheltered.gender), color: "info" },
+    {
+      key: "gender",
+      testId: `sheltered-card-gender-${suffix}`,
+      label: gLabel(sheltered.gender),
+      color: "info",
+    },
   ];
-  if (age) chips.push({ key: "age", testId: `sheltered-card-age-${suffix}`, label: `Idade: ${age}`, color: "success" });
-  if (tenure) chips.push({ key: "tenure", testId: `sheltered-card-tenure-${suffix}`, label: `No abrigo há ${tenure}`, color: "warning" });
+  if (age)
+    chips.push({
+      key: "age",
+      testId: `sheltered-card-age-${suffix}`,
+      label: `Idade: ${age}`,
+      color: "success",
+    });
+  if (tenure)
+    chips.push({
+      key: "tenure",
+      testId: `sheltered-card-tenure-${suffix}`,
+      label: `No abrigo há ${tenure}`,
+      color: "warning",
+    });
 
   return (
     <AdminEntityCard
@@ -59,16 +94,28 @@ export default function ShelteredCard({
       avatar={
         <Avatar
           aria-hidden
-          sx={{ width: 44, height: 44, bgcolor: sheltered.shelter ? "primary.main" : "grey.500", fontWeight: 700 }}
+          sx={{
+            width: 44,
+            height: 44,
+            bgcolor: sheltered.shelter ? "primary.main" : "grey.500",
+            fontWeight: 700,
+          }}
         >
           {initials(sheltered.name)}
         </Avatar>
       }
       meta={
         <Stack spacing={1}>
-          <AdminChipRow testId={`sheltered-card-chips-${suffix}`} chips={chips} />
+          <AdminChipRow
+            testId={`sheltered-card-chips-${suffix}`}
+            chips={chips}
+          />
           {sheltered.guardianPhone && (
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="space-between"
+            >
               <Typography variant="body2" color="text.secondary">
                 {sheltered.guardianPhone}
               </Typography>
@@ -99,15 +146,22 @@ export default function ShelteredCard({
                     </IconButton>
                   </Tooltip>
                 )}
-                <CopyButton value={sheltered.guardianPhone} title="Copiar telefone" />
+                <CopyButton
+                  value={sheltered.guardianPhone}
+                  title="Copiar telefone"
+                />
               </Stack>
             </Stack>
           )}
           <Typography variant="body2" color="text.secondary">
-            Nascimento: {formatDate(sheltered.birthDate)} · No abrigo desde: {formatDate(sheltered.joinedAt)}
+            Nascimento: {formatDate(sheltered.birthDate)} · No abrigo desde:{" "}
+            {formatDate(sheltered.joinedAt)}
           </Typography>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-            <LocationOnOutlined aria-hidden sx={{ fontSize: 16, color: "text.secondary" }} />
+            <LocationOnOutlined
+              aria-hidden
+              sx={{ fontSize: 16, color: "text.secondary" }}
+            />
             <Typography variant="body2" color="text.secondary">
               {shortAddressLabel(sheltered.address)}
             </Typography>

@@ -1,8 +1,18 @@
 import { DoneAll } from "@mui/icons-material";
-import { Box, Button, Chip, LinearProgress, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Chip,
+  LinearProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 import { REVIEW_WORKSPACE_TEXTS } from "../../review-workspace.constants";
-import type { ReviewHeaderStatus, ReviewSummary } from "../../review-workspace.types";
+import type {
+  ReviewHeaderStatus,
+  ReviewSummary,
+} from "../../review-workspace.types";
 import { reviewProgressText } from "../../review-workspace.utils";
 import type { ContentPackageResponse } from "../../types";
 import { PackagePublication } from "../detail/PackagePublication";
@@ -51,7 +61,10 @@ export function ReviewHeader({
       sx={{
         mb: 2,
         display: "grid",
-        gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) 280px" },
+        gridTemplateColumns: {
+          xs: "minmax(0, 1fr)",
+          md: "minmax(0, 1fr) 280px",
+        },
         gap: 2,
         alignItems: "center",
       }}
@@ -69,11 +82,19 @@ export function ReviewHeader({
         <Typography
           component="h1"
           fontWeight={800}
-          sx={{ fontSize: { xs: "1.2rem", md: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}
+          sx={{
+            fontSize: { xs: "1.2rem", md: "1.5rem" },
+            lineHeight: 1.25,
+            overflowWrap: "anywhere",
+          }}
         >
           {contentPackage.theme}
         </Typography>
-        <Typography color="text.secondary" fontWeight={600} sx={{ mb: 1.25, overflowWrap: "anywhere" }}>
+        <Typography
+          color="text.secondary"
+          fontWeight={600}
+          sx={{ mb: 1.25, overflowWrap: "anywhere" }}
+        >
           {contentPackage.biblicalReferences}
         </Typography>
         <Box sx={{ maxWidth: 560 }}>
@@ -104,13 +125,22 @@ export function ReviewHeader({
             startIcon={<DoneAll />}
             disabled={busy || approveAllBlocked}
             onClick={onApproveAll}
-            sx={{ minHeight: 44, borderRadius: 3, fontWeight: 800, textTransform: "none" }}
+            sx={{
+              minHeight: 44,
+              borderRadius: 3,
+              fontWeight: 800,
+              textTransform: "none",
+            }}
           >
             {REVIEW_WORKSPACE_TEXTS.approveAll} ({approvableCount})
           </Button>
         )}
         {approvableCount > 0 && approveAllBlocked && (
-          <Typography variant="caption" color="text.secondary" data-testid="content-studio-review-approve-all-blocked">
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            data-testid="content-studio-review-approve-all-blocked"
+          >
             {REVIEW_WORKSPACE_TEXTS.approveAllBlocked}
           </Typography>
         )}
@@ -125,7 +155,11 @@ export function ReviewHeader({
           openRequest={publishRequest}
         />
         {!allApproved ? (
-          <Typography variant="caption" color="text.secondary" textAlign={{ xs: "left", md: "center" }}>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            textAlign={{ xs: "left", md: "center" }}
+          >
             {REVIEW_WORKSPACE_TEXTS.publishHint}
           </Typography>
         ) : null}

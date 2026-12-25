@@ -1,9 +1,12 @@
-import axios from 'axios';
-import { extractErrorStatus } from './analyze';
+import axios from "axios";
+import { extractErrorStatus } from "./analyze";
 
 export function isNetworkError(error: unknown): boolean {
   if (axios.isAxiosError(error)) {
-    return !error.response && (error.code === 'ERR_NETWORK' || error.message === 'Network Error');
+    return (
+      !error.response &&
+      (error.code === "ERR_NETWORK" || error.message === "Network Error")
+    );
   }
   return false;
 }
@@ -37,5 +40,3 @@ export function isConflictError(error: unknown): boolean {
 export function isTooManyRequestsError(error: unknown): boolean {
   return extractErrorStatus(error) === 429;
 }
-
-

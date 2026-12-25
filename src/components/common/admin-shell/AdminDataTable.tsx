@@ -7,23 +7,24 @@ import {
   TableHead,
   TableRow,
   TableSortLabel,
-} from '@mui/material';
-import { ADMIN_SORT_FILTER_KEY } from './constants';
-import { splitSort } from './listQuery';
-import type { AdminTableColumn, UseAdminListResult } from './types';
+} from "@mui/material";
+import { ADMIN_SORT_FILTER_KEY } from "./constants";
+import { splitSort } from "./listQuery";
+import type { AdminTableColumn, UseAdminListResult } from "./types";
 
 interface Props<TItem> {
   testIdPrefix: string;
   columns: AdminTableColumn<TItem>[];
   items: TItem[];
   rowKey: (item: TItem) => string;
-  list: Pick<UseAdminListResult<TItem>, 'filters' | 'setFilter'>;
+  list: Pick<UseAdminListResult<TItem>, "filters" | "setFilter">;
 }
 
 /** Próximo valor de `sort` ao clicar numa coluna: nova coluna começa ASC; a mesma alterna. */
 export function nextSort(current: string | undefined, sortKey: string): string {
   const { sortBy, order } = splitSort(current);
-  if (sortBy === sortKey) return `${sortKey}:${order === 'ASC' ? 'DESC' : 'ASC'}`;
+  if (sortBy === sortKey)
+    return `${sortKey}:${order === "ASC" ? "DESC" : "ASC"}`;
   return `${sortKey}:ASC`;
 }
 
@@ -39,24 +40,54 @@ export default function AdminDataTable<TItem>({
   const { sortBy, order } = splitSort(sort);
 
   return (
-    <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2, width: "100%", minWidth: 0, contain: "inline-size" }}>
-      <Table size="small" data-testid={`${testIdPrefix}-table`} sx={{ tableLayout: 'auto' }}>
+    <TableContainer
+      component={Paper}
+      variant="outlined"
+      sx={{
+        borderRadius: 2,
+        width: "100%",
+        minWidth: 0,
+        contain: "inline-size",
+      }}
+    >
+      <Table
+        size="small"
+        data-testid={`${testIdPrefix}-table`}
+        sx={{ tableLayout: "auto" }}
+      >
         <TableHead>
           <TableRow>
             {columns.map((column) => (
               <TableCell
                 key={column.key}
                 align={column.align}
-                sx={{ width: column.width, fontWeight: 700, whiteSpace: 'nowrap' }}
-                sortDirection={column.sortKey && sortBy === column.sortKey ? (order === 'ASC' ? 'asc' : 'desc') : false}
+                sx={{
+                  width: column.width,
+                  fontWeight: 700,
+                  whiteSpace: "nowrap",
+                }}
+                sortDirection={
+                  column.sortKey && sortBy === column.sortKey
+                    ? order === "ASC"
+                      ? "asc"
+                      : "desc"
+                    : false
+                }
               >
                 {column.sortKey ? (
                   <TableSortLabel
                     data-testid={`${testIdPrefix}-sort-${column.sortKey}`}
                     active={sortBy === column.sortKey}
-                    direction={sortBy === column.sortKey && order === 'ASC' ? 'asc' : 'desc'}
+                    direction={
+                      sortBy === column.sortKey && order === "ASC"
+                        ? "asc"
+                        : "desc"
+                    }
                     onClick={() =>
-                      list.setFilter(ADMIN_SORT_FILTER_KEY, nextSort(sort, column.sortKey as string))
+                      list.setFilter(
+                        ADMIN_SORT_FILTER_KEY,
+                        nextSort(sort, column.sortKey as string),
+                      )
                     }
                   >
                     {column.header}
@@ -72,13 +103,17 @@ export default function AdminDataTable<TItem>({
           {items.map((item) => {
             const id = rowKey(item);
             return (
-              <TableRow key={id} hover data-testid={`${testIdPrefix}-row-${id}`}>
+              <TableRow
+                key={id}
+                hover
+                data-testid={`${testIdPrefix}-row-${id}`}
+              >
                 {columns.map((column) => (
                   <TableCell
                     key={column.key}
                     align={column.align}
                     data-testid={`${testIdPrefix}-cell-${column.key}-${id}`}
-                    sx={{ verticalAlign: 'middle' }}
+                    sx={{ verticalAlign: "middle" }}
                   >
                     {column.render(item)}
                   </TableCell>

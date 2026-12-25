@@ -2,7 +2,7 @@ import type {
   PendingForMemberDto,
   TeamPendingsDto,
   TeamVisitReportPendingsDto,
-} from '@/features/attendance/types';
+} from "@/features/attendance/types";
 
 export interface ProfileAlert {
   id: string;

@@ -1,5 +1,11 @@
-import { Alert, Button, CircularProgress, Stack, Typography } from '@mui/material';
-import type { ReviewNoticesProps } from '../../review.types';
+import {
+  Alert,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
+import type { ReviewNoticesProps } from "../../review.types";
 
 /** Page-level notices of the review screen, in their fixed reading order. */
 export function ReviewNotices({
@@ -35,8 +41,8 @@ export function ReviewNotices({
           onClose={onDismissRecovered}
           sx={{ mb: 2 }}
         >
-          Rascunho recuperado: as observações que você digitou e não enviou foram restauradas neste
-          navegador.
+          Rascunho recuperado: as observações que você digitou e não enviou
+          foram restauradas neste navegador.
         </Alert>
       )}
 
@@ -48,8 +54,9 @@ export function ReviewNotices({
           icon={<CircularProgress size={20} />}
           sx={{ mb: 2, borderRadius: 2 }}
         >
-          Publicação do {kindLabel} em andamento em Materiais Semanais. Isso pode levar alguns minutos enquanto os
-          PDFs são gerados; envios duplicados estão bloqueados e esta tela será atualizada sozinha.
+          Publicação do {kindLabel} em andamento em Materiais Semanais. Isso
+          pode levar alguns minutos enquanto os PDFs são gerados; envios
+          duplicados estão bloqueados e esta tela será atualizada sozinha.
         </Alert>
       )}
 
@@ -69,12 +76,13 @@ export function ReviewNotices({
               onClick={onRestore}
               sx={{ minHeight: 44 }}
             >
-              {restoring ? 'Restaurando…' : 'Restaurar'}
+              {restoring ? "Restaurando…" : "Restaurar"}
             </Button>
           }
         >
-          Esta lição está arquivada. O material publicado continua em Materiais Semanais; restaurar
-          apenas devolve a lição à lista de publicadas do Estúdio.
+          Esta lição está arquivada. O material publicado continua em Materiais
+          Semanais; restaurar apenas devolve a lição à lista de publicadas do
+          Estúdio.
         </Alert>
       )}
 
@@ -103,31 +111,38 @@ export function ReviewNotices({
         <Alert
           data-testid="ai-lesson-review-start-notice"
           severity="info"
-          sx={{ mb: 2, '& .MuiAlert-message': { width: '100%' } }}
+          sx={{ mb: 2, "& .MuiAlert-message": { width: "100%" } }}
         >
           <Stack
-            direction={{ xs: 'column', sm: 'row' }}
+            direction={{ xs: "column", sm: "row" }}
             spacing={2}
-            alignItems={{ xs: 'stretch', sm: 'center' }}
+            alignItems={{ xs: "stretch", sm: "center" }}
           >
             <Typography variant="body2" sx={{ flex: 1 }}>
-              {isSpecial ? 'Os três itens do Material Especial' : 'Os oito itens'} estão concluídos.
-              Inicie a revisão para habilitar a aprovação de cada item.
+              {isSpecial
+                ? "Os três itens do Material Especial"
+                : "Os oito itens"}{" "}
+              estão concluídos. Inicie a revisão para habilitar a aprovação de
+              cada item.
             </Typography>
             <Button
               data-testid="ai-lesson-review-start"
               color="inherit"
               disabled={startReviewDisabled}
               onClick={onStartReview}
-              sx={{ minHeight: 44, whiteSpace: 'nowrap' }}
+              sx={{ minHeight: 44, whiteSpace: "nowrap" }}
             >
-              {startingReview ? 'Iniciando revisão…' : 'Iniciar revisão'}
+              {startingReview ? "Iniciando revisão…" : "Iniciar revisão"}
             </Button>
           </Stack>
         </Alert>
       )}
       {actionErrorMessage && (
-        <Alert data-testid="ai-lesson-review-action-error" severity="error" sx={{ mb: 2 }}>
+        <Alert
+          data-testid="ai-lesson-review-action-error"
+          severity="error"
+          sx={{ mb: 2 }}
+        >
           {actionErrorMessage}
         </Alert>
       )}

@@ -22,8 +22,16 @@ export function ContentStudioShell() {
   }, [pathname]);
 
   return (
-    <Box component="section" data-testid="content-studio-shell" sx={CONTENT_STUDIO_PAGE_SX}>
-      <Box component="header" data-testid="content-studio-shell-header" sx={{ mb: { xs: 2, md: 3 } }}>
+    <Box
+      component="section"
+      data-testid="content-studio-shell"
+      sx={CONTENT_STUDIO_PAGE_SX}
+    >
+      <Box
+        component="header"
+        data-testid="content-studio-shell-header"
+        sx={{ mb: { xs: 2, md: 3 } }}
+      >
         {/* A faixa do "voltar" existe em todas as telas (na visão geral fica vazia) para o título não pular. */}
         <Box sx={{ minHeight: 44, display: "flex", alignItems: "center" }}>
           {meta.backTo && (
@@ -47,11 +55,18 @@ export function ContentStudioShell() {
               fontWeight={700}
               textAlign="center"
               data-testid="content-studio-shell-title"
-              sx={{ color: "#1a3c34", fontSize: { xs: "1.5rem", md: "2.125rem" } }}
+              sx={{
+                color: "#1a3c34",
+                fontSize: { xs: "1.5rem", md: "2.125rem" },
+              }}
             >
               {meta.title}
             </Typography>
-            <Typography textAlign="center" color="text.secondary" sx={{ mt: 0.5, minHeight: { sm: 24 } }}>
+            <Typography
+              textAlign="center"
+              color="text.secondary"
+              sx={{ mt: 0.5, minHeight: { sm: 24 } }}
+            >
               {meta.description}
             </Typography>
           </>

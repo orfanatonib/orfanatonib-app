@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-export type AdminActionVariant = 'contained' | 'outlined';
+export type AdminActionVariant = "contained" | "outlined";
 
 export interface AdminPageShellProps {
   /** `data-testid` da raiz; deriva `-back`, `-heading` e `-actions`. */
@@ -102,7 +102,7 @@ export interface AdminFilterOption {
 }
 
 export interface AdminSelectFilter {
-  kind: 'select';
+  kind: "select";
   key: string;
   label: string;
   options: AdminFilterOption[];
@@ -111,20 +111,23 @@ export interface AdminSelectFilter {
 }
 
 export interface AdminDateFilter {
-  kind: 'date';
+  kind: "date";
   key: string;
   label: string;
 }
 
 /** Campo de texto livre (aplicado no servidor após um debounce curto). */
 export interface AdminTextFilter {
-  kind: 'text';
+  kind: "text";
   key: string;
   label: string;
   placeholder?: string;
 }
 
-export type AdminFilterField = AdminSelectFilter | AdminDateFilter | AdminTextFilter;
+export type AdminFilterField =
+  | AdminSelectFilter
+  | AdminDateFilter
+  | AdminTextFilter;
 
 /** Valores dos filtros; chave ausente ou `''` = sem filtro. */
 export type AdminFilterValues = Record<string, string>;
@@ -229,7 +232,7 @@ export interface AdminTableColumn<TItem> {
   header: string;
   /** Chave de ordenação enviada ao servidor (`sortBy`). Sem ela a coluna não é clicável. */
   sortKey?: string;
-  align?: 'left' | 'right' | 'center';
+  align?: "left" | "right" | "center";
   /** Largura CSS (ex.: `120px`, `20%`). */
   width?: string;
   /** Conteúdo da célula. */
@@ -254,7 +257,7 @@ export interface AdminTableListScreenProps<TItem> {
   headerActions?: ReactNode;
   overlays?: ReactNode;
   /** Abaixo deste breakpoint a tela vira cartões. Padrão `md`. */
-  cardsBelow?: 'sm' | 'md' | 'lg';
+  cardsBelow?: "sm" | "md" | "lg";
 }
 
 export interface AdminDateFieldProps {

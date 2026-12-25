@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
-import { EMPTY_VISUAL_CONFIG_FORM } from './production.constants';
-import { isVisualConfigComplete, resolveVisualConfigForm } from './production.utils';
-import type { VisualConfigForm } from './production.types';
+import { useEffect, useState } from "react";
+import { EMPTY_VISUAL_CONFIG_FORM } from "./production.constants";
+import {
+  isVisualConfigComplete,
+  resolveVisualConfigForm,
+} from "./production.utils";
+import type { VisualConfigForm } from "./production.types";
 import {
   LessonCategory,
   LessonStageType,
@@ -9,14 +12,14 @@ import {
   type LessonVisualOrientation,
   type LessonVisualStyle,
   type LessonVisualType,
-} from './types';
-import { objectValue } from './utils';
+} from "./types";
+import { objectValue } from "./utils";
 
 /** Choices of the story visuals (quantity, style, format), seeded from the saved version. */
 export function useVisualConfigForm(
   selectedType: LessonStageType,
   version: LessonVersion | undefined,
-  category: LessonCategory | undefined
+  category: LessonCategory | undefined,
 ) {
   const [form, setForm] = useState<VisualConfigForm>(EMPTY_VISUAL_CONFIG_FORM);
 
@@ -25,8 +28,8 @@ export function useVisualConfigForm(
     setForm(
       resolveVisualConfigForm(
         objectValue(version?.structuredDataJson?.visualConfig),
-        category === LessonCategory.SPECIAL
-      )
+        category === LessonCategory.SPECIAL,
+      ),
     );
     // The form follows the saved version, not every structured-data identity change.
   }, [selectedType, version?.id, category]);
@@ -38,7 +41,7 @@ export function useVisualConfigForm(
       setForm((current) => ({ ...current, visualType })),
     setVisualOrientation: (visualOrientation: LessonVisualOrientation) =>
       setForm((current) => ({ ...current, visualOrientation })),
-    setVisualQuantity: (visualQuantity: number | '') =>
+    setVisualQuantity: (visualQuantity: number | "") =>
       setForm((current) => ({ ...current, visualQuantity })),
     setVisualStyle: (visualStyle: LessonVisualStyle) =>
       setForm((current) => ({ ...current, visualStyle })),

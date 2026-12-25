@@ -1,5 +1,10 @@
 import api from "@/config/axiosConfig";
-import type { PageDto, Pagela, CreatePagelaPayload, UpdatePagelaPayload } from "./types";
+import type {
+  PageDto,
+  Pagela,
+  CreatePagelaPayload,
+  UpdatePagelaPayload,
+} from "./types";
 
 export async function apiListPagelasPaginated(
   params: {
@@ -11,7 +16,7 @@ export async function apiListPagelasPaginated(
     page?: number;
     limit?: number;
   },
-  options?: { signal?: AbortSignal }
+  options?: { signal?: AbortSignal },
 ) {
   const { data } = await api.get<PageDto<Pagela>>("/pagelas/paginated", {
     params,
@@ -25,7 +30,10 @@ export async function apiCreatePagela(payload: CreatePagelaPayload) {
   return data;
 }
 
-export async function apiUpdatePagela(id: string, payload: UpdatePagelaPayload) {
+export async function apiUpdatePagela(
+  id: string,
+  payload: UpdatePagelaPayload,
+) {
   const { data } = await api.patch<Pagela>(`/pagelas/${id}`, payload);
   return data;
 }

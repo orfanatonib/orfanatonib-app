@@ -7,11 +7,11 @@ import {
   Stack,
   Tooltip,
   Typography,
-} from '@mui/material';
-import AddAPhotoRoundedIcon from '@mui/icons-material/AddAPhotoRounded';
-import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import EditNoteRoundedIcon from '@mui/icons-material/EditNoteRounded';
-import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
+} from "@mui/material";
+import AddAPhotoRoundedIcon from "@mui/icons-material/AddAPhotoRounded";
+import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
+import EditNoteRoundedIcon from "@mui/icons-material/EditNoteRounded";
+import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
 
 import {
   FEED_CONTAINER_WIDTH,
@@ -20,9 +20,9 @@ import {
   FEED_PALETTE,
   FEED_TEST_IDS,
   FEED_MIN_TOUCH_TARGET_PX,
-} from '../constants';
-import type { FeedHeroBannerProps } from '../componentTypes';
-import { formatCountLabel } from '../feedLayout.utils';
+} from "../constants";
+import type { FeedHeroBannerProps } from "../componentTypes";
+import { formatCountLabel } from "../feedLayout.utils";
 
 export function FeedHeroBanner({
   title,
@@ -48,9 +48,18 @@ export function FeedHeroBanner({
       <Container
         maxWidth={false}
         disableGutters
-        sx={{ width: FEED_CONTAINER_WIDTH, maxWidth: FEED_CONTENT_MAX_WIDTH, py: { xs: 0.5, sm: 2 } }}
+        sx={{
+          width: FEED_CONTAINER_WIDTH,
+          maxWidth: FEED_CONTENT_MAX_WIDTH,
+          py: { xs: 0.5, sm: 2 },
+        }}
       >
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: { xs: 0, sm: 1 } }}>
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+          sx={{ mb: { xs: 0, sm: 1 } }}
+        >
           <Stack
             component="nav"
             aria-label="Localização"
@@ -67,13 +76,15 @@ export function FeedHeroBanner({
                 minWidth: FEED_MIN_TOUCH_TARGET_PX,
                 p: 0,
                 color: FEED_PALETTE.inkMuted,
-                textTransform: 'none',
-                justifyContent: 'flex-start',
+                textTransform: "none",
+                justifyContent: "flex-start",
               }}
             >
               Início
             </Button>
-            <ChevronRightRoundedIcon sx={{ fontSize: 16, color: FEED_PALETTE.inkMuted }} />
+            <ChevronRightRoundedIcon
+              sx={{ fontSize: 16, color: FEED_PALETTE.inkMuted }}
+            />
             <Typography
               variant="body2"
               aria-current="page"
@@ -86,9 +97,12 @@ export function FeedHeroBanner({
             <Typography
               data-testid={FEED_TEST_IDS.HERO_COUNT}
               variant="body2"
-              sx={{ color: FEED_PALETTE.inkMuted, display: { xs: 'none', sm: 'block' } }}
+              sx={{
+                color: FEED_PALETTE.inkMuted,
+                display: { xs: "none", sm: "block" },
+              }}
             >
-              {formatCountLabel(totalSections, 'publicação', 'publicações')}
+              {formatCountLabel(totalSections, "publicação", "publicações")}
             </Typography>
             <Tooltip title="Atualizar feed">
               <span>
@@ -97,7 +111,9 @@ export function FeedHeroBanner({
                   type="button"
                   onClick={onRefresh}
                   disabled={isRefreshing}
-                  aria-label={isRefreshing ? 'Atualizando feed' : 'Atualizar feed'}
+                  aria-label={
+                    isRefreshing ? "Atualizando feed" : "Atualizar feed"
+                  }
                   sx={{
                     width: FEED_MIN_TOUCH_TARGET_PX,
                     height: FEED_MIN_TOUCH_TARGET_PX,
@@ -115,18 +131,18 @@ export function FeedHeroBanner({
           </Stack>
         </Stack>
         <Stack
-          direction={{ xs: 'column', sm: 'row' }}
+          direction={{ xs: "column", sm: "row" }}
           spacing={2}
-          alignItems={{ xs: 'stretch', sm: 'center' }}
+          alignItems={{ xs: "stretch", sm: "center" }}
           justifyContent="space-between"
         >
           <Box sx={{ minWidth: 0 }}>
             <Typography
               sx={{
                 color: FEED_PALETTE.brandLeafDark,
-                fontSize: '0.7rem',
+                fontSize: "0.7rem",
                 fontWeight: 700,
-                letterSpacing: '0.1em',
+                letterSpacing: "0.1em",
                 mb: { xs: 0.25, sm: 0.75 },
               }}
             >
@@ -136,9 +152,9 @@ export function FeedHeroBanner({
               component="h1"
               sx={{
                 color: FEED_PALETTE.inkPrimary,
-                fontSize: { xs: '1.45rem', md: '2.25rem' },
+                fontSize: { xs: "1.45rem", md: "2.25rem" },
                 fontWeight: 800,
-                letterSpacing: '-0.03em',
+                letterSpacing: "-0.03em",
                 lineHeight: 1.2,
                 mb: { xs: 0.5, sm: 1 },
               }}
@@ -148,12 +164,12 @@ export function FeedHeroBanner({
             <Typography
               sx={{
                 color: FEED_PALETTE.inkSecondary,
-                fontSize: { xs: '0.85rem', sm: '0.95rem' },
+                fontSize: { xs: "0.85rem", sm: "0.95rem" },
                 lineHeight: 1.5,
-                display: '-webkit-box',
-                WebkitBoxOrient: 'vertical',
-                WebkitLineClamp: { xs: 2, sm: 'unset' },
-                overflow: 'hidden',
+                display: "-webkit-box",
+                WebkitBoxOrient: "vertical",
+                WebkitLineClamp: { xs: 2, sm: "unset" },
+                overflow: "hidden",
               }}
             >
               {description || FEED_PAGE_MESSAGES.DEFAULT_SUBTITLE}
@@ -177,7 +193,7 @@ export function FeedHeroBanner({
                   sx={{
                     minHeight: FEED_MIN_TOUCH_TARGET_PX,
                     color: FEED_PALETTE.inkSecondary,
-                    textTransform: 'none',
+                    textTransform: "none",
                   }}
                 >
                   Gerenciar
@@ -196,10 +212,10 @@ export function FeedHeroBanner({
                     px: 2,
                     borderRadius: 2,
                     fontWeight: 700,
-                    textTransform: 'none',
+                    textTransform: "none",
                     bgcolor: FEED_PALETTE.brandLeaf,
                     color: FEED_PALETTE.inkPrimary,
-                    '&:hover': { bgcolor: FEED_PALETTE.brandSoft },
+                    "&:hover": { bgcolor: FEED_PALETTE.brandSoft },
                   }}
                 >
                   Enviar fotos do abrigo

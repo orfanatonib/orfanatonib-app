@@ -2,8 +2,14 @@ import { Box, LinearProgress, Stack, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 
 import { CONTENT_STAGE_TYPE_LABELS } from "../../constants";
-import { describeJobProgress, formatElapsed } from "../../generation-activity.utils";
-import { AiGenerationCapability, type GenerationActivityItem } from "../../types";
+import {
+  describeJobProgress,
+  formatElapsed,
+} from "../../generation-activity.utils";
+import {
+  AiGenerationCapability,
+  type GenerationActivityItem,
+} from "../../types";
 
 interface GenerationJobRowProps {
   item: GenerationActivityItem;
@@ -14,7 +20,12 @@ interface GenerationJobRowProps {
 }
 
 /** Uma geração em andamento: categoria, etapa, barra e cronômetro; toca para abrir a etapa. */
-export function GenerationJobRow({ item, audienceName, now, showTheme = false }: GenerationJobRowProps) {
+export function GenerationJobRow({
+  item,
+  audienceName,
+  now,
+  showTheme = false,
+}: GenerationJobRowProps) {
   const view = describeJobProgress(item, now);
   const imageJob = item.capability === AiGenerationCapability.IMAGE_GENERATION;
   return (
@@ -28,16 +39,35 @@ export function GenerationJobRow({ item, audienceName, now, showTheme = false }:
         textDecoration: "none",
         minHeight: 44,
         py: 1,
-        "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: 2, borderRadius: 1 },
+        "&:focus-visible": {
+          outline: "2px solid",
+          outlineColor: "primary.main",
+          outlineOffset: 2,
+          borderRadius: 1,
+        },
       }}
     >
-      <Stack direction="row" justifyContent="space-between" gap={1} alignItems="baseline">
-        <Typography variant="body2" fontWeight={700} noWrap sx={{ minWidth: 0 }}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        gap={1}
+        alignItems="baseline"
+      >
+        <Typography
+          variant="body2"
+          fontWeight={700}
+          noWrap
+          sx={{ minWidth: 0 }}
+        >
           {showTheme ? `${item.theme} · ` : ""}
           {audienceName} · {CONTENT_STAGE_TYPE_LABELS[item.stageType]}
           {imageJob ? " (imagens)" : ""}
         </Typography>
-        <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ flexShrink: 0 }}
+        >
           {formatElapsed(view.elapsedMs)}
         </Typography>
       </Stack>
@@ -48,7 +78,13 @@ export function GenerationJobRow({ item, audienceName, now, showTheme = false }:
         aria-label={`Progresso: ${audienceName}, ${CONTENT_STAGE_TYPE_LABELS[item.stageType]}`}
         sx={{ height: 6, borderRadius: 3, my: 0.5 }}
       />
-      <Typography variant="caption" color="text.secondary" noWrap component="p" sx={{ m: 0 }}>
+      <Typography
+        variant="caption"
+        color="text.secondary"
+        noWrap
+        component="p"
+        sx={{ m: 0 }}
+      >
         {view.percent}% · {view.headline}
       </Typography>
     </Box>

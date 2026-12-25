@@ -1,8 +1,20 @@
-export type ErrorCategory = 'BUSINESS' | 'RULE' | 'PROCESS' | 'SERVER' | 'NETWORK' | 'VALIDATION' | 'AUTHENTICATION' | 'AUTHORIZATION' | 'UNKNOWN';
+export type ErrorCategory =
+  | "BUSINESS"
+  | "RULE"
+  | "PROCESS"
+  | "SERVER"
+  | "NETWORK"
+  | "VALIDATION"
+  | "AUTHENTICATION"
+  | "AUTHORIZATION"
+  | "UNKNOWN";
 
-export type ErrorSeverity = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+export type ErrorSeverity = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
 
-export type ErrorRecoverability = 'RECOVERABLE' | 'NON_RECOVERABLE' | 'REQUIRES_USER_ACTION';
+export type ErrorRecoverability =
+  | "RECOVERABLE"
+  | "NON_RECOVERABLE"
+  | "REQUIRES_USER_ACTION";
 
 export interface ApiErrorDetails {
   fields?: Record<string, string[]>;

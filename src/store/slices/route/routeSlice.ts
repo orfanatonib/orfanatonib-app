@@ -1,10 +1,10 @@
-import apiAxios from '@/config/axiosConfig';
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { API_ERROR_MESSAGES } from '@/constants/errors';
+import apiAxios from "@/config/axiosConfig";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { API_ERROR_MESSAGES } from "@/constants/errors";
 
 export enum Type {
-  Page = 'page',
-  Doc = 'doc',
+  Page = "page",
+  Doc = "doc",
 }
 
 export interface RouteData {
@@ -36,13 +36,16 @@ const initialState: RouteState = {
   error: null,
 };
 
-export const fetchRoutes = createAsyncThunk<RouteData[]>('routes/fetchRoutes', async () => {
-  const response = await apiAxios.get<RouteData[]>('/routes');
-  return response.data;
-});
+export const fetchRoutes = createAsyncThunk<RouteData[]>(
+  "routes/fetchRoutes",
+  async () => {
+    const response = await apiAxios.get<RouteData[]>("/routes");
+    return response.data;
+  },
+);
 
 const routeSlice = createSlice({
-  name: 'routes',
+  name: "routes",
   initialState,
   reducers: {},
   extraReducers: (builder) => {

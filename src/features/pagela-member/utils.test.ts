@@ -1,10 +1,22 @@
 import { describe, expect, it } from "vitest";
 
-import { clampWeek, getISOWeekYear, toLabelVisit, toLabelWeek, todayISO } from "./utils";
+import {
+  clampWeek,
+  getISOWeekYear,
+  toLabelVisit,
+  toLabelWeek,
+  todayISO,
+} from "./utils";
 
 describe("utils da pagela", () => {
   it("clampWeek limita entre 1 e 53", () => {
-    expect([clampWeek(0), clampWeek(1), clampWeek(30), clampWeek(53), clampWeek(99)]).toEqual([1, 1, 30, 53, 53]);
+    expect([
+      clampWeek(0),
+      clampWeek(1),
+      clampWeek(30),
+      clampWeek(53),
+      clampWeek(99),
+    ]).toEqual([1, 1, 30, 53, 53]);
   });
 
   it("rótulos com zero à esquerda", () => {

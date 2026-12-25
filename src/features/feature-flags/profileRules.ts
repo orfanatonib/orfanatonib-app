@@ -1,4 +1,4 @@
-import { FeatureFlagTargetRole } from './types';
+import { FeatureFlagTargetRole } from "./types";
 
 const ADMIN = FeatureFlagTargetRole.ADMIN;
 const LEADER = FeatureFlagTargetRole.LEADER;

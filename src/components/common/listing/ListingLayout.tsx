@@ -71,7 +71,8 @@ export default function ListingLayout({
   const showEmpty = !loading && !error && itemCount === 0;
 
   return (
-    <Box data-testid={testId}
+    <Box
+      data-testid={testId}
       sx={
         embedded
           ? { display: "flex", flexDirection: "column", flexGrow: 1, gap: 2 }
@@ -81,9 +82,11 @@ export default function ListingLayout({
               display: "flex",
               flexDirection: "column",
               flexGrow: 1,
-              minHeight: "calc(100vh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)",
+              minHeight:
+                "calc(100vh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)",
               "@supports (min-height: 100dvh)": {
-                minHeight: "calc(100dvh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)",
+                minHeight:
+                  "calc(100dvh - var(--app-header-h, 64px) - var(--app-footer-h, 88px) - 80px)",
               },
               bgcolor: "#f9fafb",
             }
@@ -116,7 +119,11 @@ export default function ListingLayout({
         <Grid2 container spacing={{ xs: 1.5, md: 2 }}>
           {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
             <Grid2 key={index} size={{ xs: 12, sm: 6, lg: 4 }}>
-              <Skeleton variant="rounded" height={196} sx={{ borderRadius: 3 }} />
+              <Skeleton
+                variant="rounded"
+                height={196}
+                sx={{ borderRadius: 3 }}
+              />
             </Grid2>
           ))}
         </Grid2>
@@ -161,13 +168,21 @@ export default function ListingLayout({
       {pagination && pagination.total > 0 ? (
         <Paper
           elevation={0}
-          sx={{ mt: "auto", pt: 1, borderRadius: 3, border: 1, borderColor: "divider" }}
+          sx={{
+            mt: "auto",
+            pt: 1,
+            borderRadius: 3,
+            border: 1,
+            borderColor: "divider",
+          }}
         >
           <TablePagination
             component="div"
             count={pagination.total}
             page={Math.max(0, pagination.page - 1)}
-            onPageChange={(_, nextPage) => pagination.onPageChange(nextPage + 1)}
+            onPageChange={(_, nextPage) =>
+              pagination.onPageChange(nextPage + 1)
+            }
             rowsPerPage={pagination.pageSize}
             onRowsPerPageChange={(event) =>
               pagination.onPageSizeChange(Number(event.target.value))
@@ -194,7 +209,12 @@ export default function ListingLayout({
               },
               ".MuiTablePagination-actions": { ml: { xs: 0.5, sm: 2 } },
               // O seletor de itens por página também é alvo de toque.
-              "& .MuiTablePagination-select.MuiSelect-select": { minHeight: { xs: 44, sm: "auto" }, boxSizing: "border-box", display: "flex", alignItems: "center" },
+              "& .MuiTablePagination-select.MuiSelect-select": {
+                minHeight: { xs: 44, sm: "auto" },
+                boxSizing: "border-box",
+                display: "flex",
+                alignItems: "center",
+              },
               ".MuiTablePagination-actions .MuiIconButton-root": {
                 minWidth: { xs: 44, sm: "auto" },
                 minHeight: { xs: 44, sm: "auto" },

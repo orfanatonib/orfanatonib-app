@@ -1,22 +1,21 @@
-import React, { useState } from 'react';
-import { Alert, Box, CircularProgress, Container } from '@mui/material';
-import './../styles/ShelterPageView.css';
-import { useShelterPage } from './useShelterPage';
-import ShelterHero from './ShelterHero';
-import ShelterStatsStrip from './ShelterStatsStrip';
-import ShelterAboutCard from './ShelterAboutCard';
-import ShelterPeopleSection from './ShelterPeopleSection';
-import ShelterTeamsSection from './ShelterTeamsSection';
-import ShelterPhotoDialog, { type ShelterPhoto } from './ShelterPhotoDialog';
-import { SHELTER_PAGE_WIDTH } from './constants';
-import { useIsFeatureEnabled, FeatureFlagKeys } from '@/features/feature-flags';
+import React, { useState } from "react";
+import { Alert, Box, CircularProgress, Container } from "@mui/material";
+import "./../styles/ShelterPageView.css";
+import { useShelterPage } from "./useShelterPage";
+import ShelterHero from "./ShelterHero";
+import ShelterStatsStrip from "./ShelterStatsStrip";
+import ShelterAboutCard from "./ShelterAboutCard";
+import ShelterPeopleSection from "./ShelterPeopleSection";
+import ShelterTeamsSection from "./ShelterTeamsSection";
+import ShelterPhotoDialog, { type ShelterPhoto } from "./ShelterPhotoDialog";
+import { SHELTER_PAGE_WIDTH } from "./constants";
+import { useIsFeatureEnabled, FeatureFlagKeys } from "@/features/feature-flags";
 
 interface ShelterPageViewProps {
   idToFetch: string;
 }
 
-const FALLBACK_SHELTER_IMAGE =
-  import.meta.env?.VITE_SHELTER_FALLBACK_IMAGE_URL;
+const FALLBACK_SHELTER_IMAGE = import.meta.env?.VITE_SHELTER_FALLBACK_IMAGE_URL;
 export default function ShelterPageView({ idToFetch }: ShelterPageViewProps) {
   const {
     initialized,
@@ -75,7 +74,9 @@ export default function ShelterPageView({ idToFetch }: ShelterPageViewProps) {
   }
 
   const address = shelter.address;
-  const heroImageSrc = shelter.mediaItem?.url?.trim() ? shelter.mediaItem!.url : FALLBACK_SHELTER_IMAGE;
+  const heroImageSrc = shelter.mediaItem?.url?.trim()
+    ? shelter.mediaItem!.url
+    : FALLBACK_SHELTER_IMAGE;
 
   return (
     <Box data-testid="shelter-page" className="shelterPage">
@@ -90,7 +91,13 @@ export default function ShelterPageView({ idToFetch }: ShelterPageViewProps) {
         data-testid="shelter-page-body"
         maxWidth={false}
         disableGutters
-        sx={{ width: SHELTER_PAGE_WIDTH, display: 'flex', flexDirection: 'column', gap: { xs: 1.5, md: 2.5 }, pb: 2 }}
+        sx={{
+          width: SHELTER_PAGE_WIDTH,
+          display: "flex",
+          flexDirection: "column",
+          gap: { xs: 1.5, md: 2.5 },
+          pb: 2,
+        }}
       >
         <ShelterStatsStrip
           teams={shelter.teams?.length || shelter.teamsQuantity || 0}
@@ -102,7 +109,10 @@ export default function ShelterPageView({ idToFetch }: ShelterPageViewProps) {
           <ShelterAboutCard address={address} updatedAt={shelter.updatedAt} />
         )}
 
-        <ShelterTeamsSection teams={shelter.teams ?? []} onOpenPhoto={setPhoto} />
+        <ShelterTeamsSection
+          teams={shelter.teams ?? []}
+          onOpenPhoto={setPhoto}
+        />
 
         <ShelterPeopleSection
           leaders={uniqueLeaders}

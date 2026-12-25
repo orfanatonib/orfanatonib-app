@@ -1,21 +1,23 @@
-import React from 'react';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { TextFieldProps } from '@mui/material/TextField';
-import dayjs, { Dayjs } from 'dayjs';
-import 'dayjs/locale/pt-br';
+import React from "react";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { TextFieldProps } from "@mui/material/TextField";
+import dayjs, { Dayjs } from "dayjs";
+import "dayjs/locale/pt-br";
 
-dayjs.locale('pt-br');
+dayjs.locale("pt-br");
 
-export const isoToDayjs = (isoDate: string | null | undefined): Dayjs | null => {
+export const isoToDayjs = (
+  isoDate: string | null | undefined,
+): Dayjs | null => {
   if (!isoDate) return null;
   return dayjs(isoDate);
 };
 
 export const dayjsToISO = (date: Dayjs | null): string => {
-  if (!date || !date.isValid()) return '';
-  return date.format('YYYY-MM-DD');
+  if (!date || !date.isValid()) return "";
+  return date.format("YYYY-MM-DD");
 };
 
 export interface BRDatePickerProps {
@@ -29,7 +31,7 @@ export interface BRDatePickerProps {
   disabled?: boolean;
   required?: boolean;
   fullWidth?: boolean;
-  size?: 'small' | 'medium';
+  size?: "small" | "medium";
 }
 
 const BRDatePicker: React.FC<BRDatePickerProps> = ({
@@ -43,7 +45,7 @@ const BRDatePicker: React.FC<BRDatePickerProps> = ({
   disabled = false,
   required = false,
   fullWidth = true,
-  size = 'medium',
+  size = "medium",
 }) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br">

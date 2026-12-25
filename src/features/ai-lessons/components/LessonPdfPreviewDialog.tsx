@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId } from "react";
 import {
   Alert,
   Box,
@@ -8,9 +8,9 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-} from '@mui/material';
-import { Download } from '@mui/icons-material';
-import type { LessonPdfPreviewDialogProps } from '../types';
+} from "@mui/material";
+import { Download } from "@mui/icons-material";
+import type { LessonPdfPreviewDialogProps } from "../types";
 
 export function LessonPdfPreviewDialog({
   title,
@@ -19,7 +19,7 @@ export function LessonPdfPreviewDialog({
   error,
   loading,
   onClose,
-  'data-testid': testId = 'ai-lesson-pdf-preview-dialog',
+  "data-testid": testId = "ai-lesson-pdf-preview-dialog",
 }: LessonPdfPreviewDialogProps) {
   const titleId = useId();
   return (
@@ -33,9 +33,9 @@ export function LessonPdfPreviewDialog({
       slotProps={{
         paper: {
           sx: {
-            height: { xs: 'calc(100dvh - 12px)', md: '90vh' },
+            height: { xs: "calc(100dvh - 12px)", md: "90vh" },
             m: { xs: 0.75, md: 4 },
-            width: { xs: 'calc(100% - 12px)', md: '100%' },
+            width: { xs: "calc(100% - 12px)", md: "100%" },
           },
         },
       }}
@@ -45,7 +45,11 @@ export function LessonPdfPreviewDialog({
       </DialogTitle>
       <DialogContent
         dividers
-        sx={{ p: { xs: 0.5, md: 1.5 }, display: 'flex', flexDirection: 'column' }}
+        sx={{
+          p: { xs: 0.5, md: 1.5 },
+          display: "flex",
+          flexDirection: "column",
+        }}
       >
         {loading ? (
           <Box data-testid="ai-lesson-pdf-loading" role="status" sx={{ p: 3 }}>
@@ -62,10 +66,10 @@ export function LessonPdfPreviewDialog({
             src={url}
             sx={{
               border: 0,
-              width: '100%',
+              width: "100%",
               flex: 1,
               minHeight: { xs: 520, md: 650 },
-              bgcolor: 'grey.100',
+              bgcolor: "grey.100",
             }}
           />
         ) : null}
@@ -73,7 +77,10 @@ export function LessonPdfPreviewDialog({
       <DialogActions
         sx={{
           px: { xs: 1.5, sm: 3 },
-          '& .MuiButton-root': { minHeight: 44, flex: { xs: 1, sm: 'initial' } },
+          "& .MuiButton-root": {
+            minHeight: 44,
+            flex: { xs: 1, sm: "initial" },
+          },
         }}
       >
         <Button data-testid="ai-lesson-pdf-preview-close" onClick={onClose}>

@@ -19,7 +19,13 @@ vi.mock("@/features/shelters/api", () => ({ apiFetchSheltersSimple: vi.fn() }));
 
 // Breaks the axios client -> redux store import chain, which the auth slice pulls in.
 vi.mock("@/config/axiosConfig", () => ({
-  default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), patch: vi.fn(), delete: vi.fn() },
+  default: {
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    patch: vi.fn(),
+    delete: vi.fn(),
+  },
 }));
 
 const { useShelteredMutations } = await import("./hooks");
@@ -37,7 +43,6 @@ const row = {
   createdAt: "2026-01-10T12:30:00.000Z",
   updatedAt: "2026-02-20T08:00:00.000Z",
 };
-
 
 describe("useShelteredMutations", () => {
   const refetch = vi.fn().mockResolvedValue(undefined);
@@ -91,7 +96,9 @@ describe("useShelteredMutations", () => {
 
   it("keeps the dialog open and shows the API message when the update fails", async () => {
     apiUpdateSheltered.mockRejectedValue({
-      response: { data: { message: "Abrigo não encontrado ou fora do seu acesso." } },
+      response: {
+        data: { message: "Abrigo não encontrado ou fora do seu acesso." },
+      },
     });
 
     const { result } = renderHook(() => useShelteredMutations(refetch));

@@ -1,5 +1,12 @@
-import React, { ReactElement } from 'react';
-import { Card, CardActionArea, Typography, Box, useTheme, Chip } from '@mui/material';
+import React, { ReactElement } from "react";
+import {
+  Card,
+  CardActionArea,
+  Typography,
+  Box,
+  useTheme,
+  Chip,
+} from "@mui/material";
 import {
   MenuBook,
   SelfImprovement,
@@ -7,8 +14,8 @@ import {
   PlayCircle,
   Lightbulb,
   CheckCircle,
-} from '@mui/icons-material';
-import { IconType, PageTemplateOption } from './types';
+} from "@mui/icons-material";
+import { IconType, PageTemplateOption } from "./types";
 
 interface PageTemplateCardProps {
   option: PageTemplateOption;
@@ -32,7 +39,7 @@ export const PageTemplateCard: React.FC<PageTemplateCardProps> = ({
   const theme = useTheme();
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Enter' || event.key === ' ') {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       onSelect(option);
     }
@@ -46,22 +53,22 @@ export const PageTemplateCard: React.FC<PageTemplateCardProps> = ({
       onClick={() => onSelect(option)}
       onKeyDown={handleKeyDown}
       sx={{
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'relative',
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        position: "relative",
         borderRadius: 3,
-        transition: 'all 0.25s ease-in-out',
+        transition: "all 0.25s ease-in-out",
         border: isSelected
           ? `2px solid ${theme.palette.primary.main}`
           : `1px solid ${theme.palette.divider}`,
         boxShadow: isSelected
           ? `0 8px 24px rgba(${theme.palette.primary.main}, 0.2)`
-          : '0 2px 8px rgba(0,0,0,0.06)',
-        bgcolor: isSelected ? 'rgba(232, 245, 233, 0.4)' : '#ffffff',
-        transform: isSelected ? 'translateY(-2px)' : 'none',
-        '&:hover': {
-          transform: 'translateY(-4px)',
+          : "0 2px 8px rgba(0,0,0,0.06)",
+        bgcolor: isSelected ? "rgba(232, 245, 233, 0.4)" : "#ffffff",
+        transform: isSelected ? "translateY(-2px)" : "none",
+        "&:hover": {
+          transform: "translateY(-4px)",
           boxShadow: `0 8px 20px rgba(0, 0, 0, 0.12)`,
           borderColor: theme.palette.primary.main,
         },
@@ -70,21 +77,21 @@ export const PageTemplateCard: React.FC<PageTemplateCardProps> = ({
       <CardActionArea
         onClick={() => onSelect(option)}
         sx={{
-          height: '100%',
+          height: "100%",
           p: 2.5,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          justifyContent: 'flex-start',
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          justifyContent: "flex-start",
           minHeight: 180,
         }}
       >
         <Box
           sx={{
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
             mb: 2,
           }}
         >
@@ -94,13 +101,13 @@ export const PageTemplateCard: React.FC<PageTemplateCardProps> = ({
               height: 54,
               minWidth: 44,
               minHeight: 44,
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              bgcolor: isSelected ? 'primary.main' : 'primary.light',
-              color: isSelected ? '#ffffff' : 'primary.dark',
-              transition: 'all 0.2s ease',
+              borderRadius: "50%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              bgcolor: isSelected ? "primary.main" : "primary.light",
+              color: isSelected ? "#ffffff" : "primary.dark",
+              transition: "all 0.2s ease",
             }}
           >
             {iconMap[option.iconName]}
@@ -108,7 +115,7 @@ export const PageTemplateCard: React.FC<PageTemplateCardProps> = ({
 
           {isSelected ? (
             <Chip
-              icon={<CheckCircle sx={{ color: '#ffffff !important' }} />}
+              icon={<CheckCircle sx={{ color: "#ffffff !important" }} />}
               label="Selecionado"
               color="primary"
               size="small"
@@ -130,9 +137,9 @@ export const PageTemplateCard: React.FC<PageTemplateCardProps> = ({
           component="h3"
           sx={{
             fontWeight: 700,
-            color: isSelected ? 'primary.dark' : 'text.primary',
+            color: isSelected ? "primary.dark" : "text.primary",
             mb: 0.5,
-            fontSize: '1.1rem',
+            fontSize: "1.1rem",
           }}
         >
           {option.title}
@@ -143,7 +150,7 @@ export const PageTemplateCard: React.FC<PageTemplateCardProps> = ({
           color="text.secondary"
           sx={{
             lineHeight: 1.4,
-            textAlign: 'left',
+            textAlign: "left",
           }}
         >
           {option.description}

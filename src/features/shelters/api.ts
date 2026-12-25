@@ -1,8 +1,14 @@
 import api from "@/config/axiosConfig";
 import {
-  ShelterResponseDto, CreateShelterForm, EditShelterForm,
-  LeaderMiniDto, MemberOption, UserPublicDto,
-  LeaderOption, SimpleShelterResponseDto, ShelterSimpleResponseDto
+  ShelterResponseDto,
+  CreateShelterForm,
+  EditShelterForm,
+  LeaderMiniDto,
+  MemberOption,
+  UserPublicDto,
+  LeaderOption,
+  SimpleShelterResponseDto,
+  ShelterSimpleResponseDto,
 } from "./types";
 import { LeaderProfile } from "../leaders/types";
 import { MemberProfile } from "../members/types";
@@ -29,8 +35,14 @@ export type SheltersPageQuery = {
   createdTo?: string;
 };
 
-export async function apiFetchSheltersPage(query: SheltersPageQuery, signal?: AbortSignal) {
-  const params: Record<string, string | number> = { page: query.page, limit: query.limit };
+export async function apiFetchSheltersPage(
+  query: SheltersPageQuery,
+  signal?: AbortSignal,
+) {
+  const params: Record<string, string | number> = {
+    page: query.page,
+    limit: query.limit,
+  };
   if (query.search?.trim()) params.searchString = query.search.trim();
   if (query.sort) params.sort = query.sort;
   if (query.order) params.order = query.order;
@@ -39,12 +51,16 @@ export async function apiFetchSheltersPage(query: SheltersPageQuery, signal?: Ab
   if (query.createdFrom) params.createdFrom = query.createdFrom;
   if (query.createdTo) params.createdTo = query.createdTo;
 
-  const { data } = await api.get<PaginatedResponse<ShelterResponseDto>>("/shelters", { params, signal });
+  const { data } = await api.get<PaginatedResponse<ShelterResponseDto>>(
+    "/shelters",
+    { params, signal },
+  );
   return data;
 }
 
 export async function apiFetchSheltersSimple() {
-  const { data } = await api.get<ShelterSimpleResponseDto[]>("/shelters/simple");
+  const { data } =
+    await api.get<ShelterSimpleResponseDto[]>("/shelters/simple");
   return data;
 }
 
@@ -76,16 +92,22 @@ export async function apiCreateShelter(payload: CreateShelterForm | FormData) {
       description: payload.description,
       teamsQuantity: payload.teamsQuantity,
       address: payload.address,
-      mediaItem: payload.mediaItem ? {
-        uploadType: "upload",
-        isLocalFile: true,
-        fieldKey: "image",
-        title: payload.mediaItem.title || "Foto do Abrigo",
-        description: payload.mediaItem.description || "Imagem do abrigo",
-      } : undefined,
+      mediaItem: payload.mediaItem
+        ? {
+            uploadType: "upload",
+            isLocalFile: true,
+            fieldKey: "image",
+            title: payload.mediaItem.title || "Foto do Abrigo",
+            description: payload.mediaItem.description || "Imagem do abrigo",
+          }
+        : undefined,
     };
 
-    if (payload.teams && Array.isArray(payload.teams) && payload.teams.length > 0) {
+    if (
+      payload.teams &&
+      Array.isArray(payload.teams) &&
+      payload.teams.length > 0
+    ) {
       shelterData.teams = payload.teams;
     }
 
@@ -123,13 +145,20 @@ export async function apiCreateShelter(payload: CreateShelterForm | FormData) {
   }
 }
 
-export async function apiUpdateShelter(id: string, payload: Omit<EditShelterForm, "id"> | FormData) {
+export async function apiUpdateShelter(
+  id: string,
+  payload: Omit<EditShelterForm, "id"> | FormData,
+) {
   if (payload instanceof FormData) {
-    const { data } = await api.put<ShelterResponseDto>(`/shelters/${id}`, payload, {
-      headers: {
-        "Content-Type": "multipart/form-data",
+    const { data } = await api.put<ShelterResponseDto>(
+      `/shelters/${id}`,
+      payload,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
       },
-    });
+    );
     return data;
   }
 
@@ -141,12 +170,15 @@ export async function apiUpdateShelter(id: string, payload: Omit<EditShelterForm
       description: payload.description,
       teamsQuantity: payload.teamsQuantity,
       address: payload.address,
-      mediaItem: payload.mediaItem ? {
-        title: payload.mediaItem.title || "Foto do Abrigo",
-        description: payload.mediaItem.description || "Imagem do abrigo",
-        uploadType: payload.mediaItem.uploadType === "upload" ? "UPLOAD" : "LINK",
-        url: payload.mediaItem.url,
-      } : undefined,
+      mediaItem: payload.mediaItem
+        ? {
+            title: payload.mediaItem.title || "Foto do Abrigo",
+            description: payload.mediaItem.description || "Imagem do abrigo",
+            uploadType:
+              payload.mediaItem.uploadType === "upload" ? "UPLOAD" : "LINK",
+            url: payload.mediaItem.url,
+          }
+        : undefined,
     };
 
     if (payload.teams) {
@@ -156,11 +188,15 @@ export async function apiUpdateShelter(id: string, payload: Omit<EditShelterForm
     formData.append("shelterData", JSON.stringify(shelterData));
     formData.append("image", payload.file);
 
-    const { data } = await api.put<ShelterResponseDto>(`/shelters/${id}`, formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
+    const { data } = await api.put<ShelterResponseDto>(
+      `/shelters/${id}`,
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
       },
-    });
+    );
     return data;
   } else {
     const { file: _file, ...rest } = payload;
@@ -175,7 +211,11 @@ export async function apiUpdateShelter(id: string, payload: Omit<EditShelterForm
       payloadJson.teams = rest.teams;
     }
 
-    if (rest.mediaItem && rest.mediaItem.uploadType === "link" && rest.mediaItem.url) {
+    if (
+      rest.mediaItem &&
+      rest.mediaItem.uploadType === "link" &&
+      rest.mediaItem.url
+    ) {
       payloadJson.mediaItem = {
         title: rest.mediaItem.title || "Foto do Abrigo",
         description: rest.mediaItem.description || "Imagem do abrigo",
@@ -184,7 +224,10 @@ export async function apiUpdateShelter(id: string, payload: Omit<EditShelterForm
       };
     }
 
-    const { data } = await api.put<ShelterResponseDto>(`/shelters/${id}`, payloadJson);
+    const { data } = await api.put<ShelterResponseDto>(
+      `/shelters/${id}`,
+      payloadJson,
+    );
     return data;
   }
 }
@@ -199,7 +242,7 @@ export async function apiUpdateShelterMedia(
       url?: string;
     };
     file?: File;
-  }
+  },
 ) {
   if (payload.file) {
     const formData = new FormData();
@@ -213,25 +256,35 @@ export async function apiUpdateShelterMedia(
     formData.append("mediaData", JSON.stringify(mediaData));
     formData.append("image", payload.file);
 
-    const { data } = await api.patch<ShelterResponseDto>(`/shelters/${id}/media`, formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
+    const { data } = await api.patch<ShelterResponseDto>(
+      `/shelters/${id}/media`,
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
       },
-    });
+    );
     return data;
   } else {
-    const { data } = await api.patch<ShelterResponseDto>(`/shelters/${id}/media`, {
-      title: payload.mediaItem?.title || "Foto do Abrigo",
-      description: payload.mediaItem?.description || "Imagem do abrigo",
-      uploadType: payload.mediaItem?.uploadType === "link" ? "LINK" : "UPLOAD",
-      url: payload.mediaItem?.url,
-    });
+    const { data } = await api.patch<ShelterResponseDto>(
+      `/shelters/${id}/media`,
+      {
+        title: payload.mediaItem?.title || "Foto do Abrigo",
+        description: payload.mediaItem?.description || "Imagem do abrigo",
+        uploadType:
+          payload.mediaItem?.uploadType === "link" ? "LINK" : "UPLOAD",
+        url: payload.mediaItem?.url,
+      },
+    );
     return data;
   }
 }
 
 export async function apiGetShelterTeamsQuantity(id: string) {
-  const { data } = await api.get<{ id: string; teamsQuantity: number }>(`/shelters/${id}/teams-quantity`);
+  const { data } = await api.get<{ id: string; teamsQuantity: number }>(
+    `/shelters/${id}/teams-quantity`,
+  );
   return data;
 }
 
@@ -239,11 +292,16 @@ export async function apiDeleteShelter(id: string) {
   await api.delete(`/shelters/${id}`);
 }
 
-export async function apiListUsersByRole(role: "leader" | "member", limit = 500) {
-  const { data } = await api.get<{ items: { id: string; name?: string; email?: string }[] }>("/users", {
+export async function apiListUsersByRole(
+  role: "leader" | "member",
+  limit = 500,
+) {
+  const { data } = await api.get<{
+    items: { id: string; name?: string; email?: string }[];
+  }>("/users", {
     params: { role, page: 1, limit, sort: "name", order: "ASC" },
   });
-  return (Array.isArray(data?.items) ? data.items : []);
+  return Array.isArray(data?.items) ? data.items : [];
 }
 
 export async function apiGetLeaderProfile(userId: string) {
@@ -252,7 +310,11 @@ export async function apiGetLeaderProfile(userId: string) {
 }
 
 export async function apiGetMemberProfile(userId: string) {
-  const { data } = await api.get<{ id: string; user: UserPublicDto; team?: { id: string; name?: string } | null }>(`/member-profiles/${userId}`);
+  const { data } = await api.get<{
+    id: string;
+    user: UserPublicDto;
+    team?: { id: string; name?: string } | null;
+  }>(`/member-profiles/${userId}`);
   return data;
 }
 
@@ -262,7 +324,11 @@ export async function apiLoadLeaderOptions() {
   let hasMore = true;
 
   while (hasMore) {
-    const { data } = await api.get<{ items: LeaderProfile[]; limit?: number; total?: number }>(`/leader-profiles?page=${page}&limit=100`);
+    const { data } = await api.get<{
+      items: LeaderProfile[];
+      limit?: number;
+      total?: number;
+    }>(`/leader-profiles?page=${page}&limit=100`);
 
     if (data?.items && Array.isArray(data.items) && data.items.length > 0) {
       allLeaders.push(...data.items);
@@ -329,7 +395,11 @@ export async function apiListLeadersSimple(): Promise<LeaderSimpleApi[]> {
   let hasMore = true;
 
   while (hasMore) {
-    const { data } = await api.get<{ items: LeaderProfile[]; limit?: number; total?: number }>(`/leader-profiles?page=${page}&limit=100`);
+    const { data } = await api.get<{
+      items: LeaderProfile[];
+      limit?: number;
+      total?: number;
+    }>(`/leader-profiles?page=${page}&limit=100`);
 
     if (data?.items && data.items.length > 0) {
       allLeaders.push(...data.items);

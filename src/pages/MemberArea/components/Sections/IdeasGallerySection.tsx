@@ -1,18 +1,20 @@
-import { useVisibleRoutes } from '@/features/feature-flags';
-import React, { useMemo } from 'react';
-import { Box } from '@mui/material';
-import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import { RootState } from '@/store/slices';
-import { MediaTargetType } from '@/store/slices/types';
-import { MemberGalleryGrid } from '../Gallery';
-import { MEMBER_IDEAS_COPY } from '../../constants/sections';
-import { MEMBER_NAV_ITEMS } from '../../constants/navigation';
-import { MemberNavItemId } from '../../types/navigation';
-import type { MemberGalleryItem } from '../../types/gallery';
-import { buildMemberContentPath } from '../../utils/navigation';
+import { useVisibleRoutes } from "@/features/feature-flags";
+import React, { useMemo } from "react";
+import { Box } from "@mui/material";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { RootState } from "@/store/slices";
+import { MediaTargetType } from "@/store/slices/types";
+import { MemberGalleryGrid } from "../Gallery";
+import { MEMBER_IDEAS_COPY } from "../../constants/sections";
+import { MEMBER_NAV_ITEMS } from "../../constants/navigation";
+import { MemberNavItemId } from "../../types/navigation";
+import type { MemberGalleryItem } from "../../types/gallery";
+import { buildMemberContentPath } from "../../utils/navigation";
 
-const ACCENT = MEMBER_NAV_ITEMS.find((item) => item.id === MemberNavItemId.Ideas)?.accentColor ?? '#9333ea';
+const ACCENT =
+  MEMBER_NAV_ITEMS.find((item) => item.id === MemberNavItemId.Ideas)
+    ?.accentColor ?? "#9333ea";
 
 const IdeasGallerySection: React.FC = () => {
   const navigate = useNavigate();
@@ -20,7 +22,8 @@ const IdeasGallerySection: React.FC = () => {
   const loading = useSelector((state: RootState) => state.routes.loading);
 
   const ideaRoutes = useMemo(
-    () => routes.filter((route) => route.entityType === MediaTargetType.IdeasPage),
+    () =>
+      routes.filter((route) => route.entityType === MediaTargetType.IdeasPage),
     [routes],
   );
   const items = useMemo<MemberGalleryItem[]>(
@@ -36,7 +39,9 @@ const IdeasGallerySection: React.FC = () => {
 
   const handleSelect = (id: string) => {
     const route = ideaRoutes.find((candidate) => candidate.id === id);
-    const target = route ? buildMemberContentPath(MediaTargetType.IdeasPage, route.idToFetch) : null;
+    const target = route
+      ? buildMemberContentPath(MediaTargetType.IdeasPage, route.idToFetch)
+      : null;
     if (target) navigate(target);
   };
 

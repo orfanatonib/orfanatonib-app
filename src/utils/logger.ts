@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/react';
+import * as Sentry from "@sentry/react";
 
 export enum LogLevel {
   DEBUG = 0,
@@ -50,7 +50,7 @@ class Logger {
     const { level, message, context } = entry;
     const levelStr = LogLevel[level];
     const timestamp = new Date().toISOString();
-    const contextStr = context ? ` [${JSON.stringify(context)}]` : '';
+    const contextStr = context ? ` [${JSON.stringify(context)}]` : "";
     return `[${timestamp}] ${levelStr}: ${message}${contextStr}`;
   }
 
@@ -61,7 +61,7 @@ class Logger {
         stack: error.stack,
       };
     }
-    if (typeof error === 'string') {
+    if (typeof error === "string") {
       return { message: error };
     }
     return { message: String(error) };
@@ -72,9 +72,15 @@ class Logger {
       const { level, message, context, error } = entry;
 
       Sentry.withScope((scope) => {
-        scope.setLevel(level === LogLevel.CRITICAL ? 'fatal' :
-          level === LogLevel.ERROR ? 'error' :
-            level === LogLevel.WARN ? 'warning' : 'info');
+        scope.setLevel(
+          level === LogLevel.CRITICAL
+            ? "fatal"
+            : level === LogLevel.ERROR
+              ? "error"
+              : level === LogLevel.WARN
+                ? "warning"
+                : "info",
+        );
 
         if (context) {
           Object.entries(context).forEach(([key, value]) => {
@@ -84,16 +90,23 @@ class Logger {
           });
 
           if (context.metadata) {
-            scope.setContext('metadata', context.metadata);
+            scope.setContext("metadata", context.metadata);
           }
         }
 
         if (error) {
           Sentry.captureException(error);
         } else {
-          Sentry.captureMessage(message, level === LogLevel.CRITICAL ? 'fatal' :
-            level === LogLevel.ERROR ? 'error' :
-              level === LogLevel.WARN ? 'warning' : 'info');
+          Sentry.captureMessage(
+            message,
+            level === LogLevel.CRITICAL
+              ? "fatal"
+              : level === LogLevel.ERROR
+                ? "error"
+                : level === LogLevel.WARN
+                  ? "warning"
+                  : "info",
+          );
         }
       });
     }
@@ -106,17 +119,17 @@ class Logger {
 
     switch (entry.level) {
       case LogLevel.DEBUG:
-        console.debug(formattedMessage, entry.error || '');
+        console.debug(formattedMessage, entry.error || "");
         break;
       case LogLevel.INFO:
-        console.info(formattedMessage, entry.error || '');
+        console.info(formattedMessage, entry.error || "");
         break;
       case LogLevel.WARN:
-        console.warn(formattedMessage, entry.error || '');
+        console.warn(formattedMessage, entry.error || "");
         break;
       case LogLevel.ERROR:
       case LogLevel.CRITICAL:
-        console.error(formattedMessage, entry.error || '');
+        console.error(formattedMessage, entry.error || "");
         break;
     }
 
@@ -143,15 +156,22 @@ class Logger {
     this.log({ level: LogLevel.CRITICAL, message, context, error });
   }
 
-  logApiError(error: unknown, context: Omit<LogContext, 'timestamp'>): void {
+  logApiError(error: unknown, context: Omit<LogContext, "timestamp">): void {
     const errorDetails = this.getErrorDetails(error);
-    this.error(`API Error: ${errorDetails.message}`, {
-      ...context,
-      timestamp: new Date().toISOString(),
-    }, error);
+    this.error(
+      `API Error: ${errorDetails.message}`,
+      {
+        ...context,
+        timestamp: new Date().toISOString(),
+      },
+      error,
+    );
   }
 
-  logUserAction(action: string, context?: Omit<LogContext, 'action' | 'timestamp'>): void {
+  logUserAction(
+    action: string,
+    context?: Omit<LogContext, "action" | "timestamp">,
+  ): void {
     this.info(`User Action: ${action}`, {
       ...context,
       action,
@@ -159,7 +179,11 @@ class Logger {
     });
   }
 
-  logPerformance(metric: string, value: number, context?: Omit<LogContext, 'timestamp'>): void {
+  logPerformance(
+    metric: string,
+    value: number,
+    context?: Omit<LogContext, "timestamp">,
+  ): void {
     this.info(`Performance: ${metric} = ${value}ms`, {
       ...context,
       timestamp: new Date().toISOString(),
@@ -167,7 +191,10 @@ class Logger {
     });
   }
 
-  logSecurityEvent(event: string, context?: Omit<LogContext, 'timestamp'>): void {
+  logSecurityEvent(
+    event: string,
+    context?: Omit<LogContext, "timestamp">,
+  ): void {
     this.warn(`Security Event: ${event}`, {
       ...context,
       timestamp: new Date().toISOString(),

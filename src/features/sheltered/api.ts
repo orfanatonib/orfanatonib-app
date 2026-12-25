@@ -34,10 +34,13 @@ export async function apiFetchShelteredList({
     ...compactFilters(filters),
   };
 
-  const { data } = await api.get<Paginated<ShelteredResponseDto>>(SHELTERED_ENDPOINT, {
-    params,
-    signal,
-  });
+  const { data } = await api.get<Paginated<ShelteredResponseDto>>(
+    SHELTERED_ENDPOINT,
+    {
+      params,
+      signal,
+    },
+  );
   return data;
 }
 
@@ -71,15 +74,22 @@ export async function apiFetchShelteredSimple(
   return data;
 }
 
-export async function apiFetchSheltered(id: string): Promise<ShelteredResponseDto> {
-  const { data } = await api.get<ShelteredResponseDto>(`${SHELTERED_ENDPOINT}/${id}`);
+export async function apiFetchSheltered(
+  id: string,
+): Promise<ShelteredResponseDto> {
+  const { data } = await api.get<ShelteredResponseDto>(
+    `${SHELTERED_ENDPOINT}/${id}`,
+  );
   return data;
 }
 
 export async function apiCreateSheltered(
   payload: CreateShelteredForm,
 ): Promise<ShelteredResponseDto> {
-  const { data } = await api.post<ShelteredResponseDto>(SHELTERED_ENDPOINT, payload);
+  const { data } = await api.post<ShelteredResponseDto>(
+    SHELTERED_ENDPOINT,
+    payload,
+  );
   return data;
 }
 

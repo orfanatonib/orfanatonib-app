@@ -1,8 +1,18 @@
-import { Box, Button, Grid, TextField, FormControlLabel, Switch, Paper, Typography, IconButton } from '@mui/material';
-import { Delete } from '@mui/icons-material';
-import ImageItem from './ImageItem';
-import { MediaItem } from 'store/slices/types';
-import { useState } from 'react';
+import {
+  Box,
+  Button,
+  Grid,
+  TextField,
+  FormControlLabel,
+  Switch,
+  Paper,
+  Typography,
+  IconButton,
+} from "@mui/material";
+import { Delete } from "@mui/icons-material";
+import ImageItem from "./ImageItem";
+import { MediaItem } from "store/slices/types";
+import { useState } from "react";
 
 interface ImageSectionProps {
   mediaItems: MediaItem[];
@@ -29,9 +39,12 @@ export default function ImageSection({
   onOpenModal,
   onRemoveSection,
 }: ImageSectionProps) {
-  const [touched, setTouched] = useState({ caption: false, description: false });
-  const isCaptionEmpty = caption.trim() === '';
-  const isDescriptionEmpty = description.trim() === '';
+  const [touched, setTouched] = useState({
+    caption: false,
+    description: false,
+  });
+  const isCaptionEmpty = caption.trim() === "";
+  const isDescriptionEmpty = description.trim() === "";
 
   return (
     <Paper
@@ -41,11 +54,18 @@ export default function ImageSection({
         mb: { xs: 2, md: 4 },
         p: { xs: 2, md: 4 },
         borderRadius: 3,
-        bgcolor: 'background.paper',
-        position: 'relative',
+        bgcolor: "background.paper",
+        position: "relative",
       }}
     >
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          mb: 3,
+        }}
+      >
         <Typography variant="h6" fontWeight="bold">
           📸 Seção de Imagens
         </Typography>
@@ -55,8 +75,8 @@ export default function ImageSection({
           color="error"
           onClick={onRemoveSection}
           sx={{
-            '&:hover': {
-              bgcolor: 'error.lighter',
+            "&:hover": {
+              bgcolor: "error.lighter",
             },
           }}
         >
@@ -75,14 +95,14 @@ export default function ImageSection({
             sx={{
               mt: 2,
               borderRadius: 2,
-              textTransform: 'none',
+              textTransform: "none",
               fontWeight: 600,
               py: 1.5,
-              '&:hover': {
-                transform: 'translateY(-2px)',
+              "&:hover": {
+                transform: "translateY(-2px)",
                 boxShadow: 3,
               },
-              transition: 'all 0.2s ease',
+              transition: "all 0.2s ease",
             }}
           >
             + Adicionar Imagem
@@ -93,36 +113,41 @@ export default function ImageSection({
           <TextField
             fullWidth
             label="Título/Legenda da seção"
-            inputProps={{ 'data-testid': 'image-section-editor-caption' }}
+            inputProps={{ "data-testid": "image-section-editor-caption" }}
             required
             value={caption}
             onChange={(e) => {
               onCaptionChange(e.target.value);
-              if (touched.caption) setTouched((prev) => ({ ...prev, caption: false }));
+              if (touched.caption)
+                setTouched((prev) => ({ ...prev, caption: false }));
             }}
             onBlur={() => setTouched((prev) => ({ ...prev, caption: true }))}
             error={touched.caption && isCaptionEmpty}
-            helperText={touched.caption && isCaptionEmpty ? 'A legenda da seção é obrigatória.' : ''}
+            helperText={
+              touched.caption && isCaptionEmpty
+                ? "A legenda da seção é obrigatória."
+                : ""
+            }
             sx={{
               mb: 2,
-              '& .MuiOutlinedInput-root': {
+              "& .MuiOutlinedInput-root": {
                 borderRadius: 2,
-                transition: 'all 0.2s ease',
-                '&:hover:not(.Mui-error)': {
-                  '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                transition: "all 0.2s ease",
+                "&:hover:not(.Mui-error)": {
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
                 },
-                '&.Mui-focused': {
-                  '& .MuiOutlinedInput-notchedOutline': {
+                "&.Mui-focused": {
+                  "& .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 },
               },
-              '& .MuiFormHelperText-root': {
+              "& .MuiFormHelperText-root": {
                 marginLeft: 0,
                 marginTop: 1,
-                fontSize: '0.75rem',
+                fontSize: "0.75rem",
               },
             }}
           />
@@ -130,38 +155,45 @@ export default function ImageSection({
           <TextField
             fullWidth
             label="Descrição da seção"
-            inputProps={{ 'data-testid': 'image-section-editor-description' }}
+            inputProps={{ "data-testid": "image-section-editor-description" }}
             required
             value={description}
             onChange={(e) => {
               onDescriptionChange(e.target.value);
-              if (touched.description) setTouched((prev) => ({ ...prev, description: false }));
+              if (touched.description)
+                setTouched((prev) => ({ ...prev, description: false }));
             }}
-            onBlur={() => setTouched((prev) => ({ ...prev, description: true }))}
+            onBlur={() =>
+              setTouched((prev) => ({ ...prev, description: true }))
+            }
             error={touched.description && isDescriptionEmpty}
-            helperText={touched.description && isDescriptionEmpty ? 'A descrição da seção é obrigatória.' : ''}
+            helperText={
+              touched.description && isDescriptionEmpty
+                ? "A descrição da seção é obrigatória."
+                : ""
+            }
             multiline
             rows={4}
             sx={{
               mb: 2,
-              '& .MuiOutlinedInput-root': {
+              "& .MuiOutlinedInput-root": {
                 borderRadius: 2,
-                transition: 'all 0.2s ease',
-                '&:hover:not(.Mui-error)': {
-                  '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'primary.main',
+                transition: "all 0.2s ease",
+                "&:hover:not(.Mui-error)": {
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "primary.main",
                   },
                 },
-                '&.Mui-focused': {
-                  '& .MuiOutlinedInput-notchedOutline': {
+                "&.Mui-focused": {
+                  "& .MuiOutlinedInput-notchedOutline": {
                     borderWidth: 2,
                   },
                 },
               },
-              '& .MuiFormHelperText-root': {
+              "& .MuiFormHelperText-root": {
                 marginLeft: 0,
                 marginTop: 1,
-                fontSize: '0.75rem',
+                fontSize: "0.75rem",
               },
             }}
           />
@@ -171,7 +203,9 @@ export default function ImageSection({
               <Switch
                 checked={isPublic}
                 onChange={(e) => onPublicChange(e.target.checked)}
-                inputProps={{ 'data-testid': 'image-section-editor-public' } as object}
+                inputProps={
+                  { "data-testid": "image-section-editor-public" } as object
+                }
               />
             }
             label="Seção pública"

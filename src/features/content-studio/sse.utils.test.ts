@@ -4,7 +4,8 @@ import { parseSseText } from "./sse.utils";
 
 describe("parseSseText", () => {
   it("lê mensagens completas e ignora comentários", () => {
-    const text = ': heartbeat\n\nevent: jobs\ndata: [{"a":1}]\n\nevent: end\ndata: {"reason":"idle"}\n\n';
+    const text =
+      ': heartbeat\n\nevent: jobs\ndata: [{"a":1}]\n\nevent: end\ndata: {"reason":"idle"}\n\n';
     const { messages, offset } = parseSseText(text, 0);
     expect(messages).toEqual([
       { event: "jobs", data: '[{"a":1}]' },
@@ -21,6 +22,8 @@ describe("parseSseText", () => {
     expect(second.messages).toEqual([{ event: "jobs", data: "[2]" }]);
   });
   it("sem event usa 'message'", () => {
-    expect(parseSseText("data: x\n\n", 0).messages).toEqual([{ event: "message", data: "x" }]);
+    expect(parseSseText("data: x\n\n", 0).messages).toEqual([
+      { event: "message", data: "x" },
+    ]);
   });
 });

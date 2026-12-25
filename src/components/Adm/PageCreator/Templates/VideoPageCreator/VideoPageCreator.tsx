@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import {
   Button,
   Dialog,
@@ -8,21 +8,21 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-} from '@mui/material';
-import { AppDispatch } from '@/store/slices';
-import { fetchRoutes } from '@/store/slices/route/routeSlice';
-import { apiSaveVideoPage } from '@/features/video-pages/api';
-import { useVideoPageById } from '@/features/video-pages/hooks';
-import { VIDEO_PAGES_LIST_PATH } from '@/features/video-pages/utils';
-import { MediaItem, MediaType, MediaUploadType } from 'store/slices/types';
-import VideoForm from './VideoForm';
-import VideoList from './VideoList';
+} from "@mui/material";
+import { AppDispatch } from "@/store/slices";
+import { fetchRoutes } from "@/store/slices/route/routeSlice";
+import { apiSaveVideoPage } from "@/features/video-pages/api";
+import { useVideoPageById } from "@/features/video-pages/hooks";
+import { VIDEO_PAGES_LIST_PATH } from "@/features/video-pages/utils";
+import { MediaItem, MediaType, MediaUploadType } from "store/slices/types";
+import VideoForm from "./VideoForm";
+import VideoList from "./VideoList";
 import {
   UPLOAD_SIMULATED_DELAY_MS,
   VIDEO_PAGE_MESSAGES,
   VIDEO_PAGE_TEST_ID,
-} from './constants';
-import { SnackbarKind, VideoFieldErrors } from './types';
+} from "./constants";
+import { SnackbarKind, VideoFieldErrors } from "./types";
 import {
   NO_VIDEO_ERRORS,
   buildVideoFormData,
@@ -30,29 +30,31 @@ import {
   validateNewVideo,
   validateVideoPage,
   videoToEditable,
-} from './utils';
-import PageFormBase from '../shared/PageFormBase';
-import PageBasicInfoSection from '../shared/PageBasicInfoSection';
-import PageFormActions from '../shared/PageFormActions';
-import PageFeedbackSnackbar from '../shared/PageFeedbackSnackbar';
-import { MediaFileKind } from '../shared/types';
-import { useMediaUpload } from '../shared/useMediaUpload';
-import { useTouchedFields } from '../shared/useTouchedFields';
+} from "./utils";
+import PageFormBase from "../shared/PageFormBase";
+import PageBasicInfoSection from "../shared/PageBasicInfoSection";
+import PageFormActions from "../shared/PageFormActions";
+import PageFeedbackSnackbar from "../shared/PageFeedbackSnackbar";
+import { MediaFileKind } from "../shared/types";
+import { useMediaUpload } from "../shared/useMediaUpload";
+import { useTouchedFields } from "../shared/useTouchedFields";
 
 interface VideoProps {
   fromTemplatePage?: boolean;
 }
 
-export default function VideoPageCreator({ fromTemplatePage = false }: VideoProps) {
+export default function VideoPageCreator({
+  fromTemplatePage = false,
+}: VideoProps) {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const [searchParams] = useSearchParams();
-  const editId = fromTemplatePage ? null : searchParams.get('id');
+  const editId = fromTemplatePage ? null : searchParams.get("id");
   const { page: videoData, error: loadError } = useVideoPageById(editId);
   const upload = useMediaUpload({ kind: MediaFileKind.VIDEO });
 
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const [videos, setVideos] = useState<MediaItem[]>([]);
   const [newVideo, setNewVideo] = useState<MediaItem>(createEmptyVideo);
@@ -61,16 +63,22 @@ export default function VideoPageCreator({ fromTemplatePage = false }: VideoProp
   const { touched, setField, touchAll } = useTouchedFields();
   const [loading, setLoading] = useState(false);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState('');
-  const [snackbarSeverity, setSnackbarSeverity] = useState<SnackbarKind>(SnackbarKind.SUCCESS);
+  const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [snackbarSeverity, setSnackbarSeverity] = useState<SnackbarKind>(
+    SnackbarKind.SUCCESS,
+  );
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [videoToDeleteIndex, setVideoToDeleteIndex] = useState<number | null>(null);
-  const [uploadProgress, setUploadProgress] = useState<Record<string, boolean>>({});
+  const [videoToDeleteIndex, setVideoToDeleteIndex] = useState<number | null>(
+    null,
+  );
+  const [uploadProgress, setUploadProgress] = useState<Record<string, boolean>>(
+    {},
+  );
 
   useEffect(() => {
     if (fromTemplatePage) {
-      setTitle('');
-      setDescription('');
+      setTitle("");
+      setDescription("");
       setVideos([]);
       setIsPublic(true);
       return;
@@ -80,14 +88,15 @@ export default function VideoPageCreator({ fromTemplatePage = false }: VideoProp
       return;
     }
     if (videoData) {
-      setTitle(videoData.title ?? '');
-      setDescription(videoData.description ?? '');
+      setTitle(videoData.title ?? "");
+      setDescription(videoData.description ?? "");
       setIsPublic(videoData.public ?? true);
       setVideos(videoData.videos.map(videoToEditable));
     }
   }, [fromTemplatePage, editId, loadError, videoData, navigate]);
 
-  const areUploadsComplete = () => Object.values(uploadProgress).every((v) => v !== false);
+  const areUploadsComplete = () =>
+    Object.values(uploadProgress).every((v) => v !== false);
 
   const notify = (message: string, kind: SnackbarKind) => {
     setSnackbarMessage(message);
@@ -118,12 +127,17 @@ export default function VideoPageCreator({ fromTemplatePage = false }: VideoProp
         fromTemplatePage,
         existingId: videoData?.id,
       });
-      const response = await apiSaveVideoPage(formData, fromTemplatePage ? undefined : videoData?.id);
+      const response = await apiSaveVideoPage(
+        formData,
+        fromTemplatePage ? undefined : videoData?.id,
+      );
 
       await dispatch(fetchRoutes());
       navigate(`/${response.route.path}`);
       notify(
-        fromTemplatePage ? VIDEO_PAGE_MESSAGES.CREATED : VIDEO_PAGE_MESSAGES.UPDATED,
+        fromTemplatePage
+          ? VIDEO_PAGE_MESSAGES.CREATED
+          : VIDEO_PAGE_MESSAGES.UPDATED,
         SnackbarKind.SUCCESS,
       );
     } catch {
@@ -149,7 +163,9 @@ export default function VideoPageCreator({ fromTemplatePage = false }: VideoProp
     };
 
     if (editingIndex !== null) {
-      setVideos((prev) => prev.map((v, i) => (i === editingIndex ? updatedVideo : v)));
+      setVideos((prev) =>
+        prev.map((v, i) => (i === editingIndex ? updatedVideo : v)),
+      );
       setEditingIndex(null);
     } else {
       setVideos((prev) => [...prev, updatedVideo]);
@@ -203,7 +219,11 @@ export default function VideoPageCreator({ fromTemplatePage = false }: VideoProp
   return (
     <PageFormBase
       testId={VIDEO_PAGE_TEST_ID}
-      heading={fromTemplatePage ? VIDEO_PAGE_MESSAGES.CREATE_HEADING : VIDEO_PAGE_MESSAGES.EDIT_HEADING}
+      heading={
+        fromTemplatePage
+          ? VIDEO_PAGE_MESSAGES.CREATE_HEADING
+          : VIDEO_PAGE_MESSAGES.EDIT_HEADING
+      }
       onBack={() => navigate(-1)}
     >
       <PageBasicInfoSection
@@ -250,11 +270,16 @@ export default function VideoPageCreator({ fromTemplatePage = false }: VideoProp
         onSave={handleSavePage}
       />
 
-      <Dialog data-testid={`${VIDEO_PAGE_TEST_ID}-delete-dialog`} open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
+      <Dialog
+        data-testid={`${VIDEO_PAGE_TEST_ID}-delete-dialog`}
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+      >
         <DialogTitle>Confirmar Exclusão</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Tem certeza que deseja excluir este vídeo? Esta ação não pode ser desfeita.
+            Tem certeza que deseja excluir este vídeo? Esta ação não pode ser
+            desfeita.
           </DialogContentText>
         </DialogContent>
         <DialogActions>

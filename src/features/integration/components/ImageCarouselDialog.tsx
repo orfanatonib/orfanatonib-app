@@ -10,7 +10,14 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-import { Close as CloseIcon, NavigateBefore, NavigateNext, RotateRight as RotateRightIcon, ZoomIn as ZoomInIcon, ZoomOut as ZoomOutIcon } from "@mui/icons-material";
+import {
+  Close as CloseIcon,
+  NavigateBefore,
+  NavigateNext,
+  RotateRight as RotateRightIcon,
+  ZoomIn as ZoomInIcon,
+  ZoomOut as ZoomOutIcon,
+} from "@mui/icons-material";
 
 export interface CarouselImage {
   url: string;
@@ -33,7 +40,7 @@ export default function ImageCarouselDialog({
   startIndex = 0,
 }: ImageCarouselDialogProps) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [activeStep, setActiveStep] = React.useState(startIndex);
   const [rotation, setRotation] = React.useState(0);
   const [scale, setScale] = React.useState(1);
@@ -88,7 +95,9 @@ export default function ImageCarouselDialog({
   };
 
   const handleBack = () => {
-    setActiveStep((prevActiveStep) => (prevActiveStep - 1 + maxSteps) % maxSteps);
+    setActiveStep(
+      (prevActiveStep) => (prevActiveStep - 1 + maxSteps) % maxSteps,
+    );
     setRotation(0);
     setScale(1);
   };
@@ -124,7 +133,14 @@ export default function ImageCarouselDialog({
         },
       }}
     >
-      <DialogContent sx={{ p: 0, position: "relative", bgcolor: "black", overflow: scale > 1 ? "auto" : "hidden" }}>
+      <DialogContent
+        sx={{
+          p: 0,
+          position: "relative",
+          bgcolor: "black",
+          overflow: scale > 1 ? "auto" : "hidden",
+        }}
+      >
         <IconButton
           onClick={onClose}
           sx={{
@@ -142,7 +158,16 @@ export default function ImageCarouselDialog({
           <CloseIcon />
         </IconButton>
 
-        <Box sx={{ position: "absolute", right: 72, top: 16, display: "flex", gap: 1, zIndex: 10 }}>
+        <Box
+          sx={{
+            position: "absolute",
+            right: 72,
+            top: 16,
+            display: "flex",
+            gap: 1,
+            zIndex: 10,
+          }}
+        >
           <IconButton
             onClick={handleZoomOut}
             disabled={scale <= 1}
@@ -155,7 +180,7 @@ export default function ImageCarouselDialog({
               "&.Mui-disabled": {
                 color: "rgba(255, 255, 255, 0.3)",
                 bgcolor: "rgba(0, 0, 0, 0.3)",
-              }
+              },
             }}
           >
             <ZoomOutIcon />
@@ -173,7 +198,7 @@ export default function ImageCarouselDialog({
               "&.Mui-disabled": {
                 color: "rgba(255, 255, 255, 0.3)",
                 bgcolor: "rgba(0, 0, 0, 0.3)",
-              }
+              },
             }}
           >
             <ZoomInIcon />
@@ -193,7 +218,6 @@ export default function ImageCarouselDialog({
           </IconButton>
         </Box>
 
-
         <Box
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
@@ -205,7 +229,7 @@ export default function ImageCarouselDialog({
             minHeight: isMobile ? "100vh" : "60vh",
             height: isMobile ? "100%" : "auto",
             position: "relative",
-            width: '100%',
+            width: "100%",
           }}
         >
           {maxSteps > 1 && (
@@ -241,11 +265,10 @@ export default function ImageCarouselDialog({
               transition: "transform 0.3s ease",
             }}
             onError={(e) => {
-              e.currentTarget.src = import.meta.env.VITE_SHELTER_FALLBACK_IMAGE_URL || "";
+              e.currentTarget.src =
+                import.meta.env.VITE_SHELTER_FALLBACK_IMAGE_URL || "";
             }}
           />
-
-
 
           {maxSteps > 1 && (
             <IconButton
@@ -265,7 +288,6 @@ export default function ImageCarouselDialog({
             </IconButton>
           )}
         </Box>
-
 
         {!isMobile && (
           <Paper
@@ -287,7 +309,8 @@ export default function ImageCarouselDialog({
                 </Typography>
               )}
               <Typography variant="body2" sx={{ opacity: 0.8 }}>
-                {images[activeStep].title || `Foto ${activeStep + 1} de ${maxSteps}`}
+                {images[activeStep].title ||
+                  `Foto ${activeStep + 1} de ${maxSteps}`}
               </Typography>
             </Box>
 

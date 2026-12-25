@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { Alert, Button, CircularProgress, Paper, Stack } from '@mui/material';
-import { LightbulbOutlined as LightbulbIcon } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
-import type { IdeasSection } from '@/store/slices/ideas/ideasSlice';
-import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
-import { MEMBER_AREA_HOME_PATH, MEMBER_CARD_SX } from '@/pages/MemberArea/constants/navigation';
+import { useEffect, useRef, useState } from "react";
+import { Alert, Button, CircularProgress, Paper, Stack } from "@mui/material";
+import { LightbulbOutlined as LightbulbIcon } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
+import type { IdeasSection } from "@/store/slices/ideas/ideasSlice";
+import { useUnsavedChangesGuard } from "@/hooks/useUnsavedChangesGuard";
+import {
+  MEMBER_AREA_HOME_PATH,
+  MEMBER_CARD_SX,
+} from "@/pages/MemberArea/constants/navigation";
 import {
   IDEA_DRAFT_ISSUE_MESSAGES,
   IDEA_SHARE_COPY,
@@ -14,34 +17,44 @@ import {
   ideasSectionErrorMessage,
   isDraftDirty,
   validateIdeaDraft,
-} from '@/features/ideas-sections';
-import { IdeasMaterialSectionUser } from '../IdeasMaterialPageCreator/IdeasMaterialSectionUser';
-import PageFeedbackSnackbar from '../shared/PageFeedbackSnackbar';
-import type { FeedbackSeverity } from '../shared/types';
+} from "@/features/ideas-sections";
+import { IdeasMaterialSectionUser } from "../IdeasMaterialPageCreator/IdeasMaterialSectionUser";
+import PageFeedbackSnackbar from "../shared/PageFeedbackSnackbar";
+import type { FeedbackSeverity } from "../shared/types";
 import {
   CLOSED_FEEDBACK,
   EMPTY_IDEA_SECTION,
   IDEA_MEDIA_STATUS_SEVERITY,
   IDEA_SHARE_TEST_IDS,
   MIN_TOUCH_TARGET_PX,
-} from './constants';
-import type { IdeaFeedbackState } from './types';
-import { buildMemberIdeaFormData, getIdeaMediaStatus, getIdeaMediaStatusMessage } from './utils';
+} from "./constants";
+import type { IdeaFeedbackState } from "./types";
+import {
+  buildMemberIdeaFormData,
+  getIdeaMediaStatus,
+  getIdeaMediaStatusMessage,
+} from "./utils";
 
 export function IdeasSectionUserCreator() {
   const navigate = useNavigate();
 
-  const [sectionData, setSectionData] = useState<IdeasSection>(EMPTY_IDEA_SECTION);
+  const [sectionData, setSectionData] =
+    useState<IdeasSection>(EMPTY_IDEA_SECTION);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<IdeaFeedbackState>(CLOSED_FEEDBACK);
-  const redirectTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const redirectTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
 
   useEffect(() => () => clearTimeout(redirectTimer.current), []);
 
   useUnsavedChangesGuard(isDraftDirty(sectionData, EMPTY_IDEA_SECTION));
 
   const sendableMediaCount = getSendableMedias(sectionData.medias).length;
-  const mediaStatus = getIdeaMediaStatus(sendableMediaCount, sectionData.medias.length);
+  const mediaStatus = getIdeaMediaStatus(
+    sendableMediaCount,
+    sectionData.medias.length,
+  );
 
   const showMessage = (message: string, severity: FeedbackSeverity) =>
     setFeedback({ open: true, message, severity });
@@ -53,7 +66,7 @@ export function IdeasSectionUserCreator() {
   const handleShareIdea = async () => {
     const issue = validateIdeaDraft(sectionData);
     if (issue) {
-      showMessage(IDEA_DRAFT_ISSUE_MESSAGES[issue], 'error');
+      showMessage(IDEA_DRAFT_ISSUE_MESSAGES[issue], "error");
       return;
     }
 
@@ -63,10 +76,16 @@ export function IdeasSectionUserCreator() {
       await createIdeasSection(buildMemberIdeaFormData(sectionData));
 
       setSectionData(EMPTY_IDEA_SECTION);
-      showMessage(IDEA_SHARE_COPY.SUCCESS, 'success');
-      redirectTimer.current = setTimeout(() => navigate(MEMBER_AREA_HOME_PATH), IDEA_SHARE_REDIRECT_DELAY_MS);
+      showMessage(IDEA_SHARE_COPY.SUCCESS, "success");
+      redirectTimer.current = setTimeout(
+        () => navigate(MEMBER_AREA_HOME_PATH),
+        IDEA_SHARE_REDIRECT_DELAY_MS,
+      );
     } catch (error: unknown) {
-      showMessage(ideasSectionErrorMessage(error, IDEA_SHARE_COPY.FAILURE), 'error');
+      showMessage(
+        ideasSectionErrorMessage(error, IDEA_SHARE_COPY.FAILURE),
+        "error",
+      );
     } finally {
       setLoading(false);
     }
@@ -79,7 +98,10 @@ export function IdeasSectionUserCreator() {
         elevation={0}
         sx={MEMBER_CARD_SX}
       >
-        <IdeasMaterialSectionUser section={sectionData} onUpdate={setSectionData} />
+        <IdeasMaterialSectionUser
+          section={sectionData}
+          onUpdate={setSectionData}
+        />
       </Paper>
 
       <Paper
@@ -87,10 +109,10 @@ export function IdeasSectionUserCreator() {
         elevation={0}
         sx={{
           ...MEMBER_CARD_SX,
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          alignItems: { xs: 'stretch', sm: 'center' },
-          justifyContent: 'space-between',
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          alignItems: { xs: "stretch", sm: "center" },
+          justifyContent: "space-between",
           gap: 2,
         }}
       >
@@ -103,14 +125,18 @@ export function IdeasSectionUserCreator() {
           {getIdeaMediaStatusMessage(mediaStatus, sendableMediaCount)}
         </Alert>
 
-        <Stack direction={{ xs: 'column-reverse', sm: 'row' }} spacing={1.5}>
+        <Stack direction={{ xs: "column-reverse", sm: "row" }} spacing={1.5}>
           <Button
             data-testid={IDEA_SHARE_TEST_IDS.CANCEL}
             variant="outlined"
             color="inherit"
             onClick={handleCancel}
             disabled={loading}
-            sx={{ minHeight: MIN_TOUCH_TARGET_PX, textTransform: 'none', fontWeight: 600 }}
+            sx={{
+              minHeight: MIN_TOUCH_TARGET_PX,
+              textTransform: "none",
+              fontWeight: 600,
+            }}
           >
             {IDEA_SHARE_COPY.CANCEL}
           </Button>
@@ -119,8 +145,19 @@ export function IdeasSectionUserCreator() {
             variant="contained"
             onClick={handleShareIdea}
             disabled={loading}
-            startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <LightbulbIcon />}
-            sx={{ minHeight: MIN_TOUCH_TARGET_PX, px: 3, textTransform: 'none', fontWeight: 700 }}
+            startIcon={
+              loading ? (
+                <CircularProgress size={18} color="inherit" />
+              ) : (
+                <LightbulbIcon />
+              )
+            }
+            sx={{
+              minHeight: MIN_TOUCH_TARGET_PX,
+              px: 3,
+              textTransform: "none",
+              fontWeight: 700,
+            }}
           >
             {loading ? IDEA_SHARE_COPY.SUBMITTING : IDEA_SHARE_COPY.SUBMIT}
           </Button>

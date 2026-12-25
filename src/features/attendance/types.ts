@@ -1,11 +1,11 @@
 export enum AttendanceType {
-  PRESENT = 'present',
-  ABSENT = 'absent',
+  PRESENT = "present",
+  ABSENT = "absent",
 }
 
 export enum EventCategory {
-  VISIT = 'visit',
-  MEETING = 'meeting',
+  VISIT = "visit",
+  MEETING = "meeting",
 }
 
 export interface ScheduleDates {
@@ -79,7 +79,7 @@ export interface PendingMemberDto {
   memberId: string;
   memberName: string;
   memberEmail: string;
-  role: 'member';
+  role: "member";
 }
 
 export interface PendingForLeaderDto {
@@ -154,7 +154,7 @@ export interface TeamMemberDto {
   id: string;
   name: string;
   email?: string;
-  role?: 'leader' | 'member';
+  role?: "leader" | "member";
 }
 
 export interface TeamMembersResponse {
@@ -183,10 +183,10 @@ export type SheltersTeamsMembersResponse = ShelterWithTeamsDto[];
 export interface DrillDownState {
   selectedShelter: ShelterWithTeamsDto | null;
   selectedTeam: TeamWithMembersDto | null;
-  viewMode: 'shelters' | 'team-members' | 'team-attendance';
+  viewMode: "shelters" | "team-members" | "team-attendance";
 }
 
-export type AttendanceMode = 'list' | 'register' | null;
+export type AttendanceMode = "list" | "register" | null;
 
 export interface AttendanceStatsDto {
   totalEvents: number;
@@ -213,8 +213,6 @@ export interface TeamScheduleDto extends ScheduleDates {
   attendanceCount?: number;
   totalMembers?: number;
 }
-
-
 
 export interface ScheduleWithAttendanceDto {
   scheduleId: string;
@@ -272,8 +270,8 @@ export interface PeriodQuery {
   endDate?: string;
 }
 
-export type AttendanceSortField = 'createdAt' | 'visitDate' | 'meetingDate';
-export type AttendanceSortOrder = 'asc' | 'desc';
+export type AttendanceSortField = "createdAt" | "visitDate" | "meetingDate";
+export type AttendanceSortOrder = "asc" | "desc";
 
 /**
  * Ordenação aceita apenas pela listagem de lançamentos. Os encontros de uma
@@ -301,7 +299,7 @@ export interface AttendanceFiltersQuery extends PeriodQuery, SortQuery {
   category?: EventCategory;
 }
 
-export type ScheduleType = 'visit' | 'meeting';
+export type ScheduleType = "visit" | "meeting";
 
 export interface ValidationResult {
   isValid: boolean;
@@ -319,5 +317,5 @@ export interface LoadingState {
 }
 
 export interface AttendanceFormState extends LoadingState {
-  feedback: { status: 'success' | 'error'; message: string } | null;
+  feedback: { status: "success" | "error"; message: string } | null;
 }

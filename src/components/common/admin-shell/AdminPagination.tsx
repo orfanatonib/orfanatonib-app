@@ -1,9 +1,13 @@
-import { Box, Pagination, Typography } from '@mui/material';
-import type { AdminPaginationProps } from './types';
+import { Box, Pagination, Typography } from "@mui/material";
+import type { AdminPaginationProps } from "./types";
 
 /** Resumo "1–12 de 30"; sem itens, "0 itens". */
-export function paginationSummary(page: number, pageSize: number, total: number): string {
-  if (total === 0) return '0 itens';
+export function paginationSummary(
+  page: number,
+  pageSize: number,
+  total: number,
+): string {
+  if (total === 0) return "0 itens";
   const first = (page - 1) * pageSize + 1;
   const last = Math.min(total, page * pageSize);
   return `${first}–${last} de ${total}`;
@@ -25,14 +29,18 @@ export default function AdminPagination({
       sx={{
         mt: 3,
         minHeight: 44,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
         gap: 1,
       }}
     >
-      <Typography data-testid={`${root}-summary`} variant="body2" color="text.secondary">
+      <Typography
+        data-testid={`${root}-summary`}
+        variant="body2"
+        color="text.secondary"
+      >
         {paginationSummary(page, pageSize, total)}
       </Typography>
       <Pagination
@@ -47,10 +55,10 @@ export default function AdminPagination({
         showFirstButton
         showLastButton
         getItemAriaLabel={(type, itemPage) => {
-          if (type === 'previous') return 'Página anterior';
-          if (type === 'next') return 'Próxima página';
-          if (type === 'first') return 'Primeira página';
-          if (type === 'last') return 'Última página';
+          if (type === "previous") return "Página anterior";
+          if (type === "next") return "Próxima página";
+          if (type === "first") return "Primeira página";
+          if (type === "last") return "Última página";
           return `Ir para a página ${itemPage}`;
         }}
         data-testid={`${root}-pages`}

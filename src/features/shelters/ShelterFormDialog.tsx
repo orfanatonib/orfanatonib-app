@@ -1,14 +1,26 @@
 import { useState, useEffect } from "react";
 import {
-  Dialog, DialogTitle, DialogContent, DialogActions, Button, Grid, Divider,
-  Typography, Alert, TextField,
-  useTheme, useMediaQuery
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Grid,
+  Divider,
+  Typography,
+  Alert,
+  TextField,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import CircularProgress from "@mui/material/CircularProgress";
 import AddressFields from "./form/AddressFields";
 import ShelterMediaForm from "./form/ShelterMediaForm";
 import {
-  LeaderOption, CreateShelterForm, EditShelterForm, MemberOption
+  LeaderOption,
+  CreateShelterForm,
+  EditShelterForm,
+  MemberOption,
 } from "./types";
 
 type Props = {
@@ -25,14 +37,20 @@ type Props = {
 };
 
 export default function ShelterFormDialog({
-  mode, open, value, onChange, onCancel, onSubmit,
-  error, loading,
+  mode,
+  open,
+  value,
+  onChange,
+  onCancel,
+  onSubmit,
+  error,
+  loading,
 }: Props) {
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   const isCreate = mode === "create";
 
-  const [uploadType] = useState<"upload">("upload"); 
+  const [uploadType] = useState<"upload">("upload");
   const [file, setFile] = useState<File | null>(null);
 
   useEffect(() => {
@@ -42,17 +60,19 @@ export default function ShelterFormDialog({
   const updateMediaItem = (newFile?: File | null) => {
     if (!value) return;
 
-    const mediaItem = (newFile) ? {
-      title: "Foto do Abrigo",
-      description: "Imagem do abrigo",
-      uploadType,
-      url: "",
-    } : undefined;
+    const mediaItem = newFile
+      ? {
+          title: "Foto do Abrigo",
+          description: "Imagem do abrigo",
+          uploadType,
+          url: "",
+        }
+      : undefined;
 
     onChange({
       ...value,
       mediaItem,
-      file: newFile !== undefined ? (newFile || undefined) : (file || undefined),
+      file: newFile !== undefined ? newFile || undefined : file || undefined,
     });
   };
 
@@ -68,9 +88,9 @@ export default function ShelterFormDialog({
 
   if (!value) return null;
 
-  const name = (value).name ?? "";
-  const description = (value).description ?? "";
-  const teamsQuantity = (value).teamsQuantity ?? 1;
+  const name = value.name ?? "";
+  const description = value.description ?? "";
+  const teamsQuantity = value.teamsQuantity ?? 1;
 
   return (
     <Dialog
@@ -89,7 +109,11 @@ export default function ShelterFormDialog({
       <DialogTitle>{isCreate ? "Criar Abrigo" : "Editar Abrigo"}</DialogTitle>
 
       <DialogContent dividers sx={{ p: { xs: 2, md: 3 } }}>
-        {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+        {error && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {error}
+          </Alert>
+        )}
 
         <Grid container spacing={2}>
           <Grid item xs={12}>
@@ -112,7 +136,9 @@ export default function ShelterFormDialog({
               multiline
               rows={3}
               value={description}
-              onChange={(e) => onChange({ ...value, description: e.target.value })}
+              onChange={(e) =>
+                onChange({ ...value, description: e.target.value })
+              }
               placeholder="Descrição do abrigo, missão, objetivos..."
             />
           </Grid>
@@ -135,14 +161,31 @@ export default function ShelterFormDialog({
           </Grid>
 
           <Grid item xs={12}>
-            <Typography variant="subtitle1" fontWeight={700}>Endereço</Typography>
+            <Typography variant="subtitle1" fontWeight={700}>
+              Endereço
+            </Typography>
           </Grid>
           <AddressFields
-            value={(value).address ?? {}}
-            onChange={(addr) => onChange({ ...value, address: { street: "", district: "", city: "", state: "", postalCode: "", ...value.address, ...addr } })}
+            value={value.address ?? {}}
+            onChange={(addr) =>
+              onChange({
+                ...value,
+                address: {
+                  street: "",
+                  district: "",
+                  city: "",
+                  state: "",
+                  postalCode: "",
+                  ...value.address,
+                  ...addr,
+                },
+              })
+            }
           />
 
-          <Grid item xs={12}><Divider /></Grid>
+          <Grid item xs={12}>
+            <Divider />
+          </Grid>
 
           <ShelterMediaForm
             file={file}

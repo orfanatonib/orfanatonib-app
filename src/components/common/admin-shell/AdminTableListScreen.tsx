@@ -1,12 +1,12 @@
-import { useMediaQuery, useTheme } from '@mui/material';
-import AdminPageShell from './AdminPageShell';
-import AdminListToolbar from './AdminListToolbar';
-import AdminListContent from './AdminListContent';
-import AdminPagination from './AdminPagination';
-import AdminCardGrid from './AdminCardGrid';
-import AdminDataTable from './AdminDataTable';
-import { ADMIN_SORT_FILTER_KEY } from './constants';
-import type { AdminTableListScreenProps } from './types';
+import { useMediaQuery, useTheme } from "@mui/material";
+import AdminPageShell from "./AdminPageShell";
+import AdminListToolbar from "./AdminListToolbar";
+import AdminListContent from "./AdminListContent";
+import AdminPagination from "./AdminPagination";
+import AdminCardGrid from "./AdminCardGrid";
+import AdminDataTable from "./AdminDataTable";
+import { ADMIN_SORT_FILTER_KEY } from "./constants";
+import type { AdminTableListScreenProps } from "./types";
 
 /**
  * Padrão 1 das telas administrativas: toolbar + TABELA com ordenação no cabeçalho no desktop;
@@ -29,15 +29,23 @@ export default function AdminTableListScreen<TItem>({
   primaryAction,
   headerActions,
   overlays,
-  cardsBelow = 'md',
+  cardsBelow = "md",
 }: AdminTableListScreenProps<TItem>) {
   const theme = useTheme();
-  const asCards = useMediaQuery(theme.breakpoints.down(cardsBelow), { noSsr: true });
+  const asCards = useMediaQuery(theme.breakpoints.down(cardsBelow), {
+    noSsr: true,
+  });
   // No desktop a ordenação é pelo cabeçalho da tabela; o seletor só existe no mobile.
-  const toolbarFields = asCards ? fields : fields.filter((field) => field.key !== ADMIN_SORT_FILTER_KEY);
+  const toolbarFields = asCards
+    ? fields
+    : fields.filter((field) => field.key !== ADMIN_SORT_FILTER_KEY);
 
   return (
-    <AdminPageShell testId={`${testIdPrefix}-manager`} title={title} actions={headerActions}>
+    <AdminPageShell
+      testId={`${testIdPrefix}-manager`}
+      title={title}
+      actions={headerActions}
+    >
       <AdminListToolbar
         testIdPrefix={testIdPrefix}
         searchLabel={searchLabel}
@@ -69,7 +77,7 @@ export default function AdminTableListScreen<TItem>({
         {asCards ? (
           <AdminCardGrid testId={`${testIdPrefix}-cards`}>
             {list.items.map((item) => (
-              <div key={rowKey(item)} style={{ width: '100%' }}>
+              <div key={rowKey(item)} style={{ width: "100%" }}>
                 {renderCard(item)}
               </div>
             ))}

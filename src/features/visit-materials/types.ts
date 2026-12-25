@@ -3,11 +3,11 @@ import {
   MediaPlatform,
   MediaType,
   MediaUploadType,
-} from '@/store/slices/types';
+} from "@/store/slices/types";
 
 export enum TestamentType {
-  OLD_TESTAMENT = 'OLD_TESTAMENT',
-  NEW_TESTAMENT = 'NEW_TESTAMENT',
+  OLD_TESTAMENT = "OLD_TESTAMENT",
+  NEW_TESTAMENT = "NEW_TESTAMENT",
 }
 
 /**
@@ -15,11 +15,11 @@ export enum TestamentType {
  * que se cria à mão); as demais são seções por faixa etária e espelham o enum da API.
  */
 export enum VisitMaterialCategory {
-  GENERAL = 'GENERAL',
-  BABY = 'BABY',
-  CHILD = 'CHILD',
-  TEEN = 'TEEN',
-  ADULT = 'ADULT',
+  GENERAL = "GENERAL",
+  BABY = "BABY",
+  CHILD = "CHILD",
+  TEEN = "TEEN",
+  ADULT = "ADULT",
 }
 
 /** Categorias que existem como seção na API (tudo menos `GENERAL`). */
@@ -29,21 +29,21 @@ export type VisitMaterialSectionCategory = Exclude<
 >;
 
 export enum VisitMaterialListTab {
-  ALL = 'ALL',
+  ALL = "ALL",
   OLD_TESTAMENT = TestamentType.OLD_TESTAMENT,
   NEW_TESTAMENT = TestamentType.NEW_TESTAMENT,
 }
 
 export enum VisitMaterialMediaSection {
-  VIDEOS = 'videos',
-  DOCUMENTS = 'documents',
-  IMAGES = 'images',
-  AUDIOS = 'audios',
+  VIDEOS = "videos",
+  DOCUMENTS = "documents",
+  IMAGES = "images",
+  AUDIOS = "audios",
 }
 
 export enum VisitMaterialMutation {
-  DELETE = 'delete',
-  SET_CURRENT = 'set-current',
+  DELETE = "delete",
+  SET_CURRENT = "set-current",
 }
 
 export interface VisitMaterialRouteResponseDto {
@@ -181,7 +181,9 @@ export interface VisitMaterialFormValues {
   images: MediaItem[];
   audios: MediaItem[];
   /** Seções por categoria (as faixas etárias); as mídias do Geral continuam nas listas acima. */
-  sections?: Partial<Record<VisitMaterialSectionCategory, VisitMaterialCategoryDraft>>;
+  sections?: Partial<
+    Record<VisitMaterialSectionCategory, VisitMaterialCategoryDraft>
+  >;
 }
 
 export interface VisitMaterialPageCreatorProps {
@@ -197,7 +199,7 @@ export interface VisitMaterialFormErrors {
 export interface VisitMaterialSnackbarState {
   open: boolean;
   message: string;
-  severity: 'success' | 'error';
+  severity: "success" | "error";
 }
 
 export interface VisitMaterialMediaSectionView {

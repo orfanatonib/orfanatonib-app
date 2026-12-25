@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Button,
   Dialog,
@@ -6,7 +6,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-} from '@mui/material';
+} from "@mui/material";
 
 interface Props {
   open: boolean;
@@ -41,7 +41,7 @@ export const PromptResetDialog: React.FC<Props> = ({
         sx: {
           borderRadius: { xs: 2, sm: 3 },
           m: { xs: 1.5, sm: 4 },
-          width: { xs: 'calc(100% - 24px)', sm: '100%' },
+          width: { xs: "calc(100% - 24px)", sm: "100%" },
         },
       },
     }}
@@ -51,8 +51,9 @@ export const PromptResetDialog: React.FC<Props> = ({
     </DialogTitle>
     <DialogContent>
       <DialogContentText color="text.secondary">
-        A sua orientação para <strong>{stageLabel}</strong> será removida, e as suas próximas
-        gerações desta etapa usarão só as regras oficiais. Isso não afeta os outros administradores.
+        A sua orientação para <strong>{stageLabel}</strong> será removida, e as
+        suas próximas gerações desta etapa usarão só as regras oficiais. Isso
+        não afeta os outros administradores.
       </DialogContentText>
       {hasUnsavedText && (
         <DialogContentText
@@ -60,7 +61,8 @@ export const PromptResetDialog: React.FC<Props> = ({
           color="warning.main"
           sx={{ mt: 1.5, fontWeight: 600 }}
         >
-          O texto que você digitou e ainda não salvou nesta etapa também será descartado.
+          O texto que você digitou e ainda não salvou nesta etapa também será
+          descartado.
         </DialogContentText>
       )}
     </DialogContent>
@@ -68,12 +70,22 @@ export const PromptResetDialog: React.FC<Props> = ({
       sx={{
         px: { xs: 2, sm: 3 },
         pb: 2,
-        flexDirection: { xs: 'column-reverse', sm: 'row' },
-        '& > :not(style) ~ :not(style)': { ml: { xs: 0, sm: 1 }, mt: { xs: 1, sm: 0 } },
-        '& .MuiButton-root': { width: { xs: '100%', sm: 'auto' }, minHeight: 44 },
+        flexDirection: { xs: "column-reverse", sm: "row" },
+        "& > :not(style) ~ :not(style)": {
+          ml: { xs: 0, sm: 1 },
+          mt: { xs: 1, sm: 0 },
+        },
+        "& .MuiButton-root": {
+          width: { xs: "100%", sm: "auto" },
+          minHeight: 44,
+        },
       }}
     >
-      <Button disabled={pending} onClick={onCancel} sx={{ borderRadius: 2, fontWeight: 600, textTransform: 'none' }}>
+      <Button
+        disabled={pending}
+        onClick={onCancel}
+        sx={{ borderRadius: 2, fontWeight: 600, textTransform: "none" }}
+      >
         Cancelar
       </Button>
       <Button
@@ -82,9 +94,9 @@ export const PromptResetDialog: React.FC<Props> = ({
         variant="contained"
         onClick={onConfirm}
         disabled={pending}
-        sx={{ borderRadius: 2, fontWeight: 700, textTransform: 'none' }}
+        sx={{ borderRadius: 2, fontWeight: 700, textTransform: "none" }}
       >
-        {pending ? 'Removendo…' : 'Voltar ao padrão'}
+        {pending ? "Removendo…" : "Voltar ao padrão"}
       </Button>
     </DialogActions>
   </Dialog>

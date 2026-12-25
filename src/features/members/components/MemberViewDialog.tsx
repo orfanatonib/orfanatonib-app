@@ -13,7 +13,13 @@ import {
   Box,
   Paper,
 } from "@mui/material";
-import { Edit as EditIcon, Person as PersonIcon, Home as HomeIcon, Groups as GroupsIcon, SupervisorAccount as SupervisorIcon } from "@mui/icons-material";
+import {
+  Edit as EditIcon,
+  Person as PersonIcon,
+  Home as HomeIcon,
+  Groups as GroupsIcon,
+  SupervisorAccount as SupervisorIcon,
+} from "@mui/icons-material";
 import ImagePreviewDialog from "@/components/common/ImagePreviewDialog";
 import { MemberProfile } from "../types";
 import { fmtDate } from "@/utils/dateUtils";
@@ -33,7 +39,9 @@ type Props = {
 export default function MemberViewDialog({ open, member, onClose }: Props) {
   const { user } = useSelector((state: RootState) => state.auth);
   const navigate = useNavigate();
-  const shelterManagementEnabled = useIsFeatureEnabled(FeatureFlagKeys.SHELTER_MANAGEMENT);
+  const shelterManagementEnabled = useIsFeatureEnabled(
+    FeatureFlagKeys.SHELTER_MANAGEMENT,
+  );
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   // const [teamManagementOpen, setTeamManagementOpen] = React.useState(false); // No longer needed
 
@@ -52,45 +60,73 @@ export default function MemberViewDialog({ open, member, onClose }: Props) {
         onClose={onClose}
         maxWidth="sm"
         fullWidth
-        PaperProps={{
-          "data-testid": "member-view-dialog",
-        } as React.HTMLAttributes<HTMLDivElement>}
+        PaperProps={
+          {
+            "data-testid": "member-view-dialog",
+          } as React.HTMLAttributes<HTMLDivElement>
+        }
       >
-        <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="h6" fontWeight="bold">Detalhes do Membro</Typography>
-          {shelterId && user?.role === UserRole.ADMIN && shelterManagementEnabled && (
-            <Button
-              startIcon={<EditIcon />}
-              size="small"
-              variant="outlined"
-              onClick={() => {
-                onClose();
-                navigate(`/adm/abrigos/${shelterId}/edit`);
-              }}
-              sx={{ borderRadius: 2, textTransform: 'none' }}
-            >
-              Gerenciar Equipe
-            </Button>
-          )}
+        <DialogTitle
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Typography variant="h6" fontWeight="bold">
+            Detalhes do Membro
+          </Typography>
+          {shelterId &&
+            user?.role === UserRole.ADMIN &&
+            shelterManagementEnabled && (
+              <Button
+                startIcon={<EditIcon />}
+                size="small"
+                variant="outlined"
+                onClick={() => {
+                  onClose();
+                  navigate(`/adm/abrigos/${shelterId}/edit`);
+                }}
+                sx={{ borderRadius: 2, textTransform: "none" }}
+              >
+                Gerenciar Equipe
+              </Button>
+            )}
         </DialogTitle>
 
         <DialogContent dividers sx={{ p: 0 }}>
-          <Box sx={{ p: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', bgcolor: 'grey.50' }}>
+          <Box
+            sx={{
+              p: 3,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              bgcolor: "grey.50",
+            }}
+          >
             <Avatar
               src={member.user.imageProfile?.url}
-              onClick={() => member.user.imageProfile?.url && setPreviewImage(member.user.imageProfile.url)}
+              onClick={() =>
+                member.user.imageProfile?.url &&
+                setPreviewImage(member.user.imageProfile.url)
+              }
               sx={{
                 width: 80,
                 height: 80,
                 mb: 2,
-                bgcolor: 'primary.main',
-                fontSize: '2rem',
-                cursor: member.user.imageProfile?.url ? 'pointer' : 'default',
+                bgcolor: "primary.main",
+                fontSize: "2rem",
+                cursor: member.user.imageProfile?.url ? "pointer" : "default",
               }}
             >
               {member.user.name?.[0]?.toUpperCase() || <PersonIcon />}
             </Avatar>
-            <Typography variant="h5" align="center" gutterBottom fontWeight="bold">
+            <Typography
+              variant="h5"
+              align="center"
+              gutterBottom
+              fontWeight="bold"
+            >
               {member.user.name || "—"}
             </Typography>
             <Typography variant="body1" color="text.secondary" align="center">
@@ -99,19 +135,39 @@ export default function MemberViewDialog({ open, member, onClose }: Props) {
           </Box>
 
           <Box sx={{ p: 3 }}>
-            <Typography variant="subtitle2" color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 1, mb: 2, fontWeight: 'bold' }}>
+            <Typography
+              variant="subtitle2"
+              color="text.secondary"
+              sx={{
+                textTransform: "uppercase",
+                letterSpacing: 1,
+                mb: 2,
+                fontWeight: "bold",
+              }}
+            >
               Vínculo com Abrigo
             </Typography>
 
             <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
               <Stack spacing={2}>
                 <Box display="flex" alignItems="center" gap={2}>
-                  <Avatar sx={{ bgcolor: 'secondary.light', color: 'secondary.dark', width: 32, height: 32 }}>
+                  <Avatar
+                    sx={{
+                      bgcolor: "secondary.light",
+                      color: "secondary.dark",
+                      width: 32,
+                      height: 32,
+                    }}
+                  >
                     <HomeIcon fontSize="small" />
                   </Avatar>
                   <Box flex={1}>
-                    <Typography variant="caption" color="text.secondary">Abrigo</Typography>
-                    <Typography variant="body1" fontWeight={500}>{shelterName || "Não vinculado"}</Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Abrigo
+                    </Typography>
+                    <Typography variant="body1" fontWeight={500}>
+                      {shelterName || "Não vinculado"}
+                    </Typography>
                   </Box>
                 </Box>
 
@@ -119,11 +175,20 @@ export default function MemberViewDialog({ open, member, onClose }: Props) {
                   <>
                     <Divider flexItem />
                     <Box display="flex" alignItems="center" gap={2}>
-                      <Avatar sx={{ bgcolor: 'info.light', color: 'info.dark', width: 32, height: 32 }}>
+                      <Avatar
+                        sx={{
+                          bgcolor: "info.light",
+                          color: "info.dark",
+                          width: 32,
+                          height: 32,
+                        }}
+                      >
                         <GroupsIcon fontSize="small" />
                       </Avatar>
                       <Box flex={1}>
-                        <Typography variant="caption" color="text.secondary">Equipe</Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Equipe
+                        </Typography>
                         <Typography variant="body1" fontWeight={500}>
                           {teamNumber ? `Equipe ${teamNumber}` : "Sem equipe"}
                         </Typography>
@@ -136,12 +201,23 @@ export default function MemberViewDialog({ open, member, onClose }: Props) {
                   <>
                     <Divider flexItem />
                     <Box display="flex" alignItems="center" gap={2}>
-                      <Avatar sx={{ bgcolor: 'warning.light', color: 'warning.dark', width: 32, height: 32 }}>
+                      <Avatar
+                        sx={{
+                          bgcolor: "warning.light",
+                          color: "warning.dark",
+                          width: 32,
+                          height: 32,
+                        }}
+                      >
                         <SupervisorIcon fontSize="small" />
                       </Avatar>
                       <Box flex={1}>
-                        <Typography variant="caption" color="text.secondary">Líder</Typography>
-                        <Typography variant="body1" fontWeight={500}>{leaderName}</Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Líder
+                        </Typography>
+                        <Typography variant="body1" fontWeight={500}>
+                          {leaderName}
+                        </Typography>
                       </Box>
                     </Box>
                   </>
@@ -151,16 +227,23 @@ export default function MemberViewDialog({ open, member, onClose }: Props) {
 
             <Grid container spacing={2} sx={{ mt: 2 }}>
               <Grid item xs={6}>
-                <Typography variant="caption" color="text.secondary">Criado em</Typography>
-                <Typography variant="body2">{fmtDate(member.createdAt)}</Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Criado em
+                </Typography>
+                <Typography variant="body2">
+                  {fmtDate(member.createdAt)}
+                </Typography>
               </Grid>
               <Grid item xs={6}>
-                <Typography variant="caption" color="text.secondary">Atualizado em</Typography>
-                <Typography variant="body2">{fmtDate(member.updatedAt)}</Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Atualizado em
+                </Typography>
+                <Typography variant="body2">
+                  {fmtDate(member.updatedAt)}
+                </Typography>
               </Grid>
             </Grid>
           </Box>
-
         </DialogContent>
 
         <DialogActions sx={{ px: 3, py: 2 }}>

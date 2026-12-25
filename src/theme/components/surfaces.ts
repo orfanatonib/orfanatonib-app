@@ -1,6 +1,6 @@
-import type { Components, Theme } from '@mui/material/styles';
+import type { Components, Theme } from "@mui/material/styles";
 
-import { colors } from '../colors';
+import { colors } from "../colors";
 
 export const surfacesComponents: Components<Theme> = {
   MuiAppBar: {
@@ -8,7 +8,7 @@ export const surfacesComponents: Components<Theme> = {
       root: {
         backgroundColor: colors.secondary,
         color: colors.primary,
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
       },
     },
   },
@@ -16,7 +16,7 @@ export const surfacesComponents: Components<Theme> = {
     styleOverrides: {
       root: {
         border: `1px solid ${colors.grey[200]}`,
-        '&:hover': {
+        "&:hover": {
           boxShadow: `0 4px 20px rgba(255, 255, 0, 0.15)`,
           borderColor: colors.primary,
         },
@@ -59,8 +59,8 @@ export const surfacesComponents: Components<Theme> = {
     styleOverrides: {
       root: {
         border: `1px solid ${colors.grey[200]}`,
-        '&:before': {
-          display: 'none',
+        "&:before": {
+          display: "none",
         },
       },
     },
@@ -68,8 +68,8 @@ export const surfacesComponents: Components<Theme> = {
   MuiAccordionSummary: {
     styleOverrides: {
       root: {
-        '&.Mui-expanded': {
-          backgroundColor: 'rgba(255, 255, 0, 0.04)',
+        "&.Mui-expanded": {
+          backgroundColor: "rgba(255, 255, 0, 0.04)",
         },
       },
     },

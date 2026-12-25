@@ -54,11 +54,11 @@ export type ShelterWithTeamsAndMembers = ShelterSimple & {
     id: string;
     numberTeam: number;
     description: string | null;
-    isLeader?: boolean; 
+    isLeader?: boolean;
     leaders?: MinimalUser[];
     members?: MinimalMember[];
   }[];
-  members?: MinimalMember[]; 
+  members?: MinimalMember[];
 };
 
 export type LeaderShelterAssociation = {
@@ -69,14 +69,14 @@ export type LeaderShelterAssociation = {
     numberTeam: number;
     description: string | null;
   }[];
-  members?: MinimalMember[]; 
+  members?: MinimalMember[];
 };
 
 export type LeaderProfile = {
   id: string;
   active: boolean;
   user: MinimalUser;
-  shelters: LeaderShelterAssociation[]; 
+  shelters: LeaderShelterAssociation[];
   createdAt: string;
   updatedAt: string;
 };
@@ -96,12 +96,12 @@ export type LeaderSimpleListDto = {
     name: string;
   };
   vinculado: boolean;
-  shelters: LeaderShelterAssociation[]; 
+  shelters: LeaderShelterAssociation[];
 };
 
 export type LeaderAssociationUpdateDto = {
   shelterId: string;
-  teams: number[]; 
+  teams: number[];
 }[];
 
 export type MySheltersResponse = ShelterWithTeamsAndMembers[];

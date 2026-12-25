@@ -6,7 +6,9 @@ import type { LeaderFilterOptions } from "./types";
 
 /** Abrigos e números de equipe que alimentam os selects de filtro; o erro deixa os selects vazios. */
 export function useLeaderFilterOptions(): LeaderFilterOptions {
-  const [shelters, setShelters] = useState<Awaited<ReturnType<typeof apiListSheltersSimple>>>([]);
+  const [shelters, setShelters] = useState<
+    Awaited<ReturnType<typeof apiListSheltersSimple>>
+  >([]);
 
   useEffect(() => {
     const controller = new AbortController();

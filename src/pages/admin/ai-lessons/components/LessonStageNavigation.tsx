@@ -9,23 +9,23 @@ import {
   Tabs,
   Tooltip,
   Typography,
-} from '@mui/material';
-import { ChevronLeft, ChevronRight } from '@mui/icons-material';
+} from "@mui/material";
+import { ChevronLeft, ChevronRight } from "@mui/icons-material";
 import {
   LESSON_STAGE_STATUS_COLORS,
   LESSON_STAGE_STATUS_LABELS,
-} from '@/features/ai-lessons/presentation.constants';
-import { lessonStageLabel } from '@/features/ai-lessons/presentation.utils';
+} from "@/features/ai-lessons/presentation.constants";
+import { lessonStageLabel } from "@/features/ai-lessons/presentation.utils";
 import {
   LESSON_STAGE_STATUS_SHORT_LABELS,
   LESSON_STAGE_UNSAVED_LABEL,
   LESSON_STAGE_UNSAVED_SHORT_LABEL,
   STAGE_NAVIGATION_TEXTS,
-} from '@/features/ai-lessons/production.constants';
+} from "@/features/ai-lessons/production.constants";
 import {
   StageNavigationMode,
   type LessonStageNavigationProps,
-} from '@/features/ai-lessons/types';
+} from "@/features/ai-lessons/types";
 
 export function LessonStageNavigation({
   stages,
@@ -45,12 +45,12 @@ export function LessonStageNavigation({
         aria-label="Etapas da lição"
         elevation={0}
         sx={{
-          display: { xs: 'block', lg: 'none' },
+          display: { xs: "block", lg: "none" },
           mb: 3,
           borderRadius: 3,
-          border: '1px solid',
-          borderColor: 'divider',
-          bgcolor: 'background.paper',
+          border: "1px solid",
+          borderColor: "divider",
+          bgcolor: "background.paper",
         }}
       >
         <Tabs
@@ -61,7 +61,11 @@ export function LessonStageNavigation({
           sx={{
             px: 1,
             py: 0.5,
-            '& .MuiTab-root': { minHeight: 48, textTransform: 'none', fontWeight: 700 },
+            "& .MuiTab-root": {
+              minHeight: 48,
+              textTransform: "none",
+              fontWeight: 700,
+            },
           }}
         >
           {stages.map((stage) => (
@@ -82,10 +86,15 @@ export function LessonStageNavigation({
                     }
                     color={
                       draftStages.includes(stage.type)
-                        ? 'warning'
+                        ? "warning"
                         : LESSON_STAGE_STATUS_COLORS[stage.status]
                     }
-                    sx={{ height: 20, fontSize: '0.675rem', fontWeight: 700, borderRadius: 1 }}
+                    sx={{
+                      height: 20,
+                      fontSize: "0.675rem",
+                      fontWeight: 700,
+                      borderRadius: 1,
+                    }}
                   />
                 </Stack>
               }
@@ -96,7 +105,9 @@ export function LessonStageNavigation({
     );
   }
 
-  const toggleLabel = collapsed ? STAGE_NAVIGATION_TEXTS.expand : STAGE_NAVIGATION_TEXTS.collapse;
+  const toggleLabel = collapsed
+    ? STAGE_NAVIGATION_TEXTS.expand
+    : STAGE_NAVIGATION_TEXTS.collapse;
   const toggle = onToggleCollapsed ? (
     <Tooltip title={toggleLabel} placement="right">
       <IconButton
@@ -105,9 +116,13 @@ export function LessonStageNavigation({
         aria-label={toggleLabel}
         aria-expanded={!collapsed}
         onClick={onToggleCollapsed}
-        sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}
+        sx={{ color: "text.secondary", "&:hover": { color: "primary.main" } }}
       >
-        {collapsed ? <ChevronRight fontSize="small" /> : <ChevronLeft fontSize="small" />}
+        {collapsed ? (
+          <ChevronRight fontSize="small" />
+        ) : (
+          <ChevronLeft fontSize="small" />
+        )}
       </IconButton>
     </Tooltip>
   ) : null;
@@ -121,17 +136,17 @@ export function LessonStageNavigation({
         aria-label="Etapas da lição"
         elevation={0}
         sx={{
-          display: { xs: 'none', lg: 'flex' },
-          flexDirection: 'column',
-          alignItems: 'center',
+          display: { xs: "none", lg: "flex" },
+          flexDirection: "column",
+          alignItems: "center",
           gap: 1,
-          position: 'sticky',
+          position: "sticky",
           top: 88,
           py: 1.5,
           borderRadius: 4,
-          border: '1px solid',
-          borderColor: 'divider',
-          bgcolor: 'background.paper',
+          border: "1px solid",
+          borderColor: "divider",
+          bgcolor: "background.paper",
         }}
       >
         {toggle}
@@ -141,42 +156,47 @@ export function LessonStageNavigation({
           const statusLabel = hasDraft
             ? LESSON_STAGE_UNSAVED_LABEL
             : LESSON_STAGE_STATUS_LABELS[stage.status];
-          const statusColor = hasDraft ? 'warning' : LESSON_STAGE_STATUS_COLORS[stage.status];
+          const statusColor = hasDraft
+            ? "warning"
+            : LESSON_STAGE_STATUS_COLORS[stage.status];
           const label = `${lessonStageLabel(stage.type, category)} — ${statusLabel}`;
           return (
             <Tooltip key={stage.id} title={label} placement="right">
               <Button
                 data-testid={`ai-stage-tab-${stage.type}`}
-                aria-current={selected ? 'step' : undefined}
+                aria-current={selected ? "step" : undefined}
                 aria-label={label}
-                variant={selected ? 'contained' : 'outlined'}
-                color={selected ? 'primary' : 'inherit'}
+                variant={selected ? "contained" : "outlined"}
+                color={selected ? "primary" : "inherit"}
                 onClick={() => onSelect(stage.type)}
                 sx={{
-                  position: 'relative',
+                  position: "relative",
                   minWidth: 44,
                   width: 44,
                   height: 44,
                   p: 0,
                   borderRadius: 2.5,
                   fontWeight: 800,
-                  borderColor: selected ? 'primary.main' : 'divider',
-                  '&:hover': { borderColor: 'primary.main' },
+                  borderColor: selected ? "primary.main" : "divider",
+                  "&:hover": { borderColor: "primary.main" },
                 }}
               >
                 {index + 1}
                 <Box
                   aria-hidden
                   sx={{
-                    position: 'absolute',
+                    position: "absolute",
                     top: 4,
                     right: 4,
                     width: 8,
                     height: 8,
-                    borderRadius: '50%',
-                    border: '1px solid',
-                    borderColor: 'background.paper',
-                    bgcolor: statusColor === 'default' ? 'action.disabled' : `${statusColor}.main`,
+                    borderRadius: "50%",
+                    border: "1px solid",
+                    borderColor: "background.paper",
+                    bgcolor:
+                      statusColor === "default"
+                        ? "action.disabled"
+                        : `${statusColor}.main`,
                   }}
                 />
               </Button>
@@ -195,18 +215,29 @@ export function LessonStageNavigation({
       aria-label="Etapas da lição"
       elevation={0}
       sx={{
-        display: { xs: 'none', lg: 'block' },
-        position: 'sticky',
+        display: { xs: "none", lg: "block" },
+        position: "sticky",
         top: 88,
         p: 2.5,
         borderRadius: 4,
-        border: '1px solid',
-        borderColor: 'divider',
-        bgcolor: 'background.paper',
+        border: "1px solid",
+        borderColor: "divider",
+        bgcolor: "background.paper",
       }}
     >
-      <Stack direction="row" alignItems="flex-start" justifyContent="space-between" spacing={1}>
-        <Typography variant="h6" component="h2" color="text.primary" fontWeight={800} gutterBottom>
+      <Stack
+        direction="row"
+        alignItems="flex-start"
+        justifyContent="space-between"
+        spacing={1}
+      >
+        <Typography
+          variant="h6"
+          component="h2"
+          color="text.primary"
+          fontWeight={800}
+          gutterBottom
+        >
           {STAGE_NAVIGATION_TEXTS.title}
         </Typography>
         {toggle}
@@ -223,22 +254,22 @@ export function LessonStageNavigation({
               key={stage.id}
               data-testid={`ai-stage-tab-${stage.type}`}
               fullWidth
-              aria-current={selected ? 'step' : undefined}
-              variant={selected ? 'contained' : 'outlined'}
-              color={selected ? 'primary' : 'inherit'}
+              aria-current={selected ? "step" : undefined}
+              variant={selected ? "contained" : "outlined"}
+              color={selected ? "primary" : "inherit"}
               onClick={() => onSelect(stage.type)}
               sx={{
-                justifyContent: 'space-between',
-                textAlign: 'left',
+                justifyContent: "space-between",
+                textAlign: "left",
                 py: 1.25,
                 px: 2,
                 minHeight: 44,
                 borderRadius: 2.5,
-                border: '1px solid',
-                borderColor: selected ? 'primary.main' : 'divider',
-                bgcolor: selected ? undefined : 'background.paper',
-                textTransform: 'none',
-                '&:hover': { borderColor: 'primary.main' },
+                border: "1px solid",
+                borderColor: selected ? "primary.main" : "divider",
+                bgcolor: selected ? undefined : "background.paper",
+                textTransform: "none",
+                "&:hover": { borderColor: "primary.main" },
               }}
             >
               <Box sx={{ minWidth: 0, flex: 1 }}>
@@ -246,7 +277,7 @@ export function LessonStageNavigation({
                   variant="body2"
                   fontWeight={700}
                   sx={{
-                    color: selected ? 'primary.contrastText' : 'text.primary',
+                    color: selected ? "primary.contrastText" : "text.primary",
                     lineHeight: 1.3,
                   }}
                 >
@@ -254,21 +285,25 @@ export function LessonStageNavigation({
                 </Typography>
                 <Chip
                   size="small"
-                  label={hasDraft ? LESSON_STAGE_UNSAVED_LABEL : LESSON_STAGE_STATUS_LABELS[stage.status]}
+                  label={
+                    hasDraft
+                      ? LESSON_STAGE_UNSAVED_LABEL
+                      : LESSON_STAGE_STATUS_LABELS[stage.status]
+                  }
                   color={
                     selected
-                      ? 'default'
+                      ? "default"
                       : hasDraft
-                        ? 'warning'
+                        ? "warning"
                         : LESSON_STAGE_STATUS_COLORS[stage.status]
                   }
                   sx={{
                     mt: 0.5,
                     height: 20,
-                    fontSize: '0.675rem',
+                    fontSize: "0.675rem",
                     fontWeight: 700,
-                    bgcolor: selected ? 'rgba(255,255,255,0.25)' : undefined,
-                    color: selected ? 'primary.contrastText' : undefined,
+                    bgcolor: selected ? "rgba(255,255,255,0.25)" : undefined,
+                    color: selected ? "primary.contrastText" : undefined,
                   }}
                 />
               </Box>

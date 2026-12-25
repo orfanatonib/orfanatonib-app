@@ -1,6 +1,6 @@
-import type { Components, Theme } from '@mui/material/styles';
+import type { Components, Theme } from "@mui/material/styles";
 
-import { colors } from '../colors';
+import { colors } from "../colors";
 
 export const tablesComponents: Components<Theme> = {
   MuiTableHead: {
@@ -13,8 +13,8 @@ export const tablesComponents: Components<Theme> = {
   MuiTableRow: {
     styleOverrides: {
       root: {
-        '&:hover': {
-          backgroundColor: 'rgba(255, 255, 0, 0.04)',
+        "&:hover": {
+          backgroundColor: "rgba(255, 255, 0, 0.04)",
         },
       },
     },

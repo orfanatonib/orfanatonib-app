@@ -36,7 +36,9 @@ const address: ShelteredAddressResponseDto = {
 
 describe("normalizeBackendMessage", () => {
   it("joins a list of validation messages", () => {
-    expect(normalizeBackendMessage(["Campo A", "Campo B"])).toBe("Campo A\nCampo B");
+    expect(normalizeBackendMessage(["Campo A", "Campo B"])).toBe(
+      "Campo A\nCampo B",
+    );
   });
 
   it("returns a plain string untouched and an empty string for anything else", () => {
@@ -48,14 +50,18 @@ describe("normalizeBackendMessage", () => {
 
 describe("extractApiErrorMessage", () => {
   it("prefers the API error envelope", () => {
-    const error = { response: { data: { message: "Acolhido não encontrado" } } };
-    expect(extractApiErrorMessage(error, "fallback")).toBe("Acolhido não encontrado");
+    const error = {
+      response: { data: { message: "Acolhido não encontrado" } },
+    };
+    expect(extractApiErrorMessage(error, "fallback")).toBe(
+      "Acolhido não encontrado",
+    );
   });
 
   it("falls back to the network error message, then to the default", () => {
-    expect(extractApiErrorMessage({ message: "Network Error" }, "fallback")).toBe(
-      "Network Error",
-    );
+    expect(
+      extractApiErrorMessage({ message: "Network Error" }, "fallback"),
+    ).toBe("Network Error");
     expect(extractApiErrorMessage(null, "fallback")).toBe("fallback");
   });
 });
@@ -109,10 +115,12 @@ describe("compactFilters", () => {
 
 describe("sortToQuery", () => {
   it("maps the table sort onto the API allowlist", () => {
-    expect(sortToQuery({ id: ShelteredOrderBy.JOINED_AT, desc: true })).toEqual({
-      orderBy: ShelteredOrderBy.JOINED_AT,
-      order: SortOrder.DESC,
-    });
+    expect(sortToQuery({ id: ShelteredOrderBy.JOINED_AT, desc: true })).toEqual(
+      {
+        orderBy: ShelteredOrderBy.JOINED_AT,
+        order: SortOrder.DESC,
+      },
+    );
   });
 
   it("defaults to name ascending", () => {
@@ -166,10 +174,12 @@ describe("buildUpdatePayload", () => {
 describe("date validation", () => {
   it("requires a valid birth date on create", () => {
     expect(validateCreateDates(baseForm)).toEqual({ valid: true });
-    expect(validateCreateDates({ ...baseForm, birthDate: "" }).valid).toBe(false);
-    expect(validateCreateDates({ ...baseForm, birthDate: "30/02/2015" }).valid).toBe(
+    expect(validateCreateDates({ ...baseForm, birthDate: "" }).valid).toBe(
       false,
     );
+    expect(
+      validateCreateDates({ ...baseForm, birthDate: "30/02/2015" }).valid,
+    ).toBe(false);
   });
 
   it("rejects an invalid joined date on create", () => {
@@ -187,7 +197,9 @@ describe("date validation", () => {
 
 describe("address helpers", () => {
   it("builds a Google Maps query from the full address", () => {
-    expect(buildMapsUrl(address)).toContain(encodeURIComponent("Rua das Flores"));
+    expect(buildMapsUrl(address)).toContain(
+      encodeURIComponent("Rua das Flores"),
+    );
     expect(buildMapsUrl(null)).toBeUndefined();
   });
 

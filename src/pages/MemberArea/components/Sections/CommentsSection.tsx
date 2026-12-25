@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useRef,
+} from "react";
 import {
   Box,
   Typography,
@@ -18,28 +24,36 @@ import {
   Chip,
   Stack,
   IconButton,
-} from '@mui/material';
-import { useSelector, useDispatch } from 'react-redux';
-import { RootState } from '@/store/slices';
-import { motion, AnimatePresence } from 'framer-motion';
-import CommentIcon from '@mui/icons-material/Comment';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import PersonIcon from '@mui/icons-material/Person';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import HomeIcon from '@mui/icons-material/Home';
-import SendIcon from '@mui/icons-material/Send';
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import { apiGetPublishedComments, apiSubmitComment } from '@/features/comments/api';
-import { setComments } from 'store/slices/comment/commentsSlice';
+} from "@mui/material";
+import { useSelector, useDispatch } from "react-redux";
+import { RootState } from "@/store/slices";
+import { motion, AnimatePresence } from "framer-motion";
+import CommentIcon from "@mui/icons-material/Comment";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import PersonIcon from "@mui/icons-material/Person";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import HomeIcon from "@mui/icons-material/Home";
+import SendIcon from "@mui/icons-material/Send";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import {
+  apiGetPublishedComments,
+  apiSubmitComment,
+} from "@/features/comments/api";
+import { setComments } from "store/slices/comment/commentsSlice";
 
 const CommentsSection: React.FC = () => {
   const dispatch = useDispatch();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const commentsScrollRef = useRef<HTMLDivElement | null>(null);
-  const rawComments = useSelector((state: RootState) => state.comments.comments);
-  const comments = useMemo(() => rawComments?.filter((c) => c.published) || [], [rawComments]);
+  const rawComments = useSelector(
+    (state: RootState) => state.comments.comments,
+  );
+  const comments = useMemo(
+    () => rawComments?.filter((c) => c.published) || [],
+    [rawComments],
+  );
 
   const [formOpen, setFormOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,10 +62,10 @@ const CommentsSection: React.FC = () => {
   const MAX_COMMENT_LENGTH = 500;
 
   const [formData, setFormData] = useState({
-    name: '',
-    comment: '',
-    shelter: '',
-    neighborhood: '',
+    name: "",
+    comment: "",
+    shelter: "",
+    neighborhood: "",
   });
 
   const [errors, setErrors] = useState({
@@ -87,8 +101,13 @@ const CommentsSection: React.FC = () => {
     setIsSubmitting(true);
     try {
       await apiSubmitComment(formData);
-      setFormData({ name: '', comment: '', shelter: '', neighborhood: '' });
-      setErrors({ name: false, comment: false, shelter: false, neighborhood: false });
+      setFormData({ name: "", comment: "", shelter: "", neighborhood: "" });
+      setErrors({
+        name: false,
+        comment: false,
+        shelter: false,
+        neighborhood: false,
+      });
       setFormOpen(false);
       setSuccessSnackbarOpen(true);
       await fetchComments();
@@ -107,7 +126,7 @@ const CommentsSection: React.FC = () => {
     setErrorSnackbarOpen(false);
   };
 
-  const scrollComments = (direction: 'left' | 'right') => {
+  const scrollComments = (direction: "left" | "right") => {
     if (commentsScrollRef.current) {
       const container = commentsScrollRef.current;
       const cardWidth = isMobile ? 280 : 380;
@@ -117,7 +136,7 @@ const CommentsSection: React.FC = () => {
       const containerWidth = container.clientWidth;
 
       let targetScroll: number;
-      if (direction === 'left') {
+      if (direction === "left") {
         const targetPosition = currentScroll - scrollAmount;
         targetScroll = Math.max(0, targetPosition);
       } else {
@@ -128,23 +147,23 @@ const CommentsSection: React.FC = () => {
 
       container.scrollTo({
         left: targetScroll,
-        behavior: 'smooth',
+        behavior: "smooth",
       });
     }
   };
 
   const labels: Record<string, string> = {
-    name: 'Nome (obrigatório)',
-    comment: 'Comentário (obrigatório)',
-    shelter: 'Abrigo (obrigatório)',
-    neighborhood: 'Bairro (obrigatório)',
+    name: "Nome (obrigatório)",
+    comment: "Comentário (obrigatório)",
+    shelter: "Abrigo (obrigatório)",
+    neighborhood: "Bairro (obrigatório)",
   };
 
   const placeholders: Record<string, string> = {
-    name: 'Seu nome',
-    comment: 'Escreva seu comentário aqui...',
-    shelter: 'Ex: Abrigo São Lucas',
-    neighborhood: 'Ex: Jardim das Flores',
+    name: "Seu nome",
+    comment: "Escreva seu comentário aqui...",
+    shelter: "Ex: Abrigo São Lucas",
+    neighborhood: "Ex: Jardim das Flores",
   };
 
   const fieldIcons: Record<string, React.ReactNode> = {
@@ -167,40 +186,41 @@ const CommentsSection: React.FC = () => {
           p: { xs: 2, sm: 2.5, md: 4 },
           mt: 0,
           borderRadius: 3,
-          background: 'linear-gradient(135deg, rgba(25, 118, 210, 0.05) 0%, rgba(255, 255, 255, 0.95) 100%)',
-          border: '1px solid rgba(25, 118, 210, 0.2)',
-          position: 'relative',
-          overflow: 'hidden',
-          '&::before': {
+          background:
+            "linear-gradient(135deg, rgba(25, 118, 210, 0.05) 0%, rgba(255, 255, 255, 0.95) 100%)",
+          border: "1px solid rgba(25, 118, 210, 0.2)",
+          position: "relative",
+          overflow: "hidden",
+          "&::before": {
             content: '""',
-            position: 'absolute',
+            position: "absolute",
             top: 0,
             left: 0,
-            width: '4px',
-            height: '100%',
-            background: 'linear-gradient(180deg, #1976d2 0%, #1565c0 100%)',
-            borderRadius: '0 4px 4px 0',
+            width: "4px",
+            height: "100%",
+            background: "linear-gradient(180deg, #1976d2 0%, #1565c0 100%)",
+            borderRadius: "0 4px 4px 0",
           },
         }}
       >
         <Box
           sx={{
-            position: 'absolute',
+            position: "absolute",
             top: -50,
             right: -50,
             width: 200,
             height: 200,
-            background: 'rgba(25, 118, 210, 0.05)',
-            borderRadius: '50%',
+            background: "rgba(25, 118, 210, 0.05)",
+            borderRadius: "50%",
             zIndex: 0,
           }}
         />
 
-        <Box sx={{ position: 'relative', zIndex: 1 }}>
+        <Box sx={{ position: "relative", zIndex: 1 }}>
           <Box
             sx={{
-              display: 'flex',
-              alignItems: 'center',
+              display: "flex",
+              alignItems: "center",
               mb: { xs: 2.5, md: 4 },
             }}
           >
@@ -208,27 +228,29 @@ const CommentsSection: React.FC = () => {
               sx={{
                 p: { xs: 1, md: 1.5 },
                 borderRadius: 2,
-                background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                color: 'white',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                background: "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+                color: "white",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 mr: { xs: 1.5, md: 2 },
-                boxShadow: '0 4px 12px rgba(25, 118, 210, 0.3)',
+                boxShadow: "0 4px 12px rgba(25, 118, 210, 0.3)",
               }}
             >
-              <CommentIcon sx={{ fontSize: { xs: '1.2rem', sm: '1.4rem', md: '1.8rem' } }} />
+              <CommentIcon
+                sx={{ fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.8rem" } }}
+              />
             </Box>
             <Typography
               variant="h5"
               fontWeight={800}
               sx={{
-                fontSize: { xs: '1.1rem', sm: '1.2rem', md: '1.6rem' },
-                background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                letterSpacing: '-0.3px',
+                fontSize: { xs: "1.1rem", sm: "1.2rem", md: "1.6rem" },
+                background: "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+                backgroundClip: "text",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                letterSpacing: "-0.3px",
               }}
             >
               Comentários dos Membros
@@ -236,47 +258,51 @@ const CommentsSection: React.FC = () => {
           </Box>
 
           <Box sx={{ mb: { xs: 2, md: 4 } }}>
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button
                 data-testid="member-comments-toggle-form"
                 variant="contained"
                 size="medium"
-                startIcon={<ExpandMoreIcon sx={{ transform: formOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }} />}
+                startIcon={
+                  <ExpandMoreIcon
+                    sx={{
+                      transform: formOpen ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.3s ease",
+                    }}
+                  />
+                }
                 onClick={() => setFormOpen(!formOpen)}
                 sx={{
                   mb: { xs: 2.5, md: 3 },
                   borderRadius: 2,
-                  textTransform: 'none',
-                  fontSize: { xs: '0.9rem', sm: '0.95rem', md: '1rem' },
+                  textTransform: "none",
+                  fontSize: { xs: "0.9rem", sm: "0.95rem", md: "1rem" },
                   fontWeight: 600,
                   px: { xs: 2.5, sm: 3, md: 3.5 },
                   py: { xs: 1.1, sm: 1.25, md: 1.5 },
-                  minWidth: { xs: 'auto', md: 'auto' },
-                  width: { xs: '100%', md: 'auto' },
+                  minWidth: { xs: "auto", md: "auto" },
+                  width: { xs: "100%", md: "auto" },
                   background: formOpen
-                    ? 'linear-gradient(135deg, #d32f2f 0%, #c62828 100%)'
-                    : 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                  boxShadow: '0 4px 12px rgba(25, 118, 210, 0.3)',
-                  '&:hover': {
+                    ? "linear-gradient(135deg, #d32f2f 0%, #c62828 100%)"
+                    : "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+                  boxShadow: "0 4px 12px rgba(25, 118, 210, 0.3)",
+                  "&:hover": {
                     background: formOpen
-                      ? 'linear-gradient(135deg, #c62828 0%, #b71c1c 100%)'
-                      : 'linear-gradient(135deg, #1565c0 0%, #0d47a1 100%)',
-                    boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
-                    transform: 'translateY(-2px)',
+                      ? "linear-gradient(135deg, #c62828 0%, #b71c1c 100%)"
+                      : "linear-gradient(135deg, #1565c0 0%, #0d47a1 100%)",
+                    boxShadow: "0 6px 20px rgba(25, 118, 210, 0.4)",
+                    transform: "translateY(-2px)",
                   },
-                  transition: 'all 0.3s ease',
-                  '& .MuiButton-startIcon': {
+                  transition: "all 0.3s ease",
+                  "& .MuiButton-startIcon": {
                     marginRight: { xs: 0.75, md: 1 },
-                    '& svg': {
-                      fontSize: { xs: '1.1rem', md: '1.3rem' },
+                    "& svg": {
+                      fontSize: { xs: "1.1rem", md: "1.3rem" },
                     },
                   },
                 }}
               >
-                {formOpen ? 'Fechar' : 'Adicionar Comentário'}
+                {formOpen ? "Fechar" : "Adicionar Comentário"}
               </Button>
             </motion.div>
 
@@ -291,22 +317,28 @@ const CommentsSection: React.FC = () => {
                   elevation={3}
                   sx={{
                     borderRadius: 3,
-                    background: 'linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%)',
+                    background:
+                      "linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%)",
                     border: `2px solid ${theme.palette.primary.main}15`,
-                    boxShadow: '0 8px 24px rgba(25, 118, 210, 0.1)',
+                    boxShadow: "0 8px 24px rgba(25, 118, 210, 0.1)",
                   }}
                 >
                   <CardContent sx={{ p: { xs: 2.5, sm: 3, md: 4 } }}>
-                    <Box sx={{ textAlign: 'center', mb: { xs: 3, md: 4 } }}>
+                    <Box sx={{ textAlign: "center", mb: { xs: 3, md: 4 } }}>
                       <Typography
                         variant="h6"
                         fontWeight={800}
                         sx={{
-                          fontSize: { xs: '1.1rem', sm: '1.2rem', md: '1.4rem' },
-                          background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                          backgroundClip: 'text',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
+                          fontSize: {
+                            xs: "1.1rem",
+                            sm: "1.2rem",
+                            md: "1.4rem",
+                          },
+                          background:
+                            "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+                          backgroundClip: "text",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
                           mb: 1,
                         }}
                       >
@@ -315,87 +347,117 @@ const CommentsSection: React.FC = () => {
                       <Typography
                         variant="body2"
                         color="text.secondary"
-                        sx={{ fontSize: { xs: '0.8rem', md: '0.9rem' } }}
+                        sx={{ fontSize: { xs: "0.8rem", md: "0.9rem" } }}
                       >
                         Sua opinião é muito importante para nós
                       </Typography>
                     </Box>
 
-                    <Grid container spacing={{ xs: 2, md: 3 }} sx={{ mb: { xs: 2, md: 3 } }}>
-                      {['name', 'comment', 'shelter', 'neighborhood'].map((field) => (
-                        <Grid item xs={12} sm={field === 'comment' ? 12 : 6} md={field === 'comment' ? 8 : 4} key={field}>
-                          <Box sx={{ position: 'relative' }}>
-                            <TextField
-                              data-testid={`member-comments-field-${field}`}
-                              fullWidth
-                              required
-                              label={labels[field]}
-                              placeholder={placeholders[field]}
-                              variant="outlined"
-                              size="medium"
-                              multiline={field === 'comment'}
-                              rows={field === 'comment' ? 5 : 1}
-                              value={formData[field as keyof typeof formData]}
-                              onChange={(e) => {
-                                const value = e.target.value;
-                                if (field === 'comment' && value.length > MAX_COMMENT_LENGTH) return;
-                                setFormData({ ...formData, [field]: value });
-                                if (errors[field as keyof typeof errors] && value.trim()) {
-                                  setErrors({ ...errors, [field]: false });
+                    <Grid
+                      container
+                      spacing={{ xs: 2, md: 3 }}
+                      sx={{ mb: { xs: 2, md: 3 } }}
+                    >
+                      {["name", "comment", "shelter", "neighborhood"].map(
+                        (field) => (
+                          <Grid
+                            item
+                            xs={12}
+                            sm={field === "comment" ? 12 : 6}
+                            md={field === "comment" ? 8 : 4}
+                            key={field}
+                          >
+                            <Box sx={{ position: "relative" }}>
+                              <TextField
+                                data-testid={`member-comments-field-${field}`}
+                                fullWidth
+                                required
+                                label={labels[field]}
+                                placeholder={placeholders[field]}
+                                variant="outlined"
+                                size="medium"
+                                multiline={field === "comment"}
+                                rows={field === "comment" ? 5 : 1}
+                                value={formData[field as keyof typeof formData]}
+                                onChange={(e) => {
+                                  const value = e.target.value;
+                                  if (
+                                    field === "comment" &&
+                                    value.length > MAX_COMMENT_LENGTH
+                                  )
+                                    return;
+                                  setFormData({ ...formData, [field]: value });
+                                  if (
+                                    errors[field as keyof typeof errors] &&
+                                    value.trim()
+                                  ) {
+                                    setErrors({ ...errors, [field]: false });
+                                  }
+                                }}
+                                error={errors[field as keyof typeof errors]}
+                                helperText={
+                                  field === "comment"
+                                    ? `${formData.comment.length}/${MAX_COMMENT_LENGTH} caracteres${errors.comment ? " - Comentário é obrigatório" : ""}`
+                                    : errors[field as keyof typeof errors]
+                                      ? `${labels[field].split(" ")[0]} é obrigatório`
+                                      : ""
                                 }
-                              }}
-                              error={errors[field as keyof typeof errors]}
-                              helperText={
-                                field === 'comment'
-                                  ? `${formData.comment.length}/${MAX_COMMENT_LENGTH} caracteres${errors.comment ? ' - Comentário é obrigatório' : ''}`
-                                  : errors[field as keyof typeof errors]
-                                    ? `${labels[field].split(' ')[0]} é obrigatório`
-                                    : ''
-                              }
-                              InputProps={{
-                                startAdornment: (
-                                  <Box sx={{ mr: 1, color: 'primary.main', display: 'flex', alignItems: 'center' }}>
-                                    {fieldIcons[field]}
-                                  </Box>
-                                ),
-                              }}
-                              sx={{
-                                '& .MuiOutlinedInput-root': {
-                                  borderRadius: 2,
-                                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                                  transition: 'all 0.3s ease',
-                                  '&:hover': {
-                                    backgroundColor: 'rgba(255, 255, 255, 1)',
-                                    '& .MuiOutlinedInput-notchedOutline': {
-                                      borderColor: 'primary.main',
-                                      borderWidth: 2,
+                                InputProps={{
+                                  startAdornment: (
+                                    <Box
+                                      sx={{
+                                        mr: 1,
+                                        color: "primary.main",
+                                        display: "flex",
+                                        alignItems: "center",
+                                      }}
+                                    >
+                                      {fieldIcons[field]}
+                                    </Box>
+                                  ),
+                                }}
+                                sx={{
+                                  "& .MuiOutlinedInput-root": {
+                                    borderRadius: 2,
+                                    backgroundColor: "rgba(255, 255, 255, 0.9)",
+                                    transition: "all 0.3s ease",
+                                    "&:hover": {
+                                      backgroundColor: "rgba(255, 255, 255, 1)",
+                                      "& .MuiOutlinedInput-notchedOutline": {
+                                        borderColor: "primary.main",
+                                        borderWidth: 2,
+                                      },
+                                    },
+                                    "&.Mui-focused": {
+                                      backgroundColor: "rgba(255, 255, 255, 1)",
+                                      boxShadow:
+                                        "0 0 0 3px rgba(25, 118, 210, 0.1)",
                                     },
                                   },
-                                  '&.Mui-focused': {
-                                    backgroundColor: 'rgba(255, 255, 255, 1)',
-                                    boxShadow: '0 0 0 3px rgba(25, 118, 210, 0.1)',
+                                  "& .MuiInputLabel-root": {
+                                    fontSize: { xs: "0.875rem", md: "1rem" },
+                                    fontWeight: 500,
                                   },
-                                },
-                                '& .MuiInputLabel-root': {
-                                  fontSize: { xs: '0.875rem', md: '1rem' },
-                                  fontWeight: 500,
-                                },
-                                '& .MuiOutlinedInput-input': {
-                                  fontSize: { xs: '0.875rem', md: '1rem' },
-                                  padding: { xs: '14px 16px', md: '16px 18px' },
-                                },
-                                '& .MuiFormHelperText-root': {
-                                  fontSize: { xs: '0.75rem', md: '0.8rem' },
-                                  mt: 0.5,
-                                },
-                              }}
-                            />
-                          </Box>
-                        </Grid>
-                      ))}
+                                  "& .MuiOutlinedInput-input": {
+                                    fontSize: { xs: "0.875rem", md: "1rem" },
+                                    padding: {
+                                      xs: "14px 16px",
+                                      md: "16px 18px",
+                                    },
+                                  },
+                                  "& .MuiFormHelperText-root": {
+                                    fontSize: { xs: "0.75rem", md: "0.8rem" },
+                                    mt: 0.5,
+                                  },
+                                }}
+                              />
+                            </Box>
+                          </Grid>
+                        ),
+                      )}
                     </Grid>
 
-                    <Box sx={{ textAlign: 'center' }}>
+                    <Box sx={{ textAlign: "center" }}>
                       <motion.div
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -411,32 +473,42 @@ const CommentsSection: React.FC = () => {
                             isSubmitting ? (
                               <CircularProgress color="inherit" size={16} />
                             ) : (
-                              <SendIcon sx={{ fontSize: { xs: '0.9rem', md: '1.25rem' } }} />
+                              <SendIcon
+                                sx={{
+                                  fontSize: { xs: "0.9rem", md: "1.25rem" },
+                                }}
+                              />
                             )
                           }
                           sx={{
                             borderRadius: 2,
-                            textTransform: 'none',
-                            fontSize: { xs: '0.9rem', sm: '0.95rem', md: '1rem' },
+                            textTransform: "none",
+                            fontSize: {
+                              xs: "0.9rem",
+                              sm: "0.95rem",
+                              md: "1rem",
+                            },
                             fontWeight: 600,
                             px: { xs: 3, sm: 3.5, md: 5 },
                             py: { xs: 1.1, sm: 1.25, md: 1.5 },
-                            minWidth: { xs: '200px', md: 'auto' },
-                            background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                            boxShadow: '0 4px 12px rgba(25, 118, 210, 0.3)',
-                            '&:hover': {
-                              background: 'linear-gradient(135deg, #1565c0 0%, #0d47a1 100%)',
-                              boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
-                              transform: 'translateY(-2px)',
+                            minWidth: { xs: "200px", md: "auto" },
+                            background:
+                              "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+                            boxShadow: "0 4px 12px rgba(25, 118, 210, 0.3)",
+                            "&:hover": {
+                              background:
+                                "linear-gradient(135deg, #1565c0 0%, #0d47a1 100%)",
+                              boxShadow: "0 6px 20px rgba(25, 118, 210, 0.4)",
+                              transform: "translateY(-2px)",
                             },
-                            '&:disabled': {
+                            "&:disabled": {
                               opacity: 0.7,
-                              transform: 'none',
+                              transform: "none",
                             },
-                            transition: 'all 0.3s ease',
+                            transition: "all 0.3s ease",
                           }}
                         >
-                          {isSubmitting ? 'Enviando...' : 'Enviar Comentário'}
+                          {isSubmitting ? "Enviando..." : "Enviar Comentário"}
                         </Button>
                       </motion.div>
                     </Box>
@@ -455,67 +527,83 @@ const CommentsSection: React.FC = () => {
               >
                 <Box
                   sx={{
-                    position: 'relative',
-                    width: '100%',
+                    position: "relative",
+                    width: "100%",
                   }}
                 >
                   {comments.length > (isMobile ? 1 : 2) && (
                     <>
                       <IconButton
-                        onClick={() => scrollComments('left')}
+                        onClick={() => scrollComments("left")}
                         data-testid="member-comments-scroll-left"
                         aria-label="Rolar comentários para a esquerda"
                         sx={{
-                          position: 'absolute',
+                          position: "absolute",
                           left: { xs: -2, sm: 8 },
-                          top: '50%',
-                          transform: 'translateY(-50%)',
-                          bgcolor: 'white',
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          bgcolor: "white",
                           color: theme.palette.primary.main,
-                          boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
+                          boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
                           zIndex: 3,
                           width: { xs: 36, sm: 42, md: 48 },
                           height: { xs: 36, sm: 42, md: 48 },
                           border: `2px solid ${theme.palette.primary.main}20`,
-                          '&:hover': {
+                          "&:hover": {
                             bgcolor: theme.palette.primary.main,
-                            color: 'white',
-                            transform: 'translateY(-50%) scale(1.1)',
+                            color: "white",
+                            transform: "translateY(-50%) scale(1.1)",
                             boxShadow: `0 6px 20px ${theme.palette.primary.main}40`,
                             borderColor: theme.palette.primary.main,
                           },
-                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                         }}
                       >
-                        <ChevronLeftIcon sx={{ fontSize: { xs: '1.3rem', sm: '1.5rem', md: '1.75rem' } }} />
+                        <ChevronLeftIcon
+                          sx={{
+                            fontSize: {
+                              xs: "1.3rem",
+                              sm: "1.5rem",
+                              md: "1.75rem",
+                            },
+                          }}
+                        />
                       </IconButton>
                       <IconButton
-                        onClick={() => scrollComments('right')}
+                        onClick={() => scrollComments("right")}
                         data-testid="member-comments-scroll-right"
                         aria-label="Rolar comentários para a direita"
                         sx={{
-                          position: 'absolute',
+                          position: "absolute",
                           right: { xs: -2, sm: 8 },
-                          top: '50%',
-                          transform: 'translateY(-50%)',
-                          bgcolor: 'white',
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          bgcolor: "white",
                           color: theme.palette.primary.main,
-                          boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
+                          boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
                           zIndex: 3,
                           width: { xs: 36, sm: 42, md: 48 },
                           height: { xs: 36, sm: 42, md: 48 },
                           border: `2px solid ${theme.palette.primary.main}20`,
-                          '&:hover': {
+                          "&:hover": {
                             bgcolor: theme.palette.primary.main,
-                            color: 'white',
-                            transform: 'translateY(-50%) scale(1.1)',
+                            color: "white",
+                            transform: "translateY(-50%) scale(1.1)",
                             boxShadow: `0 6px 20px ${theme.palette.primary.main}40`,
                             borderColor: theme.palette.primary.main,
                           },
-                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                         }}
                       >
-                        <ChevronRightIcon sx={{ fontSize: { xs: '1.3rem', sm: '1.5rem', md: '1.75rem' } }} />
+                        <ChevronRightIcon
+                          sx={{
+                            fontSize: {
+                              xs: "1.3rem",
+                              sm: "1.5rem",
+                              md: "1.75rem",
+                            },
+                          }}
+                        />
                       </IconButton>
                     </>
                   )}
@@ -524,26 +612,26 @@ const CommentsSection: React.FC = () => {
                     ref={commentsScrollRef}
                     data-testid="member-comments-list"
                     sx={{
-                      display: 'flex',
+                      display: "flex",
                       gap: 2,
-                      overflowX: 'auto',
-                      overflowY: 'hidden',
-                      scrollBehavior: 'smooth',
+                      overflowX: "auto",
+                      overflowY: "hidden",
+                      scrollBehavior: "smooth",
                       px: { xs: 12, sm: 6, md: 7 },
                       py: 2,
-                      scrollSnapType: 'x mandatory',
-                      '&::-webkit-scrollbar': {
+                      scrollSnapType: "x mandatory",
+                      "&::-webkit-scrollbar": {
                         height: 8,
                       },
-                      '&::-webkit-scrollbar-track': {
-                        background: 'rgba(25, 118, 210, 0.1)',
+                      "&::-webkit-scrollbar-track": {
+                        background: "rgba(25, 118, 210, 0.1)",
                         borderRadius: 4,
                       },
-                      '&::-webkit-scrollbar-thumb': {
-                        background: 'rgba(25, 118, 210, 0.3)',
+                      "&::-webkit-scrollbar-thumb": {
+                        background: "rgba(25, 118, 210, 0.3)",
                         borderRadius: 4,
-                        '&:hover': {
-                          background: 'rgba(25, 118, 210, 0.5)',
+                        "&:hover": {
+                          background: "rgba(25, 118, 210, 0.5)",
                         },
                       },
                     }}
@@ -556,47 +644,70 @@ const CommentsSection: React.FC = () => {
                         sx={{
                           minWidth: { xs: 280, sm: 340, md: 380 },
                           maxWidth: { xs: 280, sm: 340, md: 380 },
-                          minHeight: { xs: 'auto', md: 340 },
+                          minHeight: { xs: "auto", md: 340 },
                           borderRadius: { xs: 2.5, md: 3 },
-                          background: 'linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%)',
+                          background:
+                            "linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%)",
                           border: `2px solid ${theme.palette.primary.main}20`,
-                          scrollSnapAlign: 'center',
-                          scrollSnapStop: 'always',
-                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                          position: 'relative',
-                          overflow: 'hidden',
-                          '&::before': {
+                          scrollSnapAlign: "center",
+                          scrollSnapStop: "always",
+                          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                          position: "relative",
+                          overflow: "hidden",
+                          "&::before": {
                             content: '""',
-                            position: 'absolute',
+                            position: "absolute",
                             top: 0,
                             left: 0,
                             right: 0,
-                            height: '4px',
-                            background: 'linear-gradient(90deg, #1976d2 0%, #1565c0 100%)',
+                            height: "4px",
+                            background:
+                              "linear-gradient(90deg, #1976d2 0%, #1565c0 100%)",
                             opacity: 0,
-                            transition: 'opacity 0.3s ease',
+                            transition: "opacity 0.3s ease",
                           },
-                          '&:hover': {
-                            transform: { xs: 'none', md: 'translateY(-6px)' },
+                          "&:hover": {
+                            transform: { xs: "none", md: "translateY(-6px)" },
                             borderColor: theme.palette.primary.main,
-                            boxShadow: { xs: '0 4px 12px rgba(25, 118, 210, 0.2)', md: `0 20px 40px ${theme.palette.primary.main}25` },
-                            '&::before': {
+                            boxShadow: {
+                              xs: "0 4px 12px rgba(25, 118, 210, 0.2)",
+                              md: `0 20px 40px ${theme.palette.primary.main}25`,
+                            },
+                            "&::before": {
                               opacity: 1,
                             },
                           },
                         }}
                       >
-                        <CardContent sx={{ p: { xs: 2, sm: 2.5, md: 3 }, height: '100%', display: 'flex', flexDirection: 'column' }}>
-                          <Box sx={{ display: 'flex', alignItems: 'center', mb: { xs: 1.5, md: 2 } }}>
+                        <CardContent
+                          sx={{
+                            p: { xs: 2, sm: 2.5, md: 3 },
+                            height: "100%",
+                            display: "flex",
+                            flexDirection: "column",
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              mb: { xs: 1.5, md: 2 },
+                            }}
+                          >
                             <Avatar
                               sx={{
-                                background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
+                                background:
+                                  "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
                                 mr: { xs: 1.5, md: 2 },
                                 width: { xs: 44, sm: 48, md: 56 },
                                 height: { xs: 44, sm: 48, md: 56 },
-                                fontSize: { xs: '1.1rem', sm: '1.2rem', md: '1.4rem' },
-                                fontWeight: 'bold',
-                                boxShadow: '0 4px 12px rgba(25, 118, 210, 0.3)',
+                                fontSize: {
+                                  xs: "1.1rem",
+                                  sm: "1.2rem",
+                                  md: "1.4rem",
+                                },
+                                fontWeight: "bold",
+                                boxShadow: "0 4px 12px rgba(25, 118, 210, 0.3)",
                               }}
                             >
                               {comment.name.charAt(0).toUpperCase()}
@@ -606,12 +717,17 @@ const CommentsSection: React.FC = () => {
                                 variant="h6"
                                 fontWeight={700}
                                 sx={{
-                                  fontSize: { xs: '0.95rem', sm: '1.05rem', md: '1.15rem' },
+                                  fontSize: {
+                                    xs: "0.95rem",
+                                    sm: "1.05rem",
+                                    md: "1.15rem",
+                                  },
                                   mb: { xs: 0.25, md: 0.5 },
-                                  background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                                  backgroundClip: 'text',
-                                  WebkitBackgroundClip: 'text',
-                                  WebkitTextFillColor: 'transparent',
+                                  background:
+                                    "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+                                  backgroundClip: "text",
+                                  WebkitBackgroundClip: "text",
+                                  WebkitTextFillColor: "transparent",
                                 }}
                               >
                                 {comment.name}
@@ -620,15 +736,22 @@ const CommentsSection: React.FC = () => {
                                 variant="caption"
                                 color="text.secondary"
                                 sx={{
-                                  fontSize: { xs: '0.7rem', sm: '0.75rem', md: '0.8rem' },
+                                  fontSize: {
+                                    xs: "0.7rem",
+                                    sm: "0.75rem",
+                                    md: "0.8rem",
+                                  },
                                   fontWeight: 500,
                                 }}
                               >
-                                {new Date(comment.createdAt).toLocaleDateString('pt-BR', {
-                                  day: '2-digit',
-                                  month: '2-digit',
-                                  year: 'numeric',
-                                })}
+                                {new Date(comment.createdAt).toLocaleDateString(
+                                  "pt-BR",
+                                  {
+                                    day: "2-digit",
+                                    month: "2-digit",
+                                    year: "numeric",
+                                  },
+                                )}
                               </Typography>
                             </Box>
                           </Box>
@@ -639,18 +762,19 @@ const CommentsSection: React.FC = () => {
                               sx={{
                                 p: { xs: 1.75, sm: 2, md: 2.5 },
                                 borderRadius: 2,
-                                background: 'linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%)',
+                                background:
+                                  "linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%)",
                                 borderLeft: `4px solid ${theme.palette.primary.main}`,
-                                position: 'relative',
-                                '&::before': {
+                                position: "relative",
+                                "&::before": {
                                   content: '"\\201C"',
-                                  position: 'absolute',
+                                  position: "absolute",
                                   top: { xs: 8, md: 12 },
                                   left: { xs: 12, md: 16 },
-                                  fontSize: { xs: '3rem', md: '4rem' },
+                                  fontSize: { xs: "3rem", md: "4rem" },
                                   color: theme.palette.primary.main,
                                   opacity: 0.15,
-                                  fontFamily: 'Georgia, serif',
+                                  fontFamily: "Georgia, serif",
                                   lineHeight: 1,
                                   zIndex: 0,
                                 },
@@ -659,11 +783,15 @@ const CommentsSection: React.FC = () => {
                               <Typography
                                 variant="body1"
                                 sx={{
-                                  fontSize: { xs: '0.875rem', sm: '0.95rem', md: '1.05rem' },
+                                  fontSize: {
+                                    xs: "0.875rem",
+                                    sm: "0.95rem",
+                                    md: "1.05rem",
+                                  },
                                   lineHeight: { xs: 1.6, md: 1.8 },
-                                  color: 'text.primary',
-                                  fontStyle: 'italic',
-                                  position: 'relative',
+                                  color: "text.primary",
+                                  fontStyle: "italic",
+                                  position: "relative",
                                   zIndex: 1,
                                 }}
                               >
@@ -672,43 +800,72 @@ const CommentsSection: React.FC = () => {
                             </Paper>
                           </Box>
 
-                          <Box sx={{ mt: 'auto' }}>
-                            <Stack direction="row" spacing={{ xs: 0.75, md: 1 }} flexWrap="wrap" useFlexGap>
+                          <Box sx={{ mt: "auto" }}>
+                            <Stack
+                              direction="row"
+                              spacing={{ xs: 0.75, md: 1 }}
+                              flexWrap="wrap"
+                              useFlexGap
+                            >
                               <Chip
-                                icon={<HomeIcon sx={{ fontSize: { xs: '0.8rem', md: '0.9rem' } }} />}
+                                icon={
+                                  <HomeIcon
+                                    sx={{
+                                      fontSize: { xs: "0.8rem", md: "0.9rem" },
+                                    }}
+                                  />
+                                }
                                 label={comment.shelter}
                                 size="small"
                                 sx={{
-                                  background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                                  color: 'white',
-                                  fontSize: { xs: '0.7rem', sm: '0.75rem', md: '0.8rem' },
+                                  background:
+                                    "linear-gradient(135deg, #1976d2 0%, #1565c0 100%)",
+                                  color: "white",
+                                  fontSize: {
+                                    xs: "0.7rem",
+                                    sm: "0.75rem",
+                                    md: "0.8rem",
+                                  },
                                   height: { xs: 26, sm: 28, md: 30 },
                                   fontWeight: 600,
-                                  boxShadow: '0 2px 8px rgba(25, 118, 210, 0.3)',
-                                  '& .MuiChip-label': {
+                                  boxShadow:
+                                    "0 2px 8px rgba(25, 118, 210, 0.3)",
+                                  "& .MuiChip-label": {
                                     px: { xs: 1.25, md: 1.5 },
                                   },
-                                  '& .MuiChip-icon': {
-                                    color: 'white',
+                                  "& .MuiChip-icon": {
+                                    color: "white",
                                   },
                                 }}
                               />
                               <Chip
-                                icon={<LocationOnIcon sx={{ fontSize: { xs: '0.8rem', md: '0.9rem' } }} />}
+                                icon={
+                                  <LocationOnIcon
+                                    sx={{
+                                      fontSize: { xs: "0.8rem", md: "0.9rem" },
+                                    }}
+                                  />
+                                }
                                 label={comment.neighborhood}
                                 size="small"
                                 sx={{
-                                  background: 'linear-gradient(135deg, #7b1fa2 0%, #6a1b9a 100%)',
-                                  color: 'white',
-                                  fontSize: { xs: '0.7rem', sm: '0.75rem', md: '0.8rem' },
+                                  background:
+                                    "linear-gradient(135deg, #7b1fa2 0%, #6a1b9a 100%)",
+                                  color: "white",
+                                  fontSize: {
+                                    xs: "0.7rem",
+                                    sm: "0.75rem",
+                                    md: "0.8rem",
+                                  },
                                   height: { xs: 26, sm: 28, md: 30 },
                                   fontWeight: 600,
-                                  boxShadow: '0 2px 8px rgba(123, 31, 162, 0.3)',
-                                  '& .MuiChip-label': {
+                                  boxShadow:
+                                    "0 2px 8px rgba(123, 31, 162, 0.3)",
+                                  "& .MuiChip-label": {
                                     px: { xs: 1.25, md: 1.5 },
                                   },
-                                  '& .MuiChip-icon': {
-                                    color: 'white',
+                                  "& .MuiChip-icon": {
+                                    color: "white",
                                   },
                                 }}
                               />
@@ -731,13 +888,20 @@ const CommentsSection: React.FC = () => {
                   elevation={1}
                   sx={{
                     p: 4,
-                    textAlign: 'center',
+                    textAlign: "center",
                     borderRadius: 3,
-                    background: 'linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%)',
+                    background:
+                      "linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%)",
                   }}
                 >
-                  <CommentIcon sx={{ fontSize: 48, color: 'text.secondary', mb: 2 }} />
-                  <Typography variant="h6" color="text.secondary" sx={{ mb: 1 }}>
+                  <CommentIcon
+                    sx={{ fontSize: 48, color: "text.secondary", mb: 2 }}
+                  />
+                  <Typography
+                    variant="h6"
+                    color="text.secondary"
+                    sx={{ mb: 1 }}
+                  >
                     Nenhum comentário publicado ainda
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
@@ -754,38 +918,40 @@ const CommentsSection: React.FC = () => {
         open={successSnackbarOpen}
         autoHideDuration={5000}
         onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert
           data-testid="member-comments-success"
           onClose={handleCloseSnackbar}
           severity="success"
           sx={{
-            width: '100%',
+            width: "100%",
             borderRadius: 2,
             boxShadow: 6,
           }}
         >
-          ✅ Comentário enviado com sucesso! Ele será avaliado antes de ser publicado.
+          ✅ Comentário enviado com sucesso! Ele será avaliado antes de ser
+          publicado.
         </Alert>
       </Snackbar>
       <Snackbar
         open={errorSnackbarOpen}
         autoHideDuration={5000}
         onClose={handleCloseErrorSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert
           data-testid="member-comments-error"
           onClose={handleCloseErrorSnackbar}
           severity="error"
           sx={{
-            width: '100%',
+            width: "100%",
             borderRadius: 2,
             boxShadow: 6,
           }}
         >
-          Não foi possível processar os comentários. Tente novamente em instantes.
+          Não foi possível processar os comentários. Tente novamente em
+          instantes.
         </Alert>
       </Snackbar>
     </motion.div>

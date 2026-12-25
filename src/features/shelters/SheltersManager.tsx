@@ -10,7 +10,10 @@ import {
   type AdminListFetcher,
 } from "@/components/common/admin-shell";
 import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
-import { selectIsAdmin, selectIsLeader } from "@/store/selectors/routeSelectors";
+import {
+  selectIsAdmin,
+  selectIsLeader,
+} from "@/store/selectors/routeSelectors";
 import { useIsFeatureEnabled, FeatureFlagKeys } from "@/features/feature-flags";
 import ShelterViewDialog from "./ShelterViewDialog";
 import ShelterDetailsPage from "./ShelterDetailsPage";
@@ -30,7 +33,10 @@ import type { ShelterResponseDto } from "./types";
 const DEFAULT_FILTERS = { [F.SORT]: SHELTERS_DEFAULT_SORT };
 
 /** Mapeia busca/filtros/ordenação/página da casca para a query do `/shelters` (tudo filtrado no banco). */
-const fetchShelters: AdminListFetcher<ShelterResponseDto> = async ({ page, limit, search, filters }, signal) => {
+const fetchShelters: AdminListFetcher<ShelterResponseDto> = async (
+  { page, limit, search, filters },
+  signal,
+) => {
   const { sortBy, order } = splitSort(filters[F.SORT]);
   const data = await apiFetchSheltersPage(
     {
@@ -69,8 +75,15 @@ function SheltersListScreen() {
     errorMessage: SHELTERS_LABELS.LOAD_ERROR,
   });
 
-  const { viewing, setViewing, loading: viewingLoading, fetchShelter } = useShelterDetails();
-  const [confirmDelete, setConfirmDelete] = useState<ShelterResponseDto | null>(null);
+  const {
+    viewing,
+    setViewing,
+    loading: viewingLoading,
+    fetchShelter,
+  } = useShelterDetails();
+  const [confirmDelete, setConfirmDelete] = useState<ShelterResponseDto | null>(
+    null,
+  );
   const [deleteError, setDeleteError] = useState("");
 
   const reload = useCallback(async () => list.reload(), [list.reload]);
@@ -83,8 +96,15 @@ function SheltersListScreen() {
     },
     [fetchShelter, setViewing],
   );
-  const onEdit = useCallback((shelter: ShelterResponseDto) => navigate(`/adm/abrigos/${shelter.id}/edit`), [navigate]);
-  const onDelete = useCallback((shelter: ShelterResponseDto) => setConfirmDelete(shelter), []);
+  const onEdit = useCallback(
+    (shelter: ShelterResponseDto) =>
+      navigate(`/adm/abrigos/${shelter.id}/edit`),
+    [navigate],
+  );
+  const onDelete = useCallback(
+    (shelter: ShelterResponseDto) => setConfirmDelete(shelter),
+    [],
+  );
 
   const submitDelete = async () => {
     if (!confirmDelete) return;
@@ -96,9 +116,19 @@ function SheltersListScreen() {
     setConfirmDelete(null);
   };
 
-  const fields = useMemo(() => buildSheltersFields(addressEnabled), [addressEnabled]);
+  const fields = useMemo(
+    () => buildSheltersFields(addressEnabled),
+    [addressEnabled],
+  );
   const columns = useMemo(
-    () => buildShelterColumns({ isAdmin, addressEnabled, onView, onEdit, onDelete }),
+    () =>
+      buildShelterColumns({
+        isAdmin,
+        addressEnabled,
+        onView,
+        onEdit,
+        onDelete,
+      }),
     [isAdmin, addressEnabled, onView, onEdit, onDelete],
   );
 
@@ -150,8 +180,16 @@ function SheltersListScreen() {
             onClose={() => setConfirmDelete(null)}
             onConfirm={submitDelete}
           />
-          <Snackbar open={!!deleteError} autoHideDuration={6000} onClose={() => setDeleteError("")}>
-            <Alert severity="error" data-testid="shelters-delete-error" onClose={() => setDeleteError("")}>
+          <Snackbar
+            open={!!deleteError}
+            autoHideDuration={6000}
+            onClose={() => setDeleteError("")}
+          >
+            <Alert
+              severity="error"
+              data-testid="shelters-delete-error"
+              onClose={() => setDeleteError("")}
+            >
               {deleteError}
             </Alert>
           </Snackbar>

@@ -1,15 +1,17 @@
-import { MediaItem, MediaUploadType } from 'store/slices/types';
+import { MediaItem, MediaUploadType } from "store/slices/types";
 
 export const buildFileItem = (
   item: MediaItem,
   index: number,
   prefix: string,
-  formData: FormData
+  formData: FormData,
 ): MediaItem => {
   const fileField = `${prefix}-${index}`;
 
   const shouldAttachFile =
-    item.uploadType === MediaUploadType.UPLOAD && item.isLocalFile && !!item.file;
+    item.uploadType === MediaUploadType.UPLOAD &&
+    item.isLocalFile &&
+    !!item.file;
 
   if (shouldAttachFile) {
     formData.append(fileField, item.file as Blob);

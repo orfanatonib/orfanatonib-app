@@ -1,20 +1,20 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from "react-redux";
 
-import type { AppDispatch } from '@/store/slices';
+import type { AppDispatch } from "@/store/slices";
 import {
   selectAllFeatureFlags,
   selectFeatureFlagsError,
   selectFeatureFlagsLastFetched,
   selectFeatureFlagsLoading,
   selectIsFeatureEnabled,
-} from '@/store/selectors/featureFlagsSelectors';
+} from "@/store/selectors/featureFlagsSelectors";
 import {
   clearError,
   fetchFeatureFlags,
   resetFeatureFlags,
-} from '@/store/slices/feature-flags/featureFlagsSlice';
+} from "@/store/slices/feature-flags/featureFlagsSlice";
 
-import type { FeatureFlagsMap } from '../types';
+import type { FeatureFlagsMap } from "../types";
 
 export interface UseFeatureFlagsReturn {
   flags: FeatureFlagsMap;
@@ -56,7 +56,8 @@ export function useIsFeatureEnabled(key: string): boolean {
 
 /** Basta UMA das flags ligada (ex.: vídeos públicos ou de formação). */
 export function useIsAnyFeatureEnabled(keys: readonly string[]): boolean {
-  return useSelector((state: Parameters<ReturnType<typeof selectIsFeatureEnabled>>[0]) =>
-    keys.some((key) => selectIsFeatureEnabled(key)(state)),
+  return useSelector(
+    (state: Parameters<ReturnType<typeof selectIsFeatureEnabled>>[0]) =>
+      keys.some((key) => selectIsFeatureEnabled(key)(state)),
   );
 }

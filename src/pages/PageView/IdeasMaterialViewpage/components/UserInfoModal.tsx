@@ -32,7 +32,12 @@ interface UserInfoModalProps {
   ideaTitle?: string;
 }
 
-export default function UserInfoModal({ open, onClose, user, ideaTitle }: UserInfoModalProps) {
+export default function UserInfoModal({
+  open,
+  onClose,
+  user,
+  ideaTitle,
+}: UserInfoModalProps) {
   const [copied, setCopied] = useState<string | null>(null);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
@@ -187,7 +192,11 @@ export default function UserInfoModal({ open, onClose, user, ideaTitle }: UserIn
                   color: copied === "email" ? "success.main" : "grey.500",
                 }}
               >
-                {copied === "email" ? <CheckIcon fontSize="small" /> : <CopyIcon fontSize="small" />}
+                {copied === "email" ? (
+                  <CheckIcon fontSize="small" />
+                ) : (
+                  <CopyIcon fontSize="small" />
+                )}
               </IconButton>
             </Box>
 
@@ -219,7 +228,11 @@ export default function UserInfoModal({ open, onClose, user, ideaTitle }: UserIn
                     color: copied === "phone" ? "success.main" : "grey.500",
                   }}
                 >
-                  {copied === "phone" ? <CheckIcon fontSize="small" /> : <CopyIcon fontSize="small" />}
+                  {copied === "phone" ? (
+                    <CheckIcon fontSize="small" />
+                  ) : (
+                    <CopyIcon fontSize="small" />
+                  )}
                 </IconButton>
               </Box>
             )}

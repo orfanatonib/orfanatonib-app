@@ -24,7 +24,11 @@ export function useRegisterTeams(enabled: boolean): {
         const options = await apiListShelterTeams();
         if (!cancelled) setTeams(options);
       } catch (error: unknown) {
-        logger.warn("Não foi possível carregar as equipes no cadastro", { feature: "register" }, error);
+        logger.warn(
+          "Não foi possível carregar as equipes no cadastro",
+          { feature: "register" },
+          error,
+        );
         if (!cancelled) setTeams([]);
       } finally {
         if (!cancelled) {

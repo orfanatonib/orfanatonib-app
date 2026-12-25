@@ -1,7 +1,7 @@
-import { Box, Card, Grid, Typography, Paper, Button } from '@mui/material';
-import { Delete, Edit } from '@mui/icons-material';
-import { MediaItem, MediaUploadType } from 'store/slices/types';
-import { motion } from 'framer-motion';
+import { Box, Card, Grid, Typography, Paper, Button } from "@mui/material";
+import { Delete, Edit } from "@mui/icons-material";
+import { MediaItem, MediaUploadType } from "store/slices/types";
+import { motion } from "framer-motion";
 
 interface VideoListProps {
   videos: MediaItem[];
@@ -9,7 +9,11 @@ interface VideoListProps {
   handleEditVideo: (index: number) => void;
 }
 
-export default function VideoList({ videos, handleRemoveVideo, handleEditVideo }: VideoListProps) {
+export default function VideoList({
+  videos,
+  handleRemoveVideo,
+  handleEditVideo,
+}: VideoListProps) {
   if (videos.length === 0) {
     return (
       <Paper
@@ -17,13 +21,14 @@ export default function VideoList({ videos, handleRemoveVideo, handleEditVideo }
         elevation={1}
         sx={{
           p: 6,
-          textAlign: 'center',
+          textAlign: "center",
           borderRadius: 3,
-          bgcolor: 'background.paper',
+          bgcolor: "background.paper",
         }}
       >
         <Typography variant="body1" color="text.secondary">
-          Nenhum vídeo adicionado ainda. Adicione vídeos usando o formulário acima.
+          Nenhum vídeo adicionado ainda. Adicione vídeos usando o formulário
+          acima.
         </Typography>
       </Paper>
     );
@@ -37,7 +42,7 @@ export default function VideoList({ videos, handleRemoveVideo, handleEditVideo }
         p: { xs: 2, md: 4 },
         mb: { xs: 2, md: 4 },
         borderRadius: 3,
-        bgcolor: 'background.paper',
+        bgcolor: "background.paper",
       }}
     >
       <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: 3 }}>
@@ -57,48 +62,65 @@ export default function VideoList({ videos, handleRemoveVideo, handleEditVideo }
                 p: 2.5,
                 boxShadow: 2,
                 borderRadius: 3,
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                transition: 'all 0.2s ease',
-                '&:hover': {
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+                transition: "all 0.2s ease",
+                "&:hover": {
                   boxShadow: 4,
                 },
               }}
             >
-              <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: 1 }}>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                gutterBottom
+                sx={{ mb: 1 }}
+              >
                 {video.title}
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, flex: 1 }}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mb: 2, flex: 1 }}
+              >
                 {video.description}
               </Typography>
 
               {video.uploadType === MediaUploadType.LINK ? (
                 <Box
                   sx={{
-                    width: '100%',
-                    aspectRatio: '16/9',
+                    width: "100%",
+                    aspectRatio: "16/9",
                     mb: 2,
                     borderRadius: 2,
-                    overflow: 'hidden',
-                    iframe: { width: '100%', height: '100%', border: 0 },
+                    overflow: "hidden",
+                    iframe: { width: "100%", height: "100%", border: 0 },
                   }}
                 >
-                  <iframe src={video.url} title={`Vídeo ${index + 1}`} allowFullScreen />
+                  <iframe
+                    src={video.url}
+                    title={`Vídeo ${index + 1}`}
+                    allowFullScreen
+                  />
                 </Box>
               ) : (
                 <Box
                   sx={{
-                    width: '100%',
-                    aspectRatio: '16/9',
+                    width: "100%",
+                    aspectRatio: "16/9",
                     mb: 2,
                     borderRadius: 2,
-                    overflow: 'hidden',
+                    overflow: "hidden",
                   }}
                 >
                   <video
                     controls
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
                   >
                     <source src={video.url} />
                     Seu navegador não suporta vídeo.
@@ -115,10 +137,10 @@ export default function VideoList({ videos, handleRemoveVideo, handleEditVideo }
                   onClick={() => handleEditVideo(index)}
                   sx={{
                     borderRadius: 2,
-                    textTransform: 'none',
+                    textTransform: "none",
                     fontWeight: 600,
                     borderWidth: 2,
-                    '&:hover': {
+                    "&:hover": {
                       borderWidth: 2,
                     },
                   }}
@@ -134,10 +156,10 @@ export default function VideoList({ videos, handleRemoveVideo, handleEditVideo }
                   onClick={() => handleRemoveVideo(index)}
                   sx={{
                     borderRadius: 2,
-                    textTransform: 'none',
+                    textTransform: "none",
                     fontWeight: 600,
                     borderWidth: 2,
-                    '&:hover': {
+                    "&:hover": {
                       borderWidth: 2,
                     },
                   }}

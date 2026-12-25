@@ -27,4 +27,3 @@ export type AcceptedChristShortDto = {
   createdAt: string;
   updatedAt: string;
 };
-

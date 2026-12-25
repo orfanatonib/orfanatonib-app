@@ -1,27 +1,39 @@
-import { useState } from 'react';
-import { Box, Card, CardContent, Chip, Divider, Stack, TextField, Typography } from '@mui/material';
+import { useState } from "react";
+import {
+  Box,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import {
   LESSON_INSTRUCTIONS_MAX_LENGTH,
   LESSON_STAGE_STATUS_COLORS,
   LESSON_STAGE_STATUS_LABELS,
-} from '../../presentation.constants';
-import { lessonStageDescription, lessonStageLabel } from '../../presentation.utils';
+} from "../../presentation.constants";
+import {
+  lessonStageDescription,
+  lessonStageLabel,
+} from "../../presentation.utils";
 import {
   PRODUCTION_STAGE_CARD_ID,
   PRODUCTION_TEXTS,
   VERSE_TOOL_STAGES,
-} from '../../production.constants';
-import type { ProductionStageCardProps } from '../../production.types';
-import { LessonCategory, LessonStageType, LessonStatus } from '../../types';
-import { LessonCommentsPanel } from '../LessonCommentsPanel';
-import { LessonStageContentViewer } from '../LessonStageContentViewer';
-import { StoryVisualConfiguration } from '../StoryVisualConfiguration';
-import { useImageRegeneration } from '../../useImageRegeneration';
-import { ImageRegenerationDialog } from '../generation/ImageRegenerationDialog';
-import { LessonCoverPreview } from './LessonCoverPreview';
-import { LessonVerseTool } from './LessonVerseTool';
-import { ProductionStageActions } from './ProductionStageActions';
-import { ProductionStageGuidance } from './ProductionStageGuidance';
+} from "../../production.constants";
+import type { ProductionStageCardProps } from "../../production.types";
+import { LessonCategory, LessonStageType, LessonStatus } from "../../types";
+import { LessonCommentsPanel } from "../LessonCommentsPanel";
+import { LessonStageContentViewer } from "../LessonStageContentViewer";
+import { StoryVisualConfiguration } from "../StoryVisualConfiguration";
+import { useImageRegeneration } from "../../useImageRegeneration";
+import { ImageRegenerationDialog } from "../generation/ImageRegenerationDialog";
+import { LessonCoverPreview } from "./LessonCoverPreview";
+import { LessonVerseTool } from "./LessonVerseTool";
+import { ProductionStageActions } from "./ProductionStageActions";
+import { ProductionStageGuidance } from "./ProductionStageGuidance";
 
 /** The selected item: where it stands, what to do next and the content itself. */
 export function ProductionStageCard({
@@ -52,7 +64,8 @@ export function ProductionStageCard({
   const { visual } = workflow;
   const isStoryVisuals = stage.type === LessonStageType.LESSON_VISUALS;
   const hasVersion = Boolean(stage.currentVersionId);
-  const showVerseTool = VERSE_TOOL_STAGES.includes(stage.type) && Boolean(data.verse);
+  const showVerseTool =
+    VERSE_TOOL_STAGES.includes(stage.type) && Boolean(data.verse);
   const showCover = stage.type === LessonStageType.LESSON && hasVersion;
   const openPreview = () => {
     // The PDF is built from the saved version; an unsaved edit would not be in it.
@@ -67,18 +80,18 @@ export function ProductionStageCard({
       sx={{
         minWidth: 0,
         borderRadius: 4,
-        border: '1px solid',
-        borderColor: 'divider',
-        bgcolor: 'background.paper',
+        border: "1px solid",
+        borderColor: "divider",
+        bgcolor: "background.paper",
         // Leaves the fixed app bar out of the way when the header button scrolls here.
         scrollMarginTop: 96,
       }}
     >
       <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
         <Stack
-          direction={{ xs: 'column', sm: 'row' }}
+          direction={{ xs: "column", sm: "row" }}
           justifyContent="space-between"
-          alignItems={{ xs: 'flex-start', sm: 'center' }}
+          alignItems={{ xs: "flex-start", sm: "center" }}
           gap={1.5}
           sx={{ mb: 2 }}
         >
@@ -86,11 +99,19 @@ export function ProductionStageCard({
             <Typography
               component="h2"
               color="text.primary"
-              sx={{ fontSize: { xs: '1.1rem', sm: '1.3rem' }, fontWeight: 800, lineHeight: 1.3 }}
+              sx={{
+                fontSize: { xs: "1.1rem", sm: "1.3rem" },
+                fontWeight: 800,
+                lineHeight: 1.3,
+              }}
             >
               {lessonStageLabel(stage.type, lesson.category)}
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ mt: 0.25 }}
+            >
               {lessonStageDescription(stage.type, lesson.category)}
             </Typography>
           </Box>
@@ -132,9 +153,10 @@ export function ProductionStageCard({
           <Box
             data-testid="ai-lesson-stage-meta"
             sx={{
-              display: 'grid',
+              display: "grid",
               // Two tiles side by side when there is room (280px each), stacked otherwise.
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
               gap: 1.5,
               mb: 2,
             }}
@@ -152,7 +174,10 @@ export function ProductionStageCard({
               <LessonCoverPreview
                 lessonId={lesson.id}
                 coverImageUrl={lesson.coverImageUrl}
-                locked={[LessonStatus.PUBLISHED, LessonStatus.ARCHIVED].includes(lesson.status)}
+                locked={[
+                  LessonStatus.PUBLISHED,
+                  LessonStatus.ARCHIVED,
+                ].includes(lesson.status)}
                 busy={workflow.stageGenerating || workflow.generationLocked}
               />
             )}
@@ -191,11 +216,11 @@ export function ProductionStageCard({
             slotProps={{
               htmlInput: {
                 maxLength: LESSON_INSTRUCTIONS_MAX_LENGTH,
-                'data-testid': 'ai-lesson-generation-instructions',
+                "data-testid": "ai-lesson-generation-instructions",
               },
             }}
             helperText={`${workflow.instructions.length}/${LESSON_INSTRUCTIONS_MAX_LENGTH} caracteres`}
-            sx={{ mb: 3, '& .MuiOutlinedInput-root': { borderRadius: 2.5 } }}
+            sx={{ mb: 3, "& .MuiOutlinedInput-root": { borderRadius: 2.5 } }}
           />
         )}
 
@@ -239,7 +264,8 @@ export function ProductionStageCard({
           fullRegeneration={
             isStoryVisuals
               ? {
-                  canKeepChoices: workflow.actions.canGenerate && visual.complete,
+                  canKeepChoices:
+                    workflow.actions.canGenerate && visual.complete,
                   onKeepChoices: () => {
                     imageRegeneration.close();
                     workflow.runGeneration();
@@ -266,7 +292,9 @@ export function ProductionStageCard({
           onOpenPdfPreview={openPreview}
           pdfPreviewLoading={preview.loading}
           pdfPreviewDisabled={!hasVersion || edited}
-          pdfPreviewLabel={edited ? PRODUCTION_TEXTS.previewNeedsSave : undefined}
+          pdfPreviewLabel={
+            edited ? PRODUCTION_TEXTS.previewNeedsSave : undefined
+          }
           onLayoutOverflowChange={workflow.setLayoutOverflow}
         />
       </CardContent>

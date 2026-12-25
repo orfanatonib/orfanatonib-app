@@ -1,5 +1,13 @@
 import { useCallback } from "react";
-import { Alert, Avatar, Box, Button, Skeleton, Stack, Typography } from "@mui/material";
+import {
+  Alert,
+  Avatar,
+  Box,
+  Button,
+  Skeleton,
+  Stack,
+  Typography,
+} from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import GroupsOutlined from "@mui/icons-material/GroupsOutlined";
 import {
@@ -70,7 +78,11 @@ export default function AttendanceTeamPage() {
               type="button"
               onClick={resource.reload}
               color="inherit"
-              sx={{ minHeight: ATTENDANCE_TOUCH_SIZE, textTransform: "none", fontWeight: 700 }}
+              sx={{
+                minHeight: ATTENDANCE_TOUCH_SIZE,
+                textTransform: "none",
+                fontWeight: 700,
+              }}
             >
               Tentar novamente
             </Button>
@@ -109,11 +121,20 @@ export default function AttendanceTeamPage() {
           >
             <GroupsOutlined />
           </Avatar>
-          <Typography variant="subtitle1" fontWeight={800} sx={{ color: attendanceColors.ink }}>
+          <Typography
+            variant="subtitle1"
+            fontWeight={800}
+            sx={{ color: attendanceColors.ink }}
+          >
             Equipe não encontrada ou indisponível para seu acesso.
           </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 440 }}>
-            Verifique se o link está correto ou selecione uma equipe disponível na listagem.
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ maxWidth: 440 }}
+          >
+            Verifique se o link está correto ou selecione uma equipe disponível
+            na listagem.
           </Typography>
           <Button
             component={Link}

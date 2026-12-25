@@ -1,8 +1,8 @@
-import { useCallback, useState } from 'react';
-import AddIcon from '@mui/icons-material/Add';
-import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
-import RefreshIcon from '@mui/icons-material/Refresh';
-import SearchIcon from '@mui/icons-material/Search';
+import { useCallback, useState } from "react";
+import AddIcon from "@mui/icons-material/Add";
+import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
+import RefreshIcon from "@mui/icons-material/Refresh";
+import SearchIcon from "@mui/icons-material/Search";
 import {
   Alert,
   Box,
@@ -22,28 +22,28 @@ import {
   Tabs,
   TextField,
   Typography,
-} from '@mui/material';
-import { useDispatch } from 'react-redux';
+} from "@mui/material";
+import { useDispatch } from "react-redux";
 
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import type { AppDispatch } from '@/store/slices';
-import { fetchFeatureFlags } from '@/store/slices/feature-flags/featureFlagsSlice';
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import type { AppDispatch } from "@/store/slices";
+import { fetchFeatureFlags } from "@/store/slices/feature-flags/featureFlagsSlice";
 
-import { FEATURE_FLAG_AREAS, groupFlagsByArea } from '../areas';
+import { FEATURE_FLAG_AREAS, groupFlagsByArea } from "../areas";
 import {
   FEATURE_FLAGS_PAGE_SIZE_OPTIONS,
   FEATURE_FLAG_AUDIENCE_FILTER_OPTIONS,
   FEATURE_FLAG_SORT_OPTIONS,
   FEATURE_FLAG_STATUS_OPTIONS,
-} from '../constants';
+} from "../constants";
 import {
   useFeatureFlagMutations,
   useFeatureFlagsManagement,
-} from '../hooks/useFeatureFlagsManagement';
-import type { FeatureFlagFormValues, FeatureFlagResponse } from '../types';
-import { parseFeatureFlagSort } from '../utils/featureFlagUtils';
-import { FeatureFlagCard } from './FeatureFlagCard';
-import { FeatureFlagFormDialog } from './FeatureFlagFormDialog';
+} from "../hooks/useFeatureFlagsManagement";
+import type { FeatureFlagFormValues, FeatureFlagResponse } from "../types";
+import { parseFeatureFlagSort } from "../utils/featureFlagUtils";
+import { FeatureFlagCard } from "./FeatureFlagCard";
+import { FeatureFlagFormDialog } from "./FeatureFlagFormDialog";
 
 export function FeatureFlagsPage() {
   const dispatch = useDispatch<AppDispatch>();
@@ -111,7 +111,7 @@ export function FeatureFlagsPage() {
     void navigator.clipboard
       .writeText(flag.key)
       .then(() => setActionMessage(`Chave "${flag.key}" copiada.`))
-      .catch(() => setActionError('Não foi possível copiar a chave.'));
+      .catch(() => setActionError("Não foi possível copiar a chave."));
   };
 
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
@@ -119,12 +119,12 @@ export function FeatureFlagsPage() {
   return (
     <Box
       data-testid="feature-flags-page"
-      sx={{ width: { xs: '98%', md: '95%' }, py: { xs: 2, sm: 3 }, mx: 'auto' }}
+      sx={{ width: { xs: "98%", md: "95%" }, py: { xs: 2, sm: 3 }, mx: "auto" }}
     >
       <Stack
-        direction={{ xs: 'column', md: 'row' }}
+        direction={{ xs: "column", md: "row" }}
         justifyContent="space-between"
-        alignItems={{ xs: 'stretch', md: 'center' }}
+        alignItems={{ xs: "stretch", md: "center" }}
         spacing={2}
         sx={{ mb: 3 }}
       >
@@ -136,7 +136,7 @@ export function FeatureFlagsPage() {
             Ligue recursos e escolha quais perfis podem visualizá-los.
           </Typography>
         </Box>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
           <Button
             type="button"
             variant="outlined"
@@ -161,7 +161,13 @@ export function FeatureFlagsPage() {
         </Stack>
       </Stack>
 
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
+      <Stack
+        direction="row"
+        spacing={1}
+        flexWrap="wrap"
+        useFlexGap
+        sx={{ mb: 2 }}
+      >
         <Chip label={`${stats.total} no total`} />
         <Chip color="success" label={`${stats.enabled} ligadas`} />
         <Chip label={`${stats.disabled} desligadas`} />
@@ -169,10 +175,7 @@ export function FeatureFlagsPage() {
           variant="outlined"
           label={`${stats.byAudience.EVERYONE} para todos`}
         />
-        <Chip
-          variant="outlined"
-          label={`${stats.byAudience.ADMIN} só admin`}
-        />
+        <Chip variant="outlined" label={`${stats.byAudience.ADMIN} só admin`} />
       </Stack>
 
       <Grid2 container spacing={2} sx={{ mb: 3 }}>
@@ -183,7 +186,7 @@ export function FeatureFlagsPage() {
             placeholder="Chave, nome ou descrição"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            inputProps={{ 'data-testid': 'feature-flags-search' }}
+            inputProps={{ "data-testid": "feature-flags-search" }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
@@ -270,7 +273,7 @@ export function FeatureFlagsPage() {
             disabled={loading}
             aria-label="Atualizar lista"
             data-testid="feature-flags-refresh"
-            sx={{ minHeight: 56, width: '100%' }}
+            sx={{ minHeight: 56, width: "100%" }}
           >
             {loading ? <CircularProgress size={22} /> : <RefreshIcon />}
           </Button>
@@ -285,7 +288,7 @@ export function FeatureFlagsPage() {
         allowScrollButtonsMobile
         aria-label="Áreas do catálogo de flags"
         data-testid="feature-flags-areas"
-        sx={{ mb: 2, borderBottom: 1, borderColor: 'divider' }}
+        sx={{ mb: 2, borderBottom: 1, borderColor: "divider" }}
       >
         <Tab
           value=""
@@ -310,8 +313,8 @@ export function FeatureFlagsPage() {
         <Alert
           severity="error"
           onClose={() => {
-            setError('');
-            setActionError('');
+            setError("");
+            setActionError("");
           }}
           data-testid="feature-flags-error"
           sx={{ mb: 2 }}
@@ -323,7 +326,7 @@ export function FeatureFlagsPage() {
       {loading && items.length === 0 ? (
         <Box
           data-testid="feature-flags-loading"
-          sx={{ minHeight: 320, display: 'grid', placeItems: 'center' }}
+          sx={{ minHeight: 320, display: "grid", placeItems: "center" }}
         >
           <CircularProgress aria-label="Carregando feature flags" />
         </Box>
@@ -332,7 +335,7 @@ export function FeatureFlagsPage() {
       {!loading && items.length === 0 ? (
         <Box
           data-testid="feature-flags-empty"
-          sx={{ py: 8, textAlign: 'center' }}
+          sx={{ py: 8, textAlign: "center" }}
         >
           <Typography variant="h6">Nenhuma feature flag encontrada</Typography>
           <Typography color="text.secondary">
@@ -353,7 +356,11 @@ export function FeatureFlagsPage() {
               <Typography variant="h6" component="h2" fontWeight={700}>
                 {group.area.label}
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mb: 1.5 }}
+              >
                 {group.area.description}
               </Typography>
               <Grid2 container spacing={2}>
@@ -377,14 +384,16 @@ export function FeatureFlagsPage() {
 
       {total > pageSize ? (
         <Stack
-          direction={{ xs: 'column', sm: 'row' }}
+          direction={{ xs: "column", sm: "row" }}
           alignItems="center"
           justifyContent="space-between"
           spacing={2}
           sx={{ mt: 3 }}
         >
           <FormControl size="small" sx={{ minWidth: 150 }}>
-            <InputLabel id="feature-flags-page-size-label">Por página</InputLabel>
+            <InputLabel id="feature-flags-page-size-label">
+              Por página
+            </InputLabel>
             <Select
               labelId="feature-flags-page-size-label"
               label="Por página"
@@ -414,7 +423,7 @@ export function FeatureFlagsPage() {
         flag={editing}
         saving={saving}
         error={actionError}
-        onDismissError={() => setActionError('')}
+        onDismissError={() => setActionError("")}
         onClose={() => setFormOpen(false)}
         onSubmit={handleSubmit}
       />
@@ -431,13 +440,13 @@ export function FeatureFlagsPage() {
       <Snackbar
         open={Boolean(actionMessage)}
         autoHideDuration={4000}
-        onClose={() => setActionMessage('')}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        onClose={() => setActionMessage("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert
           severity="success"
           variant="filled"
-          onClose={() => setActionMessage('')}
+          onClose={() => setActionMessage("")}
           data-testid="feature-flags-success"
         >
           {actionMessage}

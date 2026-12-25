@@ -10,8 +10,10 @@ export const PACKAGE_COVER_TEXTS = {
   generate: "Gerar imagem",
   regenerate: "Gerar de novo",
   instructionsLabel: "Orientação para o desenho (opcional)",
-  instructionsPlaceholder: "Ex.: o personagem segurando o cajado, com um campo de ovelhas ao fundo",
-  missing: "Ainda não há imagem de apresentação. Gere uma para o card do material.",
+  instructionsPlaceholder:
+    "Ex.: o personagem segurando o cajado, com um campo de ovelhas ao fundo",
+  missing:
+    "Ainda não há imagem de apresentação. Gere uma para o card do material.",
   error: "Não foi possível pedir a imagem agora. Tente novamente em instantes.",
   imageAlt: (theme: string) => `Imagem de apresentação do material ${theme}`,
 } as const;

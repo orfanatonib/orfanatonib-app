@@ -1,28 +1,36 @@
-import React from 'react';
-import { Box, Button, CircularProgress, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import React from "react";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import {
   ArrowForward,
   AutoAwesome as AiIcon,
   DeleteOutline as DeleteIcon,
   PictureAsPdfOutlined as PdfIcon,
-} from '@mui/icons-material';
+} from "@mui/icons-material";
 
-import { ListingCard } from '@/components/common/listing';
-import type { ListingBadge } from '@/components/common/listing';
+import { ListingCard } from "@/components/common/listing";
+import type { ListingBadge } from "@/components/common/listing";
 
-import { STUDIO_HUB_ACTION_COLORS } from '../../hub.constants';
-import { hubRelativeTime } from '../../hub.utils';
-import { PRODUCTION_STATUSPRESENTATION as statusPresentation } from '../../listConstants';
-import { PRODUCTION_LIST_TEXTS } from '../../production-list.constants';
+import { STUDIO_HUB_ACTION_COLORS } from "../../hub.constants";
+import { hubRelativeTime } from "../../hub.utils";
+import { PRODUCTION_STATUSPRESENTATION as statusPresentation } from "../../listConstants";
+import { PRODUCTION_LIST_TEXTS } from "../../production-list.constants";
 import {
   canExportLessonPdf,
   hasFailedStage,
   isLessonGenerating,
-} from '../../production-list.utils';
-import { LessonCategory, type StudioHubQueueItem } from '../../types';
-import { formatLessonBadgeLabel } from '../../utils';
-import { canDeleteLesson } from '../../workflow';
-import { HubStagePipeline } from '../hub/HubStagePipeline';
+} from "../../production-list.utils";
+import { LessonCategory, type StudioHubQueueItem } from "../../types";
+import { formatLessonBadgeLabel } from "../../utils";
+import { canDeleteLesson } from "../../workflow";
+import { HubStagePipeline } from "../hub/HubStagePipeline";
 
 interface Props {
   /** A lição com o próximo passo e as etapas já calculados. */
@@ -55,12 +63,19 @@ export const ProductionLessonCard: React.FC<Props> = ({
   const failed = hasFailedStage(lesson);
   const actionColor = STUDIO_HUB_ACTION_COLORS[item.action];
 
-  const badges: ListingBadge[] = [{ label: presentation.label, color: presentation.color }];
-  if (failed) badges.push({ label: PRODUCTION_LIST_TEXTS.failedBadge, color: 'error' });
-  if (generating) badges.push({ label: PRODUCTION_LIST_TEXTS.generatingBadge, color: 'info' });
+  const badges: ListingBadge[] = [
+    { label: presentation.label, color: presentation.color },
+  ];
+  if (failed)
+    badges.push({ label: PRODUCTION_LIST_TEXTS.failedBadge, color: "error" });
+  if (generating)
+    badges.push({
+      label: PRODUCTION_LIST_TEXTS.generatingBadge,
+      color: "info",
+    });
   badges.push({
     label: formatLessonBadgeLabel(lesson),
-    color: lesson.category === LessonCategory.SPECIAL ? 'secondary' : 'default',
+    color: lesson.category === LessonCategory.SPECIAL ? "secondary" : "default",
   });
 
   return (
@@ -69,14 +84,19 @@ export const ProductionLessonCard: React.FC<Props> = ({
       avatar={<AiIcon fontSize="small" />}
       title={lesson.theme}
       subtitle={lesson.biblicalReference}
-      accent={failed ? 'error' : presentation.color}
+      accent={failed ? "error" : presentation.color}
       badges={badges}
       onClick={() => onOpen(item.href)}
       stackedFooter
       footer={
-        <Box sx={{ flex: 1, minWidth: 0, width: '100%' }}>
+        <Box sx={{ flex: 1, minWidth: 0, width: "100%" }}>
           <HubStagePipeline stages={item.stages} />
-          <Stack direction="row" justifyContent="space-between" gap={1} sx={{ mt: 0.5 }}>
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            gap={1}
+            sx={{ mt: 0.5 }}
+          >
             <Typography variant="caption" color="text.secondary" noWrap>
               Mexida {hubRelativeTime(lesson.updatedAt)}
             </Typography>
@@ -93,10 +113,15 @@ export const ProductionLessonCard: React.FC<Props> = ({
         </Box>
       }
       actions={
-        <Stack direction="row" alignItems="center" gap={0.5} sx={{ flex: 1, width: '100%', minWidth: 0 }}>
+        <Stack
+          direction="row"
+          alignItems="center"
+          gap={0.5}
+          sx={{ flex: 1, width: "100%", minWidth: 0 }}
+        >
           <Button
             variant="contained"
-            color={actionColor === 'default' ? 'primary' : actionColor}
+            color={actionColor === "default" ? "primary" : actionColor}
             endIcon={<ArrowForward />}
             // O nome acessível segue o padrão anterior, que os testes procuram.
             aria-label={`Abrir produção ${lesson.theme}: ${item.actionLabel}`}
@@ -111,12 +136,19 @@ export const ProductionLessonCard: React.FC<Props> = ({
               minHeight: 44,
               borderRadius: 2,
               fontWeight: 700,
-              textTransform: 'none',
-              justifyContent: 'space-between',
-              '& .MuiButton-endIcon': { flexShrink: 0 },
+              textTransform: "none",
+              justifyContent: "space-between",
+              "& .MuiButton-endIcon": { flexShrink: 0 },
             }}
           >
-            <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <Box
+              component="span"
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
               {item.actionLabel}
             </Box>
           </Button>
@@ -136,7 +168,11 @@ export const ProductionLessonCard: React.FC<Props> = ({
                   }}
                 >
                   {downloadingId === lesson.id ? (
-                    <CircularProgress data-testid="ai-lesson-download-loading" size={20} aria-label="Baixando PDF" />
+                    <CircularProgress
+                      data-testid="ai-lesson-download-loading"
+                      size={20}
+                      aria-label="Baixando PDF"
+                    />
                   ) : (
                     <PdfIcon fontSize="small" />
                   )}
@@ -147,7 +183,11 @@ export const ProductionLessonCard: React.FC<Props> = ({
 
           {canDeleteLesson(lesson) && (
             <Tooltip
-              title={generating ? PRODUCTION_LIST_TEXTS.deleteBlockedTooltip : PRODUCTION_LIST_TEXTS.deleteTooltip}
+              title={
+                generating
+                  ? PRODUCTION_LIST_TEXTS.deleteBlockedTooltip
+                  : PRODUCTION_LIST_TEXTS.deleteTooltip
+              }
             >
               <span>
                 <IconButton

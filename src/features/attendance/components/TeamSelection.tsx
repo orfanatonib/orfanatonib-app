@@ -6,10 +6,17 @@ import GroupsOutlined from "@mui/icons-material/GroupsOutlined";
 import type { AttendanceTeamSelectionProps } from "../workspace.types";
 import { ATTENDANCE_LIST_PREFIX, ATTENDANCE_TOUCH_SIZE } from "../constants";
 import { attendanceColors } from "@/theme/attendance";
-import { AdminCardGrid, AdminChipRow, AdminEntityCard } from "@/components/common/admin-shell";
+import {
+  AdminCardGrid,
+  AdminChipRow,
+  AdminEntityCard,
+} from "@/components/common/admin-shell";
 
 /** Abrigos da página (cartão `AdminEntityCard`); o botão do cartão abre as equipes para lançar. */
-export default function TeamSelection({ data, onTeamSelect }: AttendanceTeamSelectionProps) {
+export default function TeamSelection({
+  data,
+  onTeamSelect,
+}: AttendanceTeamSelectionProps) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
     // Um único abrigo (ou busca que o isolou) já chega aberto: menos um toque.
@@ -26,7 +33,10 @@ export default function TeamSelection({ data, onTeamSelect }: AttendanceTeamSele
     <AdminCardGrid testId={`${ATTENDANCE_LIST_PREFIX}-cards`}>
       {data.map((shelter) => {
         const isOpen = open.has(shelter.shelterId);
-        const members = shelter.teams.reduce((total, team) => total + team.members.length, 0);
+        const members = shelter.teams.reduce(
+          (total, team) => total + team.members.length,
+          0,
+        );
         return (
           <AdminEntityCard
             key={shelter.shelterId}
@@ -34,7 +44,9 @@ export default function TeamSelection({ data, onTeamSelect }: AttendanceTeamSele
             title={shelter.shelterName}
             titleTestId={`${ATTENDANCE_LIST_PREFIX}-card-title-${shelter.shelterId}`}
             avatar={
-              <Avatar sx={{ bgcolor: attendanceColors.accent, width: 44, height: 44 }}>
+              <Avatar
+                sx={{ bgcolor: attendanceColors.accent, width: 44, height: 44 }}
+              >
                 {shelter.shelterName.charAt(0).toUpperCase()}
               </Avatar>
             }
@@ -43,8 +55,18 @@ export default function TeamSelection({ data, onTeamSelect }: AttendanceTeamSele
                 <AdminChipRow
                   testId={`${ATTENDANCE_LIST_PREFIX}-card-chips-${shelter.shelterId}`}
                   chips={[
-                    { key: "teams", label: `${shelter.teams.length} equipe(s)`, testId: `${ATTENDANCE_LIST_PREFIX}-card-teams-${shelter.shelterId}`, color: "primary", icon: <GroupsOutlined /> },
-                    { key: "members", label: `${members} membro(s)`, testId: `${ATTENDANCE_LIST_PREFIX}-card-members-${shelter.shelterId}` },
+                    {
+                      key: "teams",
+                      label: `${shelter.teams.length} equipe(s)`,
+                      testId: `${ATTENDANCE_LIST_PREFIX}-card-teams-${shelter.shelterId}`,
+                      color: "primary",
+                      icon: <GroupsOutlined />,
+                    },
+                    {
+                      key: "members",
+                      label: `${members} membro(s)`,
+                      testId: `${ATTENDANCE_LIST_PREFIX}-card-members-${shelter.shelterId}`,
+                    },
                   ]}
                 />
                 <Collapse in={isOpen} unmountOnExit>
@@ -68,26 +90,51 @@ export default function TeamSelection({ data, onTeamSelect }: AttendanceTeamSele
                           border: "1px solid",
                           borderColor: attendanceColors.border,
                           borderRadius: 2,
-                          "&:hover": { bgcolor: attendanceColors.soft, borderColor: attendanceColors.accent },
-                          "&:focus-visible": { outline: `3px solid ${attendanceColors.accent}` },
+                          "&:hover": {
+                            bgcolor: attendanceColors.soft,
+                            borderColor: attendanceColors.accent,
+                          },
+                          "&:focus-visible": {
+                            outline: `3px solid ${attendanceColors.accent}`,
+                          },
                         }}
                       >
-                        <Avatar variant="rounded" sx={{ bgcolor: attendanceColors.soft, color: attendanceColors.accent, fontWeight: 800 }}>
+                        <Avatar
+                          variant="rounded"
+                          sx={{
+                            bgcolor: attendanceColors.soft,
+                            color: attendanceColors.accent,
+                            fontWeight: 800,
+                          }}
+                        >
                           {team.teamNumber}
                         </Avatar>
                         <Box sx={{ minWidth: 0, flex: 1 }}>
-                          <Typography fontWeight={800} sx={{ color: attendanceColors.ink }}>
+                          <Typography
+                            fontWeight={800}
+                            sx={{ color: attendanceColors.ink }}
+                          >
                             Equipe {team.teamNumber}
                           </Typography>
-                          <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
-                            {team.description || "Sem descrição"} · {team.members.length} membro(s)
+                          <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ overflowWrap: "anywhere" }}
+                          >
+                            {team.description || "Sem descrição"} ·{" "}
+                            {team.members.length} membro(s)
                           </Typography>
                         </Box>
                         <Typography
                           component="span"
                           variant="body2"
                           fontWeight={700}
-                          sx={{ color: attendanceColors.accent, display: "inline-flex", alignItems: "center", gap: 0.5 }}
+                          sx={{
+                            color: attendanceColors.accent,
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 0.5,
+                          }}
                         >
                           Lançar <ArrowForward fontSize="small" />
                         </Typography>
@@ -104,7 +151,14 @@ export default function TeamSelection({ data, onTeamSelect }: AttendanceTeamSele
                 ariaLabel: `${isOpen ? "Ocultar" : "Ver"} equipes de ${shelter.shelterName}`,
                 testId: `attendance-shelter-toggle-${shelter.shelterId}`,
                 variant: "outlined",
-                icon: <ExpandMore sx={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />,
+                icon: (
+                  <ExpandMore
+                    sx={{
+                      transform: isOpen ? "rotate(180deg)" : "none",
+                      transition: "transform .2s",
+                    }}
+                  />
+                ),
                 onClick: () => toggle(shelter.shelterId),
               },
             ]}

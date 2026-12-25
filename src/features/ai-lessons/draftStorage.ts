@@ -1,5 +1,5 @@
-import { STUDIO_STORAGE_MAX_CHARS, STUDIO_STORAGE_PREFIX } from './constants';
-import { StudioSnapshotScope, type StudioStorage } from './types';
+import { STUDIO_STORAGE_MAX_CHARS, STUDIO_STORAGE_PREFIX } from "./constants";
+import { StudioSnapshotScope, type StudioStorage } from "./types";
 
 /**
  * Session-scoped recovery of unsaved Studio work. Content lives only in the tab's
@@ -14,7 +14,7 @@ export function suppressStudioPersistence(value: boolean): void {
 
 export function resolveStudioStorage(): StudioStorage | null {
   try {
-    return typeof window === 'undefined' ? null : window.sessionStorage;
+    return typeof window === "undefined" ? null : window.sessionStorage;
   } catch {
     return null;
   }
@@ -23,16 +23,19 @@ export function resolveStudioStorage(): StudioStorage | null {
 export function studioSnapshotKey(
   scope: StudioSnapshotScope,
   userId: string,
-  entityId = ''
+  entityId = "",
 ): string {
-  return [STUDIO_STORAGE_PREFIX, userId, scope, entityId].filter(Boolean).join(':');
+  return [STUDIO_STORAGE_PREFIX, userId, scope, entityId]
+    .filter(Boolean)
+    .join(":");
 }
 
 export function isEmptySnapshot(value: unknown): boolean {
   if (value === null || value === undefined) return true;
-  if (typeof value === 'string') return value.trim() === '';
+  if (typeof value === "string") return value.trim() === "";
   if (Array.isArray(value)) return value.every(isEmptySnapshot);
-  if (typeof value === 'object') return Object.values(value).every(isEmptySnapshot);
+  if (typeof value === "object")
+    return Object.values(value).every(isEmptySnapshot);
   return false;
 }
 
@@ -40,7 +43,7 @@ export function isEmptySnapshot(value: unknown): boolean {
 export function writeStudioSnapshot(
   storage: StudioStorage | null,
   key: string,
-  value: unknown
+  value: unknown,
 ): boolean {
   if (!storage || !key || persistenceSuppressed) return false;
   try {
@@ -63,7 +66,7 @@ export function writeStudioSnapshot(
 export function readStudioSnapshot<T>(
   storage: StudioStorage | null,
   key: string,
-  isValid: (value: unknown) => value is T
+  isValid: (value: unknown) => value is T,
 ): T | null {
   if (!storage || !key) return null;
   try {
@@ -78,7 +81,10 @@ export function readStudioSnapshot<T>(
   }
 }
 
-export function removeStudioSnapshot(storage: StudioStorage | null, key: string): void {
+export function removeStudioSnapshot(
+  storage: StudioStorage | null,
+  key: string,
+): void {
   if (!storage || !key) return;
   try {
     storage.removeItem(key);
@@ -88,7 +94,10 @@ export function removeStudioSnapshot(storage: StudioStorage | null, key: string)
 }
 
 /** Drops every Studio snapshot that does not belong to `keepUserId` (all of them when omitted). */
-export function purgeStudioSnapshots(storage: StudioStorage | null, keepUserId?: string): void {
+export function purgeStudioSnapshots(
+  storage: StudioStorage | null,
+  keepUserId?: string,
+): void {
   if (!storage) return;
   try {
     const keep = keepUserId ? `${STUDIO_STORAGE_PREFIX}:${keepUserId}:` : null;

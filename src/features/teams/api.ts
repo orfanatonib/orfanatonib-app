@@ -13,7 +13,9 @@ export async function apiGetTeam(teamId: string) {
 }
 
 export async function apiGetTeamsByShelter(shelterId: string) {
-  const { data } = await api.get<TeamResponseDto[]>(`/teams/by-shelter/${shelterId}`);
+  const { data } = await api.get<TeamResponseDto[]>(
+    `/teams/by-shelter/${shelterId}`,
+  );
   return data;
 }
 
@@ -30,4 +32,3 @@ export async function apiUpdateTeam(teamId: string, payload: UpdateTeamDto) {
 export async function apiDeleteTeam(teamId: string) {
   await api.delete(`/teams/${teamId}`);
 }
-

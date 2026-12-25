@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
-import type { SvgIconComponent } from '@mui/icons-material';
+import type { ReactNode } from "react";
+import type { SvgIconComponent } from "@mui/icons-material";
 
 export enum PageViewType {
-  GALLERY = 'gallery',
-  VIDEOS = 'videos',
-  IDEAS = 'ideas',
+  GALLERY = "gallery",
+  VIDEOS = "videos",
+  IDEAS = "ideas",
 }
 
 export interface PageViewAccent {

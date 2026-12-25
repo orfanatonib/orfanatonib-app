@@ -102,7 +102,10 @@ export default function PendingAttendancePage() {
   const memberPendings = useMemo(
     () =>
       (resource.data?.memberPendings ?? []).filter((pending) => {
-        if (filters.shelterName && pending.shelterName !== filters.shelterName) {
+        if (
+          filters.shelterName &&
+          pending.shelterName !== filters.shelterName
+        ) {
           return false;
         }
         if (filters.category && pending.category !== filters.category) {
@@ -170,7 +173,10 @@ export default function PendingAttendancePage() {
             aos mais recentes.
           </Typography>
         </Box>
-        {!isMemberRole && !resource.loading && !resource.error && entries.length > 0 ? (
+        {!isMemberRole &&
+        !resource.loading &&
+        !resource.error &&
+        entries.length > 0 ? (
           <Stack
             direction="row"
             spacing={1}
@@ -318,10 +324,14 @@ export default function PendingAttendancePage() {
                   fullWidth
                   label="Abrigo"
                   value={filters.shelterName}
-                  onChange={(event) => setFilter("shelterName", event.target.value)}
+                  onChange={(event) =>
+                    setFilter("shelterName", event.target.value)
+                  }
                   InputLabelProps={{ shrink: true }}
                   SelectProps={{ displayEmpty: true }}
-                  inputProps={{ "data-testid": `${ATTENDANCE_PENDINGS_PREFIX}-filter-shelter` }}
+                  inputProps={{
+                    "data-testid": `${ATTENDANCE_PENDINGS_PREFIX}-filter-shelter`,
+                  }}
                   sx={FIELD_SX}
                 >
                   <MenuItem value="">Todos os abrigos</MenuItem>
@@ -337,10 +347,14 @@ export default function PendingAttendancePage() {
                   fullWidth
                   label="Tipo de evento"
                   value={filters.category}
-                  onChange={(event) => setFilter("category", event.target.value)}
+                  onChange={(event) =>
+                    setFilter("category", event.target.value)
+                  }
                   InputLabelProps={{ shrink: true }}
                   SelectProps={{ displayEmpty: true }}
-                  inputProps={{ "data-testid": `${ATTENDANCE_PENDINGS_PREFIX}-filter-category` }}
+                  inputProps={{
+                    "data-testid": `${ATTENDANCE_PENDINGS_PREFIX}-filter-category`,
+                  }}
                   sx={FIELD_SX}
                 >
                   <MenuItem value="">Visitas e reuniões</MenuItem>
@@ -359,7 +373,9 @@ export default function PendingAttendancePage() {
                     value={filters.sort}
                     onChange={(event) => setFilter("sort", event.target.value)}
                     InputLabelProps={{ shrink: true }}
-                    inputProps={{ "data-testid": `${ATTENDANCE_PENDINGS_PREFIX}-filter-sort` }}
+                    inputProps={{
+                      "data-testid": `${ATTENDANCE_PENDINGS_PREFIX}-filter-sort`,
+                    }}
                     sx={FIELD_SX}
                   >
                     {ATTENDANCE_PENDINGS_SORT_OPTIONS.map((option) => (
@@ -426,7 +442,12 @@ export default function PendingAttendancePage() {
 
           {memberPendings.length > 0 ? (
             <Box sx={{ ...attendanceCardSx, mb: 2.5 }}>
-              <Typography component="h3" variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+              <Typography
+                component="h3"
+                variant="subtitle1"
+                fontWeight={700}
+                sx={{ mb: 1 }}
+              >
                 Minha presença
               </Typography>
               <Stack spacing={1}>
@@ -503,7 +524,10 @@ export default function PendingAttendancePage() {
           <IconButton
             aria-label="Fechar registro de presença"
             onClick={() => setPersonal(null)}
-            sx={{ minWidth: ATTENDANCE_TOUCH_SIZE, minHeight: ATTENDANCE_TOUCH_SIZE }}
+            sx={{
+              minWidth: ATTENDANCE_TOUCH_SIZE,
+              minHeight: ATTENDANCE_TOUCH_SIZE,
+            }}
           >
             <Close />
           </IconButton>

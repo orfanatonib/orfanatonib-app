@@ -1,8 +1,13 @@
 import {
-  Dialog, DialogTitle, DialogContent, DialogContentText,
-  DialogActions, Button, IconButton,
-} from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  Button,
+  IconButton,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 interface Props {
   open: boolean;
@@ -13,7 +18,11 @@ interface Props {
 }
 
 export default function SetCurrentMaterialConfirmDialog({
-  open, materialTitle, onClose, onConfirm, loading = false,
+  open,
+  materialTitle,
+  onClose,
+  onConfirm,
+  loading = false,
 }: Props) {
   return (
     <Dialog
@@ -30,18 +39,21 @@ export default function SetCurrentMaterialConfirmDialog({
           onClick={onClose}
           disabled={loading}
           data-testid="visit-material-set-current-close"
-          sx={{ position: 'absolute', right: 8, top: 8 }}
+          sx={{ position: "absolute", right: 8, top: 8 }}
         >
           <CloseIcon />
         </IconButton>
       </DialogTitle>
       <DialogContent>
         <DialogContentText>
-          Deseja realmente tornar <strong>{materialTitle}</strong> o material atual de visita?
+          Deseja realmente tornar <strong>{materialTitle}</strong> o material
+          atual de visita?
         </DialogContentText>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose} disabled={loading}>Cancelar</Button>
+        <Button onClick={onClose} disabled={loading}>
+          Cancelar
+        </Button>
         <Button
           data-testid="visit-material-set-current-confirm"
           onClick={onConfirm}
@@ -49,7 +61,7 @@ export default function SetCurrentMaterialConfirmDialog({
           color="primary"
           disabled={loading}
         >
-          {loading ? 'Confirmando...' : 'Confirmar'}
+          {loading ? "Confirmando..." : "Confirmar"}
         </Button>
       </DialogActions>
     </Dialog>

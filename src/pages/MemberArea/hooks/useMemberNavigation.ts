@@ -1,12 +1,15 @@
-import { useVisibleRoutes } from '@/features/feature-flags';
-import { selectAllFeatureFlags } from '@/store/selectors/featureFlagsSelectors';
-import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
-import { useLocation } from 'react-router-dom';
-import { useAuthRole } from '@/utils/useAuthRole';
-import { MEMBER_NAV_ITEMS } from '../constants/navigation';
-import type { MemberNavItemDefinition, MemberNavItemId } from '../types/navigation';
-import { filterNavItems, resolveActiveNavItemId } from '../utils/navigation';
+import { useVisibleRoutes } from "@/features/feature-flags";
+import { selectAllFeatureFlags } from "@/store/selectors/featureFlagsSelectors";
+import { useMemo } from "react";
+import { useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
+import { useAuthRole } from "@/utils/useAuthRole";
+import { MEMBER_NAV_ITEMS } from "../constants/navigation";
+import type {
+  MemberNavItemDefinition,
+  MemberNavItemId,
+} from "../types/navigation";
+import { filterNavItems, resolveActiveNavItemId } from "../utils/navigation";
 
 export interface MemberNavigationState {
   navItems: MemberNavItemDefinition[];

@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { DayPickerFieldProps } from "@/components/common/DayPickerField";
@@ -46,9 +52,7 @@ describe("ListSheets date filter behavior", () => {
       </MemoryRouter>,
     );
 
-    await waitFor(() =>
-      expect(getHierarchicalSheets).toHaveBeenCalledWith({}),
-    );
+    await waitFor(() => expect(getHierarchicalSheets).toHaveBeenCalledWith({}));
 
     const startInput = screen.getByLabelText("De") as HTMLInputElement;
     const endInput = screen.getByLabelText("Até") as HTMLInputElement;
@@ -66,7 +70,9 @@ describe("ListSheets date filter behavior", () => {
     expect(
       screen.getByText("A data final deve ser igual ou posterior à inicial."),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("attendance-history-apply-period")).toBeDisabled();
+    expect(
+      screen.getByTestId("attendance-history-apply-period"),
+    ).toBeDisabled();
 
     fireEvent.change(startInput, { target: { value: "2026-11-01" } });
     fireEvent.change(endInput, { target: { value: "2026-11-30" } });

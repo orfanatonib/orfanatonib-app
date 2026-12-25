@@ -1,6 +1,6 @@
-import type { FeatureFlagsMap } from '@/features/feature-flags/types';
+import type { FeatureFlagsMap } from "@/features/feature-flags/types";
 
-import type { RootState } from '../slices';
+import type { RootState } from "../slices";
 
 export const selectAllFeatureFlags = (state: RootState): FeatureFlagsMap =>
   state.featureFlags.flags;

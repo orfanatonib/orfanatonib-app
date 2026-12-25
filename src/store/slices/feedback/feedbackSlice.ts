@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface FeedbackData {
   id?: string;
@@ -21,7 +21,7 @@ const initialState: FeedbackState = {
 };
 
 const feedbackSlice = createSlice({
-  name: 'feedback',
+  name: "feedback",
   initialState,
   reducers: {
     setFeedbacks: (state, action: PayloadAction<FeedbackData[]>) => {

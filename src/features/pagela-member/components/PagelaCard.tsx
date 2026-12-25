@@ -121,7 +121,11 @@ export default function PagelaCard({
         />
         <CardContent sx={{ p: { xs: 1.5, md: 2 } }}>
           <Stack spacing={1.25}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
+            <Stack
+              direction="row"
+              justifyContent="space-between"
+              alignItems="center"
+            >
               <Typography
                 fontWeight={900}
                 sx={{
@@ -143,7 +147,10 @@ export default function PagelaCard({
                     onClick={() => onEdit(row)}
                     aria-label="Editar pagela"
                     data-testid={`${TID}-card-edit-${row.id}`}
-                    sx={{ width: MIN_TOUCH_TARGET_PX, height: MIN_TOUCH_TARGET_PX }}
+                    sx={{
+                      width: MIN_TOUCH_TARGET_PX,
+                      height: MIN_TOUCH_TARGET_PX,
+                    }}
                   >
                     <Edit fontSize="inherit" />
                   </IconButton>
@@ -154,7 +161,10 @@ export default function PagelaCard({
                     onClick={() => setConfirmOpen(true)}
                     aria-label="Excluir pagela"
                     data-testid={`${TID}-card-delete-${row.id}`}
-                    sx={{ width: MIN_TOUCH_TARGET_PX, height: MIN_TOUCH_TARGET_PX }}
+                    sx={{
+                      width: MIN_TOUCH_TARGET_PX,
+                      height: MIN_TOUCH_TARGET_PX,
+                    }}
                   >
                     <Delete fontSize="inherit" />
                   </IconButton>
@@ -169,7 +179,10 @@ export default function PagelaCard({
               sx={{ color: "text.secondary" }}
             >
               <EventNote fontSize="small" />
-              <Typography variant="caption" data-testid={`${TID}-card-date-${row.id}`}>
+              <Typography
+                variant="caption"
+                data-testid={`${TID}-card-date-${row.id}`}
+              >
                 Registro: {formatPtBrDate(row.referenceDate)}
               </Typography>
             </Stack>
@@ -179,7 +192,11 @@ export default function PagelaCard({
             <Chips />
 
             {row.notes && (
-              <Typography variant="body2" sx={{ mt: 0.5 }} data-testid={`${TID}-card-notes-${row.id}`}>
+              <Typography
+                variant="body2"
+                sx={{ mt: 0.5 }}
+                data-testid={`${TID}-card-notes-${row.id}`}
+              >
                 {row.notes}
               </Typography>
             )}

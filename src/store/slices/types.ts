@@ -1,34 +1,34 @@
 export enum MediaType {
-  VIDEO = 'video',
-  DOCUMENT = 'document',
-  IMAGE = 'image',
-  AUDIO = 'audio',
+  VIDEO = "video",
+  DOCUMENT = "document",
+  IMAGE = "image",
+  AUDIO = "audio",
 }
 
 export enum MediaUploadType {
-  LINK = 'link',
-  UPLOAD = 'upload',
+  LINK = "link",
+  UPLOAD = "upload",
 }
 
 export enum MediaPlatform {
-  YOUTUBE = 'youtube',
-  GOOGLE_DRIVE = 'googledrive',
-  ONEDRIVE = 'onedrive',
-  DROPBOX = 'dropbox',
-  ANY = 'ANY',
+  YOUTUBE = "youtube",
+  GOOGLE_DRIVE = "googledrive",
+  ONEDRIVE = "onedrive",
+  DROPBOX = "dropbox",
+  ANY = "ANY",
 }
 
 export enum MediaTargetType {
-  VisitMaterialsPage = 'VisitMaterialsPage',
-  VideosPage = 'VideosPage',
-  ImagesPage = 'ImagesPage',
-  Meditation = 'Meditation',
-  IdeasSection = 'IdeasSection',
-  IdeasPage = 'IdeasPage',
-  Document = 'Document',
-  Event = 'Event',
-  Informative = 'Informative',
-  ShelterPage = 'shelterPage'
+  VisitMaterialsPage = "VisitMaterialsPage",
+  VideosPage = "VideosPage",
+  ImagesPage = "ImagesPage",
+  Meditation = "Meditation",
+  IdeasSection = "IdeasSection",
+  IdeasPage = "IdeasPage",
+  Document = "Document",
+  Event = "Event",
+  Informative = "Informative",
+  ShelterPage = "shelterPage",
 }
 
 export interface MediaItem {
@@ -50,29 +50,29 @@ export interface MediaItem {
 }
 
 export enum FeedbackCategory {
-  CONTENT = 'content',
-  APPEARANCE = 'appearance',
-  USABILITY = 'usability',
-  BROKEN_FEATURE = 'broken_feature',
-  MISSING_FEATURE = 'missing_feature',
-  PERFORMANCE = 'performance',
-  MOBILE_EXPERIENCE = 'mobile_experience',
-  SUGGESTION = 'suggestion',
-  COMPLAINT = 'complaint',
-  OTHER = 'other',
+  CONTENT = "content",
+  APPEARANCE = "appearance",
+  USABILITY = "usability",
+  BROKEN_FEATURE = "broken_feature",
+  MISSING_FEATURE = "missing_feature",
+  PERFORMANCE = "performance",
+  MOBILE_EXPERIENCE = "mobile_experience",
+  SUGGESTION = "suggestion",
+  COMPLAINT = "complaint",
+  OTHER = "other",
 }
 
 export const FeedbackCategoryLabels: Record<FeedbackCategory, string> = {
-  [FeedbackCategory.CONTENT]: 'Conteúdo do site (textos, informações, erros)',
-  [FeedbackCategory.APPEARANCE]: 'Aparência e organização do site',
-  [FeedbackCategory.USABILITY]: 'Facilidade de uso / navegação',
-  [FeedbackCategory.BROKEN_FEATURE]: 'Algo não está funcionando como deveria',
-  [FeedbackCategory.MISSING_FEATURE]: 'Falta alguma funcionalidade importante',
-  [FeedbackCategory.PERFORMANCE]: 'Velocidade ou desempenho do site',
-  [FeedbackCategory.MOBILE_EXPERIENCE]: 'Problemas no celular ou tablet',
-  [FeedbackCategory.SUGGESTION]: 'Sugestão de melhoria ou ideia',
-  [FeedbackCategory.COMPLAINT]: 'Reclamação ou insatisfação',
-  [FeedbackCategory.OTHER]: 'Outro tipo de feedback',
+  [FeedbackCategory.CONTENT]: "Conteúdo do site (textos, informações, erros)",
+  [FeedbackCategory.APPEARANCE]: "Aparência e organização do site",
+  [FeedbackCategory.USABILITY]: "Facilidade de uso / navegação",
+  [FeedbackCategory.BROKEN_FEATURE]: "Algo não está funcionando como deveria",
+  [FeedbackCategory.MISSING_FEATURE]: "Falta alguma funcionalidade importante",
+  [FeedbackCategory.PERFORMANCE]: "Velocidade ou desempenho do site",
+  [FeedbackCategory.MOBILE_EXPERIENCE]: "Problemas no celular ou tablet",
+  [FeedbackCategory.SUGGESTION]: "Sugestão de melhoria ou ideia",
+  [FeedbackCategory.COMPLAINT]: "Reclamação ou insatisfação",
+  [FeedbackCategory.OTHER]: "Outro tipo de feedback",
 };
 
 export type Address = {
@@ -94,15 +94,15 @@ export type Shelter = {
   id: string;
   name: string;
   address: Address;
-  teamsQuantity?: number; 
+  teamsQuantity?: number;
   teams?: Array<{
     id: string;
-    numberTeam: number; 
+    numberTeam: number;
     leaders?: LeaderProfile[];
     members?: MemberProfile[];
   }>;
-  leaders?: LeaderProfile[]; 
-  members?: MemberProfile[]; 
+  leaders?: LeaderProfile[];
+  members?: MemberProfile[];
   createdAt: string;
   updatedAt: string;
 };
@@ -130,4 +130,3 @@ export type MemberProfile = {
   createdAt: string;
   updatedAt: string;
 };
-

@@ -92,7 +92,10 @@ export default function ShelteredViewDialog({
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
   const user = useSelector((state: RootState) => state.auth.user);
 
-  const age = useMemo(() => ageFrom(sheltered?.birthDate), [sheltered?.birthDate]);
+  const age = useMemo(
+    () => ageFrom(sheltered?.birthDate),
+    [sheltered?.birthDate],
+  );
 
   const whatsappLink = useMemo(
     () =>
@@ -148,7 +151,9 @@ export default function ShelteredViewDialog({
               sx={{
                 width: 48,
                 height: 48,
-                bgcolor: isFemale(sheltered) ? "secondary.main" : "primary.main",
+                bgcolor: isFemale(sheltered)
+                  ? "secondary.main"
+                  : "primary.main",
                 color: "common.white",
                 fontWeight: 700,
               }}
@@ -156,7 +161,12 @@ export default function ShelteredViewDialog({
               {initials(sheltered.name)}
             </Avatar>
             <Box sx={{ minWidth: 0 }}>
-              <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap">
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={1}
+                flexWrap="wrap"
+              >
                 <Typography
                   variant="h6"
                   fontWeight={800}
@@ -168,7 +178,9 @@ export default function ShelteredViewDialog({
                   {sheltered.name}
                 </Typography>
                 <Chip size="small" label={gLabel(sheltered.gender)} />
-                {typeof age === "number" && <Chip size="small" label={`${age} anos`} />}
+                {typeof age === "number" && (
+                  <Chip size="small" label={`${age} anos`} />
+                )}
                 <Chip
                   size="small"
                   variant="outlined"
@@ -179,7 +191,15 @@ export default function ShelteredViewDialog({
                       : SHELTERED_MESSAGES.NO_SHELTER
                   }
                   data-testid="sheltered-view-shelter"
-                  sx={{ height: "auto", minHeight: 24, maxWidth: "100%", "& .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere" } }}
+                  sx={{
+                    height: "auto",
+                    minHeight: 24,
+                    maxWidth: "100%",
+                    "& .MuiChip-label": {
+                      whiteSpace: "normal",
+                      overflowWrap: "anywhere",
+                    },
+                  }}
                 />
               </Stack>
             </Box>
@@ -297,7 +317,12 @@ export default function ShelteredViewDialog({
               sx={{ p: 1.25, borderRadius: 2 }}
               data-testid="sheltered-view-address"
             >
-              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+              <Stack
+                direction="row"
+                spacing={1}
+                alignItems="center"
+                sx={{ mb: 1 }}
+              >
                 <Home fontSize="small" aria-hidden />
                 <Typography variant="caption" color="text.secondary">
                   Endereço
@@ -308,7 +333,8 @@ export default function ShelteredViewDialog({
                   {(sheltered.address.street || sheltered.address.number) && (
                     <Grid item xs={12} sm={8}>
                       <Typography>
-                        {sheltered.address.street ?? ""} {sheltered.address.number ?? ""}
+                        {sheltered.address.street ?? ""}{" "}
+                        {sheltered.address.number ?? ""}
                       </Typography>
                     </Grid>
                   )}
@@ -353,7 +379,9 @@ export default function ShelteredViewDialog({
                   )}
                 </Grid>
               ) : (
-                <Typography variant="body2">{SHELTERED_MESSAGES.NO_ADDRESS}</Typography>
+                <Typography variant="body2">
+                  {SHELTERED_MESSAGES.NO_ADDRESS}
+                </Typography>
               )}
             </Paper>
 
@@ -364,7 +392,9 @@ export default function ShelteredViewDialog({
                   title="Criado em"
                   testId="sheltered-view-created-at"
                 >
-                  <Typography>{formatDate(sheltered.createdAt, true)}</Typography>
+                  <Typography>
+                    {formatDate(sheltered.createdAt, true)}
+                  </Typography>
                 </InfoCard>
               </Grid>
               <Grid item xs={12} sm={6}>
@@ -373,7 +403,9 @@ export default function ShelteredViewDialog({
                   title="Atualizado em"
                   testId="sheltered-view-updated-at"
                 >
-                  <Typography>{formatDate(sheltered.updatedAt, true)}</Typography>
+                  <Typography>
+                    {formatDate(sheltered.updatedAt, true)}
+                  </Typography>
                 </InfoCard>
               </Grid>
             </Grid>

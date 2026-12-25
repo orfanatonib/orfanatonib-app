@@ -24,7 +24,10 @@ import dayjs, { type Dayjs } from "dayjs";
 import type { RootState } from "@/store/slices";
 import { UserRole } from "@/store/slices/auth/authSlice";
 import { maskCEP, maskPhoneBR } from "@/utils/masks";
-import BRDatePicker, { dayjsToISO, isoToDayjs } from "@/components/common/BRDatePicker";
+import BRDatePicker, {
+  dayjsToISO,
+  isoToDayjs,
+} from "@/components/common/BRDatePicker";
 import ShelterAutocomplete from "@/features/shelters/form/ShelterAutocomplete";
 import {
   GENDER_LABELS,
@@ -105,7 +108,10 @@ export default function ShelteredFormDialog({
     fieldValue: string,
   ): void => {
     if (!value) return;
-    const current: ShelteredAddressForm = value.address ?? { city: "", state: "" };
+    const current: ShelteredAddressForm = value.address ?? {
+      city: "",
+      state: "",
+    };
     onChange({ ...value, address: { ...current, [key]: fieldValue } });
   };
 
@@ -156,7 +162,8 @@ export default function ShelteredFormDialog({
   };
 
   const selectedShelterName =
-    shelterOptions.find((option) => option.id === selectedShelterId)?.name ?? null;
+    shelterOptions.find((option) => option.id === selectedShelterId)?.name ??
+    null;
 
   return (
     <Dialog
@@ -173,7 +180,11 @@ export default function ShelteredFormDialog({
 
       <DialogContent dividers sx={{ p: { xs: 2, md: 3 } }}>
         {error && (
-          <Alert severity="error" sx={{ mb: 2 }} data-testid="sheltered-form-error">
+          <Alert
+            severity="error"
+            sx={{ mb: 2 }}
+            data-testid="sheltered-form-error"
+          >
             {error}
           </Alert>
         )}
@@ -187,14 +198,20 @@ export default function ShelteredFormDialog({
               value={value.name ?? ""}
               onChange={(event) => setField("name", event.target.value)}
               error={showErrors && !required.name}
-              helperText={showErrors && !required.name ? "Informe o nome" : undefined}
+              helperText={
+                showErrors && !required.name ? "Informe o nome" : undefined
+              }
               data-testid="sheltered-form-name"
               inputProps={{ "aria-label": "Nome do acolhido" }}
             />
           </Grid>
 
           <Grid item xs={12} md={3}>
-            <FormControl fullWidth required error={showErrors && !required.gender}>
+            <FormControl
+              fullWidth
+              required
+              error={showErrors && !required.gender}
+            >
               <InputLabel id="sheltered-form-gender-label">Gênero</InputLabel>
               <Select
                 labelId="sheltered-form-gender-label"
@@ -283,8 +300,14 @@ export default function ShelteredFormDialog({
 
           <Grid item xs={12} md={6}>
             {isMember ? (
-              <Stack spacing={0.75} data-testid="sheltered-form-shelter-readonly">
-                <Typography variant="caption" sx={{ fontWeight: 700, opacity: 0.8 }}>
+              <Stack
+                spacing={0.75}
+                data-testid="sheltered-form-shelter-readonly"
+              >
+                <Typography
+                  variant="caption"
+                  sx={{ fontWeight: 700, opacity: 0.8 }}
+                >
                   Abrigo (obrigatório)
                 </Typography>
 
@@ -307,14 +330,19 @@ export default function ShelteredFormDialog({
                       bgcolor: "action.hover",
                       border: "1px solid",
                       borderColor:
-                        showErrors && !required.shelterId ? "error.main" : "divider",
+                        showErrors && !required.shelterId
+                          ? "error.main"
+                          : "divider",
                       fontWeight: 700,
                     }}
                   >
                     {selectedShelterName}
                   </Box>
                 ) : (
-                  <Alert severity="warning" data-testid="sheltered-form-shelter-missing">
+                  <Alert
+                    severity="warning"
+                    data-testid="sheltered-form-shelter-missing"
+                  >
                     {SHELTERED_MESSAGES.MEMBER_WITHOUT_SHELTER}
                   </Alert>
                 )}
@@ -326,13 +354,21 @@ export default function ShelteredFormDialog({
                 )}
               </Stack>
             ) : isLeader ? (
-              <FormControl fullWidth required error={showErrors && !required.shelterId}>
-                <InputLabel id="sheltered-form-shelter-label">Abrigo</InputLabel>
+              <FormControl
+                fullWidth
+                required
+                error={showErrors && !required.shelterId}
+              >
+                <InputLabel id="sheltered-form-shelter-label">
+                  Abrigo
+                </InputLabel>
                 <Select
                   labelId="sheltered-form-shelter-label"
                   label="Abrigo"
                   value={selectedShelterId ?? ""}
-                  onChange={(event) => setField("shelterId", event.target.value)}
+                  onChange={(event) =>
+                    setField("shelterId", event.target.value)
+                  }
                   disabled={loadingShelters}
                   data-testid="sheltered-form-shelter-select"
                 >
@@ -351,7 +387,10 @@ export default function ShelteredFormDialog({
                   </FormHelperText>
                 )}
                 {shelterError && !loadingShelters && (
-                  <FormHelperText error data-testid="sheltered-form-shelter-error">
+                  <FormHelperText
+                    error
+                    data-testid="sheltered-form-shelter-error"
+                  >
                     {shelterError}
                   </FormHelperText>
                 )}
@@ -368,7 +407,9 @@ export default function ShelteredFormDialog({
                   required
                   label="Abrigo (obrigatório)"
                   errorText={
-                    showErrors && !required.shelterId ? "Selecione um abrigo" : undefined
+                    showErrors && !required.shelterId
+                      ? "Selecione um abrigo"
+                      : undefined
                   }
                   fetchOnMount
                 />
@@ -387,7 +428,9 @@ export default function ShelteredFormDialog({
               fullWidth
               label="Rua"
               value={value.address?.street ?? ""}
-              onChange={(event) => setAddressField("street", event.target.value)}
+              onChange={(event) =>
+                setAddressField("street", event.target.value)
+              }
               data-testid="sheltered-form-street"
             />
           </Grid>
@@ -397,7 +440,9 @@ export default function ShelteredFormDialog({
               fullWidth
               label="Número"
               value={value.address?.number ?? ""}
-              onChange={(event) => setAddressField("number", event.target.value)}
+              onChange={(event) =>
+                setAddressField("number", event.target.value)
+              }
               data-testid="sheltered-form-number"
             />
           </Grid>
@@ -407,7 +452,9 @@ export default function ShelteredFormDialog({
               fullWidth
               label="Bairro"
               value={value.address?.district ?? ""}
-              onChange={(event) => setAddressField("district", event.target.value)}
+              onChange={(event) =>
+                setAddressField("district", event.target.value)
+              }
               data-testid="sheltered-form-district"
             />
           </Grid>
@@ -420,7 +467,9 @@ export default function ShelteredFormDialog({
               value={value.address?.city ?? ""}
               onChange={(event) => setAddressField("city", event.target.value)}
               error={showErrors && !required.city}
-              helperText={showErrors && !required.city ? "Informe a cidade" : undefined}
+              helperText={
+                showErrors && !required.city ? "Informe a cidade" : undefined
+              }
               data-testid="sheltered-form-city"
             />
           </Grid>
@@ -433,7 +482,9 @@ export default function ShelteredFormDialog({
               value={value.address?.state ?? ""}
               onChange={(event) => setAddressField("state", event.target.value)}
               error={showErrors && !required.state}
-              helperText={showErrors && !required.state ? "Informe a UF" : undefined}
+              helperText={
+                showErrors && !required.state ? "Informe a UF" : undefined
+              }
               data-testid="sheltered-form-state"
             />
           </Grid>
@@ -457,14 +508,19 @@ export default function ShelteredFormDialog({
               fullWidth
               label="Complemento"
               value={value.address?.complement ?? ""}
-              onChange={(event) => setAddressField("complement", event.target.value)}
+              onChange={(event) =>
+                setAddressField("complement", event.target.value)
+              }
               data-testid="sheltered-form-complement"
             />
           </Grid>
         </Grid>
 
         {loading && (
-          <Box sx={{ mt: 2, textAlign: "center" }} data-testid="sheltered-form-loading">
+          <Box
+            sx={{ mt: 2, textAlign: "center" }}
+            data-testid="sheltered-form-loading"
+          >
             <CircularProgress size={24} />
           </Box>
         )}

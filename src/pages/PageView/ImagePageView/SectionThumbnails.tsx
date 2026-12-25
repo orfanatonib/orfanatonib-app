@@ -1,9 +1,9 @@
-import { Box, CardContent, Grid, Typography } from '@mui/material';
-import { motion } from 'framer-motion';
-import type { MediaItem } from 'store/slices/types';
-import { getMediaPreviewUrl } from 'utils/getMediaPreviewUrl';
-import { INITIAL_THUMBNAILS } from '@/features/image-pages/constants';
-import { ImageWithSkeleton, PlatformIcon } from './SectionImageParts';
+import { Box, CardContent, Grid, Typography } from "@mui/material";
+import { motion } from "framer-motion";
+import type { MediaItem } from "store/slices/types";
+import { getMediaPreviewUrl } from "utils/getMediaPreviewUrl";
+import { INITIAL_THUMBNAILS } from "@/features/image-pages/constants";
+import { ImageWithSkeleton, PlatformIcon } from "./SectionImageParts";
 
 interface SectionThumbnailsProps {
   caption: string;
@@ -45,26 +45,26 @@ export default function SectionThumbnails({
               >
                 <Box
                   sx={{
-                    position: 'relative',
+                    position: "relative",
                     borderRadius: { xs: 2, md: 3 },
-                    overflow: 'hidden',
-                    cursor: 'pointer',
+                    overflow: "hidden",
+                    cursor: "pointer",
                     transform:
-                      hoveredImage === actualIndex ? 'scale(1.05)' : 'scale(1)',
-                    transition: 'transform 0.3s ease',
+                      hoveredImage === actualIndex ? "scale(1.05)" : "scale(1)",
+                    transition: "transform 0.3s ease",
                   }}
                   onMouseEnter={() => onHover(actualIndex)}
                   onMouseLeave={() => onHover(null)}
                 >
                   <ImageWithSkeleton
-                    src={src || ''}
+                    src={src || ""}
                     alt={`${caption} - ${actualIndex + 1}`}
                     onClick={() => onOpen(actualIndex)}
                     sx={{
-                      width: '100%',
+                      width: "100%",
                       height: { xs: 70, sm: 90, md: 110 },
-                      objectFit: 'cover',
-                      display: 'block',
+                      objectFit: "cover",
+                      display: "block",
                     }}
                   />
 
@@ -77,16 +77,16 @@ export default function SectionThumbnails({
                   >
                     <Box
                       sx={{
-                        position: 'absolute',
+                        position: "absolute",
                         top: 6,
                         right: 6,
-                        bgcolor: 'rgba(0,0,0,0.7)',
-                        color: 'white',
+                        bgcolor: "rgba(0,0,0,0.7)",
+                        color: "white",
                         borderRadius: 1,
                         p: 0.5,
-                        display: 'flex',
-                        alignItems: 'center',
-                        backdropFilter: 'blur(4px)',
+                        display: "flex",
+                        alignItems: "center",
+                        backdropFilter: "blur(4px)",
                       }}
                     >
                       <PlatformIcon platform={item.platformType} />
@@ -98,23 +98,23 @@ export default function SectionThumbnails({
                     animate={{ opacity: hoveredImage === actualIndex ? 1 : 0 }}
                     transition={{ duration: 0.2 }}
                     style={{
-                      position: 'absolute',
+                      position: "absolute",
                       top: 0,
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      background: 'rgba(76, 175, 80, 0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      background: "rgba(76, 175, 80, 0.3)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
                     <Typography
                       variant="caption"
                       sx={{
-                        color: 'white',
-                        fontWeight: 'bold',
-                        textShadow: '0 1px 2px rgba(0,0,0,0.5)',
+                        color: "white",
+                        fontWeight: "bold",
+                        textShadow: "0 1px 2px rgba(0,0,0,0.5)",
                       }}
                     >
                       Ver Imagem
@@ -134,10 +134,10 @@ export default function SectionThumbnails({
               variant="button"
               color="primary"
               sx={{
-                cursor: 'pointer',
-                textDecoration: 'underline',
-                fontSize: { xs: '0.85rem', md: '0.9rem' },
-                fontWeight: 'bold',
+                cursor: "pointer",
+                textDecoration: "underline",
+                fontSize: { xs: "0.85rem", md: "0.9rem" },
+                fontWeight: "bold",
               }}
               onClick={() => onShowAll()}
             >

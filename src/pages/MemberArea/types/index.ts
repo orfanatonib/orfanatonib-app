@@ -8,7 +8,7 @@ export interface MemberContentProps {
 }
 
 export interface IdeasSharingBannerProps {
-  variant?: 'full' | 'compact';
+  variant?: "full" | "compact";
   forceColumnLayout?: boolean;
 }
 
@@ -26,8 +26,8 @@ export interface MemberAreaState {
   showMeditation: boolean;
 }
 
-export * from './navigation';
-export * from './gallery';
+export * from "./navigation";
+export * from "./gallery";
 
 export interface MemberQuickActionsProps {
   references: readonly string[];

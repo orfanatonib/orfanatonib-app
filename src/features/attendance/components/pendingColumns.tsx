@@ -29,7 +29,11 @@ export function buildPendingColumns(): AdminTableColumn<AttendancePendingEntry>[
           data-testid={`attendance-pending-${entry.pending.scheduleId}-${entry.pending.category}`}
           sx={{ whiteSpace: "nowrap" }}
         >
-          <Typography variant="body2" fontWeight={700} sx={{ color: attendanceColors.ink }}>
+          <Typography
+            variant="body2"
+            fontWeight={700}
+            sx={{ color: attendanceColors.ink }}
+          >
             {formatDateBR(entry.pending.date)}
           </Typography>
           <Typography variant="caption" color="text.secondary">
@@ -43,7 +47,9 @@ export function buildPendingColumns(): AdminTableColumn<AttendancePendingEntry>[
       header: "Tipo",
       sortKey: AttendancePendingsSortKey.CATEGORY,
       width: "120px",
-      render: (entry) => <AttendanceCategoryBadge category={entry.pending.category} />,
+      render: (entry) => (
+        <AttendanceCategoryBadge category={entry.pending.category} />
+      ),
     },
     {
       key: "shelter",
@@ -84,7 +90,11 @@ export function buildPendingColumns(): AdminTableColumn<AttendancePendingEntry>[
               </Typography>
             )}
             {entry.pending.location ? (
-              <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25 }}>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ display: "block", mt: 0.25 }}
+              >
                 {entry.pending.location}
               </Typography>
             ) : null}

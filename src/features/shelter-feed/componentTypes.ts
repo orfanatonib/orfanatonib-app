@@ -1,4 +1,4 @@
-import type { MediaType } from '@/store/slices/types';
+import type { MediaType } from "@/store/slices/types";
 import type {
   ActiveLightboxState,
   FeedMonthGroup,
@@ -6,7 +6,7 @@ import type {
   FeedPhotoWallItem,
   FeedSectionViewModel,
   FeedViewMode,
-} from './types';
+} from "./types";
 
 export interface FeedHeroBannerProps {
   title: string;

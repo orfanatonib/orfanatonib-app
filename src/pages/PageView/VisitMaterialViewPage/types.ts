@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { SvgIconComponent } from '@mui/icons-material';
+import type { ReactNode } from "react";
+import type { SvgIconComponent } from "@mui/icons-material";
 
 export interface VisitMediaCardProps {
   /** `data-testid` do cartão (kebab-case, por tipo de mídia). */

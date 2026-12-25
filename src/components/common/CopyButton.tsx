@@ -9,7 +9,13 @@ type CopyState = "idle" | "copied" | "failed";
 const FEEDBACK_MS = 1800;
 
 /** Copia `value` para a área de transferência e mostra o resultado (copiado / não foi possível). */
-export function CopyButton({ value, title = "Copiar" }: { value?: string; title?: string }) {
+export function CopyButton({
+  value,
+  title = "Copiar",
+}: {
+  value?: string;
+  title?: string;
+}) {
   const [state, setState] = useState<CopyState>("idle");
 
   const flash = (next: CopyState) => {
@@ -24,12 +30,21 @@ export function CopyButton({ value, title = "Copiar" }: { value?: string; title?
       await navigator.clipboard.writeText(String(text));
       flash("copied");
     } catch (error: unknown) {
-      logger.warn("Não foi possível copiar para a área de transferência", undefined, error);
+      logger.warn(
+        "Não foi possível copiar para a área de transferência",
+        undefined,
+        error,
+      );
       flash("failed");
     }
   };
 
-  const label = state === "copied" ? "Copiado!" : state === "failed" ? "Não foi possível copiar" : title;
+  const label =
+    state === "copied"
+      ? "Copiado!"
+      : state === "failed"
+        ? "Não foi possível copiar"
+        : title;
 
   return (
     <Tooltip title={label}>

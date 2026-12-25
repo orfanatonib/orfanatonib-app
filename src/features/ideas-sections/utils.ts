@@ -1,41 +1,52 @@
-import type { IdeasSection as DraftSection } from '@/store/slices/ideas/ideasSlice';
-import { MediaPlatform, MediaType, MediaUploadType } from '@/store/slices/types';
-import { IDEAS_SECTION_ADMIN_EDIT_PATH, MEDIA_TYPE_ICONS, MEDIA_TYPE_LABELS } from './constants';
-import { IdeaDraftIssue, type IdeasSection } from './types';
+import type { IdeasSection as DraftSection } from "@/store/slices/ideas/ideasSlice";
+import {
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "@/store/slices/types";
+import {
+  IDEAS_SECTION_ADMIN_EDIT_PATH,
+  MEDIA_TYPE_ICONS,
+  MEDIA_TYPE_LABELS,
+} from "./constants";
+import { IdeaDraftIssue, type IdeasSection } from "./types";
 
-export const truncate = (text: string = '', max = 100) =>
-  text.length > max ? text.slice(0, max) + '...' : text;
+export const truncate = (text: string = "", max = 100) =>
+  text.length > max ? text.slice(0, max) + "..." : text;
 
 /**
  * `createdAt` é um instante, não um dia puro: aqui a conversão de fuso é o
  * comportamento correto.
  */
 export const formatDatePtBr = (date?: string | Date) => {
-  if (!date) return 'Não disponível';
-  return new Date(date).toLocaleString('pt-BR', {
-    day: '2-digit', month: '2-digit', year: 'numeric',
-    hour: '2-digit', minute: '2-digit',
+  if (!date) return "Não disponível";
+  return new Date(date).toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
 };
 
 export const getMediaTypeIcon = (mediaType: string): string =>
-  MEDIA_TYPE_ICONS[mediaType] ?? '📁';
+  MEDIA_TYPE_ICONS[mediaType] ?? "📁";
 
 export const getMediaTypeLabel = (mediaType: string): string =>
-  MEDIA_TYPE_LABELS[mediaType] ?? 'Arquivo';
+  MEDIA_TYPE_LABELS[mediaType] ?? "Arquivo";
 
 export const formatFileSize = (bytes: number | null) => {
-  if (!bytes) return 'Tamanho desconhecido';
+  if (!bytes) return "Tamanho desconhecido";
 
-  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const sizes = ["Bytes", "KB", "MB", "GB"];
   const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i];
+  return Math.round((bytes / Math.pow(1024, i)) * 100) / 100 + " " + sizes[i];
 };
 
-type IdeaDraft = Pick<DraftSection, 'title' | 'description' | 'medias'>;
+type IdeaDraft = Pick<DraftSection, "title" | "description" | "medias">;
 
 /** Mídia pronta para envio: tem título e o arquivo (upload) ou o endereço (link). */
-export const getSendableMedias = (medias: IdeaDraft['medias']) =>
+export const getSendableMedias = (medias: IdeaDraft["medias"]) =>
   medias.filter((media) => {
     if (!media.title.trim()) return false;
     if (media.uploadType === MediaUploadType.UPLOAD) return Boolean(media.file);
@@ -47,7 +58,8 @@ export const getSendableMedias = (medias: IdeaDraft['medias']) =>
 export const validateIdeaDraft = (draft: IdeaDraft): IdeaDraftIssue | null => {
   if (!draft.title.trim()) return IdeaDraftIssue.MissingTitle;
   if (!draft.description.trim()) return IdeaDraftIssue.MissingDescription;
-  if (getSendableMedias(draft.medias).length === 0) return IdeaDraftIssue.MissingMedia;
+  if (getSendableMedias(draft.medias).length === 0)
+    return IdeaDraftIssue.MissingMedia;
   return null;
 };
 
@@ -57,7 +69,7 @@ export const buildEditSectionPath = (sectionId: string): string =>
 
 /** Id da ideia em edição, lido da query string; `null` se ausente ou vazio. */
 export const readEditSectionId = (search: string): string | null => {
-  const id = new URLSearchParams(search).get('id')?.trim();
+  const id = new URLSearchParams(search).get("id")?.trim();
   return id ? id : null;
 };
 
@@ -87,8 +99,8 @@ export const toDraftSection = (section: IdeasSection): DraftSection => ({
 
 /** O rascunho mudou em relação ao ponto de partida (título, texto, visibilidade ou mídias)? */
 export const isDraftDirty = (
-  current: Pick<DraftSection, 'title' | 'description' | 'public' | 'medias'>,
-  baseline: Pick<DraftSection, 'title' | 'description' | 'public' | 'medias'>,
+  current: Pick<DraftSection, "title" | "description" | "public" | "medias">,
+  baseline: Pick<DraftSection, "title" | "description" | "public" | "medias">,
 ): boolean => {
   const sameMedias =
     current.medias.length === baseline.medias.length &&

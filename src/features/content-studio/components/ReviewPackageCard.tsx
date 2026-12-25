@@ -9,8 +9,17 @@ import ListingCard from "@/components/common/listing/ListingCard";
 import { reviewListStatusView } from "../package-list-status.utils";
 import { audienceNames, pluralize } from "../production.utils";
 import { relativeTimeLabel } from "../production-list.utils";
-import { releasedListSummary, releasedSegmentAudiences, releasedSegments, reviewProgressText } from "../review-workspace.utils";
-import { ContentPackageStatus, type ContentAudienceDefinitionResponse, type ContentPackageListItemResponse } from "../types";
+import {
+  releasedListSummary,
+  releasedSegmentAudiences,
+  releasedSegments,
+  reviewProgressText,
+} from "../review-workspace.utils";
+import {
+  ContentPackageStatus,
+  type ContentAudienceDefinitionResponse,
+  type ContentPackageListItemResponse,
+} from "../types";
 import { PackageStageSegments } from "./PackageStageSegments";
 
 interface ReviewPackageCardProps {
@@ -20,17 +29,30 @@ interface ReviewPackageCardProps {
 }
 
 /** Um material na fila de revisão: situação, andamento da revisão por etapa e o próximo passo do revisor. */
-export function ReviewPackageCard({ item, audiences, onOpen }: ReviewPackageCardProps) {
+export function ReviewPackageCard({
+  item,
+  audiences,
+  onOpen,
+}: ReviewPackageCardProps) {
   // O cartão só fala do que foi liberado para revisão: categorias ainda em produção não entram na conta nem na tela.
   const segments = releasedSegments(item.stageSegments ?? []);
   const summary = releasedListSummary(item);
   const releasedAudiences = releasedSegmentAudiences(item.stageSegments ?? []);
   // Status do ponto de vista da REVISÃO (só aqui existem "Iniciar revisão" e "Continuar revisão").
   const view = reviewListStatusView(item);
-  const action = { label: view.action, variant: view.actionVariant, color: view.actionColor };
+  const action = {
+    label: view.action,
+    variant: view.actionVariant,
+    color: view.actionColor,
+  };
   const statusColor = view.color;
-  const names = audienceNames(releasedAudiences.length > 0 ? releasedAudiences : (item.audiences ?? []), audiences);
-  const done = item.status === ContentPackageStatus.PUBLISHED || item.status === ContentPackageStatus.READY_FOR_PUBLICATION;
+  const names = audienceNames(
+    releasedAudiences.length > 0 ? releasedAudiences : (item.audiences ?? []),
+    audiences,
+  );
+  const done =
+    item.status === ContentPackageStatus.PUBLISHED ||
+    item.status === ContentPackageStatus.READY_FOR_PUBLICATION;
 
   return (
     <ListingCard
@@ -41,7 +63,13 @@ export function ReviewPackageCard({ item, audiences, onOpen }: ReviewPackageCard
       accent={summary.returned > 0 ? "warning" : statusColor}
       badges={[{ label: view.label, color: statusColor }]}
       meta={[
-        { icon: <Groups sx={{ fontSize: 16 }} />, label: names.length > 0 ? names.join(", ") : `${item.tracksCount} ${pluralize(item.tracksCount, "faixa", "faixas")}` },
+        {
+          icon: <Groups sx={{ fontSize: 16 }} />,
+          label:
+            names.length > 0
+              ? names.join(", ")
+              : `${item.tracksCount} ${pluralize(item.tracksCount, "faixa", "faixas")}`,
+        },
         { label: `Mexido ${relativeTimeLabel(item.updatedAt)}` },
       ]}
       onClick={() => onOpen(item.id)}
@@ -56,7 +84,9 @@ export function ReviewPackageCard({ item, audiences, onOpen }: ReviewPackageCard
             color="text.secondary"
             sx={{ display: "block", mt: 0.75 }}
           >
-            {summary.total > 0 ? reviewProgressText(summary) : "Nenhuma categoria foi enviada para revisão ainda"}
+            {summary.total > 0
+              ? reviewProgressText(summary)
+              : "Nenhuma categoria foi enviada para revisão ainda"}
           </Typography>
         </Box>
       }
@@ -72,7 +102,12 @@ export function ReviewPackageCard({ item, audiences, onOpen }: ReviewPackageCard
             event.stopPropagation();
             onOpen(item.id);
           }}
-          sx={{ borderRadius: 2, fontWeight: 700, textTransform: "none", minHeight: 44 }}
+          sx={{
+            borderRadius: 2,
+            fontWeight: 700,
+            textTransform: "none",
+            minHeight: 44,
+          }}
         >
           {action.label}
         </Button>

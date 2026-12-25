@@ -1,28 +1,28 @@
 export enum LlmProviderType {
-  OPENAI = 'openai',
-  GEMINI = 'gemini',
+  OPENAI = "openai",
+  GEMINI = "gemini",
 }
 /** Mirrors `OpenAiReasoningEffort` in the API settings DTO. */
 export enum OpenAIReasoningEffort {
-  NONE = 'none',
-  MINIMAL = 'minimal',
-  LOW = 'low',
-  MEDIUM = 'medium',
-  HIGH = 'high',
-  XHIGH = 'xhigh',
+  NONE = "none",
+  MINIMAL = "minimal",
+  LOW = "low",
+  MEDIUM = "medium",
+  HIGH = "high",
+  XHIGH = "xhigh",
 }
 /** Mirrors `OpenAiImageQuality` in the API settings DTO. */
 export enum OpenAIImageQuality {
-  LOW = 'low',
-  MEDIUM = 'medium',
-  HIGH = 'high',
-  AUTO = 'auto',
+  LOW = "low",
+  MEDIUM = "medium",
+  HIGH = "high",
+  AUTO = "auto",
 }
 /** Mirrors `GeminiImageSize` in the API settings DTO. */
 export enum GeminiImageSize {
-  ONE_K = '1K',
-  TWO_K = '2K',
-  FOUR_K = '4K',
+  ONE_K = "1K",
+  TWO_K = "2K",
+  FOUR_K = "4K",
 }
 export interface AiProviderOption<T extends string> {
   value: T;
@@ -34,23 +34,23 @@ export interface GeminiRetryErrors {
 }
 export interface AiModelCatalogBadge {
   label: string;
-  color: 'success' | 'warning' | 'info' | 'default';
+  color: "success" | "warning" | "info" | "default";
   description: string;
 }
 export enum ApiKeyAction {
-  PRESERVE = 'preserve',
-  REPLACE = 'replace',
-  REMOVE = 'remove',
+  PRESERVE = "preserve",
+  REPLACE = "replace",
+  REMOVE = "remove",
 }
 export enum AiProviderFeedbackSeverity {
-  SUCCESS = 'success',
-  ERROR = 'error',
-  INFO = 'info',
+  SUCCESS = "success",
+  ERROR = "error",
+  INFO = "info",
 }
 export enum AiModelCatalogSource {
-  LIVE = 'LIVE',
-  FALLBACK = 'FALLBACK',
-  STATIC = 'STATIC',
+  LIVE = "LIVE",
+  FALLBACK = "FALLBACK",
+  STATIC = "STATIC",
 }
 export interface OpenAiModelsResponse {
   models: { general: string[]; image: string[] };
@@ -121,9 +121,9 @@ export interface AiProviderFeedback {
 }
 /** Ready-made cost profiles; `CUSTOM` is any manual combination. */
 export enum AiProviderProfile {
-  TEST = 'test',
-  PRODUCTION = 'production',
-  CUSTOM = 'custom',
+  TEST = "test",
+  PRODUCTION = "production",
+  CUSTOM = "custom",
 }
 export interface AiProviderProfilePreset {
   label: string;
@@ -131,18 +131,21 @@ export interface AiProviderProfilePreset {
   openai: OpenAiSettings;
   gemini: GeminiSettings;
 }
-export type AiProviderPresetProfile = Exclude<AiProviderProfile, AiProviderProfile.CUSTOM>;
+export type AiProviderPresetProfile = Exclude<
+  AiProviderProfile,
+  AiProviderProfile.CUSTOM
+>;
 
 export enum AiProviderHealthStatus {
-  OK = 'OK',
-  NO_KEY = 'NO_KEY',
-  UNREADABLE_KEY = 'UNREADABLE_KEY',
-  FAILED = 'FAILED',
-  MODEL_MISSING = 'MODEL_MISSING',
+  OK = "OK",
+  NO_KEY = "NO_KEY",
+  UNREADABLE_KEY = "UNREADABLE_KEY",
+  FAILED = "FAILED",
+  MODEL_MISSING = "MODEL_MISSING",
 }
 /** Resposta do "Testar conexão"; nunca traz a chave. */
 export interface AiProviderHealthResult {
-  provider: 'openai' | 'gemini';
+  provider: "openai" | "gemini";
   status: AiProviderHealthStatus;
   ok: boolean;
   message: string;

@@ -1,6 +1,6 @@
-import AdminPageShell from '@/components/common/admin-shell/AdminPageShell';
-import type { PageFormBaseProps } from './types';
-import { useUnsavedChangesWarning } from './useUnsavedChangesWarning';
+import AdminPageShell from "@/components/common/admin-shell/AdminPageShell";
+import type { PageFormBaseProps } from "./types";
+import { useUnsavedChangesWarning } from "./useUnsavedChangesWarning";
 
 /** Casca dos criadores de página: usa a mesma AdminPageShell das listagens. */
 export default function PageFormBase({
@@ -15,7 +15,12 @@ export default function PageFormBase({
   useUnsavedChangesWarning(warnOnUnsavedChanges, isDirty);
 
   return (
-    <AdminPageShell testId={testId} title={heading} onBack={onBack} fluid={fluid}>
+    <AdminPageShell
+      testId={testId}
+      title={heading}
+      onBack={onBack}
+      fluid={fluid}
+    >
       {children}
     </AdminPageShell>
   );

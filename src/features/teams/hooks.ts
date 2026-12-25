@@ -25,7 +25,11 @@ export function useTeams(shelterId?: string) {
       setTeams(data || []);
     } catch (err: unknown) {
       if (err instanceof AxiosError) {
-        setError(err.response?.data?.message || err.message || "Erro ao listar equipes");
+        setError(
+          err.response?.data?.message ||
+            err.message ||
+            "Erro ao listar equipes",
+        );
       } else {
         setError("Erro ao listar equipes");
       }
@@ -66,7 +70,11 @@ export function useTeamMutations(onSuccess?: () => Promise<void>) {
         if (onSuccess) await onSuccess();
       } catch (err: unknown) {
         if (err instanceof AxiosError) {
-          setError(err.response?.data?.message || err.message || "Erro ao criar equipe");
+          setError(
+            err.response?.data?.message ||
+              err.message ||
+              "Erro ao criar equipe",
+          );
         } else {
           setError("Erro ao criar equipe");
         }
@@ -75,7 +83,7 @@ export function useTeamMutations(onSuccess?: () => Promise<void>) {
         setLoading(false);
       }
     },
-    [onSuccess]
+    [onSuccess],
   );
 
   const updateTeam = useCallback(
@@ -87,7 +95,11 @@ export function useTeamMutations(onSuccess?: () => Promise<void>) {
         if (onSuccess) await onSuccess();
       } catch (err: unknown) {
         if (err instanceof AxiosError) {
-          setError(err.response?.data?.message || err.message || "Erro ao atualizar equipe");
+          setError(
+            err.response?.data?.message ||
+              err.message ||
+              "Erro ao atualizar equipe",
+          );
         } else {
           setError("Erro ao atualizar equipe");
         }
@@ -96,7 +108,7 @@ export function useTeamMutations(onSuccess?: () => Promise<void>) {
         setLoading(false);
       }
     },
-    [onSuccess]
+    [onSuccess],
   );
 
   const deleteTeam = useCallback(
@@ -108,7 +120,11 @@ export function useTeamMutations(onSuccess?: () => Promise<void>) {
         if (onSuccess) await onSuccess();
       } catch (err: unknown) {
         if (err instanceof AxiosError) {
-          setError(err.response?.data?.message || err.message || "Erro ao remover equipe");
+          setError(
+            err.response?.data?.message ||
+              err.message ||
+              "Erro ao remover equipe",
+          );
         } else {
           setError("Erro ao remover equipe");
         }
@@ -117,9 +133,8 @@ export function useTeamMutations(onSuccess?: () => Promise<void>) {
         setLoading(false);
       }
     },
-    [onSuccess]
+    [onSuccess],
   );
 
   return { loading, error, setError, createTeam, updateTeam, deleteTeam };
 }
-

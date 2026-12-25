@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 /** Tipos de mídia que o seletor de arquivos aceita. */
 export enum MediaFileKind {
-  IMAGE = 'image',
-  VIDEO = 'video',
-  AUDIO = 'audio',
-  DOCUMENT = 'document',
+  IMAGE = "image",
+  VIDEO = "video",
+  AUDIO = "audio",
+  DOCUMENT = "document",
 }
 
 /** Motivos pelos quais um arquivo é recusado. */
 export enum MediaFileErrorCode {
-  INVALID_TYPE = 'INVALID_TYPE',
-  TOO_LARGE = 'TOO_LARGE',
+  INVALID_TYPE = "INVALID_TYPE",
+  TOO_LARGE = "TOO_LARGE",
 }
 
 export interface MediaFileValidationOptions {
@@ -43,7 +43,9 @@ export interface UseMediaUploadResult {
   error: string | null;
   /** Valor do atributo `accept` do `<input type="file">`. */
   accept: string;
-  selectFiles: (files: FileList | File[] | null | undefined) => MediaSelection[];
+  selectFiles: (
+    files: FileList | File[] | null | undefined,
+  ) => MediaSelection[];
   removeAt: (index: number) => void;
   clear: () => void;
   /** Entrega a seleção atual sem revogar as URLs de pré-visualização. */
@@ -70,7 +72,7 @@ export interface PageFormActionsProps {
   savingLabel: string;
   isSaving: boolean;
   saveDisabled?: boolean;
-  saveColor?: 'primary' | 'success';
+  saveColor?: "primary" | "success";
   showSaveIcon?: boolean;
   savingSpinner?: boolean;
   onCancel: () => void;
@@ -94,7 +96,11 @@ export interface PageBasicInfoSectionProps {
   description: string;
   isPublic: boolean;
   /** Campo de subtítulo obrigatório (materiais de visita). */
-  subtitle?: { label: string; value: string; onChange: (value: string) => void };
+  subtitle?: {
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+  };
   /** Mostra o interruptor "Página pública" (padrão: sim). */
   showPublicSwitch?: boolean;
   /** Campos extras ao final do bloco (ex.: testamento). */
@@ -103,10 +109,13 @@ export interface PageBasicInfoSectionProps {
   onTitleChange: (value: string) => void;
   onDescriptionChange: (value: string) => void;
   onPublicChange: (value: boolean) => void;
-  onTouchedChange: (field: keyof PageBasicInfoTouched, touched: boolean) => void;
+  onTouchedChange: (
+    field: keyof PageBasicInfoTouched,
+    touched: boolean,
+  ) => void;
 }
 
-export type FeedbackSeverity = 'success' | 'error' | 'info' | 'warning';
+export type FeedbackSeverity = "success" | "error" | "info" | "warning";
 
 export interface PageFeedbackSnackbarProps {
   open: boolean;
@@ -124,7 +133,7 @@ export interface TouchedTextFieldProps {
   testId: string;
   label: string;
   value: string;
-  type?: 'text' | 'date';
+  type?: "text" | "date";
   touched: boolean;
   onChange: (value: string) => void;
   onTouchedChange: (touched: boolean) => void;

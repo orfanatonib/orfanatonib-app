@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
-import type { RootState } from '@/store/slices';
-import { STUDIO_STORAGE_DEBOUNCE_MS } from './constants';
-import { resolveStudioStorage, writeStudioSnapshot } from './draftStorage';
+import { useEffect, useRef } from "react";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store/slices";
+import { STUDIO_STORAGE_DEBOUNCE_MS } from "./constants";
+import { resolveStudioStorage, writeStudioSnapshot } from "./draftStorage";
 
 /**
  * The authenticated user id, kept after the session is dropped so the unmount flush that
@@ -10,7 +10,7 @@ import { resolveStudioStorage, writeStudioSnapshot } from './draftStorage';
  */
 export function useStudioUserId(): string {
   const userId = useSelector((state: RootState) => state.auth.user?.id ?? null);
-  const sticky = useRef<string>('');
+  const sticky = useRef<string>("");
   if (userId) sticky.current = userId;
   return sticky.current;
 }
@@ -27,16 +27,17 @@ export function usePersistedStudioState(key: string, value: unknown): void {
     if (!key) return;
     const timer = setTimeout(
       () => writeStudioSnapshot(resolveStudioStorage(), key, value),
-      STUDIO_STORAGE_DEBOUNCE_MS
+      STUDIO_STORAGE_DEBOUNCE_MS,
     );
     return () => clearTimeout(timer);
   }, [key, value]);
   useEffect(() => {
     if (!key) return;
-    const flush = () => writeStudioSnapshot(resolveStudioStorage(), key, values.current[key]);
-    window.addEventListener('pagehide', flush);
+    const flush = () =>
+      writeStudioSnapshot(resolveStudioStorage(), key, values.current[key]);
+    window.addEventListener("pagehide", flush);
     return () => {
-      window.removeEventListener('pagehide', flush);
+      window.removeEventListener("pagehide", flush);
       flush();
       delete values.current[key];
     };

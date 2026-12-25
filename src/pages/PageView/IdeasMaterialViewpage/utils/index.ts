@@ -1,1 +1,1 @@
-export { groupSectionMedias, mediaKey } from './mediaUtils';
+export { groupSectionMedias, mediaKey } from "./mediaUtils";

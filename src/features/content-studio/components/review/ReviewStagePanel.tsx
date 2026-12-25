@@ -1,10 +1,30 @@
 import { CheckCircle } from "@mui/icons-material";
-import { Alert, Box, Button, Chip, Divider, Paper, Stack, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  Divider,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
 
-import { CONTENT_STAGE_STATUS_LABELS, CONTENT_STAGE_TYPE_LABELS } from "../../constants";
+import {
+  CONTENT_STAGE_STATUS_LABELS,
+  CONTENT_STAGE_TYPE_LABELS,
+} from "../../constants";
 import { exportFileName } from "../../export.utils";
-import { REVIEW_STAGE_STATUS_COLORS, REVIEW_WORKSPACE_TEXTS } from "../../review-workspace.constants";
-import { ContentStageStatus, ExportFormat, type ContentStageResponse, type ContentTrackResponse } from "../../types";
+import {
+  REVIEW_STAGE_STATUS_COLORS,
+  REVIEW_WORKSPACE_TEXTS,
+} from "../../review-workspace.constants";
+import {
+  ContentStageStatus,
+  ExportFormat,
+  type ContentStageResponse,
+  type ContentTrackResponse,
+} from "../../types";
 import { formatContentStudioDateTime } from "../../utils";
 import { StagePdfTab } from "../StagePdfTab";
 
@@ -18,18 +38,32 @@ interface ReviewStagePanelProps {
 }
 
 /** Conteúdo do item SÓ PARA LEITURA (o "Documento", que é o PDF), com o aviso de versão nova que o revisor precisa ver antes de decidir. */
-export function ReviewStagePanel({ packageId, theme, track, stage, versionChanged, onAcknowledge }: ReviewStagePanelProps) {
+export function ReviewStagePanel({
+  packageId,
+  theme,
+  track,
+  stage,
+  versionChanged,
+  onAcknowledge,
+}: ReviewStagePanelProps) {
   const version = stage.currentVersion;
-  const fileBaseName = exportFileName([theme, track.audienceName, CONTENT_STAGE_TYPE_LABELS[stage.stageType]], ExportFormat.PDF).replace(
-    /\.pdf$/,
-    "",
-  );
+  const fileBaseName = exportFileName(
+    [theme, track.audienceName, CONTENT_STAGE_TYPE_LABELS[stage.stageType]],
+    ExportFormat.PDF,
+  ).replace(/\.pdf$/, "");
 
   return (
     <Paper
       elevation={0}
       data-testid="content-studio-review-stage-panel"
-      sx={{ p: { xs: 1.5, sm: 3 }, minWidth: 0, borderRadius: 4, border: "1px solid", borderColor: "divider", bgcolor: "background.paper" }}
+      sx={{
+        p: { xs: 1.5, sm: 3 },
+        minWidth: 0,
+        borderRadius: 4,
+        border: "1px solid",
+        borderColor: "divider",
+        bgcolor: "background.paper",
+      }}
     >
       <Stack
         direction={{ xs: "column", sm: "row" }}
@@ -48,14 +82,20 @@ export function ReviewStagePanel({ packageId, theme, track, stage, versionChange
               <>
                 {" · "}
                 <span data-testid="content-studio-review-version">
-                  Versão {version.versionNumber} · criada em {formatContentStudioDateTime(version.createdAt)}
+                  Versão {version.versionNumber} · criada em{" "}
+                  {formatContentStudioDateTime(version.createdAt)}
                 </span>
               </>
             )}
           </Typography>
         </Box>
         {stage.status === ContentStageStatus.APPROVED ? (
-          <Chip icon={<CheckCircle />} label={REVIEW_WORKSPACE_TEXTS.approved} color="success" sx={{ fontWeight: 800 }} />
+          <Chip
+            icon={<CheckCircle />}
+            label={REVIEW_WORKSPACE_TEXTS.approved}
+            color="success"
+            sx={{ fontWeight: 800 }}
+          />
         ) : stage.status !== ContentStageStatus.IN_REVIEW ? (
           // Esperando decisão é o normal (e a aba já mostra): o selo só entra aprovado ou devolvido.
           <Chip
@@ -92,7 +132,13 @@ export function ReviewStagePanel({ packageId, theme, track, stage, versionChange
 
       {/* Na revisão só há o "Documento": o PDF real da versão (para fixação e brincadeira, já com a imagem compilada na
           última página; para os visuais, as imagens uma por página). Somente leitura: nada se edita aqui. */}
-      <Typography variant="subtitle2" component="h3" fontWeight={800} sx={{ mb: 1 }} data-testid="content-studio-review-document-title">
+      <Typography
+        variant="subtitle2"
+        component="h3"
+        fontWeight={800}
+        sx={{ mb: 1 }}
+        data-testid="content-studio-review-document-title"
+      >
         Documento
       </Typography>
       <StagePdfTab

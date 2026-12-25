@@ -1,7 +1,14 @@
 import * as React from "react";
 import {
-  Dialog, DialogTitle, DialogContent, DialogActions,
-  Button, Typography, IconButton, Box, CircularProgress,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Typography,
+  IconButton,
+  Box,
+  CircularProgress,
   type SxProps,
   type Theme,
 } from "@mui/material";
@@ -14,7 +21,14 @@ export type ConfirmDialogProps = {
   children?: React.ReactNode;
   confirmText?: string;
   cancelText?: string;
-  confirmColor?: "primary" | "secondary" | "success" | "error" | "warning" | "info" | "inherit";
+  confirmColor?:
+    | "primary"
+    | "secondary"
+    | "success"
+    | "error"
+    | "warning"
+    | "info"
+    | "inherit";
   confirmVariant?: "contained" | "outlined" | "text";
   cancelVariant?: "text" | "outlined" | "contained";
   onConfirm: () => void | Promise<unknown>;
@@ -68,8 +82,11 @@ export default function ConfirmDialog({
 
   const isLoading = loading ?? internalLoading;
 
-  const handleClose = (_: unknown, reason?: "backdropClick" | "escapeKeyDown") => {
-    if (isLoading) return; 
+  const handleClose = (
+    _: unknown,
+    reason?: "backdropClick" | "escapeKeyDown",
+  ) => {
+    if (isLoading) return;
     if (disableBackdropClose && reason === "backdropClick") return;
     if (disableEscapeKeyDown && reason === "escapeKeyDown") return;
     onClose();
@@ -109,10 +126,14 @@ export default function ConfirmDialog({
       }}
     >
       {!!title && (
-        <DialogTitle sx={{ pr: showCloseIcon ? 6 : 3, overflowX: "hidden", ...titleSx }}>
+        <DialogTitle
+          sx={{ pr: showCloseIcon ? 6 : 3, overflowX: "hidden", ...titleSx }}
+        >
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             {startAdornment}
-            <Typography variant="h6" component="div">{title}</Typography>
+            <Typography variant="h6" component="div">
+              {title}
+            </Typography>
           </Box>
 
           {showCloseIcon && (
@@ -139,14 +160,25 @@ export default function ConfirmDialog({
           }}
         >
           {content ? (
-            typeof content === "string"
-              ? <Typography>{content}</Typography>
-              : content
-          ) : children}
+            typeof content === "string" ? (
+              <Typography>{content}</Typography>
+            ) : (
+              content
+            )
+          ) : (
+            children
+          )}
         </DialogContent>
       )}
 
-      <DialogActions sx={{ justifyContent: "flex-end", gap: 1, overflowX: "hidden", ...actionsSx }}>
+      <DialogActions
+        sx={{
+          justifyContent: "flex-end",
+          gap: 1,
+          overflowX: "hidden",
+          ...actionsSx,
+        }}
+      >
         <Button
           onClick={onClose}
           variant={cancelVariant}

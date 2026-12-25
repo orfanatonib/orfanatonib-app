@@ -154,7 +154,10 @@ export const IdeasManager = lazy(
   () => import("@/features/ideas-pages/IdeasManager"),
 );
 export const SelectPageTemplate = lazy(
-  () => import("@/components/Adm/PageCreator/SelectPageTemplate/SelectPageTemplate"),
+  () =>
+    import(
+      "@/components/Adm/PageCreator/SelectPageTemplate/SelectPageTemplate"
+    ),
 );
 export const MeditationPageCreator = lazy(
   () =>
@@ -219,9 +222,7 @@ export const AiProvidersConfigPage = lazyNamed(
   () => import("@/features/ai-providers/AiProvidersConfigPage"),
   "AiProvidersConfigPage",
 );
-export const UsersManager = lazy(
-  () => import("@/features/users/UsersManager"),
-);
+export const UsersManager = lazy(() => import("@/features/users/UsersManager"));
 export const ProfilesManager = lazy(
   () => import("@/features/profile/ProfilesManager"),
 );

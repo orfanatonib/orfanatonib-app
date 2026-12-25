@@ -1,13 +1,19 @@
-import { Edit, InsertLink, CloudUpload, Info, Visibility } from '@mui/icons-material';
-import { AdminEntityCard } from '@/components/common/admin-shell';
-import type { AdminCardAction } from '@/components/common/admin-shell';
-import AdminChipRow from '@/components/common/admin-shell/AdminChipRow';
-import type { AdminChipRowItem } from '@/components/common/admin-shell/chipRow.types';
-import { formatCreatedDate } from '@/components/common/admin-shell/dates';
-import { MediaUploadType } from '../types';
-import type { DocumentItem } from '../types';
-import { DOCUMENTS_LABELS, DOCUMENTS_TEST_ID_PREFIX } from '../constants';
-import { platformLabel } from '../utils';
+import {
+  Edit,
+  InsertLink,
+  CloudUpload,
+  Info,
+  Visibility,
+} from "@mui/icons-material";
+import { AdminEntityCard } from "@/components/common/admin-shell";
+import type { AdminCardAction } from "@/components/common/admin-shell";
+import AdminChipRow from "@/components/common/admin-shell/AdminChipRow";
+import type { AdminChipRowItem } from "@/components/common/admin-shell/chipRow.types";
+import { formatCreatedDate } from "@/components/common/admin-shell/dates";
+import { MediaUploadType } from "../types";
+import type { DocumentItem } from "../types";
+import { DOCUMENTS_LABELS, DOCUMENTS_TEST_ID_PREFIX } from "../constants";
+import { platformLabel } from "../utils";
 
 export interface DocumentCardProps {
   document: DocumentItem;
@@ -20,31 +26,37 @@ export interface DocumentCardProps {
 const P = DOCUMENTS_TEST_ID_PREFIX;
 
 /** Cartão do documento: tipo (upload/link), data de criação e as ações de ver, detalhar e editar. */
-export default function DocumentCard({ document, onPreviewFile, onViewDetails, onEdit, onDelete }: DocumentCardProps) {
+export default function DocumentCard({
+  document,
+  onPreviewFile,
+  onViewDetails,
+  onEdit,
+  onDelete,
+}: DocumentCardProps) {
   const id = document.id;
   const isLink = document.media?.uploadType === MediaUploadType.LINK;
 
   const actions: AdminCardAction[] = [
     {
-      key: 'view',
+      key: "view",
       label: DOCUMENTS_LABELS.VIEW,
-      ariaLabel: 'Visualizar documento',
+      ariaLabel: "Visualizar documento",
       testId: `${P}-card-view-${id}`,
       icon: <Visibility />,
-      variant: 'outlined',
+      variant: "outlined",
       onClick: () => onPreviewFile(document),
     },
     {
-      key: 'details',
+      key: "details",
       label: DOCUMENTS_LABELS.DETAILS,
-      ariaLabel: 'Ver detalhes do documento',
+      ariaLabel: "Ver detalhes do documento",
       testId: `${P}-card-details-${id}`,
       icon: <Info />,
-      variant: 'outlined',
+      variant: "outlined",
       onClick: () => onViewDetails(document),
     },
     {
-      key: 'edit',
+      key: "edit",
       label: DOCUMENTS_LABELS.EDIT,
       testId: `${P}-card-edit-${id}`,
       icon: <Edit />,
@@ -54,22 +66,22 @@ export default function DocumentCard({ document, onPreviewFile, onViewDetails, o
 
   const chips: AdminChipRowItem[] = [
     {
-      key: 'type',
+      key: "type",
       label: isLink ? DOCUMENTS_LABELS.LINK_CHIP : DOCUMENTS_LABELS.UPLOAD_CHIP,
       testId: `${P}-card-type-${id}`,
-      color: isLink ? 'info' : 'primary',
+      color: isLink ? "info" : "primary",
       icon: isLink ? <InsertLink /> : <CloudUpload />,
     },
   ];
   if (isLink && document.media?.platformType) {
     chips.push({
-      key: 'platform',
+      key: "platform",
       label: platformLabel(document.media.platformType),
       testId: `${P}-card-platform-${id}`,
     });
   }
   chips.push({
-    key: 'created',
+    key: "created",
     label: `${DOCUMENTS_LABELS.CREATED_AT} ${formatCreatedDate(document.createdAt)}`,
     testId: `${P}-card-created-${id}`,
   });

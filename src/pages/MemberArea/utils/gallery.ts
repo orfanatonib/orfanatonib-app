@@ -1,7 +1,7 @@
-import type { MemberGalleryItem } from '../types/gallery';
+import type { MemberGalleryItem } from "../types/gallery";
 
 const normalize = (text: string): string =>
-  text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
 /** Busca por título ou descrição, sem diferenciar maiúsculas nem acentos. */
 export function filterGalleryItems(
@@ -11,7 +11,9 @@ export function filterGalleryItems(
   const query = normalize(term);
   if (!query) return [...items];
   return items.filter(
-    (item) => normalize(item.title).includes(query) || normalize(item.description).includes(query),
+    (item) =>
+      normalize(item.title).includes(query) ||
+      normalize(item.description).includes(query),
   );
 }
 

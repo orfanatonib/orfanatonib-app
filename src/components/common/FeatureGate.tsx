@@ -12,7 +12,11 @@ export interface FeatureGateProps {
 }
 
 /** Esconde botões, links e seções de um recurso quando a feature flag dele está desligada. */
-export function FeatureGate({ flag, children, fallback = null }: FeatureGateProps) {
+export function FeatureGate({
+  flag,
+  children,
+  fallback = null,
+}: FeatureGateProps) {
   const enabled = useIsFeatureEnabled(flag);
   return <>{enabled ? children : fallback}</>;
 }

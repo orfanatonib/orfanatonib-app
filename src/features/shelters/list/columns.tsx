@@ -27,7 +27,9 @@ export function buildShelterColumns({
       key: "name",
       header: "Nome",
       sortKey: SHELTERS_SORT_KEY.NAME,
-      render: (shelter) => <Typography fontWeight={700}>{shelter.name}</Typography>,
+      render: (shelter) => (
+        <Typography fontWeight={700}>{shelter.name}</Typography>
+      ),
     },
   ];
 

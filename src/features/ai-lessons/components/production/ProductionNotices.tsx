@@ -1,6 +1,6 @@
-import { Alert, Button, Stack, Typography } from '@mui/material';
-import { PRODUCTION_TEXTS } from '../../production.constants';
-import type { ProductionNoticesProps } from '../../production.types';
+import { Alert, Button, Stack, Typography } from "@mui/material";
+import { PRODUCTION_TEXTS } from "../../production.constants";
+import type { ProductionNoticesProps } from "../../production.types";
 
 /** Page-level warnings about local edits: recovered, unsaved, or behind the server. */
 export function ProductionNotices({
@@ -25,7 +25,11 @@ export function ProductionNotices({
         </Alert>
       )}
       {hasDrafts && (
-        <Alert data-testid="ai-lesson-unsaved-notice" severity="warning" sx={{ mb: 2 }}>
+        <Alert
+          data-testid="ai-lesson-unsaved-notice"
+          severity="warning"
+          sx={{ mb: 2 }}
+        >
           {PRODUCTION_TEXTS.unsavedNotice}
         </Alert>
       )}
@@ -33,12 +37,12 @@ export function ProductionNotices({
         <Alert
           data-testid="ai-lesson-draft-outdated"
           severity="error"
-          sx={{ mb: 2, '& .MuiAlert-message': { width: '100%' } }}
+          sx={{ mb: 2, "& .MuiAlert-message": { width: "100%" } }}
         >
           <Typography variant="body2" sx={{ mb: 1 }}>
             {PRODUCTION_TEXTS.draftOutdated}
           </Typography>
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
             <Button
               data-testid="ai-lesson-draft-view-remote"
               color="inherit"

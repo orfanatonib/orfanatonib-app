@@ -1,10 +1,23 @@
 import { AutoAwesome, EditNote } from "@mui/icons-material";
-import { Badge, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Paper, TextField } from "@mui/material";
+import {
+  Badge,
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Paper,
+  TextField,
+} from "@mui/material";
 import { useState, type ReactNode } from "react";
 
 import type { StudioWorkspace } from "../../hooks/useStudioWorkspace";
 import { ContentStageStatus, type ContentStageResponse } from "../../types";
-import { GENERATION_ALLOWED_STATUSES, REVISION_INSTRUCTIONS_MAX_LENGTH } from "../../workspace.constants";
+import {
+  GENERATION_ALLOWED_STATUSES,
+  REVISION_INSTRUCTIONS_MAX_LENGTH,
+} from "../../workspace.constants";
 
 interface StageGenerationPanelProps {
   stage: ContentStageResponse;
@@ -34,19 +47,43 @@ export function StageGenerationPanel({
   const generating = stage.status === ContentStageStatus.GENERATING;
 
   return (
-    <Paper variant="outlined" sx={{ borderRadius: 2, p: 1.5 }} data-testid="content-studio-generation-panel">
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(auto-fit, minmax(170px, max-content))" }, gap: 1 }}>
+    <Paper
+      variant="outlined"
+      sx={{ borderRadius: 2, p: 1.5 }}
+      data-testid="content-studio-generation-panel"
+    >
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr 1fr",
+            sm: "repeat(auto-fit, minmax(170px, max-content))",
+          },
+          gap: 1,
+        }}
+      >
         <Button
           data-testid="content-studio-generate-stage"
           variant="contained"
           startIcon={<AutoAwesome />}
-          disabled={busy || dirty || categoryBusy || !dependenciesReady || !GENERATION_ALLOWED_STATUSES.includes(stage.status)}
+          disabled={
+            busy ||
+            dirty ||
+            categoryBusy ||
+            !dependenciesReady ||
+            !GENERATION_ALLOWED_STATUSES.includes(stage.status)
+          }
           onClick={() => void workspace.handleRequestGeneration(stage)}
           sx={{ minHeight: 44 }}
         >
           {stage.currentVersion ? "Gerar novamente" : "Gerar conteúdo"}
         </Button>
-        <Badge color="primary" variant="dot" invisible={!instructions.trim()} sx={{ display: "flex", "& > button": { flex: 1 } }}>
+        <Badge
+          color="primary"
+          variant="dot"
+          invisible={!instructions.trim()}
+          sx={{ display: "flex", "& > button": { flex: 1 } }}
+        >
           <Button
             data-testid="content-studio-generation-instructions-open"
             variant="outlined"
@@ -60,7 +97,12 @@ export function StageGenerationPanel({
         </Badge>
         {actions}
       </Box>
-      <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="sm">
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        fullWidth
+        maxWidth="sm"
+      >
         <DialogTitle>Instruções para esta geração</DialogTitle>
         <DialogContent>
           <TextField
@@ -69,14 +111,30 @@ export function StageGenerationPanel({
             margin="dense"
             placeholder="Ex.: use exemplos do cotidiano e linguagem adequada ao público."
             value={instructions}
-            onChange={(event) => workspace.setInstructions((current) => ({ ...current, [stage.id]: event.target.value }))}
+            onChange={(event) =>
+              workspace.setInstructions((current) => ({
+                ...current,
+                [stage.id]: event.target.value,
+              }))
+            }
             multiline
             minRows={4}
-            inputProps={{ maxLength: REVISION_INSTRUCTIONS_MAX_LENGTH, "data-testid": "content-studio-generation-instructions" }}
+            inputProps={{
+              maxLength: REVISION_INSTRUCTIONS_MAX_LENGTH,
+              "data-testid": "content-studio-generation-instructions",
+            }}
           />
         </DialogContent>
         <DialogActions>
-          <Button color="inherit" onClick={() => workspace.setInstructions((current) => ({ ...current, [stage.id]: "" }))}>
+          <Button
+            color="inherit"
+            onClick={() =>
+              workspace.setInstructions((current) => ({
+                ...current,
+                [stage.id]: "",
+              }))
+            }
+          >
             Limpar
           </Button>
           <Button variant="contained" onClick={() => setOpen(false)}>
@@ -91,8 +149,21 @@ export function StageGenerationPanel({
 /** Mesma moldura da barra de geração, só com as ações da etapa (etapas sem o botão "Gerar" da barra). */
 export function StageActionsToolbar({ children }: { children: ReactNode }) {
   return (
-    <Paper variant="outlined" sx={{ borderRadius: 2, p: 1.5 }} data-testid="content-studio-actions-toolbar">
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(auto-fit, minmax(170px, max-content))" }, gap: 1 }}>
+    <Paper
+      variant="outlined"
+      sx={{ borderRadius: 2, p: 1.5 }}
+      data-testid="content-studio-actions-toolbar"
+    >
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr 1fr",
+            sm: "repeat(auto-fit, minmax(170px, max-content))",
+          },
+          gap: 1,
+        }}
+      >
         {children}
       </Box>
     </Paper>

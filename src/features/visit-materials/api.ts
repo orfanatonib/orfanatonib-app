@@ -1,15 +1,15 @@
-import api from '@/config/axiosConfig';
-import { fetchAdminPage } from '@/components/common/admin-shell/listQuery';
-import type { AdminListFetcher } from '@/components/common/admin-shell/types';
+import api from "@/config/axiosConfig";
+import { fetchAdminPage } from "@/components/common/admin-shell/listQuery";
+import type { AdminListFetcher } from "@/components/common/admin-shell/types";
 import {
   ListVisitMaterialsQueryDto,
   VisitMaterialIdParamsDto,
   VisitMaterialPageResponseDto,
-} from './types';
+} from "./types";
 import {
   VISIT_MATERIAL_CURRENT_ENDPOINT,
   VISIT_MATERIAL_ENDPOINT,
-} from './constants';
+} from "./constants";
 
 export async function listVisitMaterials(
   params: ListVisitMaterialsQueryDto = {},
@@ -74,5 +74,11 @@ export async function getVisitMaterialById(
 }
 
 /** Página de materiais filtrada, ordenada e paginada no servidor (a tela administrativa). */
-export const fetchVisitMaterialsPage: AdminListFetcher<VisitMaterialPageResponseDto> = (params, signal) =>
-  fetchAdminPage<VisitMaterialPageResponseDto>(VISIT_MATERIAL_ENDPOINT, params, signal);
+export const fetchVisitMaterialsPage: AdminListFetcher<
+  VisitMaterialPageResponseDto
+> = (params, signal) =>
+  fetchAdminPage<VisitMaterialPageResponseDto>(
+    VISIT_MATERIAL_ENDPOINT,
+    params,
+    signal,
+  );

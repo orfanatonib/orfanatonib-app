@@ -1,6 +1,6 @@
-import type React from 'react';
-import { FeatureFlagKeys } from '@/features/feature-flags/types';
-import { MEMBER_SUBPAGE_PATHS } from '../../constants/navigation';
+import type React from "react";
+import { FeatureFlagKeys } from "@/features/feature-flags/types";
+import { MEMBER_SUBPAGE_PATHS } from "../../constants/navigation";
 import {
   MenuBook as MenuBookIcon,
   PhotoCamera as PhotoCameraIcon,
@@ -15,16 +15,16 @@ import {
   Badge as BadgeIcon,
   ChildCare as ShelteredCareIcon,
   Groups as GroupsIcon,
-} from '@mui/icons-material';
+} from "@mui/icons-material";
 
 export type MUIButtonColor =
-  | 'primary'
-  | 'secondary'
-  | 'error'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'inherit';
+  | "primary"
+  | "secondary"
+  | "error"
+  | "info"
+  | "success"
+  | "warning"
+  | "inherit";
 
 export type IconType = React.ElementType;
 
@@ -43,99 +43,99 @@ export const memberActionMap: Record<string, MemberActionConfig> = {
   materials: {
     featureKey: FeatureFlagKeys.VISIT_MATERIALS,
     to: MEMBER_SUBPAGE_PATHS.materials,
-    label: 'Materiais de visita',
+    label: "Materiais de visita",
     icon: MenuBookIcon,
-    color: 'primary',
+    color: "primary",
   },
   photos: {
     featureKey: FeatureFlagKeys.SHELTER_PHOTO_UPLOAD,
     to: MEMBER_SUBPAGE_PATHS.photos,
-    label: 'Envie fotos do seu Abrigo',
+    label: "Envie fotos do seu Abrigo",
     icon: PhotoCameraIcon,
-    color: 'success',
+    color: "success",
   },
   rate: {
     featureKey: FeatureFlagKeys.SITE_FEEDBACK,
     to: MEMBER_SUBPAGE_PATHS.rate,
-    label: 'Avalie nosso Site',
+    label: "Avalie nosso Site",
     icon: StarRateIcon,
-    color: 'success',
+    color: "success",
   },
   love: {
     dynamicRoute: true,
-    to: '/amor',
-    label: 'Espalhe Amor',
+    to: "/amor",
+    label: "Espalhe Amor",
     icon: FavoriteIcon,
-    color: 'error',
+    color: "error",
   },
   teaching: {
     dynamicRoute: true,
-    to: '/ensino',
-    label: 'Plano de Aula',
+    to: "/ensino",
+    label: "Plano de Aula",
     icon: LibraryBooksIcon,
-    color: 'info',
+    color: "info",
   },
   fun: {
     dynamicRoute: true,
-    to: '/diversao',
-    label: 'Diversão Garantida',
+    to: "/diversao",
+    label: "Diversão Garantida",
     icon: CelebrationIcon,
-    color: 'warning',
+    color: "warning",
   },
   schedule: {
     dynamicRoute: true,
-    to: '/horarios',
-    label: 'Horários',
+    to: "/horarios",
+    label: "Horários",
     icon: ScheduleIcon,
-    color: 'secondary',
+    color: "secondary",
   },
   team: {
     dynamicRoute: true,
-    to: '/equipe',
-    label: 'Equipe',
+    to: "/equipe",
+    label: "Equipe",
     icon: PeopleAltIcon,
-    color: 'primary',
+    color: "primary",
   },
   help: {
     featureKey: FeatureFlagKeys.CONTACT_FORM,
-    to: '/contato',
-    label: 'Precisa de Ajuda?',
+    to: "/contato",
+    label: "Precisa de Ajuda?",
     icon: HelpOutlineIcon,
-    color: 'error',
+    color: "error",
   },
   events: {
     featureKey: FeatureFlagKeys.EVENTS_SECTION,
-    to: '/eventos',
-    label: 'Eventos do Mês',
+    to: "/eventos",
+    label: "Eventos do Mês",
     icon: EventAvailableIcon,
-    color: 'info',
+    color: "info",
   },
   memberArea: {
-    to: '/area-do-membro',
+    to: "/area-do-membro",
     featureKey: FeatureFlagKeys.MEMBER_AREA,
-    label: 'Área do Membro',
+    label: "Área do Membro",
     icon: BadgeIcon,
-    color: 'primary',
+    color: "primary",
   },
   shelteredArea: {
-    to: '/area-dos-acolhidos',
+    to: "/area-dos-acolhidos",
     featureKey: FeatureFlagKeys.SHELTERED_AREA,
-    label: 'Área dos Acolhidos',
+    label: "Área dos Acolhidos",
     icon: ShelteredCareIcon,
-    color: 'primary',
+    color: "primary",
   },
   integrations: {
     featureKey: FeatureFlagKeys.MINISTRY_FAIR_INTEGRATION,
     to: MEMBER_SUBPAGE_PATHS.integrations,
-    label: 'Integrações FM',
+    label: "Integrações FM",
     icon: GroupsIcon,
-    color: 'secondary',
+    color: "secondary",
   },
   training: {
     featureKey: FeatureFlagKeys.MEMBER_MANUAL,
     to: MEMBER_SUBPAGE_PATHS.manual,
-    label: 'Manual do Membro',
+    label: "Manual do Membro",
     icon: MenuBookIcon,
-    color: 'warning',
+    color: "warning",
   },
 };

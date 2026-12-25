@@ -1,8 +1,8 @@
-import React from 'react';
-import IdentityCards from './IdentityCards';
+import React from "react";
+import IdentityCards from "./IdentityCards";
 
 const IdentitySection: React.FC = () => {
-    return <IdentityCards />;
+  return <IdentityCards />;
 };
 
 export default IdentitySection;

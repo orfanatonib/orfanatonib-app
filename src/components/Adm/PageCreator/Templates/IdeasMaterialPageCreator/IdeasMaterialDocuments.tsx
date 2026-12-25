@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useState } from "react";
 import {
   Box,
   TextField,
@@ -16,33 +16,47 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-} from '@mui/material';
-import { Delete, Edit, Visibility } from '@mui/icons-material';
-import { validateMediaURL } from 'utils/validateMediaURL';
-import { MediaItem, MediaPlatform, MediaType, MediaUploadType } from 'store/slices/types';
-import MediaDocumentPreviewModal from 'utils/MediaDocumentPreviewModal';
+} from "@mui/material";
+import { Delete, Edit, Visibility } from "@mui/icons-material";
+import { validateMediaURL } from "utils/validateMediaURL";
+import {
+  MediaItem,
+  MediaPlatform,
+  MediaType,
+  MediaUploadType,
+} from "store/slices/types";
+import MediaDocumentPreviewModal from "utils/MediaDocumentPreviewModal";
 
 interface DocumentsProps {
   documents: MediaItem[];
   setDocuments: (docs: MediaItem[]) => void;
 }
 
-export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsProps) {
+export function IdeasMaterialDocuments({
+  documents,
+  setDocuments,
+}: DocumentsProps) {
   const [tempDoc, setTempDoc] = useState<MediaItem>({
-    title: '',
-    description: '',
+    title: "",
+    description: "",
     mediaType: MediaType.DOCUMENT,
     uploadType: MediaUploadType.LINK,
-    url: '',
+    url: "",
     platformType: MediaPlatform.GOOGLE_DRIVE,
   });
-  const [fileName, setFileName] = useState('');
+  const [fileName, setFileName] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const [errors, setErrors] = useState({ title: false, description: false, url: false });
+  const [errors, setErrors] = useState({
+    title: false,
+    description: false,
+    url: false,
+  });
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<number | null>(null);
   const [openPreviewModal, setOpenPreviewModal] = useState(false);
-  const [previewDocument, setPreviewDocument] = useState<MediaItem | null>(null);
+  const [previewDocument, setPreviewDocument] = useState<MediaItem | null>(
+    null,
+  );
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -54,14 +68,14 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
 
   const resetForm = () => {
     setTempDoc({
-      title: '',
-      description: '',
+      title: "",
+      description: "",
       mediaType: MediaType.DOCUMENT,
       uploadType: MediaUploadType.LINK,
-      url: '',
+      url: "",
       platformType: MediaPlatform.GOOGLE_DRIVE,
     });
-    setFileName('');
+    setFileName("");
     setEditingIndex(null);
     setErrors({ title: false, description: false, url: false });
   };
@@ -79,7 +93,9 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
     setErrors({
       title: !tempDoc.title,
       description: !tempDoc.description,
-      url: !tempDoc.url || (tempDoc.uploadType === MediaUploadType.LINK && !isValid),
+      url:
+        !tempDoc.url ||
+        (tempDoc.uploadType === MediaUploadType.LINK && !isValid),
     });
 
     if (hasError) return;
@@ -95,7 +111,7 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
 
   const handleEdit = (index: number) => {
     setTempDoc(documents[index]);
-    setFileName(documents[index].file?.name || '');
+    setFileName(documents[index].file?.name || "");
     setEditingIndex(index);
   };
 
@@ -118,7 +134,10 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
   };
 
   const canPreview = (document: MediaItem): boolean => {
-    if (document.uploadType === MediaUploadType.UPLOAD || document.isLocalFile) {
+    if (
+      document.uploadType === MediaUploadType.UPLOAD ||
+      document.isLocalFile
+    ) {
       return true;
     }
     if (document.uploadType === MediaUploadType.LINK) {
@@ -137,7 +156,7 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
             value={tempDoc.title}
             onChange={(e) => setTempDoc({ ...tempDoc, title: e.target.value })}
             error={errors.title}
-            helperText={errors.title ? 'Campo obrigatório' : ''}
+            helperText={errors.title ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -145,9 +164,11 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
             label="Descrição"
             fullWidth
             value={tempDoc.description}
-            onChange={(e) => setTempDoc({ ...tempDoc, description: e.target.value })}
+            onChange={(e) =>
+              setTempDoc({ ...tempDoc, description: e.target.value })
+            }
             error={errors.description}
-            helperText={errors.description ? 'Campo obrigatório' : ''}
+            helperText={errors.description ? "Campo obrigatório" : ""}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -159,12 +180,14 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
               onChange={(e) =>
                 setTempDoc({
                   ...tempDoc,
-                  uploadType: e.target.value as MediaUploadType.LINK | MediaUploadType.UPLOAD,
+                  uploadType: e.target.value as
+                    | MediaUploadType.LINK
+                    | MediaUploadType.UPLOAD,
                   platformType:
                     e.target.value === MediaUploadType.LINK
                       ? MediaPlatform.GOOGLE_DRIVE
                       : undefined,
-                  url: '',
+                  url: "",
                   file: undefined,
                 })
               }
@@ -180,12 +203,12 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
               <FormControl fullWidth>
                 <InputLabel>Plataforma</InputLabel>
                 <Select
-                  value={tempDoc.platformType || ''}
+                  value={tempDoc.platformType || ""}
                   label="Plataforma"
                   onChange={(e) =>
                     setTempDoc({
                       ...tempDoc,
-                      platformType: e.target.value as MediaItem['platformType'],
+                      platformType: e.target.value as MediaItem["platformType"],
                     })
                   }
                 >
@@ -200,9 +223,11 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
                 label="URL do Documento"
                 fullWidth
                 value={tempDoc.url}
-                onChange={(e) => setTempDoc({ ...tempDoc, url: e.target.value })}
+                onChange={(e) =>
+                  setTempDoc({ ...tempDoc, url: e.target.value })
+                }
                 error={errors.url}
-                helperText={errors.url ? 'URL inválida ou obrigatória' : ''}
+                helperText={errors.url ? "URL inválida ou obrigatória" : ""}
               />
             </Grid>
           </Fragment>
@@ -211,7 +236,13 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
           <Grid item xs={12}>
             <Button variant="outlined" component="label">
               Upload de Documento
-              <input data-testid="ideas-material-document-file" type="file" hidden accept=".pdf,.doc,.docx" onChange={handleUpload} />
+              <input
+                data-testid="ideas-material-document-file"
+                type="file"
+                hidden
+                accept=".pdf,.doc,.docx"
+                onChange={handleUpload}
+              />
             </Button>
             {fileName && (
               <Typography variant="body2" mt={1}>
@@ -221,8 +252,16 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
           </Grid>
         )}
         <Grid item xs={12}>
-          <Button data-testid="ideas-material-document-add" variant="contained" fullWidth onClick={handleAddOrUpdate} sx={{ mt: 2 }}>
-            {editingIndex !== null ? 'Salvar Alterações' : 'Adicionar Documento'}
+          <Button
+            data-testid="ideas-material-document-add"
+            variant="contained"
+            fullWidth
+            onClick={handleAddOrUpdate}
+            sx={{ mt: 2 }}
+          >
+            {editingIndex !== null
+              ? "Salvar Alterações"
+              : "Adicionar Documento"}
           </Button>
         </Grid>
       </Grid>
@@ -230,63 +269,84 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
       <Grid container spacing={3} sx={{ mt: 3 }}>
         {documents.map((doc, index) => (
           <Grid item xs={12} sm={6} md={4} lg={3} key={index}>
-            <Box sx={{ 
-              p: 3, 
-              border: '1px solid', 
-              borderColor: 'divider',
-              borderRadius: '16px',
-              bgcolor: 'background.paper',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-              transition: 'all 0.3s ease',
-              '&:hover': {
-                boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
-                transform: 'translateY(-2px)',
-              },
-            }}>
-              <Box sx={{ display: 'flex', alignItems: 'flex-start', mb: 2 }}>
-                <Box sx={{ 
-                  p: 1.5, 
-                  bgcolor: 'primary.light', 
-                  borderRadius: '12px',
-                  mr: 2,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  minWidth: '48px',
-                  height: '48px',
-                }}>
-                  <Typography sx={{ fontSize: '1.2rem' }}>📄</Typography>
+            <Box
+              sx={{
+                p: 3,
+                border: "1px solid",
+                borderColor: "divider",
+                borderRadius: "16px",
+                bgcolor: "background.paper",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+                transition: "all 0.3s ease",
+                "&:hover": {
+                  boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
+                  transform: "translateY(-2px)",
+                },
+              }}
+            >
+              <Box sx={{ display: "flex", alignItems: "flex-start", mb: 2 }}>
+                <Box
+                  sx={{
+                    p: 1.5,
+                    bgcolor: "primary.light",
+                    borderRadius: "12px",
+                    mr: 2,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    minWidth: "48px",
+                    height: "48px",
+                  }}
+                >
+                  <Typography sx={{ fontSize: "1.2rem" }}>📄</Typography>
                 </Box>
                 <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography fontWeight="bold" sx={{ mb: 1, fontSize: '1.1rem' }}>
+                  <Typography
+                    fontWeight="bold"
+                    sx={{ mb: 1, fontSize: "1.1rem" }}
+                  >
                     {doc.title}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ 
-                    mb: 1,
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden',
-                  }}>
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{
+                      mb: 1,
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >
                     {doc.description}
                   </Typography>
                 </Box>
               </Box>
-              <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+              <Box sx={{ display: "flex", gap: 1, justifyContent: "flex-end" }}>
                 {canPreview(doc) && (
                   <Tooltip title="Visualizar">
-                    <IconButton data-testid="ideas-material-document-preview" onClick={() => handlePreview(doc)}>
+                    <IconButton
+                      data-testid="ideas-material-document-preview"
+                      onClick={() => handlePreview(doc)}
+                    >
                       <Visibility />
                     </IconButton>
                   </Tooltip>
                 )}
                 <Tooltip title="Editar">
-                  <IconButton data-testid="ideas-material-document-edit" onClick={() => handleEdit(index)}>
+                  <IconButton
+                    data-testid="ideas-material-document-edit"
+                    onClick={() => handleEdit(index)}
+                  >
                     <Edit />
                   </IconButton>
                 </Tooltip>
                 <Tooltip title="Remover">
-                  <IconButton data-testid="ideas-material-document-remove" color="error" onClick={() => handleRemoveClick(index)}>
+                  <IconButton
+                    data-testid="ideas-material-document-remove"
+                    color="error"
+                    onClick={() => handleRemoveClick(index)}
+                  >
                     <Delete />
                   </IconButton>
                 </Tooltip>
@@ -296,16 +356,30 @@ export function IdeasMaterialDocuments({ documents, setDocuments }: DocumentsPro
         ))}
       </Grid>
 
-      <Dialog data-testid="ideas-material-document-delete-dialog" open={openDeleteDialog} onClose={() => setOpenDeleteDialog(false)}>
+      <Dialog
+        data-testid="ideas-material-document-delete-dialog"
+        open={openDeleteDialog}
+        onClose={() => setOpenDeleteDialog(false)}
+      >
         <DialogTitle>Confirmar Exclusão</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            Tem certeza que deseja excluir este documento? Esta ação não pode ser desfeita.
+            Tem certeza que deseja excluir este documento? Esta ação não pode
+            ser desfeita.
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button data-testid="ideas-material-document-delete-cancel" onClick={() => setOpenDeleteDialog(false)}>Cancelar</Button>
-          <Button data-testid="ideas-material-document-delete-confirm" onClick={confirmRemove} color="error">
+          <Button
+            data-testid="ideas-material-document-delete-cancel"
+            onClick={() => setOpenDeleteDialog(false)}
+          >
+            Cancelar
+          </Button>
+          <Button
+            data-testid="ideas-material-document-delete-confirm"
+            onClick={confirmRemove}
+            color="error"
+          >
             Excluir
           </Button>
         </DialogActions>

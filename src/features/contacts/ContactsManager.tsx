@@ -1,30 +1,34 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Alert, Snackbar } from '@mui/material';
-import { ContactPhone } from '@mui/icons-material';
-import { useRefreshPendingCounts } from '@/features/admin-pending-counts';
-import { AdminCardGrid, AdminListScreen, useAdminList } from '@/components/common/admin-shell';
-import type { AdminFilterField } from '@/components/common/admin-shell';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import ContactCard from './components/ContactCard';
-import ContactDetailsModal from './components/ContactDetailsModal';
-import { fetchContactsPage } from './api';
+import { useCallback, useEffect, useState } from "react";
+import { Alert, Snackbar } from "@mui/material";
+import { ContactPhone } from "@mui/icons-material";
+import { useRefreshPendingCounts } from "@/features/admin-pending-counts";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
+import type { AdminFilterField } from "@/components/common/admin-shell";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import ContactCard from "./components/ContactCard";
+import ContactDetailsModal from "./components/ContactDetailsModal";
+import { fetchContactsPage } from "./api";
 import {
   CONTACTS_DEFAULT_SORT,
   CONTACTS_LABELS,
   CONTACTS_TEST_ID_PREFIX,
   CONTACT_FILTER_KEYS,
   CONTACT_SORT_OPTIONS,
-} from './constants';
-import { useContactMutations } from './hooks';
-import { ContactReadFilter } from './types';
-import type { Contact, SnackbarKind } from './types';
+} from "./constants";
+import { useContactMutations } from "./hooks";
+import { ContactReadFilter } from "./types";
+import type { Contact, SnackbarKind } from "./types";
 
 const P = CONTACTS_TEST_ID_PREFIX;
 const K = CONTACT_FILTER_KEYS;
 
 const FIELDS: AdminFilterField[] = [
   {
-    kind: 'select',
+    kind: "select",
     key: K.READ,
     label: CONTACTS_LABELS.FILTER_STATUS,
     allLabel: CONTACTS_LABELS.FILTER_STATUS_ALL,
@@ -33,14 +37,21 @@ const FIELDS: AdminFilterField[] = [
       { value: ContactReadFilter.READ, label: CONTACTS_LABELS.READ },
     ],
   },
-  { kind: 'date', key: K.CREATED_FROM, label: CONTACTS_LABELS.FILTER_CREATED_FROM },
-  { kind: 'date', key: K.CREATED_TO, label: CONTACTS_LABELS.FILTER_CREATED_TO },
   {
-    kind: 'select',
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: CONTACTS_LABELS.FILTER_CREATED_FROM,
+  },
+  { kind: "date", key: K.CREATED_TO, label: CONTACTS_LABELS.FILTER_CREATED_TO },
+  {
+    kind: "select",
     key: K.SORT,
     label: CONTACTS_LABELS.FILTER_SORT,
     allLabel: null,
-    options: CONTACT_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: CONTACT_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -67,10 +78,14 @@ export default function ContactsManager() {
 
   const [selected, setSelected] = useState<Contact | null>(null);
   const [toDelete, setToDelete] = useState<Contact | null>(null);
-  const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: SnackbarKind }>({
+  const [snackbar, setSnackbar] = useState<{
+    open: boolean;
+    message: string;
+    severity: SnackbarKind;
+  }>({
     open: false,
-    message: '',
-    severity: 'success',
+    message: "",
+    severity: "success",
   });
 
   const showSnackbar = (message: string, severity: SnackbarKind) =>
@@ -80,9 +95,9 @@ export default function ContactsManager() {
     if (!toDelete) return;
     try {
       await remove(toDelete.id);
-      showSnackbar(CONTACTS_LABELS.DELETED_OK, 'success');
+      showSnackbar(CONTACTS_LABELS.DELETED_OK, "success");
     } catch {
-      showSnackbar(CONTACTS_LABELS.DELETE_ERROR, 'error');
+      showSnackbar(CONTACTS_LABELS.DELETE_ERROR, "error");
     } finally {
       setToDelete(null);
     }
@@ -91,9 +106,9 @@ export default function ContactsManager() {
   const handleMarkAsRead = async (contact: Contact) => {
     try {
       await markAsRead(contact.id);
-      showSnackbar(CONTACTS_LABELS.MARKED_OK, 'success');
+      showSnackbar(CONTACTS_LABELS.MARKED_OK, "success");
     } catch {
-      showSnackbar(CONTACTS_LABELS.MARK_ERROR, 'error');
+      showSnackbar(CONTACTS_LABELS.MARK_ERROR, "error");
     }
   };
 
@@ -106,7 +121,9 @@ export default function ContactsManager() {
       fields={FIELDS}
       list={list}
       emptyMessage={CONTACTS_LABELS.EMPTY}
-      emptyIcon={<ContactPhone sx={{ fontSize: 64, color: 'text.secondary' }} />}
+      emptyIcon={
+        <ContactPhone sx={{ fontSize: 64, color: "text.secondary" }} />
+      }
       overlays={
         <>
           <ContactDetailsModal
@@ -122,7 +139,7 @@ export default function ContactsManager() {
           <DeleteConfirmDialog
             testId={`${P}-delete-dialog`}
             open={!!toDelete}
-            title={toDelete?.name || ''}
+            title={toDelete?.name || ""}
             onClose={() => setToDelete(null)}
             onConfirm={handleDelete}
           />
@@ -130,8 +147,10 @@ export default function ContactsManager() {
           <Snackbar
             open={snackbar.open}
             autoHideDuration={5000}
-            onClose={() => setSnackbar((current) => ({ ...current, open: false }))}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+            onClose={() =>
+              setSnackbar((current) => ({ ...current, open: false }))
+            }
+            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
           >
             <Alert
               data-testid={`${P}-snackbar`}

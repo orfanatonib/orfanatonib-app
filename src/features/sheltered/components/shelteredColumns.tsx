@@ -14,7 +14,10 @@ export type ShelteredRowActions = {
   onAskDelete: (row: ShelteredResponseDto) => void;
 };
 
-const ICON_SX = { minWidth: MIN_TOUCH_TARGET_PX, minHeight: MIN_TOUCH_TARGET_PX } as const;
+const ICON_SX = {
+  minWidth: MIN_TOUCH_TARGET_PX,
+  minHeight: MIN_TOUCH_TARGET_PX,
+} as const;
 
 /** Colunas da tabela do desktop; os cabeçalhos ordenáveis mudam o `sort` no servidor. */
 export const buildShelteredColumns = ({
@@ -42,7 +45,9 @@ export const buildShelteredColumns = ({
     header: "Responsável",
     render: (row) => (
       <Box sx={{ minWidth: 0 }}>
-        <Typography title={row.guardianName ?? undefined}>{row.guardianName || "—"}</Typography>
+        <Typography title={row.guardianName ?? undefined}>
+          {row.guardianName || "—"}
+        </Typography>
         <Typography variant="caption" color="text.secondary">
           {row.guardianPhone || "—"}
         </Typography>

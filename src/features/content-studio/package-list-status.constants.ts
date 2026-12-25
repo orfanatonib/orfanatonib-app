@@ -1,10 +1,16 @@
-import { ProductionListStatus, ReviewListStatus, type ListStatusView } from "./package-list-status.types";
+import {
+  ProductionListStatus,
+  ReviewListStatus,
+  type ListStatusView,
+} from "./package-list-status.types";
 
 /**
  * Listagem de PRODUÇÃO: nunca fala em "revisar" (revisar é da outra tela). Quando só parte das categorias foi para a
  * revisão, o material continua sendo da produção: "Continuar produção".
  */
-export const PRODUCTION_LIST_STATUS_VIEWS: Readonly<Record<ProductionListStatus, ListStatusView>> = {
+export const PRODUCTION_LIST_STATUS_VIEWS: Readonly<
+  Record<ProductionListStatus, ListStatusView>
+> = {
   [ProductionListStatus.NOT_STARTED]: {
     label: "Rascunho",
     color: "default",
@@ -71,7 +77,9 @@ export const PRODUCTION_LIST_STATUS_VIEWS: Readonly<Record<ProductionListStatus,
 };
 
 /** Listagem de REVISÃO: só aqui existem "Iniciar revisão" e "Continuar revisão". */
-export const REVIEW_LIST_STATUS_VIEWS: Readonly<Record<ReviewListStatus, ListStatusView>> = {
+export const REVIEW_LIST_STATUS_VIEWS: Readonly<
+  Record<ReviewListStatus, ListStatusView>
+> = {
   [ReviewListStatus.AWAITING]: {
     label: "Pendente de revisão",
     color: "info",
@@ -124,5 +132,11 @@ export const REVIEW_LIST_STATUS_VIEWS: Readonly<Record<ReviewListStatus, ListSta
 };
 
 /** Etapas que a produção ainda tem de concluir antes de uma categoria poder ir para a revisão. */
-export const FAILED_STAGE_ACTION = { label: "Resolver falha na geração", color: "error" } as const;
-export const GENERATING_STAGE_ACTION = { label: "Acompanhar geração", color: "info" } as const;
+export const FAILED_STAGE_ACTION = {
+  label: "Resolver falha na geração",
+  color: "error",
+} as const;
+export const GENERATING_STAGE_ACTION = {
+  label: "Acompanhar geração",
+  color: "info",
+} as const;

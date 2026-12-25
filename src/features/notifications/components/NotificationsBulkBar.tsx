@@ -1,5 +1,5 @@
-import type { NotificationsBulkBarProps } from '../types';
-import { Stack, Button, Checkbox, FormControlLabel } from '@mui/material';
+import type { NotificationsBulkBarProps } from "../types";
+import { Stack, Button, Checkbox, FormControlLabel } from "@mui/material";
 
 export function NotificationsBulkBar({
   total,
@@ -19,15 +19,19 @@ export function NotificationsBulkBar({
       sx={{
         px: 1,
         py: 0.25,
-        color: '#59655f',
+        color: "#59655f",
         fontSize: 13,
-        '& .MuiFormControlLabel-root': { m: 0, mr: 1 },
-        '& .MuiFormControlLabel-label': { fontSize: 13.5, ml: 1 },
-        '& .MuiButton-root:not(.MuiButton-colorError)': { color: '#365148' },
+        "& .MuiFormControlLabel-root": { m: 0, mr: 1 },
+        "& .MuiFormControlLabel-label": { fontSize: 13.5, ml: 1 },
+        "& .MuiButton-root:not(.MuiButton-colorError)": { color: "#365148" },
       }}
     >
       <FormControlLabel
-        label={selected.length ? selected.length + ' selecionadas' : 'Selecionar página'}
+        label={
+          selected.length
+            ? selected.length + " selecionadas"
+            : "Selecionar página"
+        }
         control={
           <Checkbox
             data-testid="notifications-select-page"
@@ -38,8 +42,9 @@ export function NotificationsBulkBar({
         }
       />
       {!selected.length && (
-        <span style={{ marginLeft: 'auto', paddingRight: 14 }}>
-          {(page - 1) * limit + 1}–{Math.min(page * limit, total)} de {total.toLocaleString('pt-BR')}
+        <span style={{ marginLeft: "auto", paddingRight: 14 }}>
+          {(page - 1) * limit + 1}–{Math.min(page * limit, total)} de{" "}
+          {total.toLocaleString("pt-BR")}
         </span>
       )}
       {!!selected.length && (

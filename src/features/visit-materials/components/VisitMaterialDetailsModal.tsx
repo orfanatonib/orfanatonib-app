@@ -1,14 +1,27 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
-  Box, Typography, Dialog, DialogTitle, DialogContent, DialogActions, Stack, Button,
-  IconButton, Divider, Paper, Grid,
-} from '@mui/material';
-import { ContentCopy, Close } from '@mui/icons-material';
-import { buildVisitMaterialCategoryViews, formatDate } from '../../visit-materials/utils';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
-import { VisitMaterialPageResponseDto } from '../types';
-import { VISIT_MATERIAL_TESTAMENT_LABELS } from '../constants';
+  Box,
+  Typography,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Stack,
+  Button,
+  IconButton,
+  Divider,
+  Paper,
+  Grid,
+} from "@mui/material";
+import { ContentCopy, Close } from "@mui/icons-material";
+import {
+  buildVisitMaterialCategoryViews,
+  formatDate,
+} from "../../visit-materials/utils";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
+import { VisitMaterialPageResponseDto } from "../types";
+import { VISIT_MATERIAL_TESTAMENT_LABELS } from "../constants";
 
 interface VisitMaterialDetailsModalProps {
   material: VisitMaterialPageResponseDto | null;
@@ -37,7 +50,7 @@ export default function VisitMaterialDetailsModal({
       setIsDeleting(true);
       await onDelete();
       setConfirmOpen(false);
-      onClose(); 
+      onClose();
     } finally {
       setIsDeleting(false);
     }
@@ -53,12 +66,12 @@ export default function VisitMaterialDetailsModal({
         maxWidth="lg"
         PaperProps={{
           sx: {
-            width: '100%',
-            m: '10px auto',
+            width: "100%",
+            m: "10px auto",
             p: 2,
             borderRadius: 3,
-            bgcolor: '#fafafa',
-            position: 'relative',
+            bgcolor: "#fafafa",
+            position: "relative",
           },
         }}
       >
@@ -66,14 +79,20 @@ export default function VisitMaterialDetailsModal({
           data-testid="visit-material-details-close"
           aria-label="Fechar detalhes do material"
           onClick={onClose}
-          sx={{ position: 'absolute', top: 8, right: 8, color: '#555' }}
+          sx={{ position: "absolute", top: 8, right: 8, color: "#555" }}
           disabled={isDeleting}
         >
           <Close />
         </IconButton>
 
         <DialogTitle
-          sx={{ textAlign: 'center', fontWeight: 'bold', fontSize: '1.5rem', color: '#333', p: 2 }}
+          sx={{
+            textAlign: "center",
+            fontWeight: "bold",
+            fontSize: "1.5rem",
+            color: "#333",
+            p: 2,
+          }}
         >
           Detalhes dos Materiais de Visita
         </DialogTitle>
@@ -81,42 +100,55 @@ export default function VisitMaterialDetailsModal({
         <DialogContent sx={{ px: 2, py: 1 }}>
           {material && (
             <Stack spacing={4}>
-              <Paper elevation={2} sx={{ p: 3, borderRadius: 2, bgcolor: '#fff' }}>
-                <Typography variant="h6" fontWeight="bold" color="primary" textAlign="center" mb={3}>
+              <Paper
+                elevation={2}
+                sx={{ p: 3, borderRadius: 2, bgcolor: "#fff" }}
+              >
+                <Typography
+                  variant="h6"
+                  fontWeight="bold"
+                  color="primary"
+                  textAlign="center"
+                  mb={3}
+                >
                   Informações Gerais
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid item xs={12} md={6}>
                     <Typography variant="body1">
-                      <strong>Título:</strong> {material.title || 'Sem Título'}
+                      <strong>Título:</strong> {material.title || "Sem Título"}
                     </Typography>
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <Typography variant="body1">
-                      <strong>Subtítulo:</strong> {material.subtitle || 'Sem Subtítulo'}
+                      <strong>Subtítulo:</strong>{" "}
+                      {material.subtitle || "Sem Subtítulo"}
                     </Typography>
                   </Grid>
                   {material.testament && (
                     <Grid item xs={12} md={6}>
                       <Typography variant="body1">
-                        <strong>Testamento:</strong>{' '}
+                        <strong>Testamento:</strong>{" "}
                         {VISIT_MATERIAL_TESTAMENT_LABELS[material.testament]}
                       </Typography>
                     </Grid>
                   )}
                   <Grid item xs={12}>
-                    <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap' }}>
-                      <strong>Descrição:</strong> {material.description || 'Sem Descrição'}
+                    <Typography variant="body1" sx={{ whiteSpace: "pre-wrap" }}>
+                      <strong>Descrição:</strong>{" "}
+                      {material.description || "Sem Descrição"}
                     </Typography>
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <Typography variant="body1">
-                      <strong>Criado em:</strong> {formatDate(material.createdAt)}
+                      <strong>Criado em:</strong>{" "}
+                      {formatDate(material.createdAt)}
                     </Typography>
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <Typography variant="body1">
-                      <strong>Atualizado em:</strong> {formatDate(material.updatedAt)}
+                      <strong>Atualizado em:</strong>{" "}
+                      {formatDate(material.updatedAt)}
                     </Typography>
                   </Grid>
                 </Grid>
@@ -129,16 +161,28 @@ export default function VisitMaterialDetailsModal({
                   key={category.category}
                   data-testid={`visit-material-details-category-${category.category}`}
                   elevation={2}
-                  sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, bgcolor: '#fff' }}
+                  sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2, bgcolor: "#fff" }}
                 >
-                  <Typography variant="h5" fontWeight="bold" color="primary" mb={1}>
+                  <Typography
+                    variant="h5"
+                    fontWeight="bold"
+                    color="primary"
+                    mb={1}
+                  >
                     {category.label}
                   </Typography>
                   {(category.title || category.description) && (
                     <Box sx={{ mb: 2 }}>
-                      {category.title && <Typography fontWeight={700}>{category.title}</Typography>}
+                      {category.title && (
+                        <Typography fontWeight={700}>
+                          {category.title}
+                        </Typography>
+                      )}
                       {category.description && (
-                        <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ whiteSpace: "pre-wrap" }}
+                        >
                           {category.description}
                         </Typography>
                       )}
@@ -147,21 +191,46 @@ export default function VisitMaterialDetailsModal({
                   <Stack spacing={2}>
                     {category.mediaSections.map((section) => (
                       <Box key={section.kind}>
-                        <Typography variant="subtitle1" fontWeight="bold" mb={1.5}>
+                        <Typography
+                          variant="subtitle1"
+                          fontWeight="bold"
+                          mb={1.5}
+                        >
                           {section.icon} {section.label}
                         </Typography>
                         <Grid container spacing={2}>
                           {section.items.map((item) => (
                             <Grid item xs={12} md={6} key={item.id}>
-                              <Box sx={{ p: 2, border: '1px solid #e0e0e0', borderRadius: 2, bgcolor: '#f9f9f9', height: '100%' }}>
+                              <Box
+                                sx={{
+                                  p: 2,
+                                  border: "1px solid #e0e0e0",
+                                  borderRadius: 2,
+                                  bgcolor: "#f9f9f9",
+                                  height: "100%",
+                                }}
+                              >
                                 <Typography variant="body1">
-                                  <strong>Título:</strong> {item.title || 'Sem Título'}
+                                  <strong>Título:</strong>{" "}
+                                  {item.title || "Sem Título"}
                                 </Typography>
                                 <Typography variant="body2" sx={{ mt: 0.5 }}>
-                                  <strong>Descrição:</strong> {item.description || 'Sem Descrição'}
+                                  <strong>Descrição:</strong>{" "}
+                                  {item.description || "Sem Descrição"}
                                 </Typography>
-                                <Box sx={{ display: 'flex', alignItems: 'center', mt: 1, gap: 1, flexWrap: 'wrap' }}>
-                                  <Typography variant="body2" sx={{ wordBreak: 'break-word' }}>
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    mt: 1,
+                                    gap: 1,
+                                    flexWrap: "wrap",
+                                  }}
+                                >
+                                  <Typography
+                                    variant="body2"
+                                    sx={{ wordBreak: "break-word" }}
+                                  >
                                     <strong>URL:</strong> {item.url}
                                   </Typography>
                                   <IconButton
@@ -170,7 +239,7 @@ export default function VisitMaterialDetailsModal({
                                     size="small"
                                     onClick={() => handleCopyUrl(item.url)}
                                     title="Copiar URL"
-                                    sx={{ color: '#1976d2' }}
+                                    sx={{ color: "#1976d2" }}
                                   >
                                     <ContentCopy fontSize="small" />
                                   </IconButton>
@@ -188,7 +257,7 @@ export default function VisitMaterialDetailsModal({
           )}
         </DialogContent>
 
-        <DialogActions sx={{ justifyContent: 'center', p: 2, gap: 1 }}>
+        <DialogActions sx={{ justifyContent: "center", p: 2, gap: 1 }}>
           {deletable && (
             <Button
               data-testid="visit-material-details-delete"

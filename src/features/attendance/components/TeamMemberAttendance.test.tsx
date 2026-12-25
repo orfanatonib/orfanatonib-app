@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getOccurrenceAttendance, registerTeamAttendance } from "../api";
@@ -88,15 +94,23 @@ describe("TeamMemberAttendance layout and states", () => {
     );
 
     await waitFor(() =>
-      expect(screen.getByTestId("team-attendance-no-members")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("team-attendance-no-members"),
+      ).toBeInTheDocument(),
     );
-    expect(screen.getByTestId("team-attendance-selected-event")).toHaveTextContent(
-      "Planejamento anual",
-    );
-    expect(screen.queryByTestId("team-attendance-toolbar")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("team-attendance-save-bar")).not.toBeInTheDocument();
+    expect(
+      screen.getByTestId("team-attendance-selected-event"),
+    ).toHaveTextContent("Planejamento anual");
+    expect(
+      screen.queryByTestId("team-attendance-toolbar"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("team-attendance-save-bar"),
+    ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Escolher outra equipe" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Escolher outra equipe" }),
+    );
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
@@ -117,32 +131,36 @@ describe("TeamMemberAttendance layout and states", () => {
       expect(screen.getByTestId("team-attendance-toolbar")).toBeInTheDocument(),
     );
 
-    expect(screen.getByTestId("team-attendance-selected-event")).toHaveTextContent(
-      "Sala 3 · Sede NIB",
+    expect(
+      screen.getByTestId("team-attendance-selected-event"),
+    ).toHaveTextContent("Sala 3 · Sede NIB");
+    expect(
+      screen.getByTestId("team-attendance-pending-count"),
+    ).toHaveTextContent("2 por marcar");
+    expect(screen.getByTestId("team-attendance-progress")).toHaveTextContent(
+      "0%",
     );
-    expect(screen.getByTestId("team-attendance-pending-count")).toHaveTextContent(
-      "2 por marcar",
-    );
-    expect(screen.getByTestId("team-attendance-progress")).toHaveTextContent("0%");
 
     const anaCard = screen.getByTestId("team-attendance-member-m-1");
     fireEvent.click(
       anaCard.querySelector('button[value="present"]') as HTMLButtonElement,
     );
-    expect(screen.getByTestId("team-attendance-present-count")).toHaveTextContent(
-      "1 presente",
+    expect(
+      screen.getByTestId("team-attendance-present-count"),
+    ).toHaveTextContent("1 presente");
+    expect(screen.getByTestId("team-attendance-progress")).toHaveTextContent(
+      "50%",
     );
-    expect(screen.getByTestId("team-attendance-progress")).toHaveTextContent("50%");
 
     fireEvent.click(
       screen.getByRole("button", { name: "Marcar pendentes como presentes" }),
     );
-    expect(screen.getByTestId("team-attendance-present-count")).toHaveTextContent(
-      "2 presentes",
-    );
-    expect(screen.getByTestId("team-attendance-pending-count")).toHaveTextContent(
-      "0 por marcar",
-    );
+    expect(
+      screen.getByTestId("team-attendance-present-count"),
+    ).toHaveTextContent("2 presentes");
+    expect(
+      screen.getByTestId("team-attendance-pending-count"),
+    ).toHaveTextContent("0 por marcar");
     expect(screen.getByTestId("team-attendance-submit")).toBeEnabled();
 
     const searchInput = screen.getByRole("textbox", { name: "Buscar membro" });

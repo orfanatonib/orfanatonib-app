@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useErrorHandler } from './useErrorHandler';
-import type { AppError, ErrorHandlingOptions } from '@/utils/errorHandler';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useErrorHandler } from "./useErrorHandler";
+import type { AppError, ErrorHandlingOptions } from "@/utils/errorHandler";
 
 export interface UseDataFetcherResult<T> {
   data: T | null;
@@ -28,7 +28,7 @@ export interface UseDataFetcherOptions {
 
 export function useDataFetcher<T>(
   fetchFunction: () => Promise<T>,
-  options: UseDataFetcherOptions = {}
+  options: UseDataFetcherOptions = {},
 ): UseDataFetcherResult<T> {
   const {
     enabled = true,
@@ -46,7 +46,9 @@ export function useDataFetcher<T>(
   const [lastFetchTime, setLastFetchTime] = useState<number | null>(null);
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const cacheRef = useRef<Map<string, { data: T; timestamp: number }>>(new Map());
+  const cacheRef = useRef<Map<string, { data: T; timestamp: number }>>(
+    new Map(),
+  );
 
   const {
     error,
@@ -58,68 +60,88 @@ export function useDataFetcher<T>(
 
   const isStale = lastFetchTime ? Date.now() - lastFetchTime > staleTime : true;
 
-  const fetchData = useCallback(async (
-    _showLoading = true,
-    useRetry = retry,
-    fetchOptions?: ErrorHandlingOptions
-  ): Promise<T | undefined> => {
-    if (!enabled) return;
+  const fetchData = useCallback(
+    async (
+      _showLoading = true,
+      useRetry = retry,
+      fetchOptions?: ErrorHandlingOptions,
+    ): Promise<T | undefined> => {
+      if (!enabled) return;
 
-    const cacheKey = context || 'default';
-    const cached = cacheRef.current.get(cacheKey);
+      const cacheKey = context || "default";
+      const cached = cacheRef.current.get(cacheKey);
 
-    if (cached && Date.now() - cached.timestamp < cacheTime && !isStale) {
-      setData(cached.data);
-      setLastFetchTime(cached.timestamp);
-      return cached.data;
-    }
-
-    try {
-      let result: T | undefined;
-
-      if (useRetry) {
-        result = await executeWithRetry(fetchFunction, {
-          maxRetries: retryCount,
-          showNotification: false,
-          ...fetchOptions,
-        });
-      } else {
-        result = await executeWithErrorHandling(fetchFunction, {
-          showNotification: false,
-          ...fetchOptions,
-        });
+      if (cached && Date.now() - cached.timestamp < cacheTime && !isStale) {
+        setData(cached.data);
+        setLastFetchTime(cached.timestamp);
+        return cached.data;
       }
 
-      if (result !== undefined) {
-        setData(result);
-        setLastFetchTime(Date.now());
+      try {
+        let result: T | undefined;
 
-        cacheRef.current.set(cacheKey, {
-          data: result,
-          timestamp: Date.now(),
-        });
+        if (useRetry) {
+          result = await executeWithRetry(fetchFunction, {
+            maxRetries: retryCount,
+            showNotification: false,
+            ...fetchOptions,
+          });
+        } else {
+          result = await executeWithErrorHandling(fetchFunction, {
+            showNotification: false,
+            ...fetchOptions,
+          });
+        }
+
+        if (result !== undefined) {
+          setData(result);
+          setLastFetchTime(Date.now());
+
+          cacheRef.current.set(cacheKey, {
+            data: result,
+            timestamp: Date.now(),
+          });
+        }
+
+        return result;
+      } catch {
+        return undefined;
       }
+    },
+    [
+      enabled,
+      context,
+      staleTime,
+      cacheTime,
+      isStale,
+      retry,
+      retryCount,
+      executeWithErrorHandling,
+      executeWithRetry,
+      fetchFunction,
+    ],
+  );
 
-      return result;
-    } catch {
-      return undefined;
-    }
-  }, [enabled, context, staleTime, cacheTime, isStale, retry, retryCount, executeWithErrorHandling, executeWithRetry, fetchFunction]);
+  const refetch = useCallback(
+    (options?: ErrorHandlingOptions) => {
+      // An explicit refetch after a mutation must not reuse the pre-write snapshot.
+      cacheRef.current.delete(context || "default");
+      return fetchData(true, retry, options);
+    },
+    [context, fetchData, retry],
+  );
 
-  const refetch = useCallback((options?: ErrorHandlingOptions) => {
-    // An explicit refetch after a mutation must not reuse the pre-write snapshot.
-    cacheRef.current.delete(context || 'default');
-    return fetchData(true, retry, options);
-  }, [context, fetchData, retry]);
-
-  const refresh = useCallback(async (options?: ErrorHandlingOptions) => {
-    setIsRefreshing(true);
-    try {
-      return await fetchData(false, false, options);
-    } finally {
-      setIsRefreshing(false);
-    }
-  }, [fetchData]);
+  const refresh = useCallback(
+    async (options?: ErrorHandlingOptions) => {
+      setIsRefreshing(true);
+      try {
+        return await fetchData(false, false, options);
+      } finally {
+        setIsRefreshing(false);
+      }
+    },
+    [fetchData],
+  );
 
   const clearData = useCallback(() => {
     setData(null);
@@ -144,8 +166,8 @@ export function useDataFetcher<T>(
       }
     };
 
-    window.addEventListener('focus', handleFocus);
-    return () => window.removeEventListener('focus', handleFocus);
+    window.addEventListener("focus", handleFocus);
+    return () => window.removeEventListener("focus", handleFocus);
   }, [refetchOnWindowFocus, enabled, isStale, fetchData]);
 
   useEffect(() => {

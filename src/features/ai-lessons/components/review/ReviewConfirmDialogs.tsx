@@ -1,6 +1,6 @@
-import { Typography } from '@mui/material';
-import ConfirmDialog from '@/components/common/modal/ConfirmDialog';
-import type { ReviewConfirmDialogsProps } from '../../review.types';
+import { Typography } from "@mui/material";
+import ConfirmDialog from "@/components/common/modal/ConfirmDialog";
+import type { ReviewConfirmDialogsProps } from "../../review.types";
 
 /** Confirmations for the actions that change the published material. */
 export function ReviewConfirmDialogs({
@@ -23,9 +23,9 @@ export function ReviewConfirmDialogs({
         autoCloseOnConfirm={false}
       >
         <Typography variant="body2">
-          Este material passa a ser o material da semana atual e substitui o que está definido
-          hoje. O material anterior continua publicado em Materiais Semanais, apenas deixa de ser o
-          da semana.
+          Este material passa a ser o material da semana atual e substitui o que
+          está definido hoje. O material anterior continua publicado em
+          Materiais Semanais, apenas deixa de ser o da semana.
         </Typography>
       </ConfirmDialog>
 
@@ -39,8 +39,9 @@ export function ReviewConfirmDialogs({
         autoCloseOnConfirm={false}
       >
         <Typography variant="body2">
-          A lição sai das listas ativas do Estúdio. O material já publicado em Materiais Semanais
-          não é alterado, e a lição pode ser restaurada depois.
+          A lição sai das listas ativas do Estúdio. O material já publicado em
+          Materiais Semanais não é alterado, e a lição pode ser restaurada
+          depois.
         </Typography>
       </ConfirmDialog>
     </>

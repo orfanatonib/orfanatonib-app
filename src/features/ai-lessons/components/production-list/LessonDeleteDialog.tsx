@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Alert,
   Button,
@@ -8,11 +8,11 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-} from '@mui/material';
-import { DeleteOutline as DeleteIcon } from '@mui/icons-material';
+} from "@mui/material";
+import { DeleteOutline as DeleteIcon } from "@mui/icons-material";
 
-import type { Lesson } from '../../types';
-import { formatLessonBadgeLabel } from '../../utils';
+import type { Lesson } from "../../types";
+import { formatLessonBadgeLabel } from "../../utils";
 
 interface Props {
   lesson: Lesson | null;
@@ -23,7 +23,13 @@ interface Props {
 }
 
 /** Confirma a exclusão de uma lição; a recusa da API aparece aqui dentro. */
-export const LessonDeleteDialog: React.FC<Props> = ({ lesson, pending, error, onCancel, onConfirm }) => (
+export const LessonDeleteDialog: React.FC<Props> = ({
+  lesson,
+  pending,
+  error,
+  onCancel,
+  onConfirm,
+}) => (
   <Dialog
     data-testid="ai-lessons-delete-dialog"
     open={Boolean(lesson)}
@@ -36,14 +42,21 @@ export const LessonDeleteDialog: React.FC<Props> = ({ lesson, pending, error, on
     <DialogContent>
       <DialogContentText color="text.secondary">
         Tem certeza que deseja excluir <strong>{lesson?.theme}</strong> (
-        {lesson ? formatLessonBadgeLabel(lesson) : ''})?
+        {lesson ? formatLessonBadgeLabel(lesson) : ""})?
       </DialogContentText>
-      <DialogContentText color="error.main" sx={{ mt: 1.5, fontWeight: 600, fontSize: '0.875rem' }}>
-        Esta ação não pode ser desfeita. As {lesson?.stages?.length ?? ''} etapas, as versões
-        geradas, os comentários e as imagens serão removidos.
+      <DialogContentText
+        color="error.main"
+        sx={{ mt: 1.5, fontWeight: 600, fontSize: "0.875rem" }}
+      >
+        Esta ação não pode ser desfeita. As {lesson?.stages?.length ?? ""}{" "}
+        etapas, as versões geradas, os comentários e as imagens serão removidos.
       </DialogContentText>
       {error && (
-        <Alert data-testid="ai-lessons-delete-error" severity="error" sx={{ mt: 2 }}>
+        <Alert
+          data-testid="ai-lessons-delete-error"
+          severity="error"
+          sx={{ mt: 2 }}
+        >
           {error}
         </Alert>
       )}
@@ -52,7 +65,12 @@ export const LessonDeleteDialog: React.FC<Props> = ({ lesson, pending, error, on
       <Button
         onClick={onCancel}
         disabled={pending}
-        sx={{ borderRadius: 2, fontWeight: 600, textTransform: 'none', minHeight: 44 }}
+        sx={{
+          borderRadius: 2,
+          fontWeight: 600,
+          textTransform: "none",
+          minHeight: 44,
+        }}
       >
         Cancelar
       </Button>
@@ -61,10 +79,21 @@ export const LessonDeleteDialog: React.FC<Props> = ({ lesson, pending, error, on
         variant="contained"
         color="error"
         disabled={pending}
-        startIcon={pending ? <CircularProgress size={16} color="inherit" /> : <DeleteIcon />}
-        sx={{ borderRadius: 2, fontWeight: 700, textTransform: 'none', minHeight: 44 }}
+        startIcon={
+          pending ? (
+            <CircularProgress size={16} color="inherit" />
+          ) : (
+            <DeleteIcon />
+          )
+        }
+        sx={{
+          borderRadius: 2,
+          fontWeight: 700,
+          textTransform: "none",
+          minHeight: 44,
+        }}
       >
-        {pending ? 'Excluindo...' : 'Excluir tudo'}
+        {pending ? "Excluindo..." : "Excluir tudo"}
       </Button>
     </DialogActions>
   </Dialog>

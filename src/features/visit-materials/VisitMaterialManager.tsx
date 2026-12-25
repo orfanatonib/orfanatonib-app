@@ -1,20 +1,28 @@
-import { useState } from 'react';
-import { Alert, Snackbar } from '@mui/material';
-import { Inventory2 } from '@mui/icons-material';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { Alert, Snackbar } from "@mui/material";
+import { Inventory2 } from "@mui/icons-material";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
-import { AppDispatch } from '@/store/slices';
-import { setVisitMaterialData } from 'store/slices/visit-material/visitMaterialSlice';
-import { fetchRoutes } from '@/store/slices/route/routeSlice';
-import { AdminCardGrid, AdminListScreen, useAdminList } from '@/components/common/admin-shell';
-import type { AdminFilterField } from '@/components/common/admin-shell';
-import DeleteConfirmDialog from '@/components/common/modal/DeleteConfirmDialog';
+import { AppDispatch } from "@/store/slices";
+import { setVisitMaterialData } from "store/slices/visit-material/visitMaterialSlice";
+import { fetchRoutes } from "@/store/slices/route/routeSlice";
+import {
+  AdminCardGrid,
+  AdminListScreen,
+  useAdminList,
+} from "@/components/common/admin-shell";
+import type { AdminFilterField } from "@/components/common/admin-shell";
+import DeleteConfirmDialog from "@/components/common/modal/DeleteConfirmDialog";
 
-import { deleteVisitMaterial, fetchVisitMaterialsPage, setCurrentMaterial } from './api';
-import VisitMaterialDetailsModal from './components/VisitMaterialDetailsModal';
-import SetCurrentMaterialConfirmDialog from './components/SetCurrentMaterialConfirmDialog';
-import VisitMaterialCard from './components/VisitMaterialCard';
+import {
+  deleteVisitMaterial,
+  fetchVisitMaterialsPage,
+  setCurrentMaterial,
+} from "./api";
+import VisitMaterialDetailsModal from "./components/VisitMaterialDetailsModal";
+import SetCurrentMaterialConfirmDialog from "./components/SetCurrentMaterialConfirmDialog";
+import VisitMaterialCard from "./components/VisitMaterialCard";
 import {
   VISIT_MATERIALS_DEFAULT_SORT,
   VISIT_MATERIALS_LABELS,
@@ -27,50 +35,77 @@ import {
   VISIT_MATERIAL_PUBLIC_OPTIONS,
   VISIT_MATERIAL_SECTION_CATEGORIES,
   VISIT_MATERIAL_TESTAMENT_LABELS,
-} from './constants';
-import { visitMaterialErrorMessage } from './errors';
-import { TestamentType, VisitMaterialMutation, VisitMaterialPageResponseDto } from './types';
+} from "./constants";
+import { visitMaterialErrorMessage } from "./errors";
+import {
+  TestamentType,
+  VisitMaterialMutation,
+  VisitMaterialPageResponseDto,
+} from "./types";
 
 const P = VISIT_MATERIALS_TEST_ID_PREFIX;
 const K = VISIT_MATERIAL_FILTER_KEYS;
 
 const FIELDS: AdminFilterField[] = [
   {
-    kind: 'select',
+    kind: "select",
     key: K.TESTAMENT,
     label: VISIT_MATERIALS_LABELS.FILTER_TESTAMENT,
     allLabel: VISIT_MATERIALS_LABELS.FILTER_TESTAMENT_ALL,
-    options: Object.values(TestamentType).map((value) => ({ value, label: VISIT_MATERIAL_TESTAMENT_LABELS[value] })),
+    options: Object.values(TestamentType).map((value) => ({
+      value,
+      label: VISIT_MATERIAL_TESTAMENT_LABELS[value],
+    })),
   },
   {
-    kind: 'select',
+    kind: "select",
     key: K.CATEGORY,
     label: VISIT_MATERIALS_LABELS.FILTER_CATEGORY,
     allLabel: VISIT_MATERIALS_LABELS.FILTER_CATEGORY_ALL,
-    options: VISIT_MATERIAL_SECTION_CATEGORIES.map((value) => ({ value, label: VISIT_MATERIAL_CATEGORY_LABELS[value] })),
+    options: VISIT_MATERIAL_SECTION_CATEGORIES.map((value) => ({
+      value,
+      label: VISIT_MATERIAL_CATEGORY_LABELS[value],
+    })),
   },
   {
-    kind: 'select',
+    kind: "select",
     key: K.PUBLIC,
     label: VISIT_MATERIALS_LABELS.FILTER_PUBLIC,
     allLabel: VISIT_MATERIALS_LABELS.FILTER_PUBLIC_ALL,
-    options: VISIT_MATERIAL_PUBLIC_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: VISIT_MATERIAL_PUBLIC_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
   {
-    kind: 'select',
+    kind: "select",
     key: K.CURRENT_WEEK,
     label: VISIT_MATERIALS_LABELS.FILTER_CURRENT,
     allLabel: VISIT_MATERIALS_LABELS.FILTER_CURRENT_ALL,
-    options: VISIT_MATERIAL_CURRENT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: VISIT_MATERIAL_CURRENT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
-  { kind: 'date', key: K.CREATED_FROM, label: VISIT_MATERIALS_LABELS.FILTER_CREATED_FROM },
-  { kind: 'date', key: K.CREATED_TO, label: VISIT_MATERIALS_LABELS.FILTER_CREATED_TO },
   {
-    kind: 'select',
+    kind: "date",
+    key: K.CREATED_FROM,
+    label: VISIT_MATERIALS_LABELS.FILTER_CREATED_FROM,
+  },
+  {
+    kind: "date",
+    key: K.CREATED_TO,
+    label: VISIT_MATERIALS_LABELS.FILTER_CREATED_TO,
+  },
+  {
+    kind: "select",
     key: K.SORT,
     label: VISIT_MATERIALS_LABELS.FILTER_SORT,
     allLabel: null,
-    options: VISIT_MATERIAL_ADMIN_SORT_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+    options: VISIT_MATERIAL_ADMIN_SORT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: option.label,
+    })),
   },
 ];
 
@@ -83,11 +118,15 @@ export default function VisitMaterialManager() {
     errorMessage: VISIT_MATERIAL_MESSAGES.LIST_ERROR,
   });
 
-  const [materialToDelete, setMaterialToDelete] = useState<VisitMaterialPageResponseDto | null>(null);
-  const [selectedMaterial, setSelectedMaterial] = useState<VisitMaterialPageResponseDto | null>(null);
-  const [materialToSetAsCurrent, setMaterialToSetAsCurrent] = useState<VisitMaterialPageResponseDto | null>(null);
-  const [pendingMutation, setPendingMutation] = useState<VisitMaterialMutation | null>(null);
-  const [actionError, setActionError] = useState('');
+  const [materialToDelete, setMaterialToDelete] =
+    useState<VisitMaterialPageResponseDto | null>(null);
+  const [selectedMaterial, setSelectedMaterial] =
+    useState<VisitMaterialPageResponseDto | null>(null);
+  const [materialToSetAsCurrent, setMaterialToSetAsCurrent] =
+    useState<VisitMaterialPageResponseDto | null>(null);
+  const [pendingMutation, setPendingMutation] =
+    useState<VisitMaterialMutation | null>(null);
+  const [actionError, setActionError] = useState("");
 
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
@@ -100,13 +139,15 @@ export default function VisitMaterialManager() {
   const handleDelete = async () => {
     if (!materialToDelete || pendingMutation) return;
     setPendingMutation(VisitMaterialMutation.DELETE);
-    setActionError('');
+    setActionError("");
     try {
       await deleteVisitMaterial({ id: materialToDelete.id });
       setMaterialToDelete(null);
       list.reload();
     } catch (caught: unknown) {
-      setActionError(visitMaterialErrorMessage(caught, VISIT_MATERIAL_MESSAGES.DELETE_ERROR));
+      setActionError(
+        visitMaterialErrorMessage(caught, VISIT_MATERIAL_MESSAGES.DELETE_ERROR),
+      );
       setMaterialToDelete(null);
     } finally {
       setPendingMutation(null);
@@ -116,14 +157,19 @@ export default function VisitMaterialManager() {
   const handleSetAsCurrentMaterial = async () => {
     if (!materialToSetAsCurrent || pendingMutation) return;
     setPendingMutation(VisitMaterialMutation.SET_CURRENT);
-    setActionError('');
+    setActionError("");
     try {
       await setCurrentMaterial({ id: materialToSetAsCurrent.id });
       setMaterialToSetAsCurrent(null);
       list.reload();
       await dispatch(fetchRoutes());
     } catch (caught: unknown) {
-      setActionError(visitMaterialErrorMessage(caught, VISIT_MATERIAL_MESSAGES.SET_CURRENT_ERROR));
+      setActionError(
+        visitMaterialErrorMessage(
+          caught,
+          VISIT_MATERIAL_MESSAGES.SET_CURRENT_ERROR,
+        ),
+      );
       setMaterialToSetAsCurrent(null);
     } finally {
       setPendingMutation(null);
@@ -139,7 +185,7 @@ export default function VisitMaterialManager() {
       fields={FIELDS}
       list={list}
       emptyMessage={VISIT_MATERIALS_LABELS.EMPTY}
-      emptyIcon={<Inventory2 sx={{ fontSize: 64, color: 'text.secondary' }} />}
+      emptyIcon={<Inventory2 sx={{ fontSize: 64, color: "text.secondary" }} />}
       overlays={
         <>
           <DeleteConfirmDialog
@@ -159,7 +205,7 @@ export default function VisitMaterialManager() {
 
           <SetCurrentMaterialConfirmDialog
             open={!!materialToSetAsCurrent}
-            materialTitle={materialToSetAsCurrent?.title || ''}
+            materialTitle={materialToSetAsCurrent?.title || ""}
             onClose={() => setMaterialToSetAsCurrent(null)}
             onConfirm={handleSetAsCurrentMaterial}
             loading={pendingMutation === VisitMaterialMutation.SET_CURRENT}
@@ -168,14 +214,14 @@ export default function VisitMaterialManager() {
           <Snackbar
             open={!!actionError}
             autoHideDuration={6000}
-            onClose={() => setActionError('')}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+            onClose={() => setActionError("")}
+            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
           >
             <Alert
               data-testid={`${P}-action-error`}
               severity="error"
               variant="filled"
-              onClose={() => setActionError('')}
+              onClose={() => setActionError("")}
               sx={{ borderRadius: 2 }}
             >
               {actionError}

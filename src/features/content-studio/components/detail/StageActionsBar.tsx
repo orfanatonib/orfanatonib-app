@@ -17,14 +17,26 @@ interface StageActionsBarProps {
 }
 
 /** Salvar versão (campos), descartar rascunho e concluir o item (concluir NÃO envia para a revisão). */
-export function StageActionsBar({ stage, workspace, busy, dirty, conflict, onCompleted }: StageActionsBarProps) {
+export function StageActionsBar({
+  stage,
+  workspace,
+  busy,
+  dirty,
+  conflict,
+  onCompleted,
+}: StageActionsBarProps) {
   return (
     <>
       <Button
         data-testid="content-studio-save-stage"
         variant="outlined"
         startIcon={<Save />}
-        disabled={busy || conflict || !dirty || !MANUAL_EDIT_ALLOWED_STATUSES.includes(stage.status)}
+        disabled={
+          busy ||
+          conflict ||
+          !dirty ||
+          !MANUAL_EDIT_ALLOWED_STATUSES.includes(stage.status)
+        }
         onClick={() => void workspace.handleSaveContent(stage)}
         sx={{ minHeight: 44 }}
       >
@@ -36,7 +48,9 @@ export function StageActionsBar({ stage, workspace, busy, dirty, conflict, onCom
           color="inherit"
           disabled={busy}
           onClick={() => {
-            if (window.confirm("Descartar as alterações não salvas desta etapa?"))
+            if (
+              window.confirm("Descartar as alterações não salvas desta etapa?")
+            )
               workspace.handleDraftChange(stage.id, stageDraftValue(stage));
           }}
           sx={{ minHeight: 44, gridColumn: { xs: "1 / -1", sm: "auto" } }}
@@ -48,7 +62,12 @@ export function StageActionsBar({ stage, workspace, busy, dirty, conflict, onCom
         data-testid="content-studio-complete-stage"
         variant="contained"
         startIcon={<TaskAlt />}
-        disabled={busy || dirty || !stage.currentVersionId || stage.status !== ContentStageStatus.DRAFT}
+        disabled={
+          busy ||
+          dirty ||
+          !stage.currentVersionId ||
+          stage.status !== ContentStageStatus.DRAFT
+        }
         onClick={() =>
           void workspace.handleCompleteProduction(stage).then((done) => {
             if (done) onCompleted?.();

@@ -1,5 +1,5 @@
-import { useVisibleRoutes } from '@/features/feature-flags';
-import { useState, useEffect } from 'react';
+import { useVisibleRoutes } from "@/features/feature-flags";
+import { useState, useEffect } from "react";
 
 export const useMemberArea = () => {
   const [loading, setLoading] = useState<boolean>(true);
@@ -11,10 +11,14 @@ export const useMemberArea = () => {
   }, []);
 
   const today = new Date();
-  const weekday = today.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-  const showWeek = true;  
+  const weekday = today
+    .toLocaleDateString("en-US", { weekday: "long" })
+    .toLowerCase();
+  const showWeek = true;
   const showMeditation = routes.some(
-    (r) => r.entityType === 'MeditationDay' && r.path.toLowerCase().includes(weekday)
+    (r) =>
+      r.entityType === "MeditationDay" &&
+      r.path.toLowerCase().includes(weekday),
   );
 
   return {

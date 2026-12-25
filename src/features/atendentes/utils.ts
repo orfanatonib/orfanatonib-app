@@ -4,13 +4,16 @@ import { ATENDENTES_LABELS } from "./constants";
 import type { AtendenteResponseDto, AtendentePdf, PdfScope } from "./types";
 
 /** Adapta o PDF do antecedente ao modal de pré-visualização de documentos. */
-export function pdfToMediaItem(pdf: AtendentePdf, label?: PdfScope | null): MediaItem {
+export function pdfToMediaItem(
+  pdf: AtendentePdf,
+  label?: PdfScope | null,
+): MediaItem {
   const displayName =
     label === "estadual"
       ? ATENDENTES_LABELS.ESTADUAL_PDF
       : label === "federal"
         ? ATENDENTES_LABELS.FEDERAL_PDF
-        : pdf.originalName ?? pdf.title;
+        : (pdf.originalName ?? pdf.title);
   return {
     id: pdf.id,
     title: displayName,
@@ -26,8 +29,11 @@ export function pdfToMediaItem(pdf: AtendentePdf, label?: PdfScope | null): Medi
 }
 
 /** Rótulo do vínculo (`Integração FM` / `Usuário`), ou `null` quando o cadastro não tem vínculo. */
-export function linkLabelOf(atendente: Pick<AtendenteResponseDto, "attendableType">): string | null {
-  if (atendente.attendableType === "integration") return ATENDENTES_LABELS.INTEGRATION_LINK;
+export function linkLabelOf(
+  atendente: Pick<AtendenteResponseDto, "attendableType">,
+): string | null {
+  if (atendente.attendableType === "integration")
+    return ATENDENTES_LABELS.INTEGRATION_LINK;
   if (atendente.attendableType === "user") return ATENDENTES_LABELS.USER_LINK;
   return null;
 }
@@ -37,5 +43,8 @@ export function displayNameOf(atendente: AtendenteResponseDto): string {
   if (atendente.name) return atendente.name;
   if (atendente.attendableDisplayName) return atendente.attendableDisplayName;
   const base = linkLabelOf(atendente) ?? ATENDENTES_LABELS.DEFAULT_NAME;
-  return base + (atendente.attendableId ? ` (${atendente.attendableId.slice(0, 8)}…)` : "");
+  return (
+    base +
+    (atendente.attendableId ? ` (${atendente.attendableId.slice(0, 8)}…)` : "")
+  );
 }

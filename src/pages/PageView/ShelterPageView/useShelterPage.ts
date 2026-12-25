@@ -1,18 +1,20 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-import { apiFetchShelter } from '@/features/shelters/api';
-import { ShelterResponseDto } from '@/features/shelters/types';
-import { RootState } from '@/store/slices';
-import type { TeamWithMembersDto } from '@/features/teams/types';
-import { API_ERROR_MESSAGES } from '@/constants/errors';
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+import { apiFetchShelter } from "@/features/shelters/api";
+import { ShelterResponseDto } from "@/features/shelters/types";
+import { RootState } from "@/store/slices";
+import type { TeamWithMembersDto } from "@/features/teams/types";
+import { API_ERROR_MESSAGES } from "@/constants/errors";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 export const useShelterPage = (idToFetch: string) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated, loadingUser, initialized } = useSelector((state: RootState) => state.auth);
+  const { isAuthenticated, loadingUser, initialized } = useSelector(
+    (state: RootState) => state.auth,
+  );
 
   const [shelter, setShelter] = useState<ShelterResponseDto | null>(null);
   const [loading, setLoading] = useState(true);
@@ -20,7 +22,7 @@ export const useShelterPage = (idToFetch: string) => {
 
   useEffect(() => {
     if (initialized && !loadingUser && !isAuthenticated) {
-      navigate('/login', { state: { from: location }, replace: true });
+      navigate("/login", { state: { from: location }, replace: true });
     }
   }, [initialized, loadingUser, isAuthenticated, navigate, location]);
 
@@ -43,15 +45,19 @@ export const useShelterPage = (idToFetch: string) => {
 
   const uniqueLeaders = useMemo(() => {
     if (!shelter?.teams?.length) return [];
-    const map = new Map<string, TeamWithMembersDto['leaders'][number]>();
-    shelter.teams.forEach((team) => team.leaders?.forEach((p) => !map.has(p.id) && map.set(p.id, p)));
+    const map = new Map<string, TeamWithMembersDto["leaders"][number]>();
+    shelter.teams.forEach((team) =>
+      team.leaders?.forEach((p) => !map.has(p.id) && map.set(p.id, p)),
+    );
     return Array.from(map.values());
   }, [shelter?.teams]);
 
   const uniqueMembers = useMemo(() => {
     if (!shelter?.teams?.length) return [];
-    const map = new Map<string, TeamWithMembersDto['members'][number]>();
-    shelter.teams.forEach((team) => team.members?.forEach((p) => !map.has(p.id) && map.set(p.id, p)));
+    const map = new Map<string, TeamWithMembersDto["members"][number]>();
+    shelter.teams.forEach((team) =>
+      team.members?.forEach((p) => !map.has(p.id) && map.set(p.id, p)),
+    );
     return Array.from(map.values());
   }, [shelter?.teams]);
 
@@ -65,7 +71,8 @@ export const useShelterPage = (idToFetch: string) => {
         if (!current.includes(team.numberTeam)) current.push(team.numberTeam);
       });
     });
-    return (leaderId: string) => (teamsMap.get(leaderId) || []).slice().sort((a, b) => a - b);
+    return (leaderId: string) =>
+      (teamsMap.get(leaderId) || []).slice().sort((a, b) => a - b);
   }, [shelter?.teams]);
 
   const getMemberTeams = useMemo(() => {
@@ -78,11 +85,11 @@ export const useShelterPage = (idToFetch: string) => {
         if (!current.includes(team.numberTeam)) current.push(team.numberTeam);
       });
     });
-    return (memberId: string) => (teamsMap.get(memberId) || []).slice().sort((a, b) => a - b);
+    return (memberId: string) =>
+      (teamsMap.get(memberId) || []).slice().sort((a, b) => a - b);
   }, [shelter?.teams]);
 
   return {
-
     initialized,
     loadingUser,
     isAuthenticated,

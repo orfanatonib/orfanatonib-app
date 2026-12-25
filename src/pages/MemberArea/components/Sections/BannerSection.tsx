@@ -47,7 +47,9 @@ const BannerSection = ({
       <Box sx={{ gridColumn: showMeditationBanner ? "1 / -1" : undefined }}>
         <FeatureGate flag={FeatureFlagKeys.IDEA_SUBMISSION}>
           <IdeasSharingBanner
-            variant={showWeekBanner && !showMeditationBanner ? "compact" : "full"}
+            variant={
+              showWeekBanner && !showMeditationBanner ? "compact" : "full"
+            }
           />
         </FeatureGate>
       </Box>

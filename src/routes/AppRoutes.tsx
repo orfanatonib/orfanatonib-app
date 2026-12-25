@@ -20,7 +20,9 @@ interface AppRoutesProps {
 /** Árvore de rotas do app: cada página é carregada sob demanda (`React.lazy` + esqueleto). */
 export default function AppRoutes({ isAuthenticated }: AppRoutesProps) {
   // Página de tipo desligado (flag) não vira rota: cai no 404.
-  const member = useSelector((state: RootState) => state.auth.user?.role === UserRole.MEMBER);
+  const member = useSelector(
+    (state: RootState) => state.auth.user?.role === UserRole.MEMBER,
+  );
   const dynamicRoutes = useVisibleRoutes();
 
   return (
@@ -28,7 +30,14 @@ export default function AppRoutes({ isAuthenticated }: AppRoutesProps) {
       {renderPublicRoutes()}
       {renderMemberRoutes()}
       {member && (
-        <Route element={<ProtectedRoute requiredRole={UserRole.MEMBER} adminBypass={false} />}>
+        <Route
+          element={
+            <ProtectedRoute
+              requiredRole={UserRole.MEMBER}
+              adminBypass={false}
+            />
+          }
+        >
           <Route
             path="/adm/presenca/pendencias"
             element={flaggedElement(

@@ -1,16 +1,16 @@
-import type { Components, Theme } from '@mui/material/styles';
+import type { Components, Theme } from "@mui/material/styles";
 
-import { colors } from '../colors';
+import { colors } from "../colors";
 
 export const formsComponents: Components<Theme> = {
   MuiTextField: {
     styleOverrides: {
       root: {
-        '& .MuiOutlinedInput-root': {
-          '&:hover fieldset': {
+        "& .MuiOutlinedInput-root": {
+          "&:hover fieldset": {
             borderColor: colors.primary,
           },
-          '&.Mui-focused fieldset': {
+          "&.Mui-focused fieldset": {
             borderColor: colors.primary,
           },
         },
@@ -20,7 +20,7 @@ export const formsComponents: Components<Theme> = {
   MuiFormLabel: {
     styleOverrides: {
       root: {
-        '&.Mui-focused': {
+        "&.Mui-focused": {
           color: colors.primary,
         },
       },
@@ -29,7 +29,7 @@ export const formsComponents: Components<Theme> = {
   MuiCheckbox: {
     styleOverrides: {
       root: {
-        '&.Mui-checked': {
+        "&.Mui-checked": {
           color: colors.primary,
         },
       },
@@ -38,7 +38,7 @@ export const formsComponents: Components<Theme> = {
   MuiRadio: {
     styleOverrides: {
       root: {
-        '&.Mui-checked': {
+        "&.Mui-checked": {
           color: colors.primary,
         },
       },
@@ -47,10 +47,10 @@ export const formsComponents: Components<Theme> = {
   MuiSwitch: {
     styleOverrides: {
       root: {
-        '& .MuiSwitch-switchBase.Mui-checked': {
+        "& .MuiSwitch-switchBase.Mui-checked": {
           color: colors.primary,
         },
-        '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+        "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
           backgroundColor: colors.primary,
         },
       },
@@ -59,15 +59,15 @@ export const formsComponents: Components<Theme> = {
   MuiSlider: {
     styleOverrides: {
       root: {
-        '& .MuiSlider-thumb': {
-          '&:hover': {
+        "& .MuiSlider-thumb": {
+          "&:hover": {
             boxShadow: `0 0 0 8px rgba(255, 255, 0, 0.16)`,
           },
         },
-        '& .MuiSlider-track': {
+        "& .MuiSlider-track": {
           backgroundColor: colors.primary,
         },
-        '& .MuiSlider-rail': {
+        "& .MuiSlider-rail": {
           backgroundColor: colors.grey[300],
         },
       },

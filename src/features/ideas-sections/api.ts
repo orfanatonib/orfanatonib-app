@@ -1,13 +1,15 @@
-import api from '@/config/axiosConfig';
-import { fetchAdminPage } from '@/components/common/admin-shell/listQuery';
-import type { AdminListFetcher } from '@/components/common/admin-shell/types';
-import { IdeasPage, IdeasSection } from './types';
+import api from "@/config/axiosConfig";
+import { fetchAdminPage } from "@/components/common/admin-shell/listQuery";
+import type { AdminListFetcher } from "@/components/common/admin-shell/types";
+import { IdeasPage, IdeasSection } from "./types";
 
-const MULTIPART = { headers: { 'Content-Type': 'multipart/form-data' } };
+const MULTIPART = { headers: { "Content-Type": "multipart/form-data" } };
 
 /** Ideias ainda não publicadas em nenhuma página, filtradas, ordenadas e paginadas no servidor. */
-export const fetchIdeasSectionsPage: AdminListFetcher<IdeasSection> = (params, signal) =>
-  fetchAdminPage<IdeasSection>('/ideas-sections', params, signal);
+export const fetchIdeasSectionsPage: AdminListFetcher<IdeasSection> = (
+  params,
+  signal,
+) => fetchAdminPage<IdeasSection>("/ideas-sections", params, signal);
 
 export async function getIdeasSection(id: string): Promise<IdeasSection> {
   const { data } = await api.get<IdeasSection>(`/ideas-sections/${id}`);
@@ -15,7 +17,7 @@ export async function getIdeasSection(id: string): Promise<IdeasSection> {
 }
 
 export async function listIdeasPages(): Promise<IdeasPage[]> {
-  const { data } = await api.get<IdeasPage[]>('/ideas-pages');
+  const { data } = await api.get<IdeasPage[]>("/ideas-pages");
   return data;
 }
 
@@ -23,7 +25,7 @@ export async function createIdeasSection(
   payload: FormData,
 ): Promise<IdeasSection> {
   const { data } = await api.post<IdeasSection>(
-    '/ideas-sections',
+    "/ideas-sections",
     payload,
     MULTIPART,
   );

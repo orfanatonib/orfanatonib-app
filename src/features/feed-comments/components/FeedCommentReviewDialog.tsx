@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Alert,
   Box,
@@ -12,25 +12,28 @@ import {
   Typography,
   useMediaQuery,
   useTheme,
-} from '@mui/material';
-import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined';
+} from "@mui/material";
+import VideocamOutlinedIcon from "@mui/icons-material/VideocamOutlined";
 import {
   FEED_COMMENTS_MESSAGES,
   FEED_COMMENTS_REASON_MAX_LENGTH,
   FEED_COMMENTS_TEST_IDS,
   FEED_COMMENTS_TOUCH_TARGET_PX,
-} from '../constants';
-import { FeedCommentStatus } from '../types';
-import type { FeedCommentReviewDialogProps } from '../types';
+} from "../constants";
+import { FeedCommentStatus } from "../types";
+import type { FeedCommentReviewDialogProps } from "../types";
 import {
   formatFeedCommentDate,
   getCoverPreviewUrl,
   isVideoCover,
   validateRejectionReason,
-} from '../utils';
-import { FeedCommentStatusChip } from './FeedCommentStatusChip';
+} from "../utils";
+import { FeedCommentStatusChip } from "./FeedCommentStatusChip";
 
-const ACTION_SX = { minHeight: FEED_COMMENTS_TOUCH_TARGET_PX, textTransform: 'none' } as const;
+const ACTION_SX = {
+  minHeight: FEED_COMMENTS_TOUCH_TARGET_PX,
+  textTransform: "none",
+} as const;
 
 /** Abre o comentário com a publicação de contexto e permite aprovar, reprovar (com motivo) ou excluir. */
 export function FeedCommentReviewDialog({
@@ -41,10 +44,12 @@ export function FeedCommentReviewDialog({
   onDecide,
   onDelete,
 }: FeedCommentReviewDialogProps) {
-  const isMobile = useMediaQuery(useTheme().breakpoints.down('sm'));
-  const [reason, setReason] = useState('');
+  const isMobile = useMediaQuery(useTheme().breakpoints.down("sm"));
+  const [reason, setReason] = useState("");
   const [reasonError, setReasonError] = useState(false);
-  const coverUrl = comment ? getCoverPreviewUrl(comment.post?.cover ?? null) : null;
+  const coverUrl = comment
+    ? getCoverPreviewUrl(comment.post?.cover ?? null)
+    : null;
   const isPending = comment?.status === FeedCommentStatus.PENDING;
 
   return (
@@ -59,10 +64,18 @@ export function FeedCommentReviewDialog({
       maxWidth="sm"
       aria-labelledby="feed-comments-review-title"
       slotProps={{
-        paper: { sx: { m: { xs: 0, sm: 3 }, width: '100%', maxHeight: { xs: '100dvh', sm: 'calc(100dvh - 48px)' } } },
+        paper: {
+          sx: {
+            m: { xs: 0, sm: 3 },
+            width: "100%",
+            maxHeight: { xs: "100dvh", sm: "calc(100dvh - 48px)" },
+          },
+        },
       }}
     >
-      <DialogTitle id="feed-comments-review-title">{FEED_COMMENTS_MESSAGES.reviewTitle}</DialogTitle>
+      <DialogTitle id="feed-comments-review-title">
+        {FEED_COMMENTS_MESSAGES.reviewTitle}
+      </DialogTitle>
       {comment && (
         <>
           <DialogContent dividers>
@@ -73,16 +86,29 @@ export function FeedCommentReviewDialog({
                   component="img"
                   src={coverUrl}
                   alt={comment.post?.caption ?? FEED_COMMENTS_MESSAGES.noPost}
-                  sx={{ width: '100%', maxHeight: 260, objectFit: 'contain', borderRadius: 2, bgcolor: 'grey.100' }}
+                  sx={{
+                    width: "100%",
+                    maxHeight: 260,
+                    objectFit: "contain",
+                    borderRadius: 2,
+                    bgcolor: "grey.100",
+                  }}
                 />
               ) : (
                 <Stack
                   alignItems="center"
                   justifyContent="center"
                   spacing={1}
-                  sx={{ minHeight: 120, bgcolor: 'grey.100', borderRadius: 2, color: 'text.secondary' }}
+                  sx={{
+                    minHeight: 120,
+                    bgcolor: "grey.100",
+                    borderRadius: 2,
+                    color: "text.secondary",
+                  }}
                 >
-                  {isVideoCover(comment.post?.cover ?? null) && <VideocamOutlinedIcon fontSize="large" />}
+                  {isVideoCover(comment.post?.cover ?? null) && (
+                    <VideocamOutlinedIcon fontSize="large" />
+                  )}
                   <Typography variant="body2">
                     {isVideoCover(comment.post?.cover ?? null)
                       ? FEED_COMMENTS_MESSAGES.videoPost
@@ -90,8 +116,12 @@ export function FeedCommentReviewDialog({
                   </Typography>
                 </Stack>
               )}
-              <Typography variant="subtitle2" sx={{ mt: 1, overflowWrap: 'anywhere' }}>
-                {FEED_COMMENTS_MESSAGES.postLabel}: {comment.post?.caption ?? FEED_COMMENTS_MESSAGES.noPost}
+              <Typography
+                variant="subtitle2"
+                sx={{ mt: 1, overflowWrap: "anywhere" }}
+              >
+                {FEED_COMMENTS_MESSAGES.postLabel}:{" "}
+                {comment.post?.caption ?? FEED_COMMENTS_MESSAGES.noPost}
               </Typography>
             </Box>
 
@@ -104,8 +134,11 @@ export function FeedCommentReviewDialog({
               justifyContent="space-between"
               sx={{ mt: 2 }}
             >
-              <Typography sx={{ fontWeight: 700, overflowWrap: 'anywhere', minWidth: 0 }}>
-                {comment.author?.displayName ?? FEED_COMMENTS_MESSAGES.unknownAuthor}
+              <Typography
+                sx={{ fontWeight: 700, overflowWrap: "anywhere", minWidth: 0 }}
+              >
+                {comment.author?.displayName ??
+                  FEED_COMMENTS_MESSAGES.unknownAuthor}
               </Typography>
               <FeedCommentStatusChip status={comment.status} />
             </Stack>
@@ -114,20 +147,32 @@ export function FeedCommentReviewDialog({
             </Typography>
             <Typography
               data-testid={FEED_COMMENTS_TEST_IDS.REVIEW_TEXT}
-              sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.7, my: 2 }}
+              sx={{
+                whiteSpace: "pre-wrap",
+                overflowWrap: "anywhere",
+                lineHeight: 1.7,
+                my: 2,
+              }}
             >
               {comment.content}
             </Typography>
 
             {comment.reviewedAt && (
-              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
-                {FEED_COMMENTS_MESSAGES.lastReview}: {comment.moderatedByName ?? FEED_COMMENTS_MESSAGES.administrator} ·{' '}
-                {formatFeedCommentDate(comment.reviewedAt)}
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ display: "block", mb: 2 }}
+              >
+                {FEED_COMMENTS_MESSAGES.lastReview}:{" "}
+                {comment.moderatedByName ??
+                  FEED_COMMENTS_MESSAGES.administrator}{" "}
+                · {formatFeedCommentDate(comment.reviewedAt)}
               </Typography>
             )}
             {comment.moderationReason && (
-              <Alert severity="info" sx={{ mb: 2, overflowWrap: 'anywhere' }}>
-                {FEED_COMMENTS_MESSAGES.previousReason}: {comment.moderationReason}
+              <Alert severity="info" sx={{ mb: 2, overflowWrap: "anywhere" }}>
+                {FEED_COMMENTS_MESSAGES.previousReason}:{" "}
+                {comment.moderationReason}
               </Alert>
             )}
 
@@ -146,32 +191,44 @@ export function FeedCommentReviewDialog({
                 }}
                 slotProps={{
                   htmlInput: {
-                    'data-testid': FEED_COMMENTS_TEST_IDS.REVIEW_REASON,
+                    "data-testid": FEED_COMMENTS_TEST_IDS.REVIEW_REASON,
                     maxLength: FEED_COMMENTS_REASON_MAX_LENGTH,
                   },
                 }}
                 helperText={
-                  reasonError ? FEED_COMMENTS_MESSAGES.rejectReasonRequired : FEED_COMMENTS_MESSAGES.rejectReasonHelp
+                  reasonError
+                    ? FEED_COMMENTS_MESSAGES.rejectReasonRequired
+                    : FEED_COMMENTS_MESSAGES.rejectReasonHelp
                 }
               />
             )}
             {error && (
-              <Alert data-testid={FEED_COMMENTS_TEST_IDS.REVIEW_ERROR} severity="error" sx={{ mt: 2 }}>
+              <Alert
+                data-testid={FEED_COMMENTS_TEST_IDS.REVIEW_ERROR}
+                severity="error"
+                sx={{ mt: 2 }}
+              >
                 {error}
               </Alert>
             )}
           </DialogContent>
           <DialogActions
             sx={{
-              flexDirection: { xs: 'column-reverse', sm: 'row' },
-              alignItems: { xs: 'stretch', sm: 'center' },
+              flexDirection: { xs: "column-reverse", sm: "row" },
+              alignItems: { xs: "stretch", sm: "center" },
               gap: 1,
               p: 2,
-              pb: 'max(16px, env(safe-area-inset-bottom))',
-              '& > :not(style) ~ :not(style)': { ml: 0 },
+              pb: "max(16px, env(safe-area-inset-bottom))",
+              "& > :not(style) ~ :not(style)": { ml: 0 },
             }}
           >
-            <Button data-testid={FEED_COMMENTS_TEST_IDS.CLOSE} type="button" disabled={pending} onClick={onClose} sx={ACTION_SX}>
+            <Button
+              data-testid={FEED_COMMENTS_TEST_IDS.CLOSE}
+              type="button"
+              disabled={pending}
+              onClick={onClose}
+              sx={ACTION_SX}
+            >
               {FEED_COMMENTS_MESSAGES.close}
             </Button>
             <Button
@@ -197,7 +254,10 @@ export function FeedCommentReviewDialog({
                       setReasonError(true);
                       return;
                     }
-                    void onDecide(comment, { status: FeedCommentStatus.REJECTED, reason: reason.trim() });
+                    void onDecide(comment, {
+                      status: FeedCommentStatus.REJECTED,
+                      reason: reason.trim(),
+                    });
                   }}
                   sx={ACTION_SX}
                 >
@@ -210,11 +270,15 @@ export function FeedCommentReviewDialog({
                   variant="contained"
                   disabled={pending}
                   onClick={() => {
-                    void onDecide(comment, { status: FeedCommentStatus.APPROVED });
+                    void onDecide(comment, {
+                      status: FeedCommentStatus.APPROVED,
+                    });
                   }}
                   sx={ACTION_SX}
                 >
-                  {pending ? FEED_COMMENTS_MESSAGES.saving : FEED_COMMENTS_MESSAGES.approve}
+                  {pending
+                    ? FEED_COMMENTS_MESSAGES.saving
+                    : FEED_COMMENTS_MESSAGES.approve}
                 </Button>
               </>
             )}

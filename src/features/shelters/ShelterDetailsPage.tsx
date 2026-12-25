@@ -38,8 +38,11 @@ import { LeaderMiniDto, MemberMiniDto, ShelterResponseDto } from "./types";
 import { apiGetMyShelters } from "@/features/leaders/api";
 import { fmtDate } from "@/utils/dateUtils";
 import ChipsListWithExpand from "./components/ChipsListWithExpand";
-import { SUPPORT_CONTACTS, buildTeamLinkingWhatsappLink } from "@/utils/whatsapp";
-import { getApiErrorMessage } from '@/utils/apiErrorMessage';
+import {
+  SUPPORT_CONTACTS,
+  buildTeamLinkingWhatsappLink,
+} from "@/utils/whatsapp";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 type ShelterOption = {
   id: string;
@@ -49,7 +52,9 @@ type ShelterOption = {
 export default function ShelterDetailsPage() {
   const [allShelters, setAllShelters] = useState<ShelterResponseDto[]>([]);
   const [shelterOptions, setShelterOptions] = useState<ShelterOption[]>([]);
-  const [selectedShelterId, setSelectedShelterId] = useState<string | null>(null);
+  const [selectedShelterId, setSelectedShelterId] = useState<string | null>(
+    null,
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [noSheltersLinked, setNoSheltersLinked] = useState(false);
@@ -84,9 +89,7 @@ export default function ShelterDetailsPage() {
         const initialShelterId = shelters[0].id;
         setSelectedShelterId(initialShelterId);
       } catch (err: unknown) {
-        setError(
-          getApiErrorMessage(err, "Erro ao carregar abrigos")
-        );
+        setError(getApiErrorMessage(err, "Erro ao carregar abrigos"));
       } finally {
         setLoading(false);
       }
@@ -137,15 +140,45 @@ export default function ShelterDetailsPage() {
           <Grid item xs={12} lg={8}>
             <Paper elevation={2} sx={{ p: { xs: 2, md: 4 }, borderRadius: 2 }}>
               <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
-                <Skeleton variant="rectangular" width={120} height={120} sx={{ borderRadius: 2 }} />
+                <Skeleton
+                  variant="rectangular"
+                  width={120}
+                  height={120}
+                  sx={{ borderRadius: 2 }}
+                />
                 <Box sx={{ flex: 1 }}>
-                  <Skeleton variant="text" width="60%" height={40} sx={{ mb: 1 }} />
-                  <Skeleton variant="text" width="100%" height={24} sx={{ mb: 1 }} />
+                  <Skeleton
+                    variant="text"
+                    width="60%"
+                    height={40}
+                    sx={{ mb: 1 }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    width="100%"
+                    height={24}
+                    sx={{ mb: 1 }}
+                  />
                   <Skeleton variant="text" width="80%" height={24} />
                   <Box sx={{ display: "flex", gap: 1, mt: 2 }}>
-                    <Skeleton variant="rectangular" width={100} height={32} sx={{ borderRadius: 1 }} />
-                    <Skeleton variant="rectangular" width={100} height={32} sx={{ borderRadius: 1 }} />
-                    <Skeleton variant="rectangular" width={100} height={32} sx={{ borderRadius: 1 }} />
+                    <Skeleton
+                      variant="rectangular"
+                      width={100}
+                      height={32}
+                      sx={{ borderRadius: 1 }}
+                    />
+                    <Skeleton
+                      variant="rectangular"
+                      width={100}
+                      height={32}
+                      sx={{ borderRadius: 1 }}
+                    />
+                    <Skeleton
+                      variant="rectangular"
+                      width={100}
+                      height={32}
+                      sx={{ borderRadius: 1 }}
+                    />
                   </Box>
                 </Box>
               </Box>
@@ -154,7 +187,12 @@ export default function ShelterDetailsPage() {
           <Grid item xs={12} lg={4}>
             <Paper elevation={2} sx={{ p: { xs: 2, md: 3 }, borderRadius: 2 }}>
               <Skeleton variant="text" width="50%" height={32} sx={{ mb: 2 }} />
-              <Skeleton variant="text" width="100%" height={24} sx={{ mb: 1 }} />
+              <Skeleton
+                variant="text"
+                width="100%"
+                height={24}
+                sx={{ mb: 1 }}
+              />
               <Skeleton variant="text" width="80%" height={24} sx={{ mb: 1 }} />
               <Skeleton variant="text" width="90%" height={24} />
             </Paper>
@@ -165,7 +203,11 @@ export default function ShelterDetailsPage() {
               <Grid container spacing={2}>
                 {[1, 2, 3].map((i) => (
                   <Grid item xs={12} sm={6} md={4} key={i}>
-                    <Skeleton variant="rectangular" height={200} sx={{ borderRadius: 2 }} />
+                    <Skeleton
+                      variant="rectangular"
+                      height={200}
+                      sx={{ borderRadius: 2 }}
+                    />
                   </Grid>
                 ))}
               </Grid>
@@ -235,7 +277,8 @@ export default function ShelterDetailsPage() {
                 color="text.secondary"
                 sx={{ mb: 3, maxWidth: 600, mx: "auto" }}
               >
-                Você ainda não está vinculado a nenhum abrigo. Entre em contato com o administrador do sistema para ser associado a um abrigo.
+                Você ainda não está vinculado a nenhum abrigo. Entre em contato
+                com o administrador do sistema para ser associado a um abrigo.
               </Typography>
               <Alert
                 severity="info"
@@ -250,78 +293,113 @@ export default function ShelterDetailsPage() {
                 <Typography variant="body2">
                   <strong>O que fazer?</strong>
                   <br />
-                  Entre em contato com o administrador do sistema para solicitar a vinculação a um abrigo. Após a vinculação, você poderá visualizar e gerenciar as informações do abrigo aqui.
+                  Entre em contato com o administrador do sistema para solicitar
+                  a vinculação a um abrigo. Após a vinculação, você poderá
+                  visualizar e gerenciar as informações do abrigo aqui.
                 </Typography>
 
-                <Box sx={{ mt: 2.5, pt: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+                <Box
+                  sx={{
+                    mt: 2.5,
+                    pt: 2,
+                    borderTop: "1px solid",
+                    borderColor: "divider",
+                  }}
+                >
                   <Typography variant="body2" fontWeight={600} sx={{ mb: 2 }}>
                     Contatos para suporte:
                   </Typography>
                   <Box
                     sx={{
-                      display: 'grid',
-                      gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
-                      gap: 2
+                      display: "grid",
+                      gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
+                      gap: 2,
                     }}
                   >
                     <Link
-                      href={buildTeamLinkingWhatsappLink(SUPPORT_CONTACTS.PHONE_1)}
+                      href={buildTeamLinkingWhatsappLink(
+                        SUPPORT_CONTACTS.PHONE_1,
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       underline="none"
                       sx={{
-                        display: 'flex',
-                        alignItems: 'center',
+                        display: "flex",
+                        alignItems: "center",
                         gap: 1.5,
                         p: 1.5,
                         borderRadius: 2,
-                        bgcolor: 'rgba(37, 211, 102, 0.08)',
-                        border: '1px solid rgba(37, 211, 102, 0.3)',
-                        transition: 'all 0.2s',
-                        '&:hover': {
-                          bgcolor: 'rgba(37, 211, 102, 0.15)',
-                          transform: 'translateY(-2px)',
-                          boxShadow: '0 4px 12px rgba(37, 211, 102, 0.2)'
-                        }
+                        bgcolor: "rgba(37, 211, 102, 0.08)",
+                        border: "1px solid rgba(37, 211, 102, 0.3)",
+                        transition: "all 0.2s",
+                        "&:hover": {
+                          bgcolor: "rgba(37, 211, 102, 0.15)",
+                          transform: "translateY(-2px)",
+                          boxShadow: "0 4px 12px rgba(37, 211, 102, 0.2)",
+                        },
                       }}
                     >
-                      <WhatsApp sx={{ fontSize: 28, color: '#25D366', flexShrink: 0 }} />
+                      <WhatsApp
+                        sx={{ fontSize: 28, color: "#25D366", flexShrink: 0 }}
+                      />
                       <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="body2" fontWeight={600} color="text.primary" noWrap>
+                        <Typography
+                          variant="body2"
+                          fontWeight={600}
+                          color="text.primary"
+                          noWrap
+                        >
                           {SUPPORT_CONTACTS.FORMATTED_1}
                         </Typography>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: { xs: 'none', md: 'block' } }}>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: { xs: "none", md: "block" } }}
+                        >
                           Clique para enviar mensagem
                         </Typography>
                       </Box>
                     </Link>
                     <Link
-                      href={buildTeamLinkingWhatsappLink(SUPPORT_CONTACTS.PHONE_2)}
+                      href={buildTeamLinkingWhatsappLink(
+                        SUPPORT_CONTACTS.PHONE_2,
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       underline="none"
                       sx={{
-                        display: 'flex',
-                        alignItems: 'center',
+                        display: "flex",
+                        alignItems: "center",
                         gap: 1.5,
                         p: 1.5,
                         borderRadius: 2,
-                        bgcolor: 'rgba(37, 211, 102, 0.08)',
-                        border: '1px solid rgba(37, 211, 102, 0.3)',
-                        transition: 'all 0.2s',
-                        '&:hover': {
-                          bgcolor: 'rgba(37, 211, 102, 0.15)',
-                          transform: 'translateY(-2px)',
-                          boxShadow: '0 4px 12px rgba(37, 211, 102, 0.2)'
-                        }
+                        bgcolor: "rgba(37, 211, 102, 0.08)",
+                        border: "1px solid rgba(37, 211, 102, 0.3)",
+                        transition: "all 0.2s",
+                        "&:hover": {
+                          bgcolor: "rgba(37, 211, 102, 0.15)",
+                          transform: "translateY(-2px)",
+                          boxShadow: "0 4px 12px rgba(37, 211, 102, 0.2)",
+                        },
                       }}
                     >
-                      <WhatsApp sx={{ fontSize: 28, color: '#25D366', flexShrink: 0 }} />
+                      <WhatsApp
+                        sx={{ fontSize: 28, color: "#25D366", flexShrink: 0 }}
+                      />
                       <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="body2" fontWeight={600} color="text.primary" noWrap>
+                        <Typography
+                          variant="body2"
+                          fontWeight={600}
+                          color="text.primary"
+                          noWrap
+                        >
                           {SUPPORT_CONTACTS.FORMATTED_2}
                         </Typography>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: { xs: 'none', md: 'block' } }}>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          sx={{ display: { xs: "none", md: "block" } }}
+                        >
                           Clique para enviar mensagem
                         </Typography>
                       </Box>
@@ -390,7 +468,10 @@ export default function ShelterDetailsPage() {
             <BackHeader title={shelter.name} />
             {shelterOptions.length > 1 && (
               <Box sx={{ mt: 2 }}>
-                <FormControl fullWidth sx={{ maxWidth: { xs: "100%", sm: 400 } }}>
+                <FormControl
+                  fullWidth
+                  sx={{ maxWidth: { xs: "100%", sm: 400 } }}
+                >
                   <InputLabel>Selecionar Abrigo</InputLabel>
                   <Select
                     value={selectedShelterId || ""}
@@ -425,12 +506,14 @@ export default function ShelterDetailsPage() {
                   height: "100%",
                 }}
               >
-                <Box sx={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: { xs: 2, md: 3 },
-                  flexDirection: { xs: "column", sm: "row" }
-                }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: { xs: 2, md: 3 },
+                    flexDirection: { xs: "column", sm: "row" },
+                  }}
+                >
                   {shelter.mediaItem?.url && (
                     <Avatar
                       src={shelter.mediaItem.url}
@@ -439,7 +522,7 @@ export default function ShelterDetailsPage() {
                         width: { xs: 80, md: 120 },
                         height: { xs: 80, md: 120 },
                         borderRadius: 2,
-                        alignSelf: { xs: "center", sm: "flex-start" }
+                        alignSelf: { xs: "center", sm: "flex-start" },
                       }}
                     >
                       <ImageIcon />
@@ -452,7 +535,7 @@ export default function ShelterDetailsPage() {
                       gutterBottom
                       sx={{
                         fontSize: { xs: "1.5rem", md: "2.125rem" },
-                        textAlign: { xs: "center", sm: "left" }
+                        textAlign: { xs: "center", sm: "left" },
                       }}
                     >
                       {shelter.name}
@@ -463,19 +546,21 @@ export default function ShelterDetailsPage() {
                         color="text.secondary"
                         sx={{
                           mt: 1,
-                          textAlign: { xs: "center", sm: "left" }
+                          textAlign: { xs: "center", sm: "left" },
                         }}
                       >
                         {shelter.description}
                       </Typography>
                     )}
-                    <Box sx={{
-                      mt: 2,
-                      display: "flex",
-                      gap: 1,
-                      flexWrap: "wrap",
-                      justifyContent: { xs: "center", sm: "flex-start" }
-                    }}>
+                    <Box
+                      sx={{
+                        mt: 2,
+                        display: "flex",
+                        gap: 1,
+                        flexWrap: "wrap",
+                        justifyContent: { xs: "center", sm: "flex-start" },
+                      }}
+                    >
                       <Chip
                         icon={<GroupOutlined />}
                         label={`${shelter.teamsQuantity || 0} Equipe(s)`}
@@ -516,8 +601,16 @@ export default function ShelterDetailsPage() {
                 {address ? (
                   <Stack spacing={1.5}>
                     {address.street && (
-                      <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
-                        <PlaceOutlined sx={{ color: "text.secondary", mt: 0.5 }} />
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: 1,
+                        }}
+                      >
+                        <PlaceOutlined
+                          sx={{ color: "text.secondary", mt: 0.5 }}
+                        />
                         <Box>
                           <Typography variant="caption" color="text.secondary">
                             Rua
@@ -531,7 +624,13 @@ export default function ShelterDetailsPage() {
                       </Box>
                     )}
                     {address.district && (
-                      <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: 1,
+                        }}
+                      >
                         <LocationCityOutlined
                           sx={{ color: "text.secondary", mt: 0.5 }}
                         />
@@ -539,13 +638,23 @@ export default function ShelterDetailsPage() {
                           <Typography variant="caption" color="text.secondary">
                             Bairro
                           </Typography>
-                          <Typography variant="body2">{address.district}</Typography>
+                          <Typography variant="body2">
+                            {address.district}
+                          </Typography>
                         </Box>
                       </Box>
                     )}
                     {address.city && (
-                      <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
-                        <MapOutlined sx={{ color: "text.secondary", mt: 0.5 }} />
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: 1,
+                        }}
+                      >
+                        <MapOutlined
+                          sx={{ color: "text.secondary", mt: 0.5 }}
+                        />
                         <Box>
                           <Typography variant="caption" color="text.secondary">
                             Cidade / Estado
@@ -557,7 +666,13 @@ export default function ShelterDetailsPage() {
                       </Box>
                     )}
                     {address.postalCode && (
-                      <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: 1,
+                        }}
+                      >
                         <LocalPostOfficeOutlined
                           sx={{ color: "text.secondary", mt: 0.5 }}
                         />
@@ -565,7 +680,9 @@ export default function ShelterDetailsPage() {
                           <Typography variant="caption" color="text.secondary">
                             CEP
                           </Typography>
-                          <Typography variant="body2">{address.postalCode}</Typography>
+                          <Typography variant="body2">
+                            {address.postalCode}
+                          </Typography>
                         </Box>
                       </Box>
                     )}
@@ -611,7 +728,7 @@ export default function ShelterDetailsPage() {
                                 display: "flex",
                                 alignItems: "center",
                                 gap: 1,
-                                flexWrap: "wrap"
+                                flexWrap: "wrap",
                               }}
                             >
                               Equipe {team.numberTeam}
@@ -626,21 +743,27 @@ export default function ShelterDetailsPage() {
                                 <Typography
                                   variant="caption"
                                   color="text.secondary"
-                                  sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                  }}
                                 >
                                   <PersonOutline fontSize="small" />
                                   Líderes ({team.leaders?.length || 0})
                                 </Typography>
                                 <ChipsListWithExpand
-                                  items={team.leaders?.map((leader) => ({
-                                    id: leader.id,
-                                    label:
-                                      leader.user?.name ||
-                                      leader.user?.email ||
-                                      "Sem nome",
-                                    color: "primary" as const,
-                                    variant: "outlined" as const,
-                                  })) || []}
+                                  items={
+                                    team.leaders?.map((leader) => ({
+                                      id: leader.id,
+                                      label:
+                                        leader.user?.name ||
+                                        leader.user?.email ||
+                                        "Sem nome",
+                                      color: "primary" as const,
+                                      variant: "outlined" as const,
+                                    })) || []
+                                  }
                                   maxVisible={3}
                                   emptyMessage="Nenhum líder"
                                 />
@@ -649,21 +772,27 @@ export default function ShelterDetailsPage() {
                                 <Typography
                                   variant="caption"
                                   color="text.secondary"
-                                  sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                  }}
                                 >
                                   <SchoolOutlined fontSize="small" />
                                   Membros ({team.members?.length || 0})
                                 </Typography>
                                 <ChipsListWithExpand
-                                  items={team.members?.map((member) => ({
-                                    id: member.id,
-                                    label:
-                                      member.user?.name ||
-                                      member.user?.email ||
-                                      "Sem nome",
-                                    color: "secondary" as const,
-                                    variant: "outlined" as const,
-                                  })) || []}
+                                  items={
+                                    team.members?.map((member) => ({
+                                      id: member.id,
+                                      label:
+                                        member.user?.name ||
+                                        member.user?.email ||
+                                        "Sem nome",
+                                      color: "secondary" as const,
+                                      variant: "outlined" as const,
+                                    })) || []
+                                  }
                                   maxVisible={3}
                                   emptyMessage="Nenhum membro"
                                 />
@@ -698,8 +827,12 @@ export default function ShelterDetailsPage() {
                           variant="outlined"
                           sx={{
                             height: "100%",
-                            border: team.isLeaderInTeam ? "2px solid" : "1px solid",
-                            borderColor: team.isLeaderInTeam ? "primary.main" : "divider",
+                            border: team.isLeaderInTeam
+                              ? "2px solid"
+                              : "1px solid",
+                            borderColor: team.isLeaderInTeam
+                              ? "primary.main"
+                              : "divider",
                           }}
                         >
                           <CardContent>
@@ -711,7 +844,7 @@ export default function ShelterDetailsPage() {
                                 display: "flex",
                                 alignItems: "center",
                                 gap: 1,
-                                flexWrap: "wrap"
+                                flexWrap: "wrap",
                               }}
                             >
                               Equipe {team.numberTeam}
@@ -728,21 +861,27 @@ export default function ShelterDetailsPage() {
                                 <Typography
                                   variant="caption"
                                   color="text.secondary"
-                                  sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                  }}
                                 >
                                   <PersonOutline fontSize="small" />
                                   Líderes ({team.leaders?.length || 0})
                                 </Typography>
                                 <ChipsListWithExpand
-                                  items={team.leaders?.map((leader) => ({
-                                    id: leader.id,
-                                    label:
-                                      leader.user?.name ||
-                                      leader.user?.email ||
-                                      "Sem nome",
-                                    color: "primary" as const,
-                                    variant: "outlined" as const,
-                                  })) || []}
+                                  items={
+                                    team.leaders?.map((leader) => ({
+                                      id: leader.id,
+                                      label:
+                                        leader.user?.name ||
+                                        leader.user?.email ||
+                                        "Sem nome",
+                                      color: "primary" as const,
+                                      variant: "outlined" as const,
+                                    })) || []
+                                  }
                                   maxVisible={3}
                                   emptyMessage="Nenhum líder"
                                 />
@@ -751,21 +890,27 @@ export default function ShelterDetailsPage() {
                                 <Typography
                                   variant="caption"
                                   color="text.secondary"
-                                  sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                  }}
                                 >
                                   <SchoolOutlined fontSize="small" />
                                   Membros ({team.members?.length || 0})
                                 </Typography>
                                 <ChipsListWithExpand
-                                  items={team.members?.map((member) => ({
-                                    id: member.id,
-                                    label:
-                                      member.user?.name ||
-                                      member.user?.email ||
-                                      "Sem nome",
-                                    color: "secondary" as const,
-                                    variant: "outlined" as const,
-                                  })) || []}
+                                  items={
+                                    team.members?.map((member) => ({
+                                      id: member.id,
+                                      label:
+                                        member.user?.name ||
+                                        member.user?.email ||
+                                        "Sem nome",
+                                      color: "secondary" as const,
+                                      variant: "outlined" as const,
+                                    })) || []
+                                  }
                                   maxVisible={3}
                                   emptyMessage="Nenhum membro"
                                 />
@@ -796,20 +941,38 @@ export default function ShelterDetailsPage() {
                   <Grid container spacing={2}>
                     {shelter.createdAt && (
                       <Grid item xs={12} sm={6}>
-                        <Typography variant="caption" color="text.secondary" display="block" gutterBottom>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          display="block"
+                          gutterBottom
+                        >
                           Criado em
                         </Typography>
-                        <Typography variant="body2" component="time" dateTime={shelter.createdAt}>
+                        <Typography
+                          variant="body2"
+                          component="time"
+                          dateTime={shelter.createdAt}
+                        >
                           {fmtDate(shelter.createdAt)}
                         </Typography>
                       </Grid>
                     )}
                     {shelter.updatedAt && (
                       <Grid item xs={12} sm={6}>
-                        <Typography variant="caption" color="text.secondary" display="block" gutterBottom>
+                        <Typography
+                          variant="caption"
+                          color="text.secondary"
+                          display="block"
+                          gutterBottom
+                        >
                           Atualizado em
                         </Typography>
-                        <Typography variant="body2" component="time" dateTime={shelter.updatedAt}>
+                        <Typography
+                          variant="body2"
+                          component="time"
+                          dateTime={shelter.updatedAt}
+                        >
                           {fmtDate(shelter.updatedAt)}
                         </Typography>
                       </Grid>

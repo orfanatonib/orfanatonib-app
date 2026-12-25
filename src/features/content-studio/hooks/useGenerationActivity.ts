@@ -9,7 +9,9 @@ export const ACTIVITY_POLL_IDLE_MS = 15_000;
 
 /** Acompanha, em tempo quase real, o que o Estúdio está gerando. Pausa com a aba escondida. */
 export function useGenerationActivity(enabled = true) {
-  const [activity, setActivity] = useState<GenerationActivityResponse | null>(null);
+  const [activity, setActivity] = useState<GenerationActivityResponse | null>(
+    null,
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const controller = useRef<AbortController | null>(null);
@@ -39,7 +41,10 @@ export function useGenerationActivity(enabled = true) {
 
     const schedule = () => {
       if (stopped) return;
-      timer = setTimeout(() => void tick(), hasActive.current ? ACTIVITY_POLL_ACTIVE_MS : ACTIVITY_POLL_IDLE_MS);
+      timer = setTimeout(
+        () => void tick(),
+        hasActive.current ? ACTIVITY_POLL_ACTIVE_MS : ACTIVITY_POLL_IDLE_MS,
+      );
     };
     const tick = async () => {
       if (stopped) return;

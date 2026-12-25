@@ -1,6 +1,6 @@
-import type { SvgIconComponent } from '@mui/icons-material';
-import type { IdeasSection } from '@/store/slices/ideas/ideasSlice';
-import type { MediaItem, MediaType } from '@/store/slices/types';
+import type { SvgIconComponent } from "@mui/icons-material";
+import type { IdeasSection } from "@/store/slices/ideas/ideasSlice";
+import type { MediaItem, MediaType } from "@/store/slices/types";
 
 /** Quem compartilhou a ideia (a API só envia quando o usuário tem permissão de ver). */
 export interface IdeaSectionAuthor {

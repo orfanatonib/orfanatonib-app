@@ -1,11 +1,18 @@
-import { CheckCircle, MarkEmailRead, Phone, RadioButtonUnchecked, Schedule, Visibility } from '@mui/icons-material';
-import { AdminEntityCard } from '@/components/common/admin-shell';
-import type { AdminCardAction } from '@/components/common/admin-shell';
-import AdminChipRow from '@/components/common/admin-shell/AdminChipRow';
-import type { AdminChipRowItem } from '@/components/common/admin-shell/chipRow.types';
-import { formatCreatedDate } from '@/components/common/admin-shell/dates';
-import { CONTACTS_LABELS, CONTACTS_TEST_ID_PREFIX } from '../constants';
-import type { Contact } from '../types';
+import {
+  CheckCircle,
+  MarkEmailRead,
+  Phone,
+  RadioButtonUnchecked,
+  Schedule,
+  Visibility,
+} from "@mui/icons-material";
+import { AdminEntityCard } from "@/components/common/admin-shell";
+import type { AdminCardAction } from "@/components/common/admin-shell";
+import AdminChipRow from "@/components/common/admin-shell/AdminChipRow";
+import type { AdminChipRowItem } from "@/components/common/admin-shell/chipRow.types";
+import { formatCreatedDate } from "@/components/common/admin-shell/dates";
+import { CONTACTS_LABELS, CONTACTS_TEST_ID_PREFIX } from "../constants";
+import type { Contact } from "../types";
 
 const P = CONTACTS_TEST_ID_PREFIX;
 
@@ -17,20 +24,30 @@ interface Props {
 }
 
 /** Cartão da mensagem: situação (lido/não lido), remetente, prévia do texto, telefone e data de recebimento. */
-export default function ContactCard({ contact, onView, onMarkRead, onDelete }: Props) {
+export default function ContactCard({
+  contact,
+  onView,
+  onMarkRead,
+  onDelete,
+}: Props) {
   const id = contact.id;
 
   const chips: AdminChipRowItem[] = [
     {
-      key: 'status',
+      key: "status",
       label: contact.read ? CONTACTS_LABELS.READ : CONTACTS_LABELS.UNREAD,
       testId: `${P}-card-status-${id}`,
-      color: contact.read ? 'success' : 'warning',
+      color: contact.read ? "success" : "warning",
       icon: contact.read ? <CheckCircle /> : <RadioButtonUnchecked />,
     },
-    { key: 'phone', label: contact.phone, testId: `${P}-card-phone-${id}`, icon: <Phone /> },
     {
-      key: 'created',
+      key: "phone",
+      label: contact.phone,
+      testId: `${P}-card-phone-${id}`,
+      icon: <Phone />,
+    },
+    {
+      key: "created",
       label: `${CONTACTS_LABELS.RECEIVED_AT} ${formatCreatedDate(contact.createdAt)}`,
       testId: `${P}-card-created-${id}`,
       icon: <Schedule />,
@@ -39,17 +56,17 @@ export default function ContactCard({ contact, onView, onMarkRead, onDelete }: P
 
   const actions: AdminCardAction[] = [
     {
-      key: 'view',
+      key: "view",
       label: CONTACTS_LABELS.VIEW,
       testId: `${P}-card-view-${id}`,
       icon: <Visibility />,
-      variant: 'outlined',
+      variant: "outlined",
       onClick: () => onView(contact),
     },
   ];
   if (!contact.read) {
     actions.push({
-      key: 'read',
+      key: "read",
       label: CONTACTS_LABELS.MARK_READ,
       testId: `${P}-card-read-${id}`,
       icon: <MarkEmailRead />,

@@ -1,48 +1,50 @@
-import type { FeatureFlagArea, FeatureFlagAreaId } from './types';
-import { FeatureFlagKeys } from './types';
+import type { FeatureFlagArea, FeatureFlagAreaId } from "./types";
+import { FeatureFlagKeys } from "./types";
 
 const K = FeatureFlagKeys;
 
 /** Ordem em que as áreas aparecem no painel. */
 export const FEATURE_FLAG_AREAS: readonly FeatureFlagArea[] = [
   {
-    id: 'public',
-    label: 'Site público',
-    description: 'Recursos que o visitante enxerga, mesmo sem login.',
+    id: "public",
+    label: "Site público",
+    description: "Recursos que o visitante enxerga, mesmo sem login.",
   },
   {
-    id: 'member',
-    label: 'Área do membro',
-    description: 'Recursos de quem está logado como admin, líder ou membro.',
+    id: "member",
+    label: "Área do membro",
+    description: "Recursos de quem está logado como admin, líder ou membro.",
   },
   {
-    id: 'content-admin',
-    label: 'Conteúdo e moderação',
-    description: 'Painéis de conteúdo, moderação e contatos.',
+    id: "content-admin",
+    label: "Conteúdo e moderação",
+    description: "Painéis de conteúdo, moderação e contatos.",
   },
   {
-    id: 'people-admin',
-    label: 'Pessoas e abrigos',
-    description: 'Gestão de usuários, abrigos, acolhidos e relatórios.',
+    id: "people-admin",
+    label: "Pessoas e abrigos",
+    description: "Gestão de usuários, abrigos, acolhidos e relatórios.",
   },
   {
-    id: 'studio',
-    label: 'Estúdio de conteúdo',
-    description: 'Geração, revisão e publicação assistidas por IA.',
+    id: "studio",
+    label: "Estúdio de conteúdo",
+    description: "Geração, revisão e publicação assistidas por IA.",
   },
   {
-    id: 'email',
-    label: 'E-mails (servidor)',
-    description: 'Interruptores de envio; não aparecem para a interface.',
+    id: "email",
+    label: "E-mails (servidor)",
+    description: "Interruptores de envio; não aparecem para a interface.",
   },
   {
-    id: 'custom',
-    label: 'Outras',
-    description: 'Flags criadas no painel, fora do catálogo de fábrica.',
+    id: "custom",
+    label: "Outras",
+    description: "Flags criadas no painel, fora do catálogo de fábrica.",
   },
 ];
 
-const AREA_KEYS: Readonly<Record<Exclude<FeatureFlagAreaId, 'email' | 'custom'>, readonly string[]>> = {
+const AREA_KEYS: Readonly<
+  Record<Exclude<FeatureFlagAreaId, "email" | "custom">, readonly string[]>
+> = {
   public: [
     K.PUBLIC_REGISTRATION,
     K.GOOGLE_LOGIN,
@@ -80,7 +82,7 @@ const AREA_KEYS: Readonly<Record<Exclude<FeatureFlagAreaId, 'email' | 'custom'>,
     K.MINISTRY_FAIR_INTEGRATION,
     K.NOTIFICATION_CENTER,
   ],
-  'content-admin': [
+  "content-admin": [
     K.COMMENT_MODERATION,
     K.DOCUMENT_MANAGEMENT,
     K.INFORMATIVE_MANAGEMENT,
@@ -92,7 +94,7 @@ const AREA_KEYS: Readonly<Record<Exclude<FeatureFlagAreaId, 'email' | 'custom'>,
     K.PHOTO_MODERATION,
     K.IDEA_MODERATION,
   ],
-  'people-admin': [
+  "people-admin": [
     K.USER_MANAGEMENT,
     K.PROFILE_MANAGEMENT,
     K.LEADER_MANAGEMENT,
@@ -115,7 +117,7 @@ const AREA_KEYS: Readonly<Record<Exclude<FeatureFlagAreaId, 'email' | 'custom'>,
 };
 
 /** Prefixos das flags operacionais de e-mail (`email_*`; `email-*` é a geração anterior). */
-const EMAIL_PREFIXES = ['email_', 'email-'] as const;
+const EMAIL_PREFIXES = ["email_", "email-"] as const;
 
 /** Chaves cujo recurso não tem endpoint próprio: só a interface as impõe. */
 export const FRONT_ONLY_FEATURE_FLAGS: readonly string[] = [
@@ -127,11 +129,11 @@ export const FRONT_ONLY_FEATURE_FLAGS: readonly string[] = [
 ];
 
 export function featureFlagAreaOf(key: string): FeatureFlagAreaId {
-  if (EMAIL_PREFIXES.some((prefix) => key.startsWith(prefix))) return 'email';
+  if (EMAIL_PREFIXES.some((prefix) => key.startsWith(prefix))) return "email";
   for (const [area, keys] of Object.entries(AREA_KEYS)) {
     if (keys.includes(key)) return area as FeatureFlagAreaId;
   }
-  return 'custom';
+  return "custom";
 }
 
 export function featureFlagAreaLabel(id: FeatureFlagAreaId): string {
@@ -144,13 +146,15 @@ export function featureFlagAreaLabel(id: FeatureFlagAreaId): string {
  */
 export function isEnforcedByApi(key: string): boolean {
   const area = featureFlagAreaOf(key);
-  if (area === 'custom' || area === 'email') return false;
+  if (area === "custom" || area === "email") return false;
   return !FRONT_ONLY_FEATURE_FLAGS.includes(key);
 }
 
 /** Todas as chaves de uma área do catálogo (vazio para `email`/`custom`). */
-export function featureFlagKeysOfArea(id: FeatureFlagAreaId): readonly string[] {
-  return id === 'email' || id === 'custom' ? [] : AREA_KEYS[id];
+export function featureFlagKeysOfArea(
+  id: FeatureFlagAreaId,
+): readonly string[] {
+  return id === "email" || id === "custom" ? [] : AREA_KEYS[id];
 }
 
 export interface FeatureFlagGroup<T> {
@@ -174,8 +178,8 @@ export function countFlagsByArea<T extends { key: string }>(
   const counts: Record<FeatureFlagAreaId, number> = {
     public: 0,
     member: 0,
-    'content-admin': 0,
-    'people-admin': 0,
+    "content-admin": 0,
+    "people-admin": 0,
     studio: 0,
     email: 0,
     custom: 0,

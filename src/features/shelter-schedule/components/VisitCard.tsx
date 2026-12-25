@@ -1,7 +1,15 @@
-import { Event as EventIcon, Edit as EditIcon, Visibility as VisibilityIcon } from "@mui/icons-material";
+import {
+  Event as EventIcon,
+  Edit as EditIcon,
+  Visibility as VisibilityIcon,
+} from "@mui/icons-material";
 import dayjs from "dayjs";
 
-import { AdminChipRow, AdminEntityCard, type AdminCardAction } from "@/components/common/admin-shell";
+import {
+  AdminChipRow,
+  AdminEntityCard,
+  type AdminCardAction,
+} from "@/components/common/admin-shell";
 import type { AdminChipRowItem } from "@/components/common/admin-shell/chipRow.types";
 import { ShelterScheduleResponseDto } from "../types";
 
@@ -13,13 +21,25 @@ interface VisitCardProps {
 }
 
 /** Cartão de um agendamento: abrigo, equipe, lição e datas (casca `AdminEntityCard`). */
-export default function VisitCard({ schedule, onViewDetails, onEdit, onDelete }: VisitCardProps) {
+export default function VisitCard({
+  schedule,
+  onViewDetails,
+  onEdit,
+  onDelete,
+}: VisitCardProps) {
   const id = schedule.id;
   const { shelter } = schedule;
-  const place = shelter.address?.city ? ` · ${shelter.address.city}/${shelter.address.state}` : "";
+  const place = shelter.address?.city
+    ? ` · ${shelter.address.city}/${shelter.address.state}`
+    : "";
 
   const chips: AdminChipRowItem[] = [
-    { key: "number", label: `Visita nº ${schedule.visitNumber}`, testId: `shelter-schedule-card-number-${id}`, color: "primary" },
+    {
+      key: "number",
+      label: `Visita nº ${schedule.visitNumber}`,
+      testId: `shelter-schedule-card-number-${id}`,
+      color: "primary",
+    },
   ];
   if (schedule.visitDate) {
     chips.push({
@@ -40,7 +60,12 @@ export default function VisitCard({ schedule, onViewDetails, onEdit, onDelete }:
     });
   }
   if (!schedule.visitDate && !schedule.meetingDate) {
-    chips.push({ key: "tbd", label: "Data a definir", testId: `shelter-schedule-card-tbd-${id}`, icon: <EventIcon /> });
+    chips.push({
+      key: "tbd",
+      label: "Data a definir",
+      testId: `shelter-schedule-card-tbd-${id}`,
+      icon: <EventIcon />,
+    });
   }
 
   const actions: AdminCardAction[] = [
@@ -73,7 +98,12 @@ export default function VisitCard({ schedule, onViewDetails, onEdit, onDelete }:
       subtitleTestId={`shelter-schedule-card-team-${id}`}
       description={schedule.lessonContent}
       descriptionTestId={`shelter-schedule-card-lesson-${id}`}
-      meta={<AdminChipRow testId={`shelter-schedule-card-dates-${id}`} chips={chips} />}
+      meta={
+        <AdminChipRow
+          testId={`shelter-schedule-card-dates-${id}`}
+          chips={chips}
+        />
+      }
       actions={actions}
       onDelete={() => onDelete(schedule)}
       deleteTestId={`schedule-delete-${id}`}

@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { RootState, AppDispatch } from '@/store/slices';
-import { setComments } from 'store/slices/comment/commentsSlice';
-import { apiGetPublishedComments } from '@/features/comments/api';
-import { logger } from '@/utils/logger';
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { RootState, AppDispatch } from "@/store/slices";
+import { setComments } from "store/slices/comment/commentsSlice";
+import { apiGetPublishedComments } from "@/features/comments/api";
+import { logger } from "@/utils/logger";
 
 /** `enabled` = flag `home_comments`: desligada, a Home nem consulta a API de depoimentos. */
 export const useComments = (enabled = true) => {
@@ -18,7 +18,11 @@ export const useComments = (enabled = true) => {
         dispatch(setComments(await apiGetPublishedComments()));
       } catch (error: unknown) {
         // Depoimentos são opcionais na Home: a falha é registrada, a página segue sem eles.
-        logger.warn('Falha ao carregar depoimentos publicados', { feature: 'home', action: 'fetch-comments' }, error);
+        logger.warn(
+          "Falha ao carregar depoimentos publicados",
+          { feature: "home", action: "fetch-comments" },
+          error,
+        );
       }
     };
     fetchComments();
@@ -28,6 +32,8 @@ export const useComments = (enabled = true) => {
 };
 
 export const useAuth = () => {
-  const { isAuthenticated, user } = useSelector((state: RootState) => state.auth);
+  const { isAuthenticated, user } = useSelector(
+    (state: RootState) => state.auth,
+  );
   return { isAuthenticated, user };
 };

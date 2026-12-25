@@ -23,7 +23,7 @@ export default function LeaderInfoBanner() {
           width: { xs: "150px", sm: "200px", md: "300px" },
           height: "100%",
           background:
-            "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"80\" cy=\"20\" r=\"40\" fill=\"rgba(255,255,255,0.1)\"/><circle cx=\"90\" cy=\"70\" r=\"30\" fill=\"rgba(255,255,255,0.08)\"/></svg>')",
+            'url(\'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="80" cy="20" r="40" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="70" r="30" fill="rgba(255,255,255,0.08)"/></svg>\')',
           backgroundSize: "cover",
           pointerEvents: "none",
         },
@@ -77,8 +77,9 @@ export default function LeaderInfoBanner() {
               fontSize: { xs: "0.9rem", sm: "0.95rem", md: "1rem" },
             }}
           >
-            Esta página é para você <strong>planejar suas visitas com antecedência</strong>!
-            Informe qual lição pretende adotar em cada visita ao abrigo.
+            Esta página é para você{" "}
+            <strong>planejar suas visitas com antecedência</strong>! Informe
+            qual lição pretende adotar em cada visita ao abrigo.
           </Typography>
           <Typography
             variant="body2"
@@ -89,7 +90,8 @@ export default function LeaderInfoBanner() {
               fontStyle: "italic",
             }}
           >
-            💡 Dica: Data, horário e sala de reunião podem ser preenchidos depois!
+            💡 Dica: Data, horário e sala de reunião podem ser preenchidos
+            depois!
           </Typography>
         </Box>
       </Box>

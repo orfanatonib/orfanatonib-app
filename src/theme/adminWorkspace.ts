@@ -15,7 +15,10 @@ export const adminWorkspaceBleedSx: SxProps<Theme> = {
 
 /** Conteúdo centralizado dentro da faixa. */
 export const adminWorkspaceContentSx: SxProps<Theme> = {
-  width: { xs: ADMIN_WORKSPACE_WIDTH.mobile, md: ADMIN_WORKSPACE_WIDTH.desktop },
+  width: {
+    xs: ADMIN_WORKSPACE_WIDTH.mobile,
+    md: ADMIN_WORKSPACE_WIDTH.desktop,
+  },
   mx: "auto",
   minWidth: 0,
   boxSizing: "border-box",

@@ -15,7 +15,13 @@ type Props = {
 const WITHOUT_ID = "without-id";
 
 /** Cartão do depoimento: estado, autor, abrigo/bairro e as ações de moderação. */
-export default function CommentCard({ comment, onView, onEdit, onAskPublish, onAskDelete }: Props) {
+export default function CommentCard({
+  comment,
+  onView,
+  onEdit,
+  onAskPublish,
+  onAskDelete,
+}: Props) {
   const key = comment.id ?? WITHOUT_ID;
   const published = Boolean(comment.published);
 
@@ -34,7 +40,12 @@ export default function CommentCard({ comment, onView, onEdit, onAskPublish, onA
         <AdminChipRow
           testId={`comments-card-chips-${key}`}
           chips={[
-            { key: "shelter", label: comment.shelter, testId: `comments-card-shelter-${key}`, icon: <Home fontSize="small" /> },
+            {
+              key: "shelter",
+              label: comment.shelter,
+              testId: `comments-card-shelter-${key}`,
+              icon: <Home fontSize="small" />,
+            },
             {
               key: "neighborhood",
               label: comment.neighborhood,

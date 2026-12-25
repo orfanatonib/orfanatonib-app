@@ -19,9 +19,16 @@ import {
 import { FeatureFlagKeys, useIsFeatureEnabled } from "@/features/feature-flags";
 
 import { usePackagePublication } from "../../hooks/usePackagePublication";
-import { PUBLICATION_TESTAMENT_OPTIONS, PUBLICATION_TEXTS } from "../../publication.constants";
+import {
+  PUBLICATION_TESTAMENT_OPTIONS,
+  PUBLICATION_TEXTS,
+} from "../../publication.constants";
 import { canPublishPackage, publicationPageUrl } from "../../publication.utils";
-import { ContentPackageStatus, PublicationPhase, PublicationTestament } from "../../types";
+import {
+  ContentPackageStatus,
+  PublicationPhase,
+  PublicationTestament,
+} from "../../types";
 
 interface PackagePublicationProps {
   packageId: string;
@@ -49,16 +56,32 @@ export function PackagePublication({
   onPublished,
   openRequest = 0,
 }: PackagePublicationProps) {
-  const publicationEnabled = useIsFeatureEnabled(FeatureFlagKeys.CONTENT_STUDIO_PUBLICATION);
-  const { state, publish } = usePackagePublication(packageId, status, onChanged, onPublished);
+  const publicationEnabled = useIsFeatureEnabled(
+    FeatureFlagKeys.CONTENT_STUDIO_PUBLICATION,
+  );
+  const { state, publish } = usePackagePublication(
+    packageId,
+    status,
+    onChanged,
+    onPublished,
+  );
   const [open, setOpen] = useState(false);
-  const [testament, setTestament] = useState<PublicationTestament>(PublicationTestament.OLD_TESTAMENT);
+  const [testament, setTestament] = useState<PublicationTestament>(
+    PublicationTestament.OLD_TESTAMENT,
+  );
   const publishing = state.phase === PublicationPhase.PUBLISHING;
-  const pageUrl = publicationPageUrl(state.publication?.visitMaterialPagePath ?? null);
-  const showButton = canPublishPackage(status, publicationEnabled, categoryNames.length);
+  const pageUrl = publicationPageUrl(
+    state.publication?.visitMaterialPagePath ?? null,
+  );
+  const showButton = canPublishPackage(
+    status,
+    publicationEnabled,
+    categoryNames.length,
+  );
   const showResult =
     publicationEnabled &&
-    ((state.phase === PublicationPhase.PUBLISHED && !!pageUrl) || (state.phase === PublicationPhase.FAILED && !!state.message));
+    ((state.phase === PublicationPhase.PUBLISHED && !!pageUrl) ||
+      (state.phase === PublicationPhase.FAILED && !!state.message));
 
   // "Aprovar tudo e publicar": depois de aprovar, a tela pede para abrir o diálogo (só se já der para publicar).
   useEffect(() => {
@@ -79,12 +102,20 @@ export function PackagePublication({
           data-testid="content-studio-publish-button"
           variant="contained"
           color="success"
-          startIcon={publishing ? <CircularProgress size={18} color="inherit" /> : <CloudUpload />}
+          startIcon={
+            publishing ? (
+              <CircularProgress size={18} color="inherit" />
+            ) : (
+              <CloudUpload />
+            )
+          }
           disabled={disabled || publishing}
           onClick={() => setOpen(true)}
           sx={{ minHeight: 44 }}
         >
-          {publishing ? PUBLICATION_TEXTS.BUTTON_PUBLISHING : PUBLICATION_TEXTS.BUTTON}
+          {publishing
+            ? PUBLICATION_TEXTS.BUTTON_PUBLISHING
+            : PUBLICATION_TEXTS.BUTTON}
         </Button>
       )}
       <Dialog
@@ -95,25 +126,34 @@ export function PackagePublication({
         aria-labelledby="content-studio-publish-title"
         data-testid="content-studio-publish-dialog"
       >
-        <DialogTitle id="content-studio-publish-title">{PUBLICATION_TEXTS.DIALOG_TITLE}</DialogTitle>
+        <DialogTitle id="content-studio-publish-title">
+          {PUBLICATION_TEXTS.DIALOG_TITLE}
+        </DialogTitle>
         <DialogContent>
           <Stack spacing={2}>
             <DialogContentText>
-              {firstPublication ? PUBLICATION_TEXTS.DIALOG_WARNING_FIRST : PUBLICATION_TEXTS.DIALOG_WARNING_NEXT}
+              {firstPublication
+                ? PUBLICATION_TEXTS.DIALOG_WARNING_FIRST
+                : PUBLICATION_TEXTS.DIALOG_WARNING_NEXT}
             </DialogContentText>
             {categoryNames.length > 0 && (
               <DialogContentText data-testid="content-studio-publish-categories">
-                <strong>{PUBLICATION_TEXTS.CATEGORIES_LABEL}:</strong> {categoryNames.join(", ")}.
+                <strong>{PUBLICATION_TEXTS.CATEGORIES_LABEL}:</strong>{" "}
+                {categoryNames.join(", ")}.
               </DialogContentText>
             )}
             {firstPublication && (
               <FormControl>
-                <FormLabel id="content-studio-publish-testament-label">{PUBLICATION_TEXTS.TESTAMENT_LABEL}</FormLabel>
+                <FormLabel id="content-studio-publish-testament-label">
+                  {PUBLICATION_TEXTS.TESTAMENT_LABEL}
+                </FormLabel>
                 <RadioGroup
                   aria-labelledby="content-studio-publish-testament-label"
                   data-testid="content-studio-publish-testament"
                   value={testament}
-                  onChange={(event) => setTestament(event.target.value as PublicationTestament)}
+                  onChange={(event) =>
+                    setTestament(event.target.value as PublicationTestament)
+                  }
                 >
                   {PUBLICATION_TESTAMENT_OPTIONS.map((option) => (
                     <FormControlLabel
@@ -131,10 +171,19 @@ export function PackagePublication({
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpen(false)} sx={{ minHeight: 44 }} data-testid="content-studio-publish-cancel">
+          <Button
+            onClick={() => setOpen(false)}
+            sx={{ minHeight: 44 }}
+            data-testid="content-studio-publish-cancel"
+          >
             {PUBLICATION_TEXTS.CANCEL}
           </Button>
-          <Button variant="contained" onClick={() => void confirm()} data-testid="content-studio-publish-confirm" sx={{ minHeight: 44 }}>
+          <Button
+            variant="contained"
+            onClick={() => void confirm()}
+            data-testid="content-studio-publish-confirm"
+            sx={{ minHeight: 44 }}
+          >
             {PUBLICATION_TEXTS.CONFIRM}
           </Button>
         </DialogActions>
@@ -142,7 +191,9 @@ export function PackagePublication({
       {showResult && (
         <Alert
           data-testid="content-studio-publication-result"
-          severity={state.phase === PublicationPhase.PUBLISHED ? "success" : "error"}
+          severity={
+            state.phase === PublicationPhase.PUBLISHED ? "success" : "error"
+          }
           sx={{ width: "100%" }}
           action={
             pageUrl && state.phase === PublicationPhase.PUBLISHED ? (
@@ -161,7 +212,9 @@ export function PackagePublication({
             ) : undefined
           }
         >
-          {state.phase === PublicationPhase.PUBLISHED ? PUBLICATION_TEXTS.PUBLISHED_NOTICE : state.message}
+          {state.phase === PublicationPhase.PUBLISHED
+            ? PUBLICATION_TEXTS.PUBLISHED_NOTICE
+            : state.message}
         </Alert>
       )}
     </>
