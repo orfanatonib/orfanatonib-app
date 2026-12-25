@@ -5,10 +5,13 @@ import type { ShelterWithTeamsSheetsDto, TeamPendingsDto } from "./types";
 import {
   attendancePeriodValid,
   attendanceTeamPath,
+  calculateAttendanceProgress,
   flattenAndFilterHistoryEntries,
   flattenAndFilterPendingEntries,
+  getMemberInitials,
   matchesSheetStatus,
   normalizeAttendanceSearch,
+  resolveScheduleVenue,
   summarizeHistoryEntries,
   summarizePendingEntries,
 } from "./workspace.utils";
@@ -211,5 +214,51 @@ describe("attendance navigation and filters", () => {
       sort: "pending:DESC",
     });
     expect(byPendingMember.map((e) => e.id)).toEqual(["p-2-visit"]);
+  });
+
+  it("extracts member initials cleanly across single, compound, and hyphenated names", () => {
+    expect(getMemberInitials("Ana Clara Souza")).toBe("AS");
+    expect(getMemberInitials("E2E dupla-membro1")).toBe("EM");
+    expect(getMemberInitials("  Lucas  ")).toBe("LU");
+    expect(getMemberInitials("   ")).toBe("?");
+  });
+
+  it("computes completion and segment percentages safely", () => {
+    expect(
+      calculateAttendanceProgress({ total: 0, present: 0, absent: 0, pending: 0 }),
+    ).toEqual({
+      completed: 0,
+      completionPercent: 0,
+      presentPercent: 0,
+      absentPercent: 0,
+    });
+    expect(
+      calculateAttendanceProgress({ total: 4, present: 2, absent: 1, pending: 1 }),
+    ).toEqual({
+      completed: 3,
+      completionPercent: 75,
+      presentPercent: 50,
+      absentPercent: 25,
+    });
+  });
+
+  it("formats schedule venue without duplicating identical room and location", () => {
+    const base = {
+      id: "s-1",
+      category: EventCategory.MEETING,
+      date: "2026-12-31",
+      visitNumber: 1,
+      lessonContent: "Lição",
+      teamId: "t-1",
+      teamNumber: 1,
+      shelterName: "Abrigo",
+    };
+    expect(resolveScheduleVenue({ ...base, meetingRoom: "Sala 2", location: "Sede" })).toBe(
+      "Sala 2 · Sede",
+    );
+    expect(resolveScheduleVenue({ ...base, meetingRoom: "Sala 2", location: "Sala 2" })).toBe(
+      "Sala 2",
+    );
+    expect(resolveScheduleVenue(base)).toBe("");
   });
 });

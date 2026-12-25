@@ -122,3 +122,17 @@ export interface AttendancePendingsSummary {
   totalPendingMarks: number;
   totalShelters: number;
 }
+
+export interface AttendanceCounts {
+  total: number;
+  present: number;
+  absent: number;
+  pending: number;
+}
+
+export interface AttendanceProgressMetrics {
+  completed: number;
+  completionPercent: number;
+  presentPercent: number;
+  absentPercent: number;
+}

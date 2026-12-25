@@ -23,11 +23,10 @@ import FilterList from "@mui/icons-material/FilterList";
 import FilterListOff from "@mui/icons-material/FilterListOff";
 import Refresh from "@mui/icons-material/Refresh";
 import Search from "@mui/icons-material/Search";
-import {
-  AdminCardGrid,
-  AdminDataTable,
-  AdminPagination,
-} from "@/components/common/admin-shell";
+import AdminCardGrid from "@/components/common/admin-shell/AdminCardGrid";
+import AdminDataTable from "@/components/common/admin-shell/AdminDataTable";
+import AdminPagination from "@/components/common/admin-shell/AdminPagination";
+import DayPickerField from "@/components/common/DayPickerField";
 import { getHierarchicalSheets } from "../api";
 import { useAttendanceResource } from "../hooks/useAttendanceResource";
 import {
@@ -42,11 +41,11 @@ import {
 } from "../constants";
 import {
   attendancePeriodValid,
-  currentAttendanceMonth,
   extractHistoryShelterOptions,
   flattenAndFilterHistoryEntries,
   summarizeHistoryEntries,
 } from "../workspace.utils";
+import type { PeriodQuery } from "../types";
 import type {
   AttendanceHistoryEntry,
   AttendanceHistoryFilters,
@@ -63,10 +62,9 @@ export default function ListSheets() {
   const isTabletUp = useMediaQuery(theme.breakpoints.up("sm"));
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
 
-  const initialPeriod = useMemo(currentAttendanceMonth, []);
-  const [period, setPeriod] = useState(initialPeriod);
-  const [start, setStart] = useState(initialPeriod.startDate ?? "");
-  const [end, setEnd] = useState(initialPeriod.endDate ?? "");
+  const [period, setPeriod] = useState<PeriodQuery>({});
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
   const [search, setSearch] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [filters, setFilters] = useState<AttendanceHistoryFilters>({
@@ -99,14 +97,24 @@ export default function ListSheets() {
     setPage(1);
   }, []);
 
+  const hasDateFilter = Boolean(
+    start || end || period.startDate || period.endDate,
+  );
+
   const activeFilterCount =
     (search.trim() ? 1 : 0) +
+    (hasDateFilter ? 1 : 0) +
     (filters.shelterId ? 1 : 0) +
     (filters.category ? 1 : 0) +
     (filters.status ? 1 : 0);
 
   const clearClientFilters = () => {
     setSearch("");
+    setStart("");
+    setEnd("");
+    setPeriod((current) =>
+      current.startDate || current.endDate ? {} : current,
+    );
     setFilters((current) => ({
       shelterId: "",
       category: "",
@@ -149,7 +157,7 @@ export default function ListSheets() {
             Histórico de presenças
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Consulte os encontros do período, filtre por abrigo ou situação e veja a chamada completa.
+            Consulte o histórico de encontros, filtre por período, abrigo ou situação e veja a chamada completa.
           </Typography>
         </Box>
         {!resource.loading && !resource.error ? (
@@ -290,31 +298,26 @@ export default function ListSheets() {
             },
           }}
         >
-          <TextField
+          <DayPickerField
             size="small"
             label="De"
-            type="date"
             value={start}
-            onChange={(event) => setStart(event.target.value)}
-            InputLabelProps={{ shrink: true }}
-            inputProps={{ "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-start` }}
-            fullWidth
-            sx={FIELD_SX}
+            onChange={setStart}
+            maxDate={end || undefined}
+            error={!valid}
+            testId={`${ATTENDANCE_HISTORY_PREFIX}-filter-start`}
           />
-          <TextField
+          <DayPickerField
             size="small"
             label="Até"
-            type="date"
             value={end}
-            onChange={(event) => setEnd(event.target.value)}
-            InputLabelProps={{ shrink: true }}
-            inputProps={{ "data-testid": `${ATTENDANCE_HISTORY_PREFIX}-filter-end` }}
-            fullWidth
+            onChange={setEnd}
+            minDate={start || undefined}
             error={!valid}
             helperText={
               !valid ? "A data final deve ser igual ou posterior à inicial." : undefined
             }
-            sx={FIELD_SX}
+            testId={`${ATTENDANCE_HISTORY_PREFIX}-filter-end`}
           />
           <Button
             type="submit"

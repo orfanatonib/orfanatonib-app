@@ -5,6 +5,8 @@ export const ATTENDANCE_MEMBERS_PAGE_SIZE = 12;
 export const ATTENDANCE_COMMENT_LIMIT = 500;
 export const ATTENDANCE_HISTORY_PAGE_SIZE = 12;
 export const ATTENDANCE_TOUCH_SIZE = 44;
+export const ATTENDANCE_INITIALS_MAX_CHARS = 2;
+export const ATTENDANCE_ROUTE_SKELETON_HEIGHTS = [176, 132, 92, 92] as const;
 
 export const ATTENDANCE_PATHS = {
   root: "/adm/presenca",

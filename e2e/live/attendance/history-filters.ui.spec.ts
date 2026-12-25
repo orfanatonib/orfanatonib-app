@@ -48,8 +48,8 @@ test("líder e admin filtram histórico e conferem exclusão de visita com relat
     for (const tab of [leader, admin]) {
       await tab.setViewportSize({ width: 768, height: 1024 });
       await tab.goto("/adm/presenca/consultar");
-      await tab.getByLabel("De", { exact: true }).fill(dayOffset(-2).iso);
-      await tab.getByLabel("Até", { exact: true }).fill(dayOffset(-1).iso);
+      await tab.getByLabel("De", { exact: true }).fill(dayOffset(-2).br);
+      await tab.getByLabel("Até", { exact: true }).fill(dayOffset(-1).br);
       await tab.getByTestId("attendance-history-apply-period").click({ timeout: 60000 });
       const search = tab.getByLabel("Buscar abrigo, equipe ou conteúdo");
       await search.fill(cast.shelterName);

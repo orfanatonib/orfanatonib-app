@@ -1,5 +1,9 @@
 # Changelog do app (orfanatonib-app)
 
+## 2026-12-25 — Frequência das equipes e filtros de consulta
+
+A página de preenchimento de presença da equipe (`/adm/presenca/equipes/:teamId`) recebeu cabeçalho contextual unificado, seletor segmentado de categoria, resumo do encontro selecionado, barra de progresso, grade responsiva de cartões com avatar e destaque visual de status em desktop e mobile, além de estado vazio dedicado quando não há integrantes vinculados. A tela de consulta (`/adm/presenca/consultar`) abre sem filtro padrão de data e utiliza o seletor de datas em português (`DD/MM/AAAA`), incluindo a limpeza do período no botão **Limpar filtros**.
+
 ## 2026-12-24 — Eventos e frequência
 
 A edição de eventos converte o instante UTC para data e hora locais. A busca permanece ativa depois de salvar ou excluir. Os controles de gestão respeitam a flag event_management. O calendário permite selecionar um dia pelo teclado e os cards oferecem um único botão de inclusão no celular. Os totais de presença e falta usam o singular quando há uma pessoa. Os cartões incluem todos os eventos de hoje e as cores do calendário comparam dias civis.

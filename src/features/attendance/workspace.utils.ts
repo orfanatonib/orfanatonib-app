@@ -1,6 +1,7 @@
 import { splitSort } from "@/components/common/admin-shell/listQuery";
 import {
   ATTENDANCE_HISTORY_DEFAULT_SORT,
+  ATTENDANCE_INITIALS_MAX_CHARS,
   ATTENDANCE_PENDINGS_DEFAULT_SORT,
   AttendanceHistorySortKey,
   AttendancePendingsSortKey,
@@ -18,12 +19,14 @@ import type {
   TeamScheduleDto,
 } from "./types";
 import type {
+  AttendanceCounts,
   AttendanceHistoryEntry,
   AttendanceHistoryFilters,
   AttendanceHistorySummary,
   AttendancePendingEntry,
   AttendancePendingFilters,
   AttendancePendingsSummary,
+  AttendanceProgressMetrics,
   AttendanceRow,
   AttendanceSelectOption,
 } from "./workspace.types";
@@ -300,4 +303,44 @@ export const summarizePendingEntries = (
     totalPendingMarks,
     totalShelters: shelters.size,
   };
+};
+
+export const getMemberInitials = (name: string): string => {
+  const tokens = name
+    .trim()
+    .split(/[\s-]+/)
+    .map((part) => part.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9]/g, ""))
+    .filter(Boolean);
+  if (tokens.length === 0) return "?";
+  if (tokens.length === 1) {
+    return tokens[0].slice(0, ATTENDANCE_INITIALS_MAX_CHARS).toLocaleUpperCase("pt-BR");
+  }
+  return (tokens[0][0] + tokens[tokens.length - 1][0]).toLocaleUpperCase("pt-BR");
+};
+
+export const calculateAttendanceProgress = (
+  counts: AttendanceCounts,
+): AttendanceProgressMetrics => {
+  if (counts.total <= 0) {
+    return {
+      completed: 0,
+      completionPercent: 0,
+      presentPercent: 0,
+      absentPercent: 0,
+    };
+  }
+  const completed = counts.present + counts.absent;
+  return {
+    completed,
+    completionPercent: Math.round((completed / counts.total) * 100),
+    presentPercent: (counts.present / counts.total) * 100,
+    absentPercent: (counts.absent / counts.total) * 100,
+  };
+};
+
+export const resolveScheduleVenue = (schedule: TeamScheduleDto): string => {
+  const room = schedule.meetingRoom?.trim() ?? "";
+  const location = schedule.location?.trim() ?? "";
+  if (room && location && room !== location) return `${room} · ${location}`;
+  return room || location;
 };

@@ -172,11 +172,11 @@ for (const [width, height] of [
       for (const page of [leader, admin]) {
         await page.goto("/adm/presenca/consultar");
         const apply = page.getByRole("button", { name: "Aplicar", exact: true });
-        await page.getByLabel("De", { exact: true }).fill(dayOffset(-4).iso);
-        await page.getByLabel("Até", { exact: true }).fill(dayOffset(-5).iso);
+        await page.getByLabel("De", { exact: true }).fill(dayOffset(-4).br);
+        await page.getByLabel("Até", { exact: true }).fill(dayOffset(-5).br);
         await expect(apply).toBeDisabled();
         await expect(page.getByText("A data final deve ser igual ou posterior à inicial.")).toBeVisible();
-        await page.getByLabel("Até", { exact: true }).fill(dayOffset(-2).iso);
+        await page.getByLabel("Até", { exact: true }).fill(dayOffset(-2).br);
         await apply.click({ timeout: 90_000 });
         await page.getByLabel("Buscar abrigo, equipe ou conteúdo").fill(cast.shelterName);
         for (const category of ["meeting", "visit"]) {

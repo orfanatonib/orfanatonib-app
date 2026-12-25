@@ -71,6 +71,7 @@ export default function DayPickerField({
         enableAccessibleFieldDOMStructure={false}
         slotProps={{
           field: { clearable: true },
+          actionBar: { actions: ["clear", "today", "accept"] },
           // Alvo de toque de 44 px para o ícone do calendário no celular.
           openPickerButton: { sx: { minWidth: 44, minHeight: 44 } },
           textField: {
@@ -79,6 +80,7 @@ export default function DayPickerField({
             error,
             helperText,
             inputProps: testId ? { "data-testid": testId } : undefined,
+            sx: { "& .MuiOutlinedInput-root": { borderRadius: 2 } },
           },
         }}
       />

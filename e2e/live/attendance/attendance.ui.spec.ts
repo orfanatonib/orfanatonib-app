@@ -415,8 +415,13 @@ test.describe.serial("Frequência — UI ao vivo", () => {
     await page.getByRole("tab", { name: "Consultar", exact: true }).click();
     await expect(page).toHaveURL(/\/adm\/presenca\/consultar$/);
     await expect(page.getByTestId("attendance-history-page")).toBeVisible();
-    await page.getByLabel("De", { exact: true }).fill(VISIT.iso);
-    await page.getByLabel("Até", { exact: true }).fill(VISIT.iso);
+    const startField = page.getByLabel("De", { exact: true });
+    const endField = page.getByLabel("Até", { exact: true });
+    await expect(startField).toHaveValue("");
+    await expect(endField).toHaveValue("");
+    await expect(startField).toHaveAttribute("placeholder", "DD/MM/AAAA");
+    await startField.fill(VISIT.br);
+    await endField.fill(VISIT.br);
     await page.getByRole("button", { name: "Aplicar", exact: true }).click();
     await page.getByLabel("Buscar abrigo, equipe ou conteúdo").fill(RUN_TAG);
     await expect(page.getByText(VISIT.br, { exact: false })).toBeVisible();
