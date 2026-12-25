@@ -68,13 +68,13 @@ npm run format:check                                          # prettier --check
 - If `format:check` fails on files you touched, fix only those files (`npx prettier --write <changed-files>`) and re-run the check. Never run `npm run format` over the whole `src/` as part of an unrelated change — mass formatting is a separate, explicitly requested PR.
 - Additional checks proportional to the change still apply when relevant: `npm run check:test-ids`, `npm run build` (its `prebuild` re-runs the type-check), and `npm run test:e2e` (Playwright real-browser flows; needs app & API running locally).
 
-### Pre-existing reds — do not introduce new failures
+### Former pre-existing reds — resolved 2026-12-25 (PR #28), keep them green
 
-Two checks are already red for reasons that predate your change, so "all green" is not always attainable; the rule is **introduce no new failure and do not make the existing ones worse**:
+Both checks that used to be red before any change are now green; "all green" is attainable and expected:
 
-- **Scenario matrix** (`npm run check:scenarios:studio`, separate job in the Unit Tests workflow): red since 2026-12-05 (media-upload 30/77, ideas-section 64/65, 87 test IDs outside any matrix).
-- **Prettier** (`npm run format:check`): fails on ~1,224 pre-existing files under `src/` that were never formatted (no Prettier config existed before). Your touched files must be formatted; the pre-existing count must not grow.
+- **Scenario matrix** (`npm run check:scenarios:studio`, separate job in the Unit Tests workflow): was red since 2026-12-05 because, without the sibling API repo (CI), the gate deleted the 149 API-integration scenario IDs from the matrices and then flagged the 87 app tests citing them as unknown. Fixed in the gate (skipped IDs are remembered, not "unknown"; ghost IDs still fail, and with the API repo present coverage is still required). Note the report still shows e.g. media-upload 30/77 and ideas-section 64/65 in CI — those units are not the required one (`content-studio`, 123/123 in CI) and their remaining IDs are covered by tests in the API repo (locally, with `../orfanatonib-api` present, every unit reports 100%).
+- **Prettier** (`npm run format:check`): was failing on 1,224 never-formatted `src/` files; the whole `src/` was formatted in one explicitly requested mass-format commit, so the check now passes. Keep touched files formatted.
 
-When a check is already red, verify your change added no new error (same failures/counts as before your change) and say so explicitly in the PR description/comment — never report a pre-existing red as green, and never hide a new failure behind the pre-existing ones.
+If a check is red, verify whether your change introduced it, and say so explicitly in the PR description/comment — never report a red as green, and never hide a new failure behind a pre-existing one.
 
 A change is incomplete if it introduces a new failure in unit tests, type-check, lint, Prettier (on touched files), or build.
